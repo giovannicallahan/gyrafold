@@ -35,7 +35,7 @@
   },
   "sp_cerebellum": {
    "citation": "Jimsheleishvili, S., & Dididze, M. (2023). Neuroanatomy, cerebellum. In StatPearls. StatPearls Publishing.",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/30844194/",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK538167/",
    "license": "CC BY-NC-ND 4.0"
   },
   "dobson_2017": {
@@ -74,7 +74,7 @@
    "license": "CC BY-NC-ND 4.0"
   },
   "sp_hypo_dys": {
-   "citation": "Sanchez Jimenez, J. G., & De Jesus, O. (2023). Hypothalamic dysfunction. In StatPearls. StatPearls Publishing.",
+   "citation": "Casipit, C. G., & Anastasopoulou, C. (2026). Hypothalamic dysfunction. In StatPearls. StatPearls Publishing.",
    "url": "https://www.ncbi.nlm.nih.gov/books/NBK560743/",
    "license": "CC BY-NC-ND 4.0"
   },
@@ -317,6 +317,151 @@
    "citation": "Karaca, O., Kibar, A. A., Aslantekin, B., & Tepe, N. (2025). Abnormal gyrus rectus asymmetry in Alzheimer's disease: An MRI-based parcellation method. Brain Sciences, 15(5), Article 452.",
    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12110486/",
    "license": "CC BY 4.0"
+  },
+  "sp_thalamocortical_rad": {
+   "citation": "George, K., & Das, J. M. (2023). Neuroanatomy, thalamocortical radiations. In StatPearls. StatPearls Publishing.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK546699/",
+   "license": "CC BY-NC-ND 4.0"
+  },
+  "pmc_arnts2023": {
+   "citation": "Arnts, H., Coolen, S. E., Fernandes, F. W., Schuurman, R., Krauss, J. K., Groenewegen, H. J., & van den Munckhof, P. (2023). The intralaminar thalamus: A review of its role as a target in functional neurosurgery. Brain Communications, 5(3), Article fcad003.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10244065/",
+   "license": "CC BY 4.0"
+  },
+  "pmc_danet2015": {
+   "citation": "Danet, L., Barbeau, E. J., Eustache, P., Planton, M., Raposo, N., Sibon, I., Albucher, J.-F., Bonneville, F., Peran, P., & Pariente, J. (2015). Thalamic amnesia after infarct: The role of the mammillothalamic tract and mediodorsal nucleus. Neurology, 85(24), 2107-2115.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4691690/",
+   "license": "CC BY-NC-ND 4.0"
+  },
+  "pmc_parnaudeau2018": {
+   "citation": "Parnaudeau, S., Bolkan, S. S., & Kellendonk, C. (2018). The mediodorsal thalamus: An essential partner of the prefrontal cortex for cognition. Biological Psychiatry, 83(8), 648-656.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5862748/",
+   "license": "Not stated on page (cite only; do not adapt)"
+  },
+  "pmc_grodd2020": {
+   "citation": "Grodd, W., Kumar, V. J., Schuz, A., Lindig, T., & Scheffler, K. (2020). The anterior and medial thalamic nuclei and the human limbic system: Tracing the structural connectivity using diffusion-weighted imaging. Scientific Reports, 10, Article 10957.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7331724/",
+   "license": "CC BY 4.0"
+  },
+  "pmc_dillingham2015": {
+   "citation": "Dillingham, C. M., Frizzati, A., Nelson, A. J. D., & Vann, S. D. (2015). How do mammillary body inputs contribute to anterior thalamic function? Neuroscience & Biobehavioral Reviews, 54, 108-119.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4462591/",
+   "license": "CC BY 3.0"
+  },
+  "pmc_boshra2022": {
+   "citation": "Boshra, R., & Kastner, S. (2022). Attention control in the primate brain. Current Opinion in Neurobiology, 76, Article 102605.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13014281/",
+   "license": "Not stated on page (cite only; do not adapt)"
+  },
+  "pmc_homman2019": {
+   "citation": "Homman-Ludiye, J., & Bourne, J. A. (2019). The medial pulvinar: Function, origin and association with neurodevelopmental disorders. Journal of Anatomy, 235(3), 507-520.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6704239/",
+   "license": "Not stated on page (cite only; do not adapt)"
+  },
+  "pmc_ding2024": {
+   "citation": "Ding, S.-L. (2024). Lamination, borders, and thalamic projections of the primary visual cortex in human, non-human primate, and rodent brains. Brain Sciences, 14(4), Article 372.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11048015/",
+   "license": "CC BY 4.0"
+  },
+  "sp_globus_pallidus": {
+   "citation": "Javed, N., & Cascella, M. (2023). Neuroanatomy, globus pallidus. In StatPearls. StatPearls Publishing.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK557755/",
+   "license": "CC BY-NC-ND 4.0"
+  },
+  "sp_putamen": {
+   "citation": "Ghandili, M., & Munakomi, S. (2023). Neuroanatomy, putamen. In StatPearls. StatPearls Publishing.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK542170/",
+   "license": "CC BY-NC-ND 4.0"
+  },
+  "sp_caudate": {
+   "citation": "Driscoll, M. E., Bollu, P. C., & Tadi, P. (2023). Neuroanatomy, nucleus caudate. In StatPearls. StatPearls Publishing.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK557407/",
+   "license": "CC BY-NC-ND 4.0"
+  },
+  "sp_subthalamic_nucleus": {
+   "citation": "Basinger, H., & Joseph, J. (2022). Neuroanatomy, subthalamic nucleus. In StatPearls. StatPearls Publishing.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK559002/",
+   "license": "CC BY-NC-ND 4.0"
+  },
+  "sp_corpus_callosum": {
+   "citation": "Goldstein, A., Covington, B. P., Mahabadi, N., & Mesfin, F. B. (2023). Neuroanatomy, corpus callosum. In StatPearls. StatPearls Publishing.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK448209/",
+   "license": "CC BY-NC-ND 4.0"
+  },
+  "sp_broca": {
+   "citation": "Stinnett, T. J., Reddy, V., & Zabel, M. K. (2023). Neuroanatomy, Broca area. In StatPearls. StatPearls Publishing.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK526096/",
+   "license": "CC BY-NC-ND 4.0"
+  },
+  "sp_broca_aphasia": {
+   "citation": "Acharya, A. B., & Wroten, M. (2023). Broca aphasia (archived). In StatPearls. StatPearls Publishing.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK436010/",
+   "license": "CC BY-NC-ND 4.0"
+  },
+  "pmc_bludau2014": {
+   "citation": "Bludau, S., Eickhoff, S. B., Mohlberg, H., Caspers, S., Laird, A. R., Fox, P. T., Schleicher, A., Zilles, K., & Amunts, K. (2014). Cytoarchitecture, probability maps and functions of the human frontal pole. NeuroImage, 93(Pt 2), 260-275. https://doi.org/10.1016/j.neuroimage.2013.05.052",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5325035/",
+   "license": "Not stated on page (cite only; do not adapt)"
+  },
+  "pmc_hogeveen2022": {
+   "citation": "Hogeveen, J., Medalla, M., Ainsworth, M., Galeazzi, J. M., Hanlon, C. A., Mansouri, F. A., & Costa, V. D. (2022). What does the frontopolar cortex contribute to goal-directed cognition and action? Journal of Neuroscience, 42(45), 8508-8513. https://doi.org/10.1523/JNEUROSCI.1143-22.2022",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9665930/",
+   "license": "Copyright the authors, SfN exclusive license (cite only; do not adapt)"
+  },
+  "pmc_zhang2012": {
+   "citation": "Zhang, S., Ide, J. S., & Li, C. R. (2012). Resting-state functional connectivity of the medial superior frontal cortex. Cerebral Cortex, 22(1), 99-111. https://doi.org/10.1093/cercor/bhr088",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3236794/",
+   "license": "Not stated on page (cite only; do not adapt)"
+  },
+  "pmc_diveica2023": {
+   "citation": "Diveica, V., Riedel, M. C., Salo, T., Laird, A. R., Jackson, R. L., & Binney, R. J. (2023). Graded functional organization in the left inferior frontal gyrus: Evidence from task-free and task-based functional connectivity. Cerebral Cortex, 33(23), 11384-11399. https://doi.org/10.1093/cercor/bhad373",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690868/",
+   "license": "CC BY 4.0"
+  },
+  "sp_cortex_functions": {
+   "citation": "Jawabri, K. H., & Sharma, S. (2023). Physiology, cerebral cortex functions. In StatPearls. StatPearls Publishing.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK538496/",
+   "license": "CC BY-NC-ND 4.0"
+  },
+  "sp_aphasia": {
+   "citation": "Le, H., Lui, F., & Lui, M. Y. (2024). Aphasia. In StatPearls. StatPearls Publishing.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK559315/",
+   "license": "CC BY-NC-ND 4.0"
+  },
+  "sp_wernicke_aphasia": {
+   "citation": "Lui, F., & Wroten, M. (2025). Wernicke aphasia. In StatPearls. StatPearls Publishing.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK441951/",
+   "license": "CC BY-NC-ND 4.0"
+  },
+  "sp_gerstmann": {
+   "citation": "Altabakhi, I., & Sun, C. E. (2026). Gerstmann syndrome. In StatPearls. StatPearls Publishing.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK519528/",
+   "license": "CC BY-NC-ND 4.0"
+  },
+  "pmc_jefferies2019": {
+   "citation": "Jefferies, E., Thompson, H., Cornelissen, P., & Smallwood, J. (2019). The neurocognitive basis of knowledge about object identity and events: dissociations reflect opposing effects of semantic coherence and control. Philosophical Transactions of the Royal Society B, 375(1791), 20190300.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6939353",
+   "license": "Not stated on page (cite only; do not adapt). Page shows only: (c) 2019 The Author(s). Published by the Royal Society. All rights reserved."
+  },
+  "pmc_davey2016": {
+   "citation": "Davey, J., Thompson, H. E., Hallam, G., Karapanagiotidis, T., Murphy, C., De Caso, I., Krieger-Redwood, K., Bernhardt, B. C., Smallwood, J., & Jefferies, E. (2016). Exploring the role of the posterior middle temporal gyrus in semantic cognition: Integration of anterior temporal lobe with executive processes. NeuroImage, 137, 165-177.",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4927261",
+   "license": "CC BY"
+  },
+  "sp_superior_colliculus": {
+   "citation": "Zubricky, R. D., & Das, J. M. (2024). Neuroanatomy, superior colliculus. In StatPearls. StatPearls Publishing.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK544224/",
+   "license": "CC BY-NC-ND 4.0"
+  },
+  "sp_pons": {
+   "citation": "Rahman, M., & Tadi, P. (2023). Neuroanatomy, pons. In StatPearls. StatPearls Publishing.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK560589/",
+   "license": "CC BY-NC-ND 4.0"
+  },
+  "sp_medulla": {
+   "citation": "Iordanova, R., & Reddivari, A. K. R. (2023). Neuroanatomy, medulla oblongata. In StatPearls. StatPearls Publishing.",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK551589/",
+   "license": "CC BY-NC-ND 4.0"
   }
  },
  "glossary": [
@@ -1005,17 +1150,147 @@
        "cite": [
         "os_ap_13_2"
        ]
+      },
+      {
+       "text": "It has four parts from front to back: rostrum, genu, body and splenium.",
+       "cite": [
+        "sp_corpus_callosum"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It holds about 200 million heavily myelinated axons crossing between the hemispheres.",
+       "cite": [
+        "sp_corpus_callosum"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Front fibers connect the frontal lobes and back fibers connect visual and other posterior areas.",
+       "cite": [
+        "sp_corpus_callosum"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Together with the fornix, it forms part of the separation between the two lateral ventricles.",
+       "cite": [
+        "sp_corpus_callosum"
+       ],
+       "tab": "anatomy"
       }
      ]
     },
     "expert": {
      "summary": "The largest commissural white-matter structure of the cerebrum.",
-     "points": []
+     "points": [
+      {
+       "text": "Genu fibers form the forceps minor linking frontal cortices; splenium fibers form the forceps major linking occipital lobes.",
+       "cite": [
+        "sp_corpus_callosum"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Rostral fibers connect the orbital frontal regions, and the isthmus lies between body and splenium.",
+       "cite": [
+        "sp_corpus_callosum"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Fibers arise mainly from neocortical layers II/III, V and VI and form homotopic or heterotopic connections.",
+       "cite": [
+        "sp_corpus_callosum"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Most of it is supplied via the pericallosal artery; the splenium is supplied through posterior cerebral artery branches.",
+       "cite": [
+        "sp_corpus_callosum"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Fibers begin crossing the midline at about 12-13 weeks of gestation; development is essentially complete by age 4.",
+       "cite": [
+        "sp_corpus_callosum"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Its inhibitory role normally helps prevent alien-hand syndrome and uncoordinated hand movements.",
+       "cite": [
+        "sp_corpus_callosum"
+       ],
+       "tab": "function"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": [],
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_fornix_of_forebrain",
+      "right_fornix_of_forebrain"
+     ],
+     "label": "Linked: fornix (together they separate the lateral ventricles)",
+     "cite": [
+      "sp_corpus_callosum"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "Agenesis is partial or total absence, reported at 3-7 per 1000 births; isolated cases often do well but can have social and problem-solving difficulties.",
+     "cite": [
+      "sp_corpus_callosum"
+     ]
+    },
+    {
+     "text": "Multiple sclerosis is the most common pathology, and Marchiafava-Bignami disease in chronic alcoholism demyelinates it, most often in the body.",
+     "cite": [
+      "sp_corpus_callosum"
+     ]
+    },
+    {
+     "text": "Callosotomy is used for refractory seizures with drop attacks; split-brain patients show impaired coordinated bimanual movement.",
+     "cite": [
+      "sp_corpus_callosum"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Which part of the corpus callosum is at the back?",
+     "options": [
+      "Splenium",
+      "Genu",
+      "Rostrum"
+     ],
+     "answer": 0,
+     "explain": "From front to back: rostrum, genu, body, splenium.",
+     "cite": [
+      "sp_corpus_callosum"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Which lobes does the splenium (forceps major) link?",
+     "options": [
+      "Occipital lobes",
+      "Frontal lobes",
+      "Temporal poles"
+     ],
+     "answer": 0,
+     "explain": "Genu fibers link frontal cortices; splenium fibers link occipital lobes.",
+     "cite": [
+      "sp_corpus_callosum"
+     ]
+    }
+   ],
    "short": "Connects the two hemispheres"
   },
   {
@@ -1723,6 +1998,35 @@
        "cite": [
         "os_ap_13_2"
        ]
+      },
+      {
+       "text": "It sits between the midbrain above and the medulla below; its front surface bulges with a midline groove for the basilar artery.",
+       "cite": [
+        "sp_pons",
+        "sp_brainstem"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Its front part holds pontine nuclei whose fibres cross over to the opposite side of the cerebellum.",
+       "cite": [
+        "sp_pons"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Its back part, the tegmentum, holds the reticular formation and many cranial nerve nuclei.",
+       "cite": [
+        "sp_pons"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It houses nuclei for nerves that chew food, move the eye outward, move the face and carry hearing and balance.",
+       "cite": [
+        "sp_pons"
+       ],
+       "tab": "function"
       }
      ]
     },
@@ -1734,6 +2038,48 @@
        "cite": [
         "os_ap_13_2"
        ]
+      },
+      {
+       "text": "The ventral (basilar) part contains pontine nuclei, corticospinal and corticopontine fibres, and transverse pontocerebellar fibres.",
+       "cite": [
+        "sp_pons"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Pontocerebellar fibres leave through the middle cerebellar peduncle to the contralateral cerebellum.",
+       "cite": [
+        "sp_pons"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Cranial nerve nuclei here include trigeminal (V), abducens (VI), facial (VII), vestibular and cochlear (VIII).",
+       "cite": [
+        "sp_pons"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Facial nerve fibres loop around the abducens nucleus to form the facial colliculus.",
+       "cite": [
+        "sp_pons"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The superior cerebellar peduncle carries mainly cerebellar output, including the dentatorubral tract to the contralateral red nucleus.",
+       "cite": [
+        "sp_pons"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The pons contains the locus coeruleus, a norepinephrine source involved in the reticular activating system.",
+       "cite": [
+        "sp_brainstem"
+       ],
+       "tab": "function"
       }
      ]
     }
@@ -1748,10 +2094,72 @@
      "cite": [
       "os_ap_13_2"
      ]
+    },
+    {
+     "atlas_ids": [
+      "medulla_oblongata"
+     ],
+     "label": "Linked: medulla oblongata (below)",
+     "cite": [
+      "sp_brainstem",
+      "sp_pons"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_red_nucleus",
+      "right_red_nucleus"
+     ],
+     "label": "Linked: red nucleus via superior cerebellar peduncle",
+     "cite": [
+      "sp_pons"
+     ]
     }
    ],
-   "clinical": [],
-   "checks": [],
+   "clinical": [
+    {
+     "text": "The pons is a potential site for tumours, infarction and demyelinating disorders.",
+     "cite": [
+      "sp_pons"
+     ]
+    },
+    {
+     "text": "Six pontine syndromes (medial/lateral at superior, mid and inferior levels) pair ipsilateral cranial nerve or cerebellar signs with contralateral motor or sensory loss.",
+     "cite": [
+      "sp_pons"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Where does the pons send its main relay fibres?",
+     "options": [
+      "The opposite side of the cerebellum",
+      "The spinal cord only",
+      "The pituitary"
+     ],
+     "answer": 0,
+     "explain": "Pontine nuclei send transverse fibres through the middle cerebellar peduncle to the contralateral cerebellum.",
+     "cite": [
+      "sp_pons"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Which peduncle carries pontocerebellar fibres?",
+     "options": [
+      "Middle cerebellar peduncle",
+      "Superior cerebellar peduncle",
+      "Inferior cerebellar peduncle"
+     ],
+     "answer": 0,
+     "explain": "The middle cerebellar peduncle carries them; the superior one is mainly cerebellar output.",
+     "cite": [
+      "sp_pons"
+     ]
+    }
+   ],
    "short": "Bridge to the cerebellum"
   },
   {
@@ -1779,6 +2187,34 @@
        "cite": [
         "os_ap_13_2"
        ]
+      },
+      {
+       "text": "It is the lowest part of the brain stem, near the foramen magnum, with a midline groove continuing into the spinal cord.",
+       "cite": [
+        "sp_medulla"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It helps set your breathing rhythm and your baseline blood pressure.",
+       "cite": [
+        "sp_medulla"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "It is needed for reflexes such as gagging and coughing.",
+       "cite": [
+        "sp_medulla"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Its area postrema detects vomit-inducing substances in the blood.",
+       "cite": [
+        "sp_medulla"
+       ],
+       "tab": "function"
       }
      ]
     },
@@ -1790,6 +2226,42 @@
        "cite": [
         "os_ap_13_2"
        ]
+      },
+      {
+       "text": "Pyramids carry corticospinal fibres, most of which cross at the pyramidal decussation.",
+       "cite": [
+        "sp_medulla"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Cuneate and gracile nuclei send fibres across to form the medial lemniscus.",
+       "cite": [
+        "sp_medulla"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The nucleus of the solitary tract receives chemoreceptor, baroreceptor and lung stretch signals, and taste.",
+       "cite": [
+        "sp_medulla"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Inferior olive neurons project via the inferior cerebellar peduncle to synapse on Purkinje cell bodies.",
+       "cite": [
+        "sp_medulla"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Cranial nerve nuclei IX, X, XI and XII lie in the medulla.",
+       "cite": [
+        "sp_medulla",
+        "sp_brainstem"
+       ],
+       "tab": "anatomy"
       }
      ]
     }
@@ -1804,9 +2276,37 @@
      "cite": [
       "os_ap_13_2"
      ]
+    },
+    {
+     "atlas_ids": [
+      "pons"
+     ],
+     "label": "Linked: pons (above)",
+     "cite": [
+      "sp_brainstem"
+     ]
     }
    ],
-   "clinical": [],
+   "clinical": [
+    {
+     "text": "Lateral medullary (Wallenberg) syndrome, the commonest medullary stroke, gives ipsilateral ataxia, vertigo, Horner syndrome and dysphagia, with contralateral limb pain and temperature loss.",
+     "cite": [
+      "sp_medulla"
+     ]
+    },
+    {
+     "text": "Medial medullary (Dejerine) syndrome causes contralateral arm and leg paralysis with ipsilateral tongue weakness.",
+     "cite": [
+      "sp_medulla"
+     ]
+    },
+    {
+     "text": "Because of its vital functions, the medulla is hard to operate on, for example for cavernous malformations.",
+     "cite": [
+      "sp_medulla"
+     ]
+    }
+   ],
    "checks": [
     {
      "level": "beginner",
@@ -1820,6 +2320,34 @@
      "explain": "The medulla regulates cardiovascular and respiratory functions.",
      "cite": [
       "os_ap_13_2"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Medial medullary (Dejerine) syndrome gives tongue weakness on which side?",
+     "options": [
+      "Same side as the lesion",
+      "Opposite side",
+      "Neither; the tongue is spared"
+     ],
+     "answer": 0,
+     "explain": "Hypoglossal involvement causes ipsilateral tongue weakness with contralateral limb paralysis.",
+     "cite": [
+      "sp_medulla"
+     ]
+    },
+    {
+     "level": "beginner",
+     "q": "Which medullary structure detects vomit-inducing substances?",
+     "options": [
+      "Area postrema",
+      "Inferior olive",
+      "Pyramid"
+     ],
+     "answer": 0,
+     "explain": "The area postrema detects emetic substances in blood and CSF.",
+     "cite": [
+      "sp_medulla"
      ]
     }
    ],
@@ -2143,17 +2671,120 @@
         "brit_thalamus"
        ],
        "tab": "function"
+      },
+      {
+       "text": "It lies on the inner wall of the thalamus next to the third ventricle.",
+       "cite": [
+        "pmc_grodd2020"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It works closely with the prefrontal cortex, helping to keep prefrontal activity going during working-memory delays.",
+       "cite": [
+        "pmc_parnaudeau2018"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Loss of its normal function in animals makes behavior more repetitive and less flexible.",
+       "cite": [
+        "pmc_parnaudeau2018"
+       ],
+       "tab": "function"
       }
      ]
     },
     "expert": {
      "summary": "A large nucleus in the middle part of the thalamus linked to emotion.",
-     "points": []
+     "points": [
+      {
+       "text": "It is a higher-order nucleus driven largely by cortex, with little direct sensory or motor input.",
+       "cite": [
+        "pmc_parnaudeau2018"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "In primates it has medial magnocellular, central parvocellular and lateral multiform parts, each linked to different prefrontal areas.",
+       "cite": [
+        "pmc_parnaudeau2018"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Among six anterior and medial nuclei mapped in one diffusion-imaging template, it was the largest; it belongs to the medial group.",
+       "cite": [
+        "pmc_grodd2020"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Classed as an association nucleus alongside the pulvinar and anterior nuclei.",
+       "cite": [
+        "sp_thalamocortical_rad"
+       ],
+       "tab": "function"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": []
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_lateral_orbital_gyrus",
+      "right_lateral_orbital_gyrus"
+     ],
+     "label": "Linked: orbitofrontal cortex (central MD part)",
+     "cite": [
+      "pmc_parnaudeau2018"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "In a stroke series, isolated mediodorsal lesions caused only moderate memory impairment, milder than damage to the mammillothalamic tract.",
+     "cite": [
+      "pmc_danet2015"
+     ]
+    },
+    {
+     "text": "Circumscribed mediodorsal lesions cause executive deficits resembling frontal damage; reduced mediodorsal-prefrontal connectivity is reported in schizophrenia.",
+     "cite": [
+      "pmc_parnaudeau2018"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "The mediodorsal nucleus is a close partner of which brain region?",
+     "options": [
+      "Prefrontal cortex",
+      "Visual cortex",
+      "Cerebellar cortex"
+     ],
+     "answer": 0,
+     "explain": "It forms reciprocal loops with prefrontal cortex.",
+     "cite": [
+      "pmc_parnaudeau2018"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Compared with mammillothalamic tract damage, isolated mediodorsal lesions cause what memory effect?",
+     "options": [
+      "Milder impairment",
+      "Worse impairment",
+      "No effect at all"
+     ],
+     "answer": 0,
+     "explain": "Patients with isolated MD lesions showed moderate impairment; MTT damage was worse.",
+     "cite": [
+      "pmc_danet2015"
+     ]
+    }
+   ]
   },
   {
    "id": "centromedian-thalamic-nucleus",
@@ -2177,6 +2808,27 @@
         "sp_thalamus"
        ],
        "tab": "function"
+      },
+      {
+       "text": "It belongs to the intralaminar group, a set of nuclei inside a thin band of fibers within the thalamus.",
+       "cite": [
+        "pmc_arnts2023"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Its region is tied to arousal, attention and wakefulness, and to the emotional side of pain.",
+       "cite": [
+        "pmc_arnts2023"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "The intralaminar thalamus is thought to help control seizure threshold, and centromedian stimulation has been tried for epilepsy.",
+       "cite": [
+        "pmc_arnts2023"
+       ],
+       "tab": "function"
       }
      ]
     },
@@ -2189,13 +2841,123 @@
         "sp_thalamic_nuclei"
        ],
        "tab": "function"
+      },
+      {
+       "text": "Centromedian and parafascicular nuclei form the caudal intralaminar group; the rostral group lies in front.",
+       "cite": [
+        "pmc_arnts2023"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It receives input from the internal pallidum and the reticular part of the substantia nigra.",
+       "cite": [
+        "pmc_arnts2023"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "All intralaminar nuclei project strongly to the striatum; the centromedian mainly targets sensorimotor cortex.",
+       "cite": [
+        "pmc_arnts2023"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Brainstem arousal systems (monoaminergic, cholinergic, reticular) reach the whole intralaminar complex.",
+       "cite": [
+        "pmc_arnts2023"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Loss of consciousness in a vegetative-state patient corresponded to weaker intralaminar connectivity with frontal and cingulate cortex.",
+       "cite": [
+        "sp_thalamocortical_rad"
+       ],
+       "tab": "function"
       }
      ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": []
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_globus_pallidus_pars_interna",
+      "right_globus_pallidus_pars_interna"
+     ],
+     "label": "Input from globus pallidus interna",
+     "cite": [
+      "pmc_arnts2023"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_substantia_nigra",
+      "right_substantia_nigra"
+     ],
+     "label": "Input from substantia nigra (reticular part)",
+     "cite": [
+      "pmc_arnts2023"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_caudate_nucleus",
+      "right_caudate_nucleus",
+      "left_putamen",
+      "right_putamen"
+     ],
+     "label": "Output to striatum (caudate and putamen)",
+     "cite": [
+      "pmc_arnts2023"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "Centromedian deep brain stimulation has been studied for epilepsy since the 1980s, with mixed results across seizure types.",
+     "cite": [
+      "pmc_arnts2023"
+     ]
+    },
+    {
+     "text": "Centromedian-parafascicular stimulation has been tried for neuropathic pain and, experimentally, to restore arousal in disorders of consciousness.",
+     "cite": [
+      "pmc_arnts2023"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "The centromedian nucleus belongs to which thalamic group?",
+     "options": [
+      "Intralaminar nuclei",
+      "Geniculate bodies",
+      "Anterior nuclei"
+     ],
+     "answer": 0,
+     "explain": "It is part of the intralaminar group.",
+     "cite": [
+      "pmc_arnts2023"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Which structure sends input to the centromedian nucleus?",
+     "options": [
+      "Internal pallidum",
+      "Retina",
+      "Cochlear nuclei"
+     ],
+     "answer": 0,
+     "explain": "The centromedian receives internal pallidal and nigral reticular input.",
+     "cite": [
+      "pmc_arnts2023"
+     ]
+    }
+   ]
   },
   {
    "id": "ventral-anterior-thalamic-nucleus",
@@ -2219,6 +2981,27 @@
         "brit_thalamus"
        ],
        "tab": "function"
+      },
+      {
+       "text": "It passes back signals from the basal ganglia, deep brain structures that help control movement.",
+       "cite": [
+        "sp_thalamocortical_rad"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Together with the ventrolateral nucleus it relays motor information.",
+       "cite": [
+        "sp_thalamocortical_rad"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Disturbed basal-ganglia thalamocortical circuits are linked to movement disorders such as Parkinson disease.",
+       "cite": [
+        "sp_thalamocortical_rad"
+       ],
+       "tab": "function"
       }
      ]
     },
@@ -2231,13 +3014,60 @@
         "sp_thalamic_nuclei"
        ],
        "tab": "anatomy"
+      },
+      {
+       "text": "It is a feedback relay for basal ganglia circuits, whereas the ventrolateral nucleus relays cerebellar feedback.",
+       "cite": [
+        "sp_thalamocortical_rad"
+       ],
+       "tab": "function"
       }
      ]
     }
    },
-   "connections": [],
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_ventral_lateral_thalamic_nucleus",
+      "right_ventral_lateral_thalamic_nucleus"
+     ],
+     "label": "Linked: ventral lateral nucleus (motor relay partner)",
+     "cite": [
+      "sp_thalamocortical_rad"
+     ]
+    }
+   ],
    "clinical": [],
-   "checks": []
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Which nucleus works with the ventral anterior nucleus to relay motor information?",
+     "options": [
+      "Ventrolateral",
+      "Pulvinar",
+      "Lateral geniculate"
+     ],
+     "answer": 0,
+     "explain": "The two relay motor information.",
+     "cite": [
+      "sp_thalamocortical_rad"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "The ventral anterior nucleus relays feedback from which system, versus cerebellar feedback in the ventrolateral?",
+     "options": [
+      "Basal ganglia",
+      "Retina",
+      "Cochlea"
+     ],
+     "answer": 0,
+     "explain": "VA is the basal ganglia feedback relay; VL handles cerebellar feedback.",
+     "cite": [
+      "sp_thalamocortical_rad"
+     ]
+    }
+   ]
   },
   {
    "id": "ventral-lateral-thalamic-nucleus",
@@ -2466,17 +3296,151 @@
         "brit_thalamus"
        ],
        "tab": "anatomy"
+      },
+      {
+       "text": "It forms a slight bump on the top surface of the thalamus, between the fornix and a thin border band.",
+       "cite": [
+        "pmc_grodd2020"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Despite its name, one imaging study groups it with the anterior nuclei because of its position and many limbic links.",
+       "cite": [
+        "pmc_grodd2020"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It is tied to the limbic network, with links to hippocampus, amygdala and retrosplenial cortex, and may support spatial learning.",
+       "cite": [
+        "pmc_grodd2020"
+       ],
+       "tab": "function"
       }
      ]
     },
     "expert": {
      "summary": "A relay nucleus near the top of the thalamus.",
-     "points": []
+     "points": [
+      {
+       "text": "The superior wing of the internal medullary lamina separates it from the rest of the thalamus.",
+       "cite": [
+        "pmc_grodd2020"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Tractography shows a route along the fornix and mammillothalamic tract to the mammillary body.",
+       "cite": [
+        "pmc_grodd2020"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Its orbitofrontal connections were mostly right-sided, while a selective projection reached left postcentral gyrus and temporoparietal junction.",
+       "cite": [
+        "pmc_grodd2020"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "In primates, layer 5 of V1 projects to it topographically.",
+       "cite": [
+        "pmc_ding2024"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Volume reductions in this nucleus, with others, were reported in migraine.",
+       "cite": [
+        "sp_thalamocortical_rad"
+       ],
+       "tab": "function"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": []
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_mammillary_body",
+      "right_mammillary_body"
+     ],
+     "label": "Linked: mammillary body (via mammillothalamic tract)",
+     "cite": [
+      "pmc_grodd2020"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_hippocampus",
+      "right_hippocampus"
+     ],
+     "label": "Linked: hippocampus",
+     "cite": [
+      "pmc_grodd2020"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_amygdala",
+      "right_amygdala"
+     ],
+     "label": "Linked: amygdala",
+     "cite": [
+      "pmc_grodd2020"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_visual_cortex",
+      "right_visual_cortex"
+     ],
+     "label": "Input from visual cortex (V1 layer 5)",
+     "cite": [
+      "pmc_ding2024"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "Volume reductions in the lateral dorsal nucleus, with other thalamic nuclei, were found in patients with migraine.",
+     "cite": [
+      "sp_thalamocortical_rad"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Which fiber band lies in the route from the lateral dorsal nucleus to the mammillary body?",
+     "options": [
+      "Mammillothalamic tract",
+      "Optic chiasm",
+      "Corpus callosum"
+     ],
+     "answer": 0,
+     "explain": "Tractography showed this route via the fornix and mammillothalamic tract.",
+     "cite": [
+      "pmc_grodd2020"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Which structure separates the lateral dorsal nucleus from the rest of the thalamus?",
+     "options": [
+      "Superior wing of the internal medullary lamina",
+      "Third ventricle floor",
+      "Internal capsule"
+     ],
+     "answer": 0,
+     "explain": "The source describes this separation by the lamina's superior wing.",
+     "cite": [
+      "pmc_grodd2020"
+     ]
+    }
+   ]
   },
   {
    "id": "lateral-posterior-thalamic-nucleus",
@@ -2500,17 +3464,117 @@
         "sp_thalamic_nuclei"
        ],
        "tab": "anatomy"
+      },
+      {
+       "text": "In monkeys and other primates, the primary visual cortex sends fibers to this nucleus and to the pulvinar next to it.",
+       "cite": [
+        "pmc_ding2024"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Those visual-cortex fibers arrive in an orderly map, so neighbouring cortical spots reach neighbouring spots in the nucleus.",
+       "cite": [
+        "pmc_ding2024"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Rodent studies often treat it and the pulvinar as one combined lateroposterior-pulvinar region.",
+       "cite": [
+        "pmc_ding2024"
+       ],
+       "tab": "anatomy"
       }
      ]
     },
     "expert": {
      "summary": "A relay nucleus in the back part of the thalamus, next to the pulvinar.",
-     "points": []
+     "points": [
+      {
+       "text": "In primates, layer 5 of V1 projects topographically to LP and pulvinar, among other subcortical targets.",
+       "cite": [
+        "pmc_ding2024"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "In mouse tracing, layer 6 of V1 labels terminals in the LP-Pul region with a topographic pattern (medial-lateral V1 to lateral-medial LP-Pul).",
+       "cite": [
+        "pmc_ding2024"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Pathways from the pulvinar and lateral geniculate nucleus to extrastriate cortex are proposed as possible contributors to blindsight, with the LG considered most crucial.",
+       "cite": [
+        "pmc_ding2024"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "The source lists LP and pulvinar separately for primates but merges them as LP-Pul in rodents.",
+       "cite": [
+        "pmc_ding2024"
+       ],
+       "tab": "anatomy"
+      }
+     ]
     }
    },
-   "connections": [],
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_visual_cortex",
+      "right_visual_cortex"
+     ],
+     "label": "Input from visual cortex (V1)",
+     "cite": [
+      "pmc_ding2024"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_pulvinar",
+      "right_pulvinar"
+     ],
+     "label": "Linked: pulvinar (lateroposterior-pulvinar complex)",
+     "cite": [
+      "pmc_ding2024"
+     ]
+    }
+   ],
    "clinical": [],
-   "checks": []
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Which cortical area sends orderly fibers to the lateral posterior nucleus and the pulvinar?",
+     "options": [
+      "Primary visual cortex",
+      "Primary motor cortex",
+      "Insular cortex"
+     ],
+     "answer": 0,
+     "explain": "The source describes topographic V1 projections to LP and pulvinar.",
+     "cite": [
+      "pmc_ding2024"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "In mouse tracing of V1 output fibres, which layer was shown to send terminals to the LP-pulvinar region?",
+     "options": [
+      "Layer 4",
+      "Layer 6",
+      "Layer 1"
+     ],
+     "answer": 1,
+     "explain": "Mouse tracing showed V1 layer 6 terminals in the LP-Pul region; in primates the source names layer 5.",
+     "cite": [
+      "pmc_ding2024"
+     ]
+    }
+   ]
   },
   {
    "id": "pulvinar",
@@ -2541,17 +3605,147 @@
         "brit_thalamus"
        ],
        "tab": "function"
+      },
+      {
+       "text": "It is the largest nucleus of the primate thalamus and grew along with the neocortex over evolution.",
+       "cite": [
+        "pmc_boshra2022"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It is tied to visual areas of cortex and helps coordinate which locations get attention.",
+       "cite": [
+        "pmc_boshra2022"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Its inner (medial) part links to many more areas, including prefrontal cortex and the amygdala.",
+       "cite": [
+        "pmc_homman2019"
+       ],
+       "tab": "anatomy"
       }
      ]
     },
     "expert": {
      "summary": "A large nucleus at the back of the thalamus.",
-     "points": []
+     "points": [
+      {
+       "text": "It links almost exclusively to the cortical visual system, via a layer 5 transthalamic route and a layer 6 feedback route.",
+       "cite": [
+        "pmc_boshra2022"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The inferior and lateral parts form the visual pulvinar; the medial pulvinar has broader, multimodal cortical connections.",
+       "cite": [
+        "pmc_homman2019"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The medial pulvinar is reciprocally linked with temporal, parietal, prefrontal, cingulate and retrosplenial cortex and frontal eye fields.",
+       "cite": [
+        "pmc_homman2019"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Mediodorsal pulvinar interacts with LIP and frontal eye fields during spatial attention.",
+       "cite": [
+        "pmc_boshra2022"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Inactivating it weakens cortical interactions and greatly reduces visual-cortex activity.",
+       "cite": [
+        "pmc_boshra2022"
+       ],
+       "tab": "function"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": []
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_visual_cortex",
+      "right_visual_cortex"
+     ],
+     "label": "Linked: visual cortex",
+     "cite": [
+      "pmc_boshra2022"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_superior_colliculus",
+      "right_superior_colliculus"
+     ],
+     "label": "Linked: superior colliculus (medial pulvinar)",
+     "cite": [
+      "pmc_homman2019"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_amygdala",
+      "right_amygdala"
+     ],
+     "label": "Linked: amygdala (medial pulvinar)",
+     "cite": [
+      "pmc_homman2019"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "In schizophrenia the medial pulvinar shows reduced volume and neuron density, and weaker links to temporal cortex.",
+     "cite": [
+      "pmc_homman2019"
+     ]
+    },
+    {
+     "text": "In ADHD, pulvinar volume and activity are reduced; in autism the posterior medial thalamus including pulvinar is enlarged.",
+     "cite": [
+      "pmc_homman2019"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Pulvinar is mainly connected with which cortical system?",
+     "options": [
+      "Visual system",
+      "Olfactory system",
+      "Auditory brainstem"
+     ],
+     "answer": 0,
+     "explain": "It connects almost exclusively with the cortical visual system.",
+     "cite": [
+      "pmc_boshra2022"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Which pulvinar part has the broadest multimodal cortical connections?",
+     "options": [
+      "Medial pulvinar",
+      "Inferior pulvinar",
+      "Lateral pulvinar"
+     ],
+     "answer": 0,
+     "explain": "Inferior and lateral parts form the visual pulvinar.",
+     "cite": [
+      "pmc_homman2019"
+     ]
+    }
+   ]
   },
   {
    "id": "lateral-geniculate",
@@ -2706,17 +3900,134 @@
         "sp_thalamic_nuclei"
        ],
        "tab": "anatomy"
+      },
+      {
+       "text": "It is a thin band of myelinated fibers, white matter rather than a cell cluster, running front to back through the thalamus.",
+       "cite": [
+        "pmc_arnts2023"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The intralaminar nuclei sit inside this band, among its fibers.",
+       "cite": [
+        "pmc_arnts2023"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "A sheet-like part of it separates the lateral dorsal nucleus from the rest of the thalamus.",
+       "cite": [
+        "pmc_grodd2020"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The mediodorsal nucleus lies on the thalamus's inner wall, surrounded by the lamina.",
+       "cite": [
+        "pmc_grodd2020"
+       ],
+       "tab": "anatomy"
       }
      ]
     },
     "expert": {
      "summary": "Not a nucleus: a Y-shaped sheet of fibers inside the thalamus.",
-     "points": []
+     "points": [
+      {
+       "text": "The lamina medullaris interna divides thalamic nuclei into anterior, medial and lateral groups.",
+       "cite": [
+        "sp_thalamus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The intralaminar nuclei, with a rostral and a caudal group, are embedded in it; the caudal group is centromedian-parafascicular.",
+       "cite": [
+        "pmc_arnts2023"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The superior wing of the lamina separates the lateral dorsal nucleus from the remaining thalamus.",
+       "cite": [
+        "pmc_grodd2020"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Reticular and intralaminar nuclei are linked to arousal and pain regulation.",
+       "cite": [
+        "sp_thalamus"
+       ],
+       "tab": "function"
+      }
+     ]
     }
    },
-   "connections": [],
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_lateral_dorsal_thalamic_nucleus",
+      "right_lateral_dorsal_thalamic_nucleus"
+     ],
+     "label": "Linked: lateral dorsal nucleus (separated by its superior wing)",
+     "cite": [
+      "pmc_grodd2020"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_dorsomedial_thalamic_nucleus",
+      "right_dorsomedial_thalamic_nucleus"
+     ],
+     "label": "Linked: mediodorsal nucleus (surrounded by lamina)",
+     "cite": [
+      "pmc_grodd2020"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_centromedian_thalamic_nucleus",
+      "right_centromedian_thalamic_nucleus"
+     ],
+     "label": "Linked: centromedian nucleus (intralaminar, inside lamina)",
+     "cite": [
+      "pmc_arnts2023"
+     ]
+    }
+   ],
    "clinical": [],
-   "checks": []
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "What is the internal medullary lamina made of?",
+     "options": [
+      "A band of myelinated fibers",
+      "A large cluster of cell bodies",
+      "A fluid-filled space"
+     ],
+     "answer": 0,
+     "explain": "It is a thin band of myelinated fibers through the thalamus.",
+     "cite": [
+      "pmc_arnts2023"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Which nuclei are embedded within the lamina medullaris interna?",
+     "options": [
+      "Intralaminar nuclei",
+      "Geniculate bodies",
+      "Pulvinar"
+     ],
+     "answer": 0,
+     "explain": "The intralaminar group, including centromedian-parafascicular, lies inside the lamina.",
+     "cite": [
+      "pmc_arnts2023"
+     ]
+    }
+   ]
   },
   {
    "id": "mammillothalamic-tract",
@@ -2740,24 +4051,153 @@
         "sp_thalamus"
        ],
        "tab": "function"
+      },
+      {
+       "text": "It is the main output bundle of the mammillary bodies, carrying their signals to the anterior thalamus.",
+       "cite": [
+        "pmc_dillingham2015"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Damage to it is the one consistent predictor of lasting memory loss (anterograde amnesia) after a thalamic stroke.",
+       "cite": [
+        "pmc_dillingham2015"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "It runs through the medial thalamus.",
+       "cite": [
+        "pmc_danet2015"
+       ],
+       "tab": "anatomy"
       }
      ]
     },
     "expert": {
      "summary": "A short fiber bundle connecting the mammillary bodies to the thalamus.",
-     "points": []
+     "points": [
+      {
+       "text": "Medial mammillary fibers go to the ipsilateral anteromedial and anteroventral nuclei; lateral mammillary fibers go bilaterally to the anterodorsal nucleus.",
+       "cite": [
+        "pmc_dillingham2015"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Its projections are excitatory, using glutamate, aspartate and enkephalin.",
+       "cite": [
+        "pmc_dillingham2015"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Cutting it removes mammillary input to the anterior thalamus but leaves the hippocampal fornix route intact.",
+       "cite": [
+        "pmc_dillingham2015"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "It links hippocampus to thalamus through a synapse in the mammillary body.",
+       "cite": [
+        "pmc_danet2015"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Tractography traces a route along it between the lateral dorsal nucleus and the mammillary body.",
+       "cite": [
+        "pmc_grodd2020"
+       ],
+       "tab": "anatomy"
+      }
+     ]
     }
    },
-   "connections": [],
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_mammillary_body",
+      "right_mammillary_body"
+     ],
+     "label": "Input from mammillary body",
+     "cite": [
+      "pmc_dillingham2015"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_anterior_thalamic_nucleus",
+      "right_anterior_thalamic_nucleus"
+     ],
+     "label": "Output to anterior thalamic nuclei",
+     "cite": [
+      "pmc_dillingham2015"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_hippocampus",
+      "right_hippocampus"
+     ],
+     "label": "Linked: hippocampus (via mammillary body synapse)",
+     "cite": [
+      "pmc_danet2015"
+     ]
+    }
+   ],
    "clinical": [
     {
      "text": "In Korsakoff syndrome, damage to the mammillary bodies can extend into the thalamus through the mammillothalamic fasciculus.",
      "cite": [
       "sp_thalamus"
      ]
+    },
+    {
+     "text": "Patients with mammillothalamic tract damage after thalamic stroke performed worse on verbal memory tasks than those with an intact tract.",
+     "cite": [
+      "pmc_danet2015"
+     ]
+    },
+    {
+     "text": "Damage to the mammillary body or tract is reported to impair recollection while sparing familiarity-based recognition; damage to both can contribute to Korsakoff syndrome.",
+     "cite": [
+      "pmc_dillingham2015"
+     ]
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Which structure's output does the mammillothalamic tract carry?",
+     "options": [
+      "Mammillary bodies",
+      "Pineal gland",
+      "Cochlea"
+     ],
+     "answer": 0,
+     "explain": "It is the main output pathway of the mammillary bodies.",
+     "cite": [
+      "pmc_dillingham2015"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Lateral mammillary fibers in the tract project bilaterally to which nucleus?",
+     "options": [
+      "Anterodorsal",
+      "Anteromedial",
+      "Anteroventral"
+     ],
+     "answer": 0,
+     "explain": "Medial mammillary fibers go to anteromedial and anteroventral nuclei.",
+     "cite": [
+      "pmc_dillingham2015"
+     ]
+    }
+   ]
   },
   {
    "id": "caudate-nucleus",
@@ -2788,17 +4228,155 @@
         "os_ap_13_2"
        ],
        "tab": "function"
+      },
+      {
+       "text": "It is a paired, C-shaped structure with a large head, a body, and a thin tail.",
+       "cite": [
+        "sp_caudate"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The head forms part of the wall of the lateral ventricle; the tail runs above its temporal horn.",
+       "cite": [
+        "sp_caudate"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It supports planning of movement, learning, memory, reward, and motivation.",
+       "cite": [
+        "sp_caudate"
+       ],
+       "tab": "function"
       }
      ]
     },
     "expert": {
      "summary": "A long, C-shaped nucleus that curves alongside the lateral ventricle.",
-     "points": []
+     "points": [
+      {
+       "text": "Most neurons are GABAergic medium spiny neurons; a few cholinergic and GABAergic interneurons are present.",
+       "cite": [
+        "sp_caudate"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Main cortical input is from the ipsilateral frontal lobe; the anterior part links to lateral and medial prefrontal cortex.",
+       "cite": [
+        "sp_caudate"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The anterior part is the cognitive and emotional portion, involved in working memory and executive function.",
+       "cite": [
+        "sp_caudate"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "It aids voluntary saccades by inhibiting the substantia nigra, which disinhibits the superior colliculus.",
+       "cite": [
+        "sp_caudate"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "The head gets most blood from the anterior cerebral artery; the tail from the anterior choroidal artery.",
+       "cite": [
+        "sp_caudate"
+       ],
+       "tab": "anatomy"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": []
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_putamen",
+      "right_putamen"
+     ],
+     "label": "Linked: fellow striatal nucleus",
+     "cite": [
+      "sp_caudate"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_substantia_nigra",
+      "right_substantia_nigra"
+     ],
+     "label": "Linked: connects with the substantia nigra",
+     "cite": [
+      "sp_caudate"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_globus_pallidus_pars_interna",
+      "right_globus_pallidus_pars_interna",
+      "left_globus_pallidus_pars_externa",
+      "right_globus_pallidus_pars_externa"
+     ],
+     "label": "Output to the globus pallidus",
+     "cite": [
+      "sp_caudate"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "Caudate dysfunction is linked to Parkinson disease, Huntington disease, dementias, and several psychiatric conditions such as OCD and ADHD.",
+     "cite": [
+      "sp_caudate"
+     ]
+    },
+    {
+     "text": "Lesions can cause abulia, a loss of will; caudate hemorrhage or stroke is usually hypertensive.",
+     "cite": [
+      "sp_caudate"
+     ]
+    },
+    {
+     "text": "Deep brain stimulation of the ventral caudate has helped treatment-resistant OCD and depression in reported cases.",
+     "cite": [
+      "sp_caudate"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Which part of the caudate nucleus is the thin posterior portion?",
+     "options": [
+      "Tail",
+      "Head",
+      "Body"
+     ],
+     "answer": 0,
+     "explain": "The caudate has a head, body, and thin tail.",
+     "cite": [
+      "sp_caudate"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Which loss of drive can follow caudate lesions?",
+     "options": [
+      "Abulia",
+      "Anosmia",
+      "Alexia"
+     ],
+     "answer": 0,
+     "explain": "The page notes lesions can cause abulia, a loss of will.",
+     "cite": [
+      "sp_caudate"
+     ]
+    }
+   ]
   },
   {
    "id": "putamen",
@@ -2829,17 +4407,155 @@
         "os_ap_13_2"
        ],
        "tab": "function"
+      },
+      {
+       "text": "It forms the lentiform nucleus together with the globus pallidus.",
+       "cite": [
+        "sp_putamen"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It develops from the telencephalon.",
+       "cite": [
+        "sp_putamen"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It helps with motor control and learning, including speech articulation.",
+       "cite": [
+        "sp_putamen"
+       ],
+       "tab": "function"
       }
      ]
     },
     "expert": {
      "summary": "A rounded nucleus deep in the hemisphere, lateral to the globus pallidus.",
-     "points": []
+     "points": [
+      {
+       "text": "The striatum consists of putamen, caudate, and nucleus accumbens.",
+       "cite": [
+        "sp_putamen"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Inputs come from cortex, thalamus, and dopaminergic brainstem cells; outputs go to the pallidum and substantia nigra.",
+       "cite": [
+        "sp_putamen"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Anterior putamen links to associative cortex; posterior putamen links to primary motor cortex and supplementary motor area.",
+       "cite": [
+        "sp_putamen"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Blood supply is from lenticulostriate branches of the anterior and middle cerebral arteries.",
+       "cite": [
+        "sp_putamen"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The striatum contributes to motor control, learning, language, reward, cognition and addiction; the putamen also modulates sensory and motor aspects of pain.",
+       "cite": [
+        "sp_putamen"
+       ],
+       "tab": "function"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": []
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_globus_pallidus_pars_interna",
+      "right_globus_pallidus_pars_interna",
+      "left_globus_pallidus_pars_externa",
+      "right_globus_pallidus_pars_externa"
+     ],
+     "label": "Output to the pallidum",
+     "cite": [
+      "sp_putamen"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_substantia_nigra",
+      "right_substantia_nigra"
+     ],
+     "label": "Output to the substantia nigra",
+     "cite": [
+      "sp_putamen"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_caudate_nucleus",
+      "right_caudate_nucleus"
+     ],
+     "label": "Linked: fellow striatal nucleus",
+     "cite": [
+      "sp_putamen"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "Putaminal hemorrhage can cause hemiparesis from internal capsule compression, aphasia with a dominant-hemisphere bleed, and neglect with a right-sided bleed.",
+     "cite": [
+      "sp_putamen"
+     ]
+    },
+    {
+     "text": "Dopamine loss in the posterior putamen underlies Parkinson disease.",
+     "cite": [
+      "sp_putamen"
+     ]
+    },
+    {
+     "text": "Putamen volume falls with normal aging and changes in several disorders.",
+     "cite": [
+      "sp_putamen"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "The putamen and globus pallidus together form which structure?",
+     "options": [
+      "Lentiform nucleus",
+      "Hippocampal formation",
+      "Corpus callosum"
+     ],
+     "answer": 0,
+     "explain": "Putamen plus globus pallidus make the lentiform nucleus.",
+     "cite": [
+      "sp_putamen"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Dopamine loss in which part of the putamen underlies Parkinson disease?",
+     "options": [
+      "Posterior",
+      "Anterior",
+      "Ventral only"
+     ],
+     "answer": 0,
+     "explain": "The page links Parkinson disease to dopamine loss in the posterior putamen.",
+     "cite": [
+      "sp_putamen"
+     ]
+    }
+   ]
   },
   {
    "id": "globus-pallidus-externa",
@@ -2863,17 +4579,143 @@
         "os_ap_13_2"
        ],
        "tab": "function"
+      },
+      {
+       "text": "The globus pallidus is a triangular mass of cells medial to the putamen, split into outer and inner parts.",
+       "cite": [
+        "sp_globus_pallidus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The outer segment is the larger of the two and lies lateral to the inner one.",
+       "cite": [
+        "sp_globus_pallidus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It acts as a relay inside the basal ganglia rather than an output to the thalamus.",
+       "cite": [
+        "sp_globus_pallidus"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "It receives input from the striatum and sends inhibition to the subthalamic nucleus.",
+       "cite": [
+        "sp_globus_pallidus"
+       ],
+       "tab": "function"
       }
      ]
     },
     "expert": {
      "summary": "The outer part of the globus pallidus.",
-     "points": []
+     "points": [
+      {
+       "text": "The medial medullary lamina divides GPe (lateral, larger, caudomedial to striatum) from GPi (medial).",
+       "cite": [
+        "sp_globus_pallidus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Most GABAergic input to the pallidum comes from the striatum, including both caudate and putamen.",
+       "cite": [
+        "sp_globus_pallidus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Indirect pathway: dopamine on striatal D2 receptors quiets the striatum, so the GPe is relatively excited and inhibits the subthalamic nucleus more.",
+       "cite": [
+        "sp_globus_pallidus"
+       ],
+       "tab": "function"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": []
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_putamen",
+      "right_putamen",
+      "left_caudate_nucleus",
+      "right_caudate_nucleus"
+     ],
+     "label": "Input from the striatum",
+     "cite": [
+      "sp_globus_pallidus"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_subthalamic_nucleus",
+      "right_subthalamic_nucleus"
+     ],
+     "label": "Output to the subthalamic nucleus",
+     "cite": [
+      "sp_globus_pallidus",
+      "sp_subthalamic_nucleus"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_globus_pallidus_pars_interna",
+      "right_globus_pallidus_pars_interna"
+     ],
+     "label": "Linked: neighbouring inner segment",
+     "cite": [
+      "sp_globus_pallidus"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "In Parkinson disease, striatal dopamine loss disinhibits D2 projection neurons, increasing GPe inhibition and altering STN firing.",
+     "cite": [
+      "sp_globus_pallidus"
+     ]
+    },
+    {
+     "text": "In obsessive-compulsive disorder, raised resting connectivity of GPe with STN and GPi has been reported.",
+     "cite": [
+      "sp_globus_pallidus"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Which structure does the GPe send inhibitory signals to?",
+     "options": [
+      "Subthalamic nucleus",
+      "Motor cortex",
+      "Cerebellar cortex"
+     ],
+     "answer": 0,
+     "explain": "The GPe is an intrinsic relay that sends inhibitory projections to the STN.",
+     "cite": [
+      "sp_globus_pallidus"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Which segment is lateral and larger, separated by the medial medullary lamina?",
+     "options": [
+      "GPe",
+      "GPi",
+      "Neither; they are equal"
+     ],
+     "answer": 0,
+     "explain": "The GPe is the larger lateral segment; GPi is medial.",
+     "cite": [
+      "sp_globus_pallidus"
+     ]
+    }
+   ]
   },
   {
    "id": "globus-pallidus-interna",
@@ -2897,17 +4739,150 @@
         "os_ap_13_2"
        ],
        "tab": "function"
+      },
+      {
+       "text": "The globus pallidus is a triangular mass of cells that sits just medial to the putamen.",
+       "cite": [
+        "sp_globus_pallidus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Its inner segment lies medial, next to the outer segment, with a sheet of fibres between them.",
+       "cite": [
+        "sp_globus_pallidus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It is the output nucleus that sends most of its signals on to the thalamus.",
+       "cite": [
+        "sp_globus_pallidus"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "It helps control voluntary movement by shaping the signals the thalamus sends to the cortex.",
+       "cite": [
+        "sp_globus_pallidus"
+       ],
+       "tab": "function"
       }
      ]
     },
     "expert": {
      "summary": "The inner part of the globus pallidus, an output station of the basal nuclei.",
-     "points": []
+     "points": [
+      {
+       "text": "The medial medullary lamina separates GPi (medial) from GPe (lateral); the globus pallidus is pale because its axons are myelinated.",
+       "cite": [
+        "sp_globus_pallidus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Direct pathway: striatal D1 activity inhibits GPi and SNpr, releasing VA and VL thalamus to excite motor cortex.",
+       "cite": [
+        "sp_globus_pallidus"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Most of the globus pallidus is supplied by the middle cerebral artery; the medial part also receives anterior choroidal supply.",
+       "cite": [
+        "sp_globus_pallidus"
+       ],
+       "tab": "anatomy"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": []
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_putamen",
+      "right_putamen",
+      "left_caudate_nucleus",
+      "right_caudate_nucleus"
+     ],
+     "label": "Input from the striatum (caudate, putamen)",
+     "cite": [
+      "sp_globus_pallidus"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_ventral_anterior_thalamic_nucleus",
+      "right_ventral_anterior_thalamic_nucleus",
+      "left_ventral_lateral_thalamic_nucleus",
+      "right_ventral_lateral_thalamic_nucleus"
+     ],
+     "label": "Output to the thalamus (VA and VL)",
+     "cite": [
+      "sp_globus_pallidus"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_substantia_nigra",
+      "right_substantia_nigra"
+     ],
+     "label": "Linked: substantia nigra pars reticulata, which shares GPi's pathway roles",
+     "cite": [
+      "sp_globus_pallidus"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "In Parkinson disease, loss of dopamine raises GPi firing, which is linked to the parkinsonian symptoms.",
+     "cite": [
+      "sp_globus_pallidus"
+     ]
+    },
+    {
+     "text": "Deep brain stimulation of the GPi has been used for dystonia, and pallidotomy was once used for Parkinson disease.",
+     "cite": [
+      "sp_globus_pallidus"
+     ]
+    },
+    {
+     "text": "Bilateral globus pallidus lesions have been reported after alcohol and opiate abuse.",
+     "cite": [
+      "sp_globus_pallidus"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Where do most GPi output signals go?",
+     "options": [
+      "Thalamus",
+      "Cerebellum",
+      "Spinal cord"
+     ],
+     "answer": 0,
+     "explain": "The GPi is the output nucleus and sends most of its projections to the thalamus.",
+     "cite": [
+      "sp_globus_pallidus"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "In the direct pathway, what happens to GPi activity when striatal D1 neurons are activated?",
+     "options": [
+      "It is inhibited, releasing the thalamus",
+      "It is excited, suppressing the thalamus",
+      "It is unchanged"
+     ],
+     "answer": 0,
+     "explain": "Striatal inhibition quiets GPi and SNpr, so VA/VL thalamus is released from inhibition.",
+     "cite": [
+      "sp_globus_pallidus"
+     ]
+    }
+   ]
   },
   {
    "id": "subthalamic-nucleus",
@@ -2938,17 +4913,147 @@
         "os_ap_13_2"
        ],
        "tab": "anatomy"
+      },
+      {
+       "text": "It sits at the junction of midbrain and diencephalon and makes up most of the subthalamus.",
+       "cite": [
+        "sp_subthalamic_nucleus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It lies below the thalamus, above the substantia nigra, and medial to the internal capsule.",
+       "cite": [
+        "sp_subthalamic_nucleus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It helps prevent unwanted movements by exciting the inner globus pallidus.",
+       "cite": [
+        "sp_subthalamic_nucleus"
+       ],
+       "tab": "function"
       }
      ]
     },
     "expert": {
      "summary": "A small lens-shaped nucleus below the thalamus.",
-     "points": []
+     "points": [
+      {
+       "text": "Its main neurons are glutamatergic and project to GPi and the substantia nigra pars reticulata.",
+       "cite": [
+        "sp_subthalamic_nucleus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It receives mostly GABAergic input from the external globus pallidus.",
+       "cite": [
+        "sp_subthalamic_nucleus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Its medial portion has limbic connections with the substantia nigra and ventral tegmental area.",
+       "cite": [
+        "sp_subthalamic_nucleus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Blood supply is mostly posteromedial branches of the P1 segment of the posterior cerebral artery.",
+       "cite": [
+        "sp_subthalamic_nucleus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Disrupted output reduces inhibition of the thalamus, which can produce excess movement.",
+       "cite": [
+        "sp_subthalamic_nucleus"
+       ],
+       "tab": "function"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": []
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_globus_pallidus_pars_externa",
+      "right_globus_pallidus_pars_externa"
+     ],
+     "label": "Input from the external globus pallidus",
+     "cite": [
+      "sp_subthalamic_nucleus"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_globus_pallidus_pars_interna",
+      "right_globus_pallidus_pars_interna"
+     ],
+     "label": "Output to the internal globus pallidus",
+     "cite": [
+      "sp_subthalamic_nucleus"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_substantia_nigra",
+      "right_substantia_nigra"
+     ],
+     "label": "Output to the substantia nigra (pars reticulata)",
+     "cite": [
+      "sp_subthalamic_nucleus"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "Damage to the nucleus or its tracts, most often by stroke, causes hemiballismus: flailing of the limb opposite the lesion.",
+     "cite": [
+      "sp_subthalamic_nucleus"
+     ]
+    },
+    {
+     "text": "Subthalamic deep brain stimulation treats Parkinson disease with medication-resistant excess movement and resistant OCD.",
+     "cite": [
+      "sp_subthalamic_nucleus"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "What movement disorder follows damage to the subthalamic nucleus?",
+     "options": [
+      "Hemiballismus",
+      "Aphasia",
+      "Anosmia"
+     ],
+     "answer": 0,
+     "explain": "STN lesions cause ballistic flailing on the opposite side.",
+     "cite": [
+      "sp_subthalamic_nucleus"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "What neurotransmitter do the main STN neurons use?",
+     "options": [
+      "Glutamate",
+      "GABA",
+      "Dopamine"
+     ],
+     "answer": 0,
+     "explain": "Main STN neurons are glutamatergic.",
+     "cite": [
+      "sp_subthalamic_nucleus"
+     ]
+    }
+   ]
   },
   {
    "id": "substantia-nigra",
@@ -3097,17 +5202,154 @@
         "sp_limbic"
        ],
        "tab": "function"
+      },
+      {
+       "text": "It wraps around the corpus callosum, from below the rostrum back to the isthmus.",
+       "cite": [
+        "sp_cingulate"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The front part handles emotions and reward-based decisions; the back part helps with visuospatial orientation.",
+       "cite": [
+        "sp_cingulate"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "A nearby part, the retrosplenial cortex, is involved in imagination and forming episodic memories.",
+       "cite": [
+        "sp_cingulate"
+       ],
+       "tab": "function"
       }
      ]
     },
     "expert": {
      "summary": "A curved band of cortex just above the corpus callosum.",
-     "points": []
+     "points": [
+      {
+       "text": "Anterior cingulate cortex covers Brodmann areas 24, 25, 32 and 33; posterior cingulate covers areas 23, 29, 30 and 31.",
+       "cite": [
+        "sp_cingulate"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Anterior cingulate layer IV is thin and agranular; the posterior cingulate's is thick and granular.",
+       "cite": [
+        "sp_cingulate"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The anterior part divides into perigenual, dorsal (midcingulate) and cingulate motor areas beside primary and supplementary motor cortex.",
+       "cite": [
+        "sp_cingulate"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The perigenual part regulates emotion and endocrine and autonomic responses; the dorsal part supports reward-based decisions.",
+       "cite": [
+        "sp_cingulate"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "The cingulum bundle links orbitofrontal cortex to the temporal pole and joins cortical and subcortical structures.",
+       "cite": [
+        "sp_cingulate"
+       ],
+       "tab": "anatomy"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": []
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_anterior_thalamic_nucleus",
+      "right_anterior_thalamic_nucleus",
+      "left_hippocampus",
+      "right_hippocampus"
+     ],
+     "label": "Linked: Papez circuit (hippocampus, anterior thalamic nucleus)",
+     "cite": [
+      "sp_cingulate"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_amygdala",
+      "right_amygdala"
+     ],
+     "label": "Linked: amygdala (emotionally relevant stimuli)",
+     "cite": [
+      "sp_cingulate"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "corpus_callosum"
+     ],
+     "label": "Linked: corpus callosum (lies directly above it)",
+     "cite": [
+      "sp_limbic"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "In subfalcine herniation the gyrus is pushed under the falx, which can compress the anterior cerebral artery and cause opposite leg weakness.",
+     "cite": [
+      "sp_cingulate"
+     ]
+    },
+    {
+     "text": "Anterior cingulotomy has been used for chronic pain, depression and OCD; for pain it lessens how unpleasant the pain feels.",
+     "cite": [
+      "sp_cingulate"
+     ]
+    },
+    {
+     "text": "The anterior cingulate shows reduced gray matter and volume in schizophrenia.",
+     "cite": [
+      "sp_cingulate"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Where does the cingulate gyrus lie?",
+     "options": [
+      "Wrapped around the corpus callosum",
+      "Under the cerebellum",
+      "At the tip of the temporal lobe"
+     ],
+     "answer": 0,
+     "explain": "It wraps around the corpus callosum.",
+     "cite": [
+      "sp_cingulate"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Which Brodmann areas form the anterior cingulate cortex?",
+     "options": [
+      "24, 25, 32, 33",
+      "23, 29, 30, 31",
+      "44, 45, 47"
+     ],
+     "answer": 0,
+     "explain": "Areas 24, 25, 32 and 33 are anterior cingulate; 23, 29, 30 and 31 are posterior.",
+     "cite": [
+      "sp_cingulate"
+     ]
+    }
+   ]
   },
   {
    "id": "parahippocampal-gyrus",
@@ -3131,12 +5373,76 @@
         "sp_limbic"
        ],
        "tab": "function"
+      },
+      {
+       "text": "It lies just below the hippocampus on the underside of the temporal lobe, bordered laterally by the collateral sulcus.",
+       "cite": [
+        "pmc_raslau2015"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Its front part holds the entorhinal and perirhinal cortex, and its back part is the parahippocampal cortex.",
+       "cite": [
+        "pmc_raslau2015"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Information flows through it to the entorhinal cortex and on into the hippocampus.",
+       "cite": [
+        "pmc_raslau2015"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Scene recognition and location are attributed mainly to the posterior temporal system, which includes parahippocampal cortex.",
+       "cite": [
+        "pmc_raslau2015"
+       ],
+       "tab": "function"
       }
      ]
     },
     "expert": {
      "summary": "The cortex wrapped around the hippocampus on the inner temporal lobe.",
-     "points": []
+     "points": [
+      {
+       "text": "Entorhinal cortex is Brodmann area 28 and perirhinal is area 35; parahippocampal cortex is the posterior part only.",
+       "cite": [
+        "pmc_raslau2015"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Subregions process information extensively among themselves before it reaches the hippocampus.",
+       "cite": [
+        "pmc_raslau2015"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Medial entorhinal cortex handles spatial dorsal-stream input and lateral entorhinal cortex handles object ventral-stream input.",
+       "cite": [
+        "pmc_raslau2015"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Rhinal cortex gives fewer encoding resources to familiar items than novel ones, acting as a gatekeeper of declarative memory.",
+       "cite": [
+        "pmc_raslau2015"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "The proposed core role of parahippocampal cortex is supporting contextual associations.",
+       "cite": [
+        "pmc_raslau2015"
+       ],
+       "tab": "function"
+      }
+     ]
     }
    },
    "connections": [
@@ -3151,8 +5457,50 @@
      ]
     }
    ],
-   "clinical": [],
-   "checks": []
+   "clinical": [
+    {
+     "text": "Alzheimer disease often involves the posterior temporal system (including parahippocampal cortex), frequently with deficits in scene discrimination.",
+     "cite": [
+      "pmc_raslau2015"
+     ]
+    },
+    {
+     "text": "The parahippocampal gyrus has been observed to be asymmetrical in patients with schizophrenia.",
+     "cite": [
+      "sp_limbic"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Where does the parahippocampal gyrus lie?",
+     "options": [
+      "Just below the hippocampus",
+      "Above the corpus callosum",
+      "At the tip of the frontal lobe"
+     ],
+     "answer": 0,
+     "explain": "It is the medial gyrus on the underside of the temporal lobe, just below the hippocampus.",
+     "cite": [
+      "pmc_raslau2015"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Which cortex is the posterior part of the parahippocampal gyrus?",
+     "options": [
+      "Parahippocampal cortex",
+      "Entorhinal cortex",
+      "Perirhinal cortex"
+     ],
+     "answer": 0,
+     "explain": "Entorhinal and perirhinal lie anteriorly; parahippocampal cortex is posterior.",
+     "cite": [
+      "pmc_raslau2015"
+     ]
+    }
+   ]
   },
   {
    "id": "fornix",
@@ -3363,17 +5711,68 @@
         "sp_cereb_dys"
        ],
        "tab": "function"
+      },
+      {
+       "text": "Each cerebellar hemisphere has an intermediate zone lying right next to the central vermis.",
+       "cite": [
+        "sp_cerebellum"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "This intermediate zone controls the muscles of the distal extremities.",
+       "cite": [
+        "sp_cerebellum"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Beside it, the lateral hemisphere handles planning of sequential whole-body movements rather than distal limb control.",
+       "cite": [
+        "sp_cerebellum"
+       ],
+       "tab": "function"
       }
      ]
     },
     "expert": {
      "summary": "The inner strip of each cerebellar hemisphere, next to the vermis.",
-     "points": []
+     "points": [
+      {
+       "text": "By contrast, the vermis (not this zone) coordinates trunk movements: neck, shoulders, chest, abdomen and hips.",
+       "cite": [
+        "sp_cerebellum"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The lateral hemisphere further out also contributes to conscious assessment of movement errors.",
+       "cite": [
+        "sp_cerebellum"
+       ],
+       "tab": "function"
+      }
+     ]
     }
    },
    "connections": [],
    "clinical": [],
-   "checks": []
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Which body parts does the intermediate zone of the cerebellar hemisphere mainly control?",
+     "options": [
+      "The distal limbs",
+      "Trunk and hips",
+      "Eye lens focusing"
+     ],
+     "answer": 0,
+     "explain": "The intermediate zone handles distal extremities; trunk movements are the vermis's job.",
+     "cite": [
+      "sp_cerebellum"
+     ]
+    }
+   ]
   },
   {
    "id": "cerebellar-lateral-zone",
@@ -3634,17 +6033,129 @@
         "sp_hypo_dys"
        ],
        "tab": "function"
+      },
+      {
+       "text": "The arcuate nucleus releases hormones into a blood-vessel link that controls the front part of the pituitary gland.",
+       "cite": [
+        "sp_hypothalamus"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "The arcuate nucleus senses leptin from fat cells; some of its neurons reduce eating and others increase it.",
+       "cite": [
+        "sp_hypothalamus"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "The ventromedial nucleus is the fullness (satiety) centre: its activity reduces eating.",
+       "cite": [
+        "sp_hypothalamus",
+        "sp_hypo_dys"
+       ],
+       "tab": "function"
       }
      ]
     },
     "expert": {
      "summary": "The middle region of the hypothalamus, above the pituitary stalk.",
-     "points": []
+     "points": [
+      {
+       "text": "The arcuate nucleus releases hypothalamic releasing hormones into the portal system that carries them to the pituitary.",
+       "cite": [
+        "sp_hypothalamus"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "GnRH is pulsatile: pulses raise LH and FSH, while continuous release lowers them.",
+       "cite": [
+        "sp_hypothalamus"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "In the arcuate nucleus, POMC/CART neurons lower feeding and raise energy use; NPY/AgRP neurons do the opposite.",
+       "cite": [
+        "sp_hypothalamus"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "The dorsomedial nucleus is described as an emotional response centre; stimulation in animals produced aggression lasting as long as the stimulus.",
+       "cite": [
+        "sp_hypo_dys"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "The three nuclei sit in the middle hypothalamus, directly above the tuber cinereum and infundibulum.",
+       "cite": [
+        "sp_hypo_dys"
+       ],
+       "tab": "anatomy"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": []
+   "connections": [
+    {
+     "atlas_ids": [
+      "infundibulum_of_neurohypophysis"
+     ],
+     "label": "Linked: infundibulum (lies just below)",
+     "cite": [
+      "sp_hypo_dys"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "Ventromedial lesions can cause hyperphagia and weight gain, linked in one source to Prader-Willi syndrome.",
+     "cite": [
+      "sp_hypothalamus",
+      "sp_hypo_dys"
+     ]
+    },
+    {
+     "text": "Hypothalamic injury can disturb water balance, autonomic control or feeding; surgery risks include SIADH and central diabetes insipidus.",
+     "cite": [
+      "sp_hypothalamus"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Damage to the ventromedial nucleus is most likely to cause what?",
+     "options": [
+      "Overeating (hyperphagia)",
+      "Loss of appetite",
+      "Loss of vision"
+     ],
+     "answer": 0,
+     "explain": "It is the satiety centre, so lesions can produce hyperphagia and weight gain.",
+     "cite": [
+      "sp_hypothalamus",
+      "sp_hypo_dys"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Which arcuate neurons increase feeding and reduce energy expenditure?",
+     "options": [
+      "NPY/AgRP neurons",
+      "POMC/CART neurons",
+      "GnRH neurons"
+     ],
+     "answer": 0,
+     "explain": "NPY/AgRP neurons promote feeding; POMC/CART neurons oppose it.",
+     "cite": [
+      "sp_hypothalamus"
+     ]
+    }
+   ]
   },
   {
    "id": "hypothalamus-posterior",
@@ -3717,17 +6228,141 @@
         "sp_frontal"
        ],
        "tab": "function"
+      },
+      {
+       "text": "It is the top gyrus on the side of the frontal lobe, separated from the middle frontal gyrus by the superior frontal sulcus.",
+       "cite": [
+        "sp_frontal"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Its inner (medial) surface holds the supplementary motor area, which helps control movement.",
+       "cite": [
+        "pmc_zhang2012"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "A forward part of the medial area supports cognitive control such as working memory and conflict monitoring.",
+       "cite": [
+        "pmc_zhang2012"
+       ],
+       "tab": "function"
       }
      ]
     },
     "expert": {
      "summary": "The top-most horizontal ridge of the frontal lobe.",
-     "points": []
+     "points": [
+      {
+       "text": "Its upper and medial cortex is supplied by the anterior cerebral artery and drains via the superior cerebral veins to the superior sagittal sinus.",
+       "cite": [
+        "sp_frontal"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The medial superior frontal cortex divides into SMA, posterior pre-SMA and anterior pre-SMA, which have distinct connectivity.",
+       "cite": [
+        "pmc_zhang2012"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "SMA has a full body map and direct links to primary motor cortex and spinal cord; pre-SMA is densely tied to prefrontal cortex.",
+       "cite": [
+        "pmc_zhang2012"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Resting-state data show SMA strongly connected to the thalamus and posterior pre-SMA to the putamen (and pallidum, subthalamic nucleus).",
+       "cite": [
+        "pmc_zhang2012"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Anterior pre-SMA has been tied to inhibitory control, while posterior pre-SMA and SMA responded to error detection.",
+       "cite": [
+        "pmc_zhang2012"
+       ],
+       "tab": "function"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": []
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_putamen",
+      "right_putamen"
+     ],
+     "label": "Linked: putamen (posterior pre-SMA)",
+     "cite": [
+      "pmc_zhang2012"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_precentral_gyrus",
+      "right_precentral_gyrus"
+     ],
+     "label": "Linked: primary motor cortex (SMA)",
+     "cite": [
+      "pmc_zhang2012"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_insula__1",
+      "right_insula__1"
+     ],
+     "label": "Linked: insula (medial superior frontal cortex)",
+     "cite": [
+      "pmc_zhang2012"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "Anterior cerebral artery strokes, which supply the superior and medial frontal cortex, are rarer and cause weakness of the opposite leg.",
+     "cite": [
+      "sp_frontal"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Which hemisphere's superior frontal gyrus is described as key for working memory?",
+     "options": [
+      "Dominant (usually left)",
+      "Non-dominant only",
+      "Neither"
+     ],
+     "answer": 0,
+     "explain": "The dominant side is described as key for working memory and spatial processing.",
+     "cite": [
+      "sp_frontal"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Which artery supplies the superior and medial frontal cortex?",
+     "options": [
+      "Anterior cerebral artery",
+      "Middle cerebral artery",
+      "Posterior cerebral artery"
+     ],
+     "answer": 0,
+     "explain": "The anterior cerebral artery supplies the superior and medial cortex.",
+     "cite": [
+      "sp_frontal"
+     ]
+    }
+   ]
   },
   {
    "id": "middle-frontal-gyrus",
@@ -3804,16 +6439,114 @@
         "sp_frontal"
        ],
        "tab": "function"
+      },
+      {
+       "text": "Its back part on the left side is Broca's area, which sits in the posterior inferior frontal gyrus.",
+       "cite": [
+        "sp_broca"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Broca's area helps with producing language, including word meaning, word sounds, grammar and repeating speech.",
+       "cite": [
+        "sp_broca"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Language sits in the left hemisphere in most right-handed people, so Broca's area is usually on the left.",
+       "cite": [
+        "sp_broca_aphasia"
+       ],
+       "tab": "anatomy"
       }
      ]
     },
     "expert": {
      "summary": "The lowest ridge of the frontal lobe; on the left it contains Broca's area.",
-     "points": []
+     "points": [
+      {
+       "text": "Broca's area covers Brodmann area 44 (pars opercularis) and area 45 (pars triangularis).",
+       "cite": [
+        "sp_broca"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The anterior portion leans toward semantics and the posterior portion toward phonology.",
+       "cite": [
+        "sp_broca"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Blood comes mainly from the superior division of the middle cerebral artery, usually the left one.",
+       "cite": [
+        "sp_broca"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Connectivity changes gradually along the gyrus: posterior parts couple with motor and superior temporal regions, ventral parts with semantic networks.",
+       "cite": [
+        "pmc_diveica2023"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Language is lateralized left in about 96-99% of right-handers and 60% of left-handers.",
+       "cite": [
+        "sp_broca_aphasia"
+       ],
+       "tab": "function"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_superior_temporal_gyrus",
+      "right_superior_temporal_gyrus"
+     ],
+     "label": "Linked: Wernicke's area (posterior superior temporal gyrus)",
+     "cite": [
+      "sp_broca"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_precentral_gyrus",
+      "right_precentral_gyrus"
+     ],
+     "label": "Linked: motor and premotor cortex (posterior part)",
+     "cite": [
+      "pmc_diveica2023"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "Damage causes Broca aphasia: non-fluent, telegraphic speech with dropped grammatical words and poor repetition, but largely preserved comprehension.",
+     "cite": [
+      "sp_broca",
+      "sp_broca_aphasia"
+     ]
+    },
+    {
+     "text": "Middle cerebral artery stroke is the most common cause; trauma, tumors and infections can also produce it.",
+     "cite": [
+      "sp_broca"
+     ]
+    },
+    {
+     "text": "Damage can also cause transient mutism, and stuttering has been linked to reduced Broca's area activity.",
+     "cite": [
+      "sp_broca"
+     ]
+    }
+   ],
    "checks": [
     {
      "level": "beginner",
@@ -3827,6 +6560,35 @@
      "explain": "It lies in the caudal part of the dominant inferior frontal gyrus.",
      "cite": [
       "sp_frontal"
+     ]
+    },
+    {
+     "level": "beginner",
+     "q": "Which language problem follows damage to Broca's area?",
+     "options": [
+      "Broca aphasia: halting speech with understanding largely kept",
+      "Loss of understanding with fluent speech",
+      "Loss of vision"
+     ],
+     "answer": 0,
+     "explain": "Broca aphasia is non-fluent with largely preserved comprehension.",
+     "cite": [
+      "sp_broca",
+      "sp_broca_aphasia"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Which Brodmann areas make up Broca's area?",
+     "options": [
+      "44 and 45",
+      "17 and 18",
+      "3, 1 and 2"
+     ],
+     "answer": 0,
+     "explain": "Area 44 is pars opercularis and area 45 is pars triangularis.",
+     "cite": [
+      "sp_broca"
      ]
     }
    ]
@@ -3853,17 +6615,129 @@
         "sp_frontal"
        ],
        "tab": "function"
+      },
+      {
+       "text": "It is the most forward part of the brain, where Brodmann area 10 sits.",
+       "cite": [
+        "pmc_bludau2014"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "People with damage here can score normally on IQ tests yet have disorganized daily behavior and trouble multitasking.",
+       "cite": [
+        "pmc_hogeveen2022"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "It helps track how goals turned out and decide whether to keep using a known option or explore others.",
+       "cite": [
+        "pmc_hogeveen2022"
+       ],
+       "tab": "function"
       }
      ]
     },
     "expert": {
      "summary": "The very front tip of the frontal lobe, part of the prefrontal cortex.",
-     "points": []
+     "points": [
+      {
+       "text": "Brodmann area 10 splits into lateral Fp1 and medial Fp2, two cytoarchitectonically distinct six-layered areas.",
+       "cite": [
+        "pmc_bludau2014"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Fp1 has a broader layer IV than Fp2; Fp2 has a belt of medium pyramidal cells in upper layer V that Fp1 lacks.",
+       "cite": [
+        "pmc_bludau2014"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Its two areas, Fp1 and Fp2, take up about 0.5% of brain volume per hemisphere (0.51% left, 0.47% right).",
+       "cite": [
+        "pmc_bludau2014"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Meta-analytic co-activation links Fp1 with cognition and working memory regions and Fp2 with affective and social regions; these are not tract findings.",
+       "cite": [
+        "pmc_bludau2014"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "It is the apex of primate granular prefrontal cortex, with lateral and medial parts plus an orbital part in humans.",
+       "cite": [
+        "pmc_hogeveen2022"
+       ],
+       "tab": "anatomy"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": []
+   "connections": [
+    {
+     "atlas_ids": [
+      "caudal_part_of_left_anterior_cingulate_gyrus",
+      "caudal_part_of_right_anterior_cingulate_gyrus",
+      "rostral_part_of_left_anterior_cingulate_gyrus",
+      "rostral_part_of_right_anterior_cingulate_gyrus"
+     ],
+     "label": "Input from anterior cingulate cortex",
+     "cite": [
+      "pmc_hogeveen2022"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "Frontopolar lesions in humans leave standard test scores intact but cause disorganized everyday behavior and deficits on abstract reasoning or multitasking tasks.",
+     "cite": [
+      "pmc_hogeveen2022"
+     ]
+    },
+    {
+     "text": "The frontopolar cortex is implicated in PTSD, treatment-resistant depression and addiction, and is a possible magnetic stimulation target with often modest effects.",
+     "cite": [
+      "pmc_hogeveen2022"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Which Brodmann area occupies the frontal pole?",
+     "options": [
+      "Area 10",
+      "Area 17",
+      "Area 4"
+     ],
+     "answer": 0,
+     "explain": "Brodmann area 10 occupies the most rostral part of the brain.",
+     "cite": [
+      "pmc_bludau2014"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "What do frontopolar lesions in humans typically spare?",
+     "options": [
+      "Standard IQ and test scores",
+      "Multitasking ability",
+      "Everyday organization"
+     ],
+     "answer": 0,
+     "explain": "Patients often have typical test scores but disorganized daily behavior and multitasking deficits.",
+     "cite": [
+      "pmc_hogeveen2022"
+     ]
+    }
+   ]
   },
   {
    "id": "superior-parietal-lobule",
@@ -3887,17 +6761,139 @@
         "sp_cortex"
        ],
        "tab": "function"
+      },
+      {
+       "text": "It lies on the side of the back of the parietal lobe, above the intraparietal sulcus.",
+       "cite": [
+        "pmc_vingerhoets2014"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "When an object shifts mid-grasp, corrective hand movements begin at the same time as SPL activity, suggesting the SPL contributes to them.",
+       "cite": [
+        "pmc_vingerhoets2014"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Its front part seems to supply body-position (proprioceptive) information about a target during reaching.",
+       "cite": [
+        "pmc_vingerhoets2014"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "It is active when people mime, imagine or actually use tools.",
+       "cite": [
+        "pmc_vingerhoets2014"
+       ],
+       "tab": "function"
       }
      ]
     },
     "expert": {
      "summary": "The upper part of the parietal lobe behind the postcentral gyrus.",
-     "points": []
+     "points": [
+      {
+       "text": "Anterior Brodmann area 5 and larger posterior area 7 make it up; area 7 extends medially into the precuneus.",
+       "cite": [
+        "pmc_vingerhoets2014"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "With the posterior parieto-occipital region and mid intraparietal sulcus, it forms a dorsomedial circuit linked to dorsal premotor cortex.",
+       "cite": [
+        "pmc_vingerhoets2014"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The dorso-dorsal stream (V6, V6A, MIP) supports online control of action; MIP is closely linked to the somatosensory system.",
+       "cite": [
+        "pmc_vingerhoets2014"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Different SPL sites may serve tool pantomime, actual use and imagery, not necessarily the same region for each.",
+       "cite": [
+        "pmc_vingerhoets2014"
+       ],
+       "tab": "function"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": []
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_precuneus",
+      "right_precuneus"
+     ],
+     "label": "Linked: Precuneus (area 7 extends into it)",
+     "cite": [
+      "pmc_vingerhoets2014"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_intraparietal_sulcus",
+      "right_intraparietal_sulcus",
+      "left_parieto-occipital_sulcus",
+      "right_parieto-occipital_sulcus"
+     ],
+     "label": "Linked: Mid-intraparietal sulcus and parieto-occipital region (dorsomedial reach circuit)",
+     "cite": [
+      "pmc_vingerhoets2014"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "Optic ataxia, with reaching errors in peripheral vision, is the classic reaching deficit; lesion mapping suggests the key damage is at the parieto-occipital transition zone rather than SPL proper.",
+     "cite": [
+      "pmc_vingerhoets2014"
+     ]
+    },
+    {
+     "text": "The superior parietal gyrus has been linked to agraphia in Gerstmann syndrome, though the exact localisation is disputed.",
+     "cite": [
+      "sp_gerstmann"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Where is the superior parietal lobule relative to the intraparietal sulcus?",
+     "options": [
+      "Above it",
+      "Below it",
+      "Inside the temporal lobe"
+     ],
+     "answer": 0,
+     "explain": "It is the lateral posterior parietal cortex above the intraparietal sulcus.",
+     "cite": [
+      "pmc_vingerhoets2014"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Which Brodmann areas make up the superior parietal lobule?",
+     "options": [
+      "Areas 5 and 7",
+      "Areas 39 and 40",
+      "Areas 17 and 18"
+     ],
+     "answer": 0,
+     "explain": "Anterior area 5 and larger posterior area 7, which extends into the precuneus.",
+     "cite": [
+      "pmc_vingerhoets2014"
+     ]
+    }
+   ]
   },
   {
    "id": "inferior-parietal-lobule",
@@ -3926,17 +6922,150 @@
         "sp_cortex"
        ],
        "tab": "function"
+      },
+      {
+       "text": "It lies below the intraparietal sulcus, separated from the superior parietal lobule by it: the supramarginal gyrus in front, the angular gyrus behind.",
+       "cite": [
+        "pmc_vingerhoets2014"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It combines somatosensory input from the thalamus and the opposite secondary somatosensory cortex with visual and auditory input.",
+       "cite": [
+        "sp_cortex_functions"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Listed roles include planning movement, learning, language, spatial recognition and judging objects by touch (stereognosis).",
+       "cite": [
+        "sp_cortex_functions"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "It stores or organises knowledge for using objects, such as the hand and finger posture suited to a tool.",
+       "cite": [
+        "pmc_vingerhoets2014"
+       ],
+       "tab": "function"
       }
      ]
     },
     "expert": {
      "summary": "The lower part of the parietal lobe, including the supramarginal and angular gyri.",
-     "points": []
+     "points": [
+      {
+       "text": "In humans this region is phylogenetically newer than the equivalent region in monkeys.",
+       "cite": [
+        "pmc_vingerhoets2014"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It supports an 'acting with' route where object knowledge guides purposeful movement; action semantics shaping gestures is typically left-lateralised.",
+       "cite": [
+        "pmc_vingerhoets2014"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Posterior supramarginal gyrus is tied to motor schemata for familiar tools; anterior supramarginal gyrus may aid goal-directed planning, which is debated.",
+       "cite": [
+        "pmc_vingerhoets2014"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Left inferior supramarginal and angular gyri respond more to body-referred pantomimes; the SMG/AG region is linked to motor programs for acquired tool skills.",
+       "cite": [
+        "pmc_vingerhoets2014"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Angular gyrus is part of the default mode network and favours more automatic retrieval of strong associations.",
+       "cite": [
+        "pmc_jefferies2019"
+       ],
+       "tab": "function"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": []
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_middle_temporal_gyrus"
+     ],
+     "label": "Linked: Posterior middle temporal gyrus (anterior supramarginal gyrus, mostly left)",
+     "cite": [
+      "pmc_vingerhoets2014"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_superior_temporal_gyrus",
+      "right_superior_temporal_gyrus"
+     ],
+     "label": "Output to Wernicke area in the superior temporal gyrus (written language via angular gyrus)",
+     "cite": [
+      "sp_aphasia"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "Gerstmann syndrome comes mainly from dominant-hemisphere lesions of the inferior parietal lobule and angular gyrus: digit agnosia, acalculia, agraphia, left-right disorientation.",
+     "cite": [
+      "sp_gerstmann"
+     ]
+    },
+    {
+     "text": "Parietal lesions involving the IPL and supramarginal gyrus impaired mechanical problem solving and familiar tool use, but not semantic tool knowledge.",
+     "cite": [
+      "pmc_vingerhoets2014"
+     ]
+    },
+    {
+     "text": "In Wernicke aphasia, involvement of the inferior parietal lobule makes recovery less likely.",
+     "cite": [
+      "sp_wernicke_aphasia"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Which two gyri make up the inferior parietal lobule?",
+     "options": [
+      "Supramarginal and angular",
+      "Pre- and postcentral",
+      "Superior and middle temporal"
+     ],
+     "answer": 0,
+     "explain": "Supramarginal gyrus (area 40) and angular gyrus (area 39).",
+     "cite": [
+      "sp_cortex_functions",
+      "pmc_vingerhoets2014"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Which syndrome is mainly linked to dominant inferior parietal and angular gyrus lesions?",
+     "options": [
+      "Gerstmann syndrome",
+      "Broca aphasia",
+      "Optic neuritis"
+     ],
+     "answer": 0,
+     "explain": "The core lesion is in the dominant parietal lobe, especially the IPL and angular gyrus; localisation remains disputed.",
+     "cite": [
+      "sp_gerstmann"
+     ]
+    }
+   ]
   },
   {
    "id": "superior-temporal-gyrus",
@@ -3962,17 +7091,140 @@
         "sp_cortex"
        ],
        "tab": "function"
+      },
+      {
+       "text": "Primary auditory cortex lies here; it processes most sound from the opposite ear and some from the same-side ear.",
+       "cite": [
+        "sp_cerebral_hemisphere"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Imaging links its posterior part to hearing, speech perception and speech production.",
+       "cite": [
+        "sp_temporal"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Wernicke area sits in the back of this gyrus, in the dominant hemisphere, which is usually the left.",
+       "cite": [
+        "sp_aphasia",
+        "sp_cerebral_hemisphere"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Wernicke area handles understanding of language; heard speech reaches it from the primary auditory cortex.",
+       "cite": [
+        "sp_aphasia"
+       ],
+       "tab": "function"
       }
      ]
     },
     "expert": {
      "summary": "The top ridge of the temporal lobe, just below the lateral sulcus.",
-     "points": []
+     "points": [
+      {
+       "text": "Wernicke area is Brodmann area 22 or the zone just behind it, within the peri-Sylvian region of the dominant hemisphere.",
+       "cite": [
+        "sp_aphasia"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Anterior region STGa, on the anterior superior surface, takes part in perceptual and conceptual processing of acoustic sounds.",
+       "cite": [
+        "sp_temporal"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Written language reaches the Wernicke area from primary visual cortex by way of the angular gyrus.",
+       "cite": [
+        "sp_aphasia"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "The Wernicke area is supplied by the middle cerebral artery; the page ties Wernicke aphasia to its posteroinferior branch.",
+       "cite": [
+        "sp_cerebral_hemisphere",
+        "sp_aphasia"
+       ],
+       "tab": "anatomy"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": []
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_transverse_temporal_gyrus",
+      "right_transverse_temporal_gyrus"
+     ],
+     "label": "Input from auditory cortex (transverse temporal gyrus)",
+     "cite": [
+      "sp_aphasia",
+      "sp_auditory"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_inferior_parietal_lobule__0",
+      "right_inferior_parietal_lobule__1"
+     ],
+     "label": "Input from inferior parietal lobule (angular gyrus, written language)",
+     "cite": [
+      "sp_aphasia"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "A lesion in the posterior superior temporal gyrus of the dominant hemisphere (Wernicke area) causes Wernicke aphasia: fluent, meaningless speech with poor comprehension.",
+     "cite": [
+      "sp_wernicke_aphasia"
+     ]
+    },
+    {
+     "text": "Wernicke aphasia is most often due to ischemic stroke, often an embolus in the posteroinferior division of the dominant middle cerebral artery.",
+     "cite": [
+      "sp_wernicke_aphasia"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Where is Wernicke area found?",
+     "options": [
+      "Posterior superior temporal gyrus, dominant hemisphere",
+      "Postcentral gyrus",
+      "Occipital pole"
+     ],
+     "answer": 0,
+     "explain": "It lies in Brodmann area 22 or just behind it, usually on the left.",
+     "cite": [
+      "sp_aphasia"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Which pathway does the source say carries written language to Wernicke area?",
+     "options": [
+      "Via the angular gyrus from visual cortex",
+      "Via the cerebellum",
+      "Directly from the thalamic reticular nucleus"
+     ],
+     "answer": 0,
+     "explain": "Written language reaches it from the primary visual cortex through the angular gyrus.",
+     "cite": [
+      "sp_aphasia"
+     ]
+    }
+   ]
   },
   {
    "id": "middle-temporal-gyrus",
@@ -3996,17 +7248,159 @@
         "sp_cortex"
        ],
        "tab": "function"
+      },
+      {
+       "text": "One of the three temporal gyri (superior, middle, inferior) that make up the temporal lobe below the lateral fissure.",
+       "cite": [
+        "sp_temporal"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Its back part helps pick the right meaning when a word is ambiguous or the link between ideas is weak.",
+       "cite": [
+        "pmc_jefferies2019"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "The same region responds when you understand actions or recognise tools, and responds more to verbs than nouns.",
+       "cite": [
+        "pmc_jefferies2019"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Mapped areas here (TE1) mainly process visual information, including short-term visual working memory.",
+       "cite": [
+        "sp_temporal"
+       ],
+       "tab": "function"
       }
      ]
     },
     "expert": {
      "summary": "The middle ridge of the temporal lobe.",
-     "points": []
+     "points": [
+      {
+       "text": "Areas TE1a, TE1m and TE1p lie in the middle temporal gyrus.",
+       "cite": [
+        "sp_temporal"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Within area PHT, the part on the posterior MTG supports conscious retrieval of conceptual knowledge, while the anterior part supports automatic retrieval of semantic information.",
+       "cite": [
+        "sp_temporal"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Left posterior MTG belongs to a semantic control network, engaged by weak associations, ambiguous words or strong distractors.",
+       "cite": [
+        "pmc_jefferies2019"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "TMS to left pMTG disrupts weak-association trials most; TMS to the neighbouring angular gyrus disrupts strong-association retrieval.",
+       "cite": [
+        "pmc_jefferies2019"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Left pMTG lies next to the angular gyrus and lateral occipital cortex; its semantic-control peak is near MNI (-58, -49, -8).",
+       "cite": [
+        "pmc_davey2016"
+       ],
+       "tab": "anatomy"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": []
+   "connections": [
+    {
+     "atlas_ids": [
+      "opercular_part_of_left_inferior_frontal_gyrus",
+      "triangular_part_of_left_inferior_frontal_gyrus"
+     ],
+     "label": "Linked: Left inferior frontal gyrus",
+     "cite": [
+      "pmc_jefferies2019",
+      "pmc_davey2016"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_intraparietal_sulcus"
+     ],
+     "label": "Linked: Intraparietal sulcus (resting-state coupling of pMTG)",
+     "cite": [
+      "pmc_davey2016"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_hippocampus",
+      "left_superior_temporal_sulcus"
+     ],
+     "label": "Linked: Hippocampus and superior temporal sulcus (area TE1a)",
+     "cite": [
+      "sp_temporal"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_supramarginal_gyrus"
+     ],
+     "label": "Linked: Supramarginal gyrus (anterior part, mostly left)",
+     "cite": [
+      "pmc_vingerhoets2014"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "Stroke lesions centred on left pMTG or left inferior frontal gyrus are linked to semantic aphasia, with disordered retrieval and strong cue and distractor effects.",
+     "cite": [
+      "pmc_jefferies2019",
+      "pmc_davey2016"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "What does the back part of the middle temporal gyrus help with?",
+     "options": [
+      "Choosing the right word meaning when control is needed",
+      "Hearing pure tones",
+      "Feeling touch on the hand"
+     ],
+     "answer": 0,
+     "explain": "It is part of a semantic control network used when meanings are ambiguous or weakly linked.",
+     "cite": [
+      "pmc_jefferies2019"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "TMS to left posterior MTG disrupts which kind of semantic trial most?",
+     "options": [
+      "Strong associations",
+      "Weak associations",
+      "Only picture-naming trials"
+     ],
+     "answer": 1,
+     "explain": "pMTG stimulation disrupted weak-association trials most, whereas angular gyrus stimulation disrupted strong associations.",
+     "cite": [
+      "pmc_jefferies2019",
+      "pmc_davey2016"
+     ]
+    }
+   ]
   },
   {
    "id": "inferior-temporal-gyrus",
@@ -4030,17 +7424,121 @@
         "sp_cortex"
        ],
        "tab": "function"
+      },
+      {
+       "text": "The inferior one of the three temporal gyri (superior, middle, inferior) of the temporal lobe.",
+       "cite": [
+        "sp_temporal"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Mapped areas inside it, TE2a and TE2p, appear to be involved in vision.",
+       "cite": [
+        "sp_temporal"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "The neighbouring fusiform gyrus supports reading, object recognition and face recognition.",
+       "cite": [
+        "sp_temporal"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Middle cerebral artery branches supply the superior and inferior portions of the temporal gyri.",
+       "cite": [
+        "sp_temporal"
+       ],
+       "tab": "anatomy"
       }
      ]
     },
     "expert": {
      "summary": "The lowest ridge on the side of the temporal lobe.",
-     "points": []
+     "points": [
+      {
+       "text": "Areas TE2a and TE2p lie in the inferior temporal gyrus; area TF lies nearby on the occipitotemporal sulcus and anterior fusiform gyrus.",
+       "cite": [
+        "sp_temporal"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "In Human Connectome Project grouping, inferior temporal regions form a visual-processing set linked to the inferior longitudinal fasciculus.",
+       "cite": [
+        "sp_temporal"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "TE2a and TE2p are functionally connected to frontal, temporal and parietal parcellations; TE2p also connects to the occipital lobe.",
+       "cite": [
+        "sp_temporal"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Both areas have white matter links to the arcuate/superior longitudinal fasciculus; TE2a also uses the inferior longitudinal fasciculus.",
+       "cite": [
+        "sp_temporal"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Neighbouring area TF supports working memory maintenance and is functionally connected to TE2p.",
+       "cite": [
+        "sp_temporal"
+       ],
+       "tab": "function"
+      }
+     ]
     }
    },
-   "connections": [],
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_fusiform_gyrus",
+      "right_fusiform_gyrus"
+     ],
+     "label": "Linked: Fusiform gyrus (area TF, adjacent)",
+     "cite": [
+      "sp_temporal"
+     ]
+    }
+   ],
    "clinical": [],
-   "checks": []
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Which neighbour of the inferior temporal gyrus supports reading and face recognition?",
+     "options": [
+      "Fusiform gyrus",
+      "Cingulate gyrus",
+      "Precentral gyrus"
+     ],
+     "answer": 0,
+     "explain": "The page says the fusiform gyrus is relevant to reading, object recognition and face recognition.",
+     "cite": [
+      "sp_temporal"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Which fibre system is linked to the inferior temporal visual-processing group?",
+     "options": [
+      "Inferior longitudinal fasciculus",
+      "Fornix",
+      "Corticospinal tract"
+     ],
+     "answer": 0,
+     "explain": "The Human Connectome Project grouping links inferior temporal regions to the inferior longitudinal fasciculus.",
+     "cite": [
+      "sp_temporal"
+     ]
+    }
+   ]
   },
   {
    "id": "superior-colliculus",
@@ -4064,17 +7562,160 @@
         "os_ap_13_2"
        ],
        "tab": "function"
+      },
+      {
+       "text": "It is one of a pair of bumps on the back of the midbrain, just in front of the inferior colliculi.",
+       "cite": [
+        "sp_superior_colliculus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It helps you pick a visual target and quickly shift your eyes, head and arms toward it.",
+       "cite": [
+        "sp_superior_colliculus"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "It can detect something looming toward you and trigger a defensive reaction.",
+       "cite": [
+        "sp_superior_colliculus"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "The superior colliculi help with visual reflexes such as saccades, while the neighbouring inferior colliculi handle auditory processing.",
+       "cite": [
+        "sp_brainstem"
+       ],
+       "tab": "anatomy"
       }
      ]
     },
     "expert": {
      "summary": "A bump on the back of the midbrain.",
-     "points": []
+     "points": [
+      {
+       "text": "It has seven layers in three bands: superficial, intermediate and deep.",
+       "cite": [
+        "sp_superior_colliculus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Superficial layers are sensory and respond to visual input from the contralateral visual field.",
+       "cite": [
+        "sp_superior_colliculus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Visual input comes mainly directly from the retina via optic nerve and tract, with less from visual cortex.",
+       "cite": [
+        "sp_superior_colliculus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Auditory input arrives from the inferior colliculi; deep layers also receive somatosensory input.",
+       "cite": [
+        "sp_superior_colliculus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Prefrontal cortex input helps regulate attention and distractibility.",
+       "cite": [
+        "sp_superior_colliculus"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Efferents reach central gray near the oculomotor nucleus and areas near contralateral trochlear and abducens nuclei, and deep neck muscles during gaze shifts.",
+       "cite": [
+        "sp_superior_colliculus"
+       ],
+       "tab": "anatomy"
+      }
+     ]
     }
    },
-   "connections": [],
-   "clinical": [],
-   "checks": []
+   "connections": [
+    {
+     "atlas_ids": [
+      "left_optic_nerve",
+      "right_optic_nerve",
+      "left_optic_tract",
+      "right_optic_tract"
+     ],
+     "label": "Input from retina via optic nerve and tract",
+     "cite": [
+      "sp_superior_colliculus"
+     ]
+    },
+    {
+     "atlas_ids": [
+      "left_inferior_colliculus__0",
+      "left_inferior_colliculus__1",
+      "right_inferior_colliculus"
+     ],
+     "label": "Input from inferior colliculus",
+     "cite": [
+      "sp_superior_colliculus"
+     ]
+    }
+   ],
+   "clinical": [
+    {
+     "text": "In monkeys, collicular lesions cause visual deficits and impaired gaze shifts; in rats they abolish the orienting reflex.",
+     "cite": [
+      "sp_superior_colliculus"
+     ]
+    },
+    {
+     "text": "Tectal glioma, a rare low-grade tumour mostly in children, can raise intracranial pressure and cause headaches and visual deficits.",
+     "cite": [
+      "sp_superior_colliculus"
+     ]
+    },
+    {
+     "text": "Parkinson disease may disturb collicular function, giving abnormal fixation and saccades; midbrain surgery risks Parinaud syndrome.",
+     "cite": [
+      "sp_superior_colliculus"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Which sense gives the superior colliculus most of its input?",
+     "options": [
+      "Vision, mainly direct from the retina",
+      "Smell",
+      "Taste"
+     ],
+     "answer": 0,
+     "explain": "Visual input arrives mainly directly from the retina via the optic nerve and tract.",
+     "cite": [
+      "sp_superior_colliculus"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "How are the seven layers of the superior colliculus grouped?",
+     "options": [
+      "Superficial, intermediate and deep bands",
+      "Two bands: sensory and motor only",
+      "Four cortical-style columns"
+     ],
+     "answer": 0,
+     "explain": "The seven layers form superficial, intermediate and deep bands; the superficial ones are sensory.",
+     "cite": [
+      "sp_superior_colliculus"
+     ]
+    }
+   ]
   },
   {
    "id": "inferior-colliculus",
@@ -4099,12 +7740,76 @@
         "os_ap_13_2"
        ],
        "tab": "function"
+      },
+      {
+       "text": "It is one of a pair of bumps on the back of the midbrain, just below the superior colliculi.",
+       "cite": [
+        "sp_inferior_colliculus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It is where sound cues from both ears first come together to work out where a sound is.",
+       "cite": [
+        "sp_inferior_colliculus"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "It helps tell pitch and rhythm, and helps trigger the startle response to sudden loud sounds.",
+       "cite": [
+        "sp_inferior_colliculus"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "It helps filter out unimportant self-made sounds such as chewing and breathing.",
+       "cite": [
+        "sp_inferior_colliculus"
+       ],
+       "tab": "function"
       }
      ]
     },
     "expert": {
      "summary": "A bump on the back of the midbrain, below the superior colliculus.",
-     "points": []
+     "points": [
+      {
+       "text": "It has a central nucleus (main auditory input) wrapped by dorsal and external cortices (main non-auditory input).",
+       "cite": [
+        "sp_inferior_colliculus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The central nucleus sends tonotopically organised fibres to primary auditory cortex.",
+       "cite": [
+        "sp_inferior_colliculus"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Auditory input arrives via the lateral lemniscus, plus auditory cortex layer V, medial geniculate, cerebellum and the contralateral colliculus.",
+       "cite": [
+        "sp_inferior_colliculus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Most neurons are glutamatergic; some GABAergic cells inhibit the medial geniculate body and the contralateral colliculus.",
+       "cite": [
+        "sp_inferior_colliculus"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Medial part is supplied mainly by paramedian basilar branches; lateral part mainly by the superior cerebellar artery.",
+       "cite": [
+        "sp_inferior_colliculus"
+       ],
+       "tab": "anatomy"
+      }
+     ]
     }
    },
    "connections": [
@@ -4117,10 +7822,68 @@
      "cite": [
       "sp_thalamic_nuclei"
      ]
+    },
+    {
+     "atlas_ids": [
+      "left_superior_colliculus",
+      "right_superior_colliculus"
+     ],
+     "label": "Linked: superior colliculus",
+     "cite": [
+      "sp_inferior_colliculus"
+     ]
     }
    ],
-   "clinical": [],
-   "checks": []
+   "clinical": [
+    {
+     "text": "Lesions can cause tinnitus, hyperacusis, auditory agnosia, poor sound localisation in contralateral space and trouble with speech in noise.",
+     "cite": [
+      "sp_inferior_colliculus"
+     ]
+    },
+    {
+     "text": "Auditory evoked potential wave V is attributed to the lateral lemniscus and inferior colliculus; colliculus lesions reduce it.",
+     "cite": [
+      "sp_inferior_colliculus"
+     ]
+    },
+    {
+     "text": "Midbrain tumours or surgery near it can cause hydrocephalus, Parinaud syndrome or Nothnagel syndrome.",
+     "cite": [
+      "sp_inferior_colliculus"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "What is a main job of the inferior colliculus?",
+     "options": [
+      "Combining sound cues to locate sounds",
+      "Controlling heartbeat",
+      "Making hormones"
+     ],
+     "answer": 0,
+     "explain": "It is the first site where location cues from both ears converge.",
+     "cite": [
+      "sp_inferior_colliculus"
+     ]
+    },
+    {
+     "level": "expert",
+     "q": "Which inferior colliculus region is the main site of auditory input?",
+     "options": [
+      "Central nucleus",
+      "External cortex",
+      "Dorsal cortex"
+     ],
+     "answer": 0,
+     "explain": "The central nucleus is the main auditory region; the dorsal and external cortices handle mainly non-auditory input.",
+     "cite": [
+      "sp_inferior_colliculus"
+     ]
+    }
+   ]
   },
   {
    "id": "cerebellum-anterior-lobe",

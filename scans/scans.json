@@ -1,0 +1,2230 @@
+{
+ "note": "Real MRI of the one healthy volunteer the atlas was built from. Built by scripts/pack_scans.py.",
+ "source": {
+  "name": "SPL/PNL/NAC Brain Atlas",
+  "release": "brain-2017-01",
+  "contact": "http://www.spl.harvard.edu/publications/item/view/2037",
+  "citation_url": "http://www.spl.harvard.edu/publications/item/view/1265",
+  "license": "This atlas is released under the terms of the [3D Slicer License](https://github.com/Slicer/Slicer/blob/master/License.txt).",
+  "license_url": "https://github.com/Slicer/Slicer/blob/master/License.txt",
+  "acknowledgement": "Developed by the Surgical Planning Lab and Psychiatry Neuroimaging Lab, Brigham and Women's Hospital, with NIH support under grants P41 EB015902/RR/NIBIB (Neuroimage Analysis Center), P41 RR013218/RR/NCRR and R01 MH050740/MH/NIMH, and a Google Research Grant.",
+  "metadata_sources": [
+   "brain-2017-01/atlasStructure.json",
+   "brain-2017-01/labelinfo/brain-atlas-labels-with-metadata.tsv"
+  ]
+ },
+ "size": {
+  "x": 162,
+  "y": 222,
+  "z": 221
+ },
+ "voxel_mm": 1,
+ "order": "slice k is horizontal, k = 0 at the top of the head; in a slice, row 0 is the front and column 0 is the patient's right",
+ "crop_from_256": {
+  "x": 47,
+  "y": 17,
+  "z": 30
+ },
+ "grid": {
+  "cols": 16,
+  "rows": 14
+ },
+ "scans": {
+  "t1": {
+   "file": "t1.webp",
+   "window_top": 942.0
+  },
+  "t2": {
+   "file": "t2.webp",
+   "window_top": 360.0
+  }
+ },
+ "label_file": "labels.png",
+ "label_encoding": "value = red + 256 * green",
+ "labels": {
+  "1": {
+   "name": "label 1",
+   "model": null,
+   "hemisphere": null,
+   "color": null,
+   "voxels": 1
+  },
+  "2": {
+   "name": "white matter of left cerebral hemisphere",
+   "model": "Model_2_white_matter_of_left_cerebral_hemisphere",
+   "hemisphere": "left",
+   "color": "rgb(249,249,225)",
+   "voxels": 232456
+  },
+  "4": {
+   "name": "left lateral ventricle",
+   "model": "Model_4_left_lateral_ventricle",
+   "hemisphere": "left",
+   "color": "rgb(89,105,214)",
+   "voxels": 10162
+  },
+  "5": {
+   "name": "temporal horn of left lateral ventricle",
+   "model": "Model_5_temporal_horn_of_left_lateral_ventricle",
+   "hemisphere": "left",
+   "color": "rgb(89,105,214)",
+   "voxels": 1109
+  },
+  "7": {
+   "name": "white matter of left hemisphere of cerebellum",
+   "model": "Model_7_white_matter_of_left_hemisphere_of_cerebellum",
+   "hemisphere": "left",
+   "color": "rgb(179,209,119)",
+   "voxels": 14138
+  },
+  "11": {
+   "name": "left caudate nucleus",
+   "model": "Model_11_left_caudate_nucleus",
+   "hemisphere": "left",
+   "color": "rgb(29,110,84)",
+   "voxels": 4711
+  },
+  "12": {
+   "name": "left putamen",
+   "model": "Model_12_left_putamen",
+   "hemisphere": "left",
+   "color": "rgb(175,20,130)",
+   "voxels": 5958
+  },
+  "13": {
+   "name": "left globus pallidus pars externa",
+   "model": "Model_13_left_globus_pallidus_pars_externa",
+   "hemisphere": "left",
+   "color": "rgb(14,49,255)",
+   "voxels": 1382
+  },
+  "15": {
+   "name": "fourth ventricle",
+   "model": "Model_15_fourth_ventricle",
+   "hemisphere": null,
+   "color": "rgb(87,105,214)",
+   "voxels": 5582
+  },
+  "17": {
+   "name": "left hippocampus",
+   "model": "Model_17_left_hippocampus",
+   "hemisphere": "left",
+   "color": "rgb(219,214,20)",
+   "voxels": 4641
+  },
+  "18": {
+   "name": "left amygdala",
+   "model": "Model_18_left_amygdala",
+   "hemisphere": "left",
+   "color": "rgb(105,255,255)",
+   "voxels": 1733
+  },
+  "19": {
+   "name": "aqueduct",
+   "model": "Model_19_aqueduct",
+   "hemisphere": null,
+   "color": "rgb(87,105,214)",
+   "voxels": 216
+  },
+  "24": {
+   "name": "third ventricle",
+   "model": "Model_24_third_ventricle",
+   "hemisphere": null,
+   "color": "rgb(89,105,214)",
+   "voxels": 1212
+  },
+  "25": {
+   "name": "left globus pallidus pars interna",
+   "model": "Model_25_left_globus_pallidus_pars_interna",
+   "hemisphere": "left",
+   "color": "rgb(255,165,0)",
+   "voxels": 890
+  },
+  "26": {
+   "name": "left nucleus accumbens",
+   "model": "Model_26_left_nucleus_accumbens",
+   "hemisphere": "left",
+   "color": "rgb(165,0,255)",
+   "voxels": 868
+  },
+  "35": {
+   "name": "pons",
+   "model": "Model_35_pons",
+   "hemisphere": null,
+   "color": "rgb(49,49,135)",
+   "voxels": 18163
+  },
+  "40": {
+   "name": "part of midbrain",
+   "model": "Model_40_part_of_midbrain",
+   "hemisphere": null,
+   "color": "rgba(205,59,79,0.510000)",
+   "voxels": 10387
+  },
+  "41": {
+   "name": "white matter of right cerebral hemisphere",
+   "model": "Model_41_white_matter_of_right_cerebral_hemisphere",
+   "hemisphere": "right",
+   "color": "rgb(200,225,200)",
+   "voxels": 235883
+  },
+  "43": {
+   "name": "right lateral ventricle",
+   "model": "Model_43_right_lateral_ventricle",
+   "hemisphere": "right",
+   "color": "rgb(89,105,214)",
+   "voxels": 8341
+  },
+  "44": {
+   "name": "temporal horn of right lateral ventricle",
+   "model": "Model_44_temporal_horn_of_right_lateral_ventricle",
+   "hemisphere": "right",
+   "color": "rgb(89,105,214)",
+   "voxels": 1071
+  },
+  "46": {
+   "name": "white matter of right hemisphere of cerebellum",
+   "model": "Model_46_white_matter_of_right_hemisphere_of_cerebellum",
+   "hemisphere": "right",
+   "color": "rgb(179,209,119)",
+   "voxels": 13537
+  },
+  "50": {
+   "name": "right caudate nucleus",
+   "model": "Model_50_right_caudate_nucleus",
+   "hemisphere": "right",
+   "color": "rgb(29,110,84)",
+   "voxels": 4645
+  },
+  "51": {
+   "name": "right putamen",
+   "model": "Model_51_right_putamen",
+   "hemisphere": "right",
+   "color": "rgb(175,20,130)",
+   "voxels": 5607
+  },
+  "52": {
+   "name": "right globus pallidus pars externa",
+   "model": "Model_52_right_globus_pallidus_pars_externa",
+   "hemisphere": "right",
+   "color": "rgb(14,49,255)",
+   "voxels": 1377
+  },
+  "53": {
+   "name": "right hippocampus",
+   "model": "Model_53_right_hippocampus",
+   "hemisphere": "right",
+   "color": "rgb(219,214,20)",
+   "voxels": 4378
+  },
+  "54": {
+   "name": "right amygdala",
+   "model": "Model_54_right_amygdala",
+   "hemisphere": "right",
+   "color": "rgb(105,255,255)",
+   "voxels": 2166
+  },
+  "58": {
+   "name": "right nucleus accumbens",
+   "model": "Model_58_right_nucleus_accumbens",
+   "hemisphere": "right",
+   "color": "rgb(255,165,0)",
+   "voxels": 808
+  },
+  "61": {
+   "name": "medulla oblongata",
+   "model": "Model_61_medulla_oblongata",
+   "hemisphere": null,
+   "color": "rgb(135,205,235)",
+   "voxels": 7085
+  },
+  "66": {
+   "name": "left substantia nigra",
+   "model": "Model_66_left_substantia_nigra",
+   "hemisphere": "left",
+   "color": "rgb(119,135,49)",
+   "voxels": 325
+  },
+  "71": {
+   "name": "right substantia nigra",
+   "model": "Model_71_right_substantia_nigra",
+   "hemisphere": "right",
+   "color": "rgb(119,135,49)",
+   "voxels": 331
+  },
+  "72": {
+   "name": "pineal body",
+   "model": "Model_72_pineal_body",
+   "hemisphere": null,
+   "color": "rgb(119,189,149)",
+   "voxels": 99
+  },
+  "77": {
+   "name": "left optic nerve",
+   "model": "Model_77_left_optic_nerve1",
+   "hemisphere": "left",
+   "color": "rgb(216,219,84)",
+   "voxels": 466
+  },
+  "78": {
+   "name": "left optic tract",
+   "model": "Model_78_left_optic_tract",
+   "hemisphere": "left",
+   "color": "rgb(156,170,107)",
+   "voxels": 330
+  },
+  "79": {
+   "name": "left red nucleus",
+   "model": "Model_79_left_red_nucleus",
+   "hemisphere": "left",
+   "color": "rgb(255,149,10)",
+   "voxels": 148
+  },
+  "83": {
+   "name": "right globus pallidus pars interna",
+   "model": "Model_83_right_globus_pallidus_pars_interna",
+   "hemisphere": "right",
+   "color": "rgb(14,49,255)",
+   "voxels": 1022
+  },
+  "84": {
+   "name": "right red nucleus",
+   "model": "Model_84_right_red_nucleus",
+   "hemisphere": "right",
+   "color": "rgb(255,219,184)",
+   "voxels": 148
+  },
+  "85": {
+   "name": "optic chiasm",
+   "model": "Model_85_optic_chiasm",
+   "hemisphere": null,
+   "color": "rgb(98,105,23)",
+   "voxels": 398
+  },
+  "96": {
+   "name": "pellucid septum",
+   "model": "Model_96_pellucid_septum",
+   "hemisphere": null,
+   "color": "rgb(205,10,124)",
+   "voxels": 433
+  },
+  "100": {
+   "name": "left mammillothalamic tract",
+   "model": "Model_100_left_mammillothalamic_tract",
+   "hemisphere": "left",
+   "color": "rgb(124,140,179)",
+   "voxels": 30
+  },
+  "142": {
+   "name": "anterior commissure",
+   "model": "Model_142_anterior_commissure",
+   "hemisphere": null,
+   "color": "rgb(219,225,70)",
+   "voxels": 726
+  },
+  "200": {
+   "name": "right mammillothalamic tract",
+   "model": "Model_200_right_mammillothalamic_tract",
+   "hemisphere": "right",
+   "color": "rgb(0,49,130)",
+   "voxels": 33
+  },
+  "215": {
+   "name": "right optic nerve",
+   "model": "Model_215_right_optic_nerve",
+   "hemisphere": "right",
+   "color": "rgb(216,219,84)",
+   "voxels": 500
+  },
+  "216": {
+   "name": "right optic tract",
+   "model": "Model_216_right_optic_tract",
+   "hemisphere": "right",
+   "color": "rgb(156,170,107)",
+   "voxels": 357
+  },
+  "300": {
+   "name": "left-I II-v",
+   "model": "Model_300_left-I_II-v",
+   "hemisphere": "left",
+   "color": "rgb(255,59,149)",
+   "voxels": 337
+  },
+  "301": {
+   "name": "left-III-v",
+   "model": "Model_301_left-III-v",
+   "hemisphere": "left",
+   "color": "rgb(49,205,49)",
+   "voxels": 939
+  },
+  "302": {
+   "name": "left-IV-v",
+   "model": "Model_302_left-IV-v",
+   "hemisphere": "left",
+   "color": "rgb(209,20,130)",
+   "voxels": 1472
+  },
+  "303": {
+   "name": "left-V-v",
+   "model": "Model_303_left-V-v",
+   "hemisphere": "left",
+   "color": "rgb(209,45,35)",
+   "voxels": 1903
+  },
+  "304": {
+   "name": "left-VI-v",
+   "model": "Model_304_left-VI-v",
+   "hemisphere": "left",
+   "color": "rgb(20,65,170)",
+   "voxels": 575
+  },
+  "305": {
+   "name": "left VIIAf v",
+   "model": null,
+   "hemisphere": null,
+   "color": null,
+   "voxels": 86
+  },
+  "306": {
+   "name": "left VIIAt v",
+   "model": null,
+   "hemisphere": null,
+   "color": null,
+   "voxels": 20
+  },
+  "307": {
+   "name": "left-VIIB-v",
+   "model": "Model_307_left-VIIB-v",
+   "hemisphere": "left",
+   "color": "rgb(24,89,24)",
+   "voxels": 176
+  },
+  "308": {
+   "name": "left-VIIIA-v",
+   "model": "Model_308_left-VIIIA-v",
+   "hemisphere": "left",
+   "color": "rgb(140,59,45)",
+   "voxels": 787
+  },
+  "309": {
+   "name": "left-VIIIB-v",
+   "model": "Model_309_left-VIIIB-v",
+   "hemisphere": "left",
+   "color": "rgb(105,40,160)",
+   "voxels": 306
+  },
+  "310": {
+   "name": "left-IX-v",
+   "model": "Model_310_left-IX-v",
+   "hemisphere": "left",
+   "color": "rgb(119,124,70)",
+   "voxels": 457
+  },
+  "311": {
+   "name": "left-X-v",
+   "model": "Model_311_left-X-v",
+   "hemisphere": "left",
+   "color": "rgb(179,124,124)",
+   "voxels": 251
+  },
+  "312": {
+   "name": "left-III-m",
+   "model": "Model_312_left-III-m",
+   "hemisphere": "left",
+   "color": "rgb(119,205,119)",
+   "voxels": 26
+  },
+  "313": {
+   "name": "left-IV-m",
+   "model": "Model_313_left-IV-m",
+   "hemisphere": "left",
+   "color": "rgb(219,110,165)",
+   "voxels": 260
+  },
+  "314": {
+   "name": "left-V-m",
+   "model": "Model_314_left-V-m",
+   "hemisphere": "left",
+   "color": "rgb(219,100,100)",
+   "voxels": 806
+  },
+  "315": {
+   "name": "left-VI-m",
+   "model": "Model_315_left-VI-m",
+   "hemisphere": "left",
+   "color": "rgb(20,160,214)",
+   "voxels": 2897
+  },
+  "316": {
+   "name": "left-VIIA crusI-m",
+   "model": "Model_316_left-VIIA_crusI-m",
+   "hemisphere": "left",
+   "color": "rgb(230,218,110)",
+   "voxels": 1007
+  },
+  "317": {
+   "name": "left-VIIA crusII-m",
+   "model": "Model_317_left-VIIA_crusII-m",
+   "hemisphere": "left",
+   "color": "rgb(170,100,135)",
+   "voxels": 1842
+  },
+  "318": {
+   "name": "left-VIIB-m",
+   "model": "Model_318_left-VIIB-m",
+   "hemisphere": "left",
+   "color": "rgb(100,14,94)",
+   "voxels": 861
+  },
+  "319": {
+   "name": "left-VIIIA-m",
+   "model": "Model_319_left-VIIIA-m",
+   "hemisphere": "left",
+   "color": "rgb(160,110,75)",
+   "voxels": 773
+  },
+  "320": {
+   "name": "left-VIIIB-m",
+   "model": "Model_320_left-VIIIB-m",
+   "hemisphere": "left",
+   "color": "rgb(160,110,189)",
+   "voxels": 617
+  },
+  "321": {
+   "name": "left-IX-m",
+   "model": "Model_321_left-IX-m",
+   "hemisphere": "left",
+   "color": "rgb(189,189,114)",
+   "voxels": 2645
+  },
+  "322": {
+   "name": "left X m",
+   "model": null,
+   "hemisphere": null,
+   "color": null,
+   "voxels": 410
+  },
+  "323": {
+   "name": "left-V-l",
+   "model": "Model_323_left-V-l",
+   "hemisphere": "left",
+   "color": "rgb(255,179,179)",
+   "voxels": 2868
+  },
+  "324": {
+   "name": "left-VI-l",
+   "model": "Model_324_left-VI-l",
+   "hemisphere": "left",
+   "color": "rgb(89,179,230)",
+   "voxels": 6995
+  },
+  "327": {
+   "name": "left-VIIA crusI-l1",
+   "model": "Model_327_left-VIIA_crusI-l1",
+   "hemisphere": "left",
+   "color": "rgb(249,249,130)",
+   "voxels": 4326
+  },
+  "328": {
+   "name": "left-VIIA crusII-l1",
+   "model": "Model_328_left-VIIA_crusII-l1",
+   "hemisphere": "left",
+   "color": "rgb(221,160,219)",
+   "voxels": 1940
+  },
+  "329": {
+   "name": "left-VIIB-l",
+   "model": "Model_329_left-VIIB-l",
+   "hemisphere": "left",
+   "color": "rgb(149,209,179)",
+   "voxels": 2177
+  },
+  "330": {
+   "name": "left-VIIIA-l",
+   "model": "Model_330_left-VIIIA-l",
+   "hemisphere": "left",
+   "color": "rgb(219,189,124)",
+   "voxels": 2731
+  },
+  "331": {
+   "name": "left-VIIIB-l",
+   "model": "Model_331_left-VIIIB-l",
+   "hemisphere": "left",
+   "color": "rgb(175,170,225)",
+   "voxels": 6243
+  },
+  "332": {
+   "name": "left-VIIA crusI-l2",
+   "model": "Model_332_left-VIIA_crusI-l2",
+   "hemisphere": "left",
+   "color": "rgb(209,209,89)",
+   "voxels": 7341
+  },
+  "333": {
+   "name": "left-VIIA crusII-l2",
+   "model": "Model_333_left-VIIA_crusII-l2",
+   "hemisphere": "left",
+   "color": "rgb(244,214,255)",
+   "voxels": 453
+  },
+  "334": {
+   "name": "right-I II-v",
+   "model": "Model_334_right-I_II-v",
+   "hemisphere": "right",
+   "color": "rgb(255,59,149)",
+   "voxels": 201
+  },
+  "335": {
+   "name": "right-III-v",
+   "model": "Model_335_right-III-v",
+   "hemisphere": "right",
+   "color": "rgb(49,205,49)",
+   "voxels": 749
+  },
+  "336": {
+   "name": "right-IV-v",
+   "model": "Model_336_right-IV-v",
+   "hemisphere": "right",
+   "color": "rgb(209,20,130)",
+   "voxels": 845
+  },
+  "337": {
+   "name": "right-V-v",
+   "model": "Model_337_right-V-v",
+   "hemisphere": "right",
+   "color": "rgb(209,45,35)",
+   "voxels": 910
+  },
+  "338": {
+   "name": "right-VI-v",
+   "model": "Model_338_right-VI-v",
+   "hemisphere": "right",
+   "color": "rgb(20,65,170)",
+   "voxels": 432
+  },
+  "339": {
+   "name": "right VIIAf v",
+   "model": null,
+   "hemisphere": null,
+   "color": null,
+   "voxels": 86
+  },
+  "340": {
+   "name": "right VIIAt v",
+   "model": null,
+   "hemisphere": null,
+   "color": null,
+   "voxels": 21
+  },
+  "341": {
+   "name": "right-VIIB-v",
+   "model": "Model_341_right-VIIB-v",
+   "hemisphere": "right",
+   "color": "rgb(24,89,24)",
+   "voxels": 128
+  },
+  "342": {
+   "name": "right-VIIIA-v",
+   "model": "Model_342_right-VIIIA-v",
+   "hemisphere": "right",
+   "color": "rgb(140,59,45)",
+   "voxels": 450
+  },
+  "343": {
+   "name": "right-VIIIB-v",
+   "model": "Model_343_right-VIIIB-v",
+   "hemisphere": "right",
+   "color": "rgb(105,40,160)",
+   "voxels": 98
+  },
+  "344": {
+   "name": "right-IX-v",
+   "model": "Model_344_right-IX-v",
+   "hemisphere": "right",
+   "color": "rgb(119,124,70)",
+   "voxels": 189
+  },
+  "345": {
+   "name": "right-X-v",
+   "model": "Model_345_right-X-v",
+   "hemisphere": "right",
+   "color": "rgb(179,124,124)",
+   "voxels": 79
+  },
+  "346": {
+   "name": "right-III-m",
+   "model": "Model_346_right-III-m",
+   "hemisphere": "right",
+   "color": "rgb(119,205,119)",
+   "voxels": 139
+  },
+  "347": {
+   "name": "right-IV-m",
+   "model": "Model_347_right-IV-m",
+   "hemisphere": "right",
+   "color": "rgb(219,110,165)",
+   "voxels": 895
+  },
+  "348": {
+   "name": "right-V-m",
+   "model": "Model_348_right-V-m",
+   "hemisphere": "right",
+   "color": "rgb(219,100,100)",
+   "voxels": 1962
+  },
+  "349": {
+   "name": "right-VI-m",
+   "model": "Model_349_right-VI-m",
+   "hemisphere": "right",
+   "color": "rgb(20,160,214)",
+   "voxels": 2437
+  },
+  "350": {
+   "name": "right-VIIA crusI-m",
+   "model": "Model_350_right-VIIA_crusI-m",
+   "hemisphere": "right",
+   "color": "rgb(230,209,110)",
+   "voxels": 1160
+  },
+  "351": {
+   "name": "right-VIIA crusII-m",
+   "model": "Model_351_right-VIIA_crusII-m",
+   "hemisphere": "right",
+   "color": "rgb(170,100,135)",
+   "voxels": 1324
+  },
+  "352": {
+   "name": "right-VIIB-m",
+   "model": "Model_352_right-VIIB-m",
+   "hemisphere": "right",
+   "color": "rgb(100,151,94)",
+   "voxels": 832
+  },
+  "353": {
+   "name": "right-VIIIA-m",
+   "model": "Model_353_right-VIIIA-m",
+   "hemisphere": "right",
+   "color": "rgb(160,110,75)",
+   "voxels": 1178
+  },
+  "354": {
+   "name": "right-VIIIB-m",
+   "model": "Model_354_right-VIIIB-m",
+   "hemisphere": "right",
+   "color": "rgb(160,110,184)",
+   "voxels": 3095
+  },
+  "355": {
+   "name": "right-IX-m",
+   "model": "Model_355_right-IX-m",
+   "hemisphere": "right",
+   "color": "rgb(189,195,114)",
+   "voxels": 2224
+  },
+  "356": {
+   "name": "right X m",
+   "model": null,
+   "hemisphere": null,
+   "color": null,
+   "voxels": 600
+  },
+  "357": {
+   "name": "right-V-l",
+   "model": "Model_357_right-V-l",
+   "hemisphere": "right",
+   "color": "rgb(255,179,179)",
+   "voxels": 2556
+  },
+  "358": {
+   "name": "right-VI-l",
+   "model": "Model_358_right-VI-l",
+   "hemisphere": "right",
+   "color": "rgb(89,179,230)",
+   "voxels": 6537
+  },
+  "361": {
+   "name": "right-VIIA crusI-l1",
+   "model": "Model_361_right-VIIA_crusI-l1",
+   "hemisphere": "right",
+   "color": "rgb(249,249,130)",
+   "voxels": 4073
+  },
+  "362": {
+   "name": "right-VIIA crusII-l1",
+   "model": "Model_362_right-VIIA_crusII-l1",
+   "hemisphere": "right",
+   "color": "rgb(219,160,219)",
+   "voxels": 1729
+  },
+  "363": {
+   "name": "right-VIIB-l",
+   "model": "Model_363_right-VIIB-l",
+   "hemisphere": "right",
+   "color": "rgb(149,209,179)",
+   "voxels": 1370
+  },
+  "364": {
+   "name": "right-VIIIA-l",
+   "model": "Model_364_right-VIIIA-l",
+   "hemisphere": "right",
+   "color": "rgb(219,189,124)",
+   "voxels": 2775
+  },
+  "365": {
+   "name": "right-VIIIB-l",
+   "model": "Model_365_right-VIIIB-l",
+   "hemisphere": "right",
+   "color": "rgb(175,170,230)",
+   "voxels": 4136
+  },
+  "366": {
+   "name": "right-VIIA crusI-l2",
+   "model": "Model_366_right-VIIA_crusI-l2",
+   "hemisphere": "right",
+   "color": "rgb(209,209,89)",
+   "voxels": 7997
+  },
+  "367": {
+   "name": "right-VIIA crusII-l2",
+   "model": "Model_367_right-VIIA_crusII-l2",
+   "hemisphere": "right",
+   "color": "rgb(244,214,255)",
+   "voxels": 1551
+  },
+  "371": {
+   "name": "left-Dentate-nucleus",
+   "model": "Model_371_left-Dentate-nucleus",
+   "hemisphere": "left",
+   "color": "rgb(100,200,100)",
+   "voxels": 903
+  },
+  "373": {
+   "name": "left-FaGE nuclei",
+   "model": "Model_373_left-FaGE_nuclei",
+   "hemisphere": "left",
+   "color": "rgb(255,0,0)",
+   "voxels": 368
+  },
+  "375": {
+   "name": "right-Dentate-nucleus",
+   "model": "Model_375_right-Dentate-nucleus",
+   "hemisphere": "right",
+   "color": "rgb(100,200,100)",
+   "voxels": 912
+  },
+  "377": {
+   "name": "right-FaGE nuclei",
+   "model": "Model_377_right-FaGE_nuclei",
+   "hemisphere": "right",
+   "color": "rgb(255,0,0)",
+   "voxels": 346
+  },
+  "380": {
+   "name": "left anterior superior hypothalamus",
+   "model": "Model_380_left_anterior_superior_hypothalamus",
+   "hemisphere": "left",
+   "color": "rgb(242,135,61)",
+   "voxels": 46
+  },
+  "381": {
+   "name": "left anterior inferior hypothalamus",
+   "model": "Model_381_left_anterior_inferior_hypothalamus",
+   "hemisphere": "left",
+   "color": "rgb(135,246,4)",
+   "voxels": 27
+  },
+  "382": {
+   "name": "left superior tuberal hypothalamus",
+   "model": "Model_382_left_superior_tuberal_hypothalamus",
+   "hemisphere": "left",
+   "color": "rgb(147,68,17)",
+   "voxels": 247
+  },
+  "383": {
+   "name": "left inferior tuberal hypothalamus",
+   "model": "Model_383_left_inferior_tuberal_hypothalamus",
+   "hemisphere": "left",
+   "color": "rgb(4,235,124)",
+   "voxels": 200
+  },
+  "384": {
+   "name": "left posterior superior hypothalamus",
+   "model": "Model_384_left_posterior_superior_hypothalamus",
+   "hemisphere": "left",
+   "color": "rgb(124,38,205)",
+   "voxels": 93
+  },
+  "385": {
+   "name": "right anterior superior hypothalamus",
+   "model": "Model_385_right_anterior_superior_hypothalamus",
+   "hemisphere": "right",
+   "color": "rgb(242,135,61)",
+   "voxels": 46
+  },
+  "386": {
+   "name": "right anterior inferior hypothalamus",
+   "model": "Model_386_right_anterior_inferior_hypothalamus",
+   "hemisphere": "right",
+   "color": "rgb(135,246,4)",
+   "voxels": 27
+  },
+  "387": {
+   "name": "right superior tuberal hypothalamus",
+   "model": "Model_387_right_superior_tuberal_hypothalamus",
+   "hemisphere": "right",
+   "color": "rgb(147,68,17)",
+   "voxels": 256
+  },
+  "388": {
+   "name": "right inferior tuberal hypothalamus",
+   "model": "Model_388_right_inferior_tuberal_hypothalamus",
+   "hemisphere": "right",
+   "color": "rgb(4,235,124)",
+   "voxels": 209
+  },
+  "389": {
+   "name": "right posterior superior hypothalamus",
+   "model": "Model_389_right_posterior_superior_hypothalamus",
+   "hemisphere": "right",
+   "color": "rgb(124,38,205)",
+   "voxels": 56
+  },
+  "390": {
+   "name": "right subthalamic nucleus",
+   "model": "Model_390_right_subthalamic_nucleus",
+   "hemisphere": "right",
+   "color": "rgb(200,24,40)",
+   "voxels": 32
+  },
+  "391": {
+   "name": "left subthalamic nucleus",
+   "model": "Model_391_left_subthalamic_nucleus",
+   "hemisphere": "left",
+   "color": "rgb(200,24,40)",
+   "voxels": 32
+  },
+  "500": {
+   "name": "right internal medullary lamina",
+   "model": "Model_500_right_internal_medullary_lamina",
+   "hemisphere": "right",
+   "color": "rgb(200,200,200)",
+   "voxels": 558
+  },
+  "501": {
+   "name": "left internal medullary lamina",
+   "model": "Model_501_left_internal_medullary_lamina",
+   "hemisphere": "left",
+   "color": "rgb(200,200,200)",
+   "voxels": 503
+  },
+  "502": {
+   "name": "right medial geniculate body",
+   "model": "Model_502_right_medial_geniculate_body",
+   "hemisphere": "right",
+   "color": "rgb(124,249,20)",
+   "voxels": 168
+  },
+  "503": {
+   "name": "left medial geniculate body",
+   "model": "Model_503_left_medial_geniculate_body",
+   "hemisphere": "left",
+   "color": "rgb(124,249,20)",
+   "voxels": 163
+  },
+  "504": {
+   "name": "right lateral geniculate body",
+   "model": "Model_504_right_lateral_geniculate_body",
+   "hemisphere": "right",
+   "color": "rgb(100,179,255)",
+   "voxels": 260
+  },
+  "505": {
+   "name": "left lateral geniculate body",
+   "model": "Model_505_left_lateral_geniculate_body",
+   "hemisphere": "left",
+   "color": "rgb(100,179,255)",
+   "voxels": 263
+  },
+  "506": {
+   "name": "right pulvinar",
+   "model": "Model_506_right_pulvinar",
+   "hemisphere": "right",
+   "color": "rgb(63,105,225)",
+   "voxels": 1706
+  },
+  "507": {
+   "name": "left pulvinar",
+   "model": "Model_507_left_pulvinar",
+   "hemisphere": "left",
+   "color": "rgb(63,105,225)",
+   "voxels": 2020
+  },
+  "508": {
+   "name": "right anterior thalamic nucleus",
+   "model": "Model_508_right_anterior_thalamic_nucleus",
+   "hemisphere": "right",
+   "color": "rgb(255,24,130)",
+   "voxels": 230
+  },
+  "509": {
+   "name": "left anterior thalamic nucleus",
+   "model": "Model_509_left_anterior_thalamic_nucleus",
+   "hemisphere": "left",
+   "color": "rgb(255,24,130)",
+   "voxels": 196
+  },
+  "510": {
+   "name": "right dorsomedial thalamic nucleus",
+   "model": "Model_510_right_dorsomedial_thalamic_nucleus",
+   "hemisphere": "right",
+   "color": "rgb(59,189,130)",
+   "voxels": 874
+  },
+  "511": {
+   "name": "left dorsomedial thalamic nucleus",
+   "model": "Model_511_left_dorsomedial_thalamic_nucleus",
+   "hemisphere": "left",
+   "color": "rgb(59,189,130)",
+   "voxels": 930
+  },
+  "512": {
+   "name": "right centromedian thalamic nucleus",
+   "model": "Model_512_right_centromedian_thalamic_nucleus",
+   "hemisphere": "right",
+   "color": "rgb(189,179,105)",
+   "voxels": 232
+  },
+  "513": {
+   "name": "left centromedian thalamic nucleus",
+   "model": "Model_513_left_centromedian_thalamic_nucleus",
+   "hemisphere": "left",
+   "color": "rgb(189,179,105)",
+   "voxels": 257
+  },
+  "514": {
+   "name": "right ventral anterior thalamic nucleus",
+   "model": "Model_514_right_ventral_anterior_thalamic_nucleus",
+   "hemisphere": "right",
+   "color": "rgb(255,212,0)",
+   "voxels": 795
+  },
+  "515": {
+   "name": "left ventral anterior thalamic nucleus",
+   "model": "Model_515_left_ventral_anterior_thalamic_nucleus",
+   "hemisphere": "left",
+   "color": "rgb(255,212,0)",
+   "voxels": 735
+  },
+  "516": {
+   "name": "right ventral lateral thalamic nucleus",
+   "model": "Model_516_right_ventral_lateral_thalamic_nucleus",
+   "hemisphere": "right",
+   "color": "rgb(59,179,179)",
+   "voxels": 888
+  },
+  "517": {
+   "name": "left ventral lateral thalamic nucleus",
+   "model": "Model_517_left_ventral_lateral_thalamic_nucleus",
+   "hemisphere": "left",
+   "color": "rgb(59,179,179)",
+   "voxels": 933
+  },
+  "518": {
+   "name": "right lateral posterior thalamic nucleus",
+   "model": "Model_518_right_lateral_posterior_thalamic_nucleus",
+   "hemisphere": "right",
+   "color": "rgb(205,130,0)",
+   "voxels": 704
+  },
+  "519": {
+   "name": "left lateral posterior thalamic nucleus",
+   "model": "Model_519_left_lateral_posterior_thalamic_nucleus",
+   "hemisphere": "left",
+   "color": "rgb(205,130,0)",
+   "voxels": 981
+  },
+  "520": {
+   "name": "right lateral dorsal thalamic nucleus",
+   "model": "Model_520_right_lateral_dorsal_thalamic_nucleus",
+   "hemisphere": "right",
+   "color": "rgb(175,195,219)",
+   "voxels": 88
+  },
+  "521": {
+   "name": "left lateral dorsal thalamic nucleus",
+   "model": "Model_521_left_lateral_dorsal_thalamic_nucleus",
+   "hemisphere": "left",
+   "color": "rgb(175,195,219)",
+   "voxels": 176
+  },
+  "522": {
+   "name": "right ventral posteromedial thalamic nucleus",
+   "model": "Model_522_right_ventral_posteromedial_thalamic_nucleus",
+   "hemisphere": "right",
+   "color": "rgb(225,170,105)",
+   "voxels": 261
+  },
+  "523": {
+   "name": "left ventral posteromedial thalamic nucleus",
+   "model": "Model_523_left_ventral_posteromedial_thalamic_nucleus",
+   "hemisphere": "left",
+   "color": "rgb(225,170,105)",
+   "voxels": 205
+  },
+  "524": {
+   "name": "right ventral posterolateral thalamic nucleus",
+   "model": "Model_524_right_ventral_posterolateral_thalamic_nucleus",
+   "hemisphere": "right",
+   "color": "rgb(230,130,130)",
+   "voxels": 969
+  },
+  "525": {
+   "name": "left ventral posterolateral thalamic nucleus",
+   "model": "Model_525_left_ventral_posterolateral_thalamic_nucleus",
+   "hemisphere": "left",
+   "color": "rgb(230,130,130)",
+   "voxels": 1057
+  },
+  "1000": {
+   "name": "left insula",
+   "model": "Model_1000_left_insula",
+   "hemisphere": "left",
+   "color": "rgb(124,4,24)",
+   "voxels": 6885
+  },
+  "1001": {
+   "name": "left superior temporal gyrus (banks of left superior temporal sulcus)",
+   "model": "Model_1001_left_superior_temporal_gyrus_(banks_of_left_superior_temporal_sulcus)",
+   "hemisphere": "left",
+   "color": "rgb(24,100,40)",
+   "voxels": 2669
+  },
+  "1002": {
+   "name": "caudal part of left anterior cingulate gyrus",
+   "model": "Model_1002_caudal_part_of_left_anterior_cingulate_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(124,100,160)",
+   "voxels": 1740
+  },
+  "1003": {
+   "name": "posterior part of left middle frontal gyrus",
+   "model": "Model_1003_posterior_part_of_left_middle_frontal_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(100,24,0)",
+   "voxels": 6912
+  },
+  "1005": {
+   "name": "left cuneus",
+   "model": "Model_1005_left_cuneus",
+   "hemisphere": "left",
+   "color": "rgb(219,20,100)",
+   "voxels": 2734
+  },
+  "1006": {
+   "name": "left ambiens gyrus",
+   "model": "Model_1006_left_ambiens_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(184,14,10)",
+   "voxels": 2117
+  },
+  "1007": {
+   "name": "left fusiform gyrus",
+   "model": "Model_1007_left_fusiform_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(179,219,140)",
+   "voxels": 9883
+  },
+  "1008": {
+   "name": "left inferior parietal lobule",
+   "model": "Model_1008_left_inferior_parietal_lobule",
+   "hemisphere": "left",
+   "color": "rgb(184,89,184)",
+   "voxels": 12947
+  },
+  "1009": {
+   "name": "left inferior temporal gyrus",
+   "model": "Model_1009_left_inferior_temporal_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(179,40,119)",
+   "voxels": 10433
+  },
+  "1010": {
+   "name": "isthmus of left cingulate gyrus",
+   "model": "Model_1010_isthmus_of_left_cingulate_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(140,20,140)",
+   "voxels": 2219
+  },
+  "1011": {
+   "name": "left lateral occipital gyrus",
+   "model": "Model_1011_left_lateral_occipital_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(20,29,140)",
+   "voxels": 13771
+  },
+  "1012": {
+   "name": "left lateral orbital gyrus",
+   "model": "Model_1012_left_lateral_orbital_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(35,75,49)",
+   "voxels": 8616
+  },
+  "1013": {
+   "name": "left lingual gyrus",
+   "model": "Model_1013_left_lingual_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(225,140,140)",
+   "voxels": 8406
+  },
+  "1014": {
+   "name": "left straight gyrus",
+   "model": "Model_1014_left_straight_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(200,35,75)",
+   "voxels": 4709
+  },
+  "1015": {
+   "name": "left middle temporal gyrus",
+   "model": "Model_1015_left_middle_temporal_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(160,100,49)",
+   "voxels": 13043
+  },
+  "1016": {
+   "name": "left parahippocampal gyrus",
+   "model": "Model_1016_left_parahippocampal_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(244,244,23)",
+   "voxels": 1989
+  },
+  "1017": {
+   "name": "left paracentral lobule",
+   "model": "Model_1017_left_paracentral_lobule",
+   "hemisphere": "left",
+   "color": "rgb(59,175,79)",
+   "voxels": 5156
+  },
+  "1018": {
+   "name": "opercular part of left inferior frontal gyrus",
+   "model": "Model_1018_opercular_part_of_left_inferior_frontal_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(70,189,29)",
+   "voxels": 5691
+  },
+  "1019": {
+   "name": "orbital part of left inferior frontal gyrus",
+   "model": "Model_1019_orbital_part_of_left_inferior_frontal_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(219,179,140)",
+   "voxels": 2367
+  },
+  "1020": {
+   "name": "triangular part of left inferior frontal gyrus",
+   "model": "Model_1020_triangular_part_of_left_inferior_frontal_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(219,59,20)",
+   "voxels": 4025
+  },
+  "1021": {
+   "name": "left visual cortex",
+   "model": "Model_1021_left_visual_cortex",
+   "hemisphere": "left",
+   "color": "rgb(119,100,59)",
+   "voxels": 1860
+  },
+  "1022": {
+   "name": "left postcentral gyrus",
+   "model": "Model_1022_left_postcentral_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(195,40,40)",
+   "voxels": 12306
+  },
+  "1023": {
+   "name": "left posterior cingulate gyrus",
+   "model": "Model_1023_left_posterior_cingulate_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(219,179,219)",
+   "voxels": 3722
+  },
+  "1024": {
+   "name": "left precentral gyrus",
+   "model": "Model_1024_left_precentral_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(94,75,175)",
+   "voxels": 16832
+  },
+  "1025": {
+   "name": "left precuneus",
+   "model": "Model_1025_left_precuneus",
+   "hemisphere": "left",
+   "color": "rgb(160,140,179)",
+   "voxels": 11954
+  },
+  "1026": {
+   "name": "rostral part of left anterior cingulate gyrus",
+   "model": "Model_1026_rostral_part_of_left_anterior_cingulate_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(79,20,140)",
+   "voxels": 2224
+  },
+  "1027": {
+   "name": "anterior part of left middle frontal gyrus",
+   "model": "Model_1027_anterior_part_of_left_middle_frontal_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(75,49,124)",
+   "voxels": 14334
+  },
+  "1028": {
+   "name": "left superior frontal gyrus",
+   "model": "Model_1028_left_superior_frontal_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(49,160,149)",
+   "voxels": 24162
+  },
+  "1029": {
+   "name": "left superior parietal lobule",
+   "model": "Model_1029_left_superior_parietal_lobule",
+   "hemisphere": "left",
+   "color": "rgb(20,179,140)",
+   "voxels": 16159
+  },
+  "1030": {
+   "name": "left superior temporal gyrus",
+   "model": "Model_1030_left_superior_temporal_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(140,219,219)",
+   "voxels": 13342
+  },
+  "1031": {
+   "name": "left supramarginal gyrus",
+   "model": "Model_1031_left_supramarginal_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(79,160,20)",
+   "voxels": 13695
+  },
+  "1032": {
+   "name": "left frontal pole",
+   "model": "Model_1032_left_frontal_pole",
+   "hemisphere": "left",
+   "color": "rgb(100,0,100)",
+   "voxels": 994
+  },
+  "1033": {
+   "name": "left temporal pole",
+   "model": "Model_1033_left_temporal_pole",
+   "hemisphere": "left",
+   "color": "rgb(70,70,70)",
+   "voxels": 3243
+  },
+  "1034": {
+   "name": "left transverse temporal gyrus",
+   "model": "Model_1034_left_transverse_temporal_gyrus",
+   "hemisphere": "left",
+   "color": "rgb(149,149,200)",
+   "voxels": 2422
+  },
+  "1035": {
+   "name": "left limen insulae",
+   "model": "Model_1035_left_limen_insulae",
+   "hemisphere": "left",
+   "color": "rgb(144,49,65)",
+   "voxels": 548
+  },
+  "2000": {
+   "name": "right insula",
+   "model": "Model_2000_right_insula",
+   "hemisphere": "right",
+   "color": "rgb(124,4,24)",
+   "voxels": 6453
+  },
+  "2001": {
+   "name": "right superior temporal gyrus (banks of right superior temporal sulcus)",
+   "model": "Model_2001_right_superior_temporal_gyrus_(banks_of_right_superior_temporal_sulcus)",
+   "hemisphere": "right",
+   "color": "rgb(24,100,40)",
+   "voxels": 2377
+  },
+  "2002": {
+   "name": "caudal part of right anterior cingulate gyrus",
+   "model": "Model_2002_caudal_part_of_right_anterior_cingulate_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(124,100,160)",
+   "voxels": 3021
+  },
+  "2003": {
+   "name": "posterior part of right middle frontal gyrus",
+   "model": "Model_2003_posterior_part_of_right_middle_frontal_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(100,24,0)",
+   "voxels": 4817
+  },
+  "2005": {
+   "name": "right cuneus",
+   "model": "Model_2005_right_cuneus",
+   "hemisphere": "right",
+   "color": "rgb(219,20,100)",
+   "voxels": 4344
+  },
+  "2006": {
+   "name": "right ambiens gyrus",
+   "model": "Model_2006_right_ambiens_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(219,20,100)",
+   "voxels": 2781
+  },
+  "2007": {
+   "name": "right fusiform gyrus",
+   "model": "Model_2007_right_fusiform_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(179,219,140)",
+   "voxels": 10968
+  },
+  "2008": {
+   "name": "right inferior parietal lobule",
+   "model": "Model_2008_right_inferior_parietal_lobule",
+   "hemisphere": "right",
+   "color": "rgb(184,89,184)",
+   "voxels": 16166
+  },
+  "2009": {
+   "name": "right inferior temporal gyrus",
+   "model": "Model_2009_right_inferior_temporal_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(179,40,119)",
+   "voxels": 11153
+  },
+  "2010": {
+   "name": "isthmus of right cingulate gyrus",
+   "model": "Model_2010_isthmus_of_right_cingulate_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(140,20,140)",
+   "voxels": 2682
+  },
+  "2011": {
+   "name": "right lateral occipital gyrus",
+   "model": "Model_2011_right_lateral_occipital_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(20,29,140)",
+   "voxels": 12427
+  },
+  "2012": {
+   "name": "right lateral orbital gyrus",
+   "model": "Model_2012_right_lateral_orbital_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(35,75,49)",
+   "voxels": 8611
+  },
+  "2013": {
+   "name": "right lingual gyrus",
+   "model": "Model_2013_right_lingual_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(225,140,140)",
+   "voxels": 7479
+  },
+  "2014": {
+   "name": "right straight gyrus",
+   "model": "Model_2014_right_straight_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(200,35,75)",
+   "voxels": 5345
+  },
+  "2015": {
+   "name": "right middle temporal gyrus",
+   "model": "Model_2015_right_middle_temporal_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(160,100,49)",
+   "voxels": 12780
+  },
+  "2016": {
+   "name": "right parahippocampal gyrus",
+   "model": "Model_2016_right_parahippocampal_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(244,244,23)",
+   "voxels": 1900
+  },
+  "2017": {
+   "name": "right paracentral lobule",
+   "model": "Model_2017_right_paracentral_lobule",
+   "hemisphere": "right",
+   "color": "rgb(105,205,105)",
+   "voxels": 4533
+  },
+  "2018": {
+   "name": "opercular part of right inferior frontal gyrus",
+   "model": "Model_2018_opercular_part_of_right_inferior_frontal_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(219,179,140)",
+   "voxels": 3805
+  },
+  "2019": {
+   "name": "orbital part of right inferior frontal gyrus",
+   "model": "Model_2019_orbital_part_of_right_inferior_frontal_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(20,100,49)",
+   "voxels": 3127
+  },
+  "2020": {
+   "name": "triangular part of right inferior frontal gyrus",
+   "model": "Model_2020_triangular_part_of_right_inferior_frontal_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(219,59,20)",
+   "voxels": 4395
+  },
+  "2021": {
+   "name": "right visual cortex",
+   "model": "Model_2021_right_visual_cortex",
+   "hemisphere": "right",
+   "color": "rgb(119,100,59)",
+   "voxels": 3197
+  },
+  "2022": {
+   "name": "right postcentral gyrus",
+   "model": "Model_2022_right_postcentral_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(195,40,40)",
+   "voxels": 9844
+  },
+  "2023": {
+   "name": "right posterior cingulate gyrus",
+   "model": "Model_2023_right_posterior_cingulate_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(219,179,219)",
+   "voxels": 4188
+  },
+  "2024": {
+   "name": "right precentral gyrus",
+   "model": "Model_2024_right_precentral_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(94,75,175)",
+   "voxels": 15323
+  },
+  "2025": {
+   "name": "right precuneus",
+   "model": "Model_2025_right_precuneus",
+   "hemisphere": "right",
+   "color": "rgb(160,140,179)",
+   "voxels": 12104
+  },
+  "2026": {
+   "name": "rostral part of right anterior cingulate gyrus",
+   "model": "Model_2026_rostral_part_of_right_anterior_cingulate_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(79,20,140)",
+   "voxels": 1983
+  },
+  "2027": {
+   "name": "anterior part of right middle frontal gyrus",
+   "model": "Model_2027_anterior_part_of_right_middle_frontal_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(75,49,124)",
+   "voxels": 19140
+  },
+  "2028": {
+   "name": "right superior frontal gyrus",
+   "model": "Model_2028_right_superior_frontal_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(49,160,149)",
+   "voxels": 23461
+  },
+  "2029": {
+   "name": "right superior parietal lobule",
+   "model": "Model_2029_right_superior_parietal_lobule",
+   "hemisphere": "right",
+   "color": "rgb(20,179,140)",
+   "voxels": 14368
+  },
+  "2030": {
+   "name": "right superior temporal gyrus",
+   "model": "Model_2030_right_superior_temporal_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(140,219,219)",
+   "voxels": 13983
+  },
+  "2031": {
+   "name": "right supramarginal gyrus",
+   "model": "Model_2031_right_supramarginal_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(79,160,20)",
+   "voxels": 10853
+  },
+  "2032": {
+   "name": "right frontal pole",
+   "model": "Model_2032_right_frontal_pole",
+   "hemisphere": "right",
+   "color": "rgb(100,0,100)",
+   "voxels": 815
+  },
+  "2033": {
+   "name": "right temporal pole",
+   "model": "Model_2033_right_temporal_pole",
+   "hemisphere": "right",
+   "color": "rgb(70,70,70)",
+   "voxels": 2588
+  },
+  "2034": {
+   "name": "right transverse temporal gyrus",
+   "model": "Model_2034_right_transverse_temporal_gyrus",
+   "hemisphere": "right",
+   "color": "rgb(149,149,200)",
+   "voxels": 2161
+  },
+  "2035": {
+   "name": "right limen insulae",
+   "model": "Model_2035_right_limen_insulae",
+   "hemisphere": "right",
+   "color": "rgb(110,149,119)",
+   "voxels": 918
+  },
+  "3000": {
+   "name": "right claustrum",
+   "model": "Model_3000_right_claustrum",
+   "hemisphere": "right",
+   "color": "rgb(230,154,214)",
+   "voxels": 1830
+  },
+  "3001": {
+   "name": "left claustrum",
+   "model": "Model_3001_left_claustrum",
+   "hemisphere": "left",
+   "color": "rgb(230,154,214)",
+   "voxels": 2798
+  },
+  "3002": {
+   "name": "right mammillary body",
+   "model": "Model_3002_right_mammillary_body",
+   "hemisphere": "right",
+   "color": "rgb(130,154,94)",
+   "voxels": 76
+  },
+  "3003": {
+   "name": "left mammillary body",
+   "model": "Model_3003_left_mammillary_body",
+   "hemisphere": "left",
+   "color": "rgb(154,230,255)",
+   "voxels": 67
+  },
+  "3004": {
+   "name": "corpus callosum",
+   "model": "Model_3004_corpus_callosum",
+   "hemisphere": null,
+   "color": "rgb(249,239,20)",
+   "voxels": 26984
+  },
+  "3005": {
+   "name": "right fornix of forebrain",
+   "model": "Model_3005_right_fornix_of_forebrain",
+   "hemisphere": "right",
+   "color": "rgb(63,123,147)",
+   "voxels": 760
+  },
+  "3007": {
+   "name": "left fornix of forebrain",
+   "model": "Model_3007_left_fornix_of_forebrain",
+   "hemisphere": "left",
+   "color": "rgb(63,123,147)",
+   "voxels": 741
+  },
+  "3008": {
+   "name": "infundibulum of neurohypophysis",
+   "model": "Model_3008_infundibulum_of_neurohypophysis",
+   "hemisphere": null,
+   "color": "rgb(35,195,35)",
+   "voxels": 78
+  },
+  "3011": {
+   "name": "adenohypophysis",
+   "model": "Model_3011_adenohypophysis",
+   "hemisphere": null,
+   "color": "rgb(235,225,114)",
+   "voxels": 227
+  },
+  "3012": {
+   "name": "neurohypophysis",
+   "model": "Model_3012_neurohypophysis",
+   "hemisphere": null,
+   "color": "rgb(219,179,205)",
+   "voxels": 177
+  },
+  "3020": {
+   "name": "right superior colliculus",
+   "model": "Model_3020_right_superior_colliculus1",
+   "hemisphere": "right",
+   "color": "rgb(240,214,144)",
+   "voxels": 68
+  },
+  "3021": {
+   "name": "left superior colliculus",
+   "model": "Model_3021_left_superior_colliculus1",
+   "hemisphere": "left",
+   "color": "rgb(221,130,100)",
+   "voxels": 67
+  },
+  "3022": {
+   "name": "right inferior colliculus",
+   "model": "Model_3022_right_inferior_colliculus1",
+   "hemisphere": "right",
+   "color": "rgb(177,121,100)",
+   "voxels": 66
+  },
+  "3023": {
+   "name": "left inferior colliculus",
+   "model": "Model_3023_left_inferior_colliculus1",
+   "hemisphere": "left",
+   "color": "rgb(110,184,209)",
+   "voxels": 65
+  },
+  "3030": {
+   "name": "brachia of right superior colliculus",
+   "model": "Model_3030_brachia_of_right_superior_colliculus1",
+   "hemisphere": "right",
+   "color": "rgb(144,140,219)",
+   "voxels": 88
+  },
+  "3031": {
+   "name": "brachia of left superior colliculus",
+   "model": "Model_3031_brachia_of_left_superior_colliculus1",
+   "hemisphere": "left",
+   "color": "rgb(175,239,140)",
+   "voxels": 84
+  },
+  "3032": {
+   "name": "brachia of right inferior colliculus",
+   "model": "Model_3032_brachia_of_right_inferior_colliculus1",
+   "hemisphere": "right",
+   "color": "rgb(119,209,209)",
+   "voxels": 79
+  },
+  "3033": {
+   "name": "brachia of left inferior colliculus",
+   "model": "Model_3033_brachia_of_left_inferior_colliculus1",
+   "hemisphere": "left",
+   "color": "rgb(140,140,114)",
+   "voxels": 80
+  },
+  "4001": {
+   "name": "left temporalis",
+   "model": "Model_4001_left_temporalis",
+   "hemisphere": "left",
+   "color": "rgb(153,0,51)",
+   "voxels": 40007
+  },
+  "4002": {
+   "name": "right temporalis",
+   "model": "Model_4002_right_temporalis",
+   "hemisphere": "right",
+   "color": "rgb(142,0,51)",
+   "voxels": 37656
+  },
+  "4003": {
+   "name": "left masseter",
+   "model": "Model_4003_left_masseter",
+   "hemisphere": "left",
+   "color": "rgb(79,0,51)",
+   "voxels": 22321
+  },
+  "4004": {
+   "name": "right masseter",
+   "model": "Model_4004_right_masseter",
+   "hemisphere": "right",
+   "color": "rgb(89,0,51)",
+   "voxels": 23311
+  },
+  "4005": {
+   "name": "left lateral pterygoid",
+   "model": "Model_4005_left_lateral_pterygoid",
+   "hemisphere": "left",
+   "color": "rgb(100,0,51)",
+   "voxels": 6384
+  },
+  "4006": {
+   "name": "right lateral pterygoid",
+   "model": "Model_4006_right_lateral_pterygoid",
+   "hemisphere": "right",
+   "color": "rgb(112,0,51)",
+   "voxels": 5185
+  },
+  "4007": {
+   "name": "left medial pterygoid",
+   "model": "Model_4007_left_medial_pterygoid",
+   "hemisphere": "left",
+   "color": "rgb(121,0,51)",
+   "voxels": 8289
+  },
+  "4008": {
+   "name": "right medial pterygoid",
+   "model": "Model_4008_right_medial_pterygoid",
+   "hemisphere": "right",
+   "color": "rgb(133,0,51)",
+   "voxels": 8445
+  },
+  "4011": {
+   "name": "left medial rectus",
+   "model": "Model_4011_left_medial_rectus",
+   "hemisphere": "left",
+   "color": "rgb(70,110,114)",
+   "voxels": 764
+  },
+  "4012": {
+   "name": "right medial rectus",
+   "model": "Model_4012_right_medial_rectus",
+   "hemisphere": "right",
+   "color": "rgb(70,119,160)",
+   "voxels": 728
+  },
+  "4013": {
+   "name": "left superior rectus",
+   "model": "Model_4013_left_superior_rectus",
+   "hemisphere": "left",
+   "color": "rgb(89,110,114)",
+   "voxels": 728
+  },
+  "4014": {
+   "name": "right superior rectus",
+   "model": "Model_4014_right_superior_rectus",
+   "hemisphere": "right",
+   "color": "rgb(89,119,160)",
+   "voxels": 804
+  },
+  "4015": {
+   "name": "left superior oblique",
+   "model": "Model_4015_left_superior_oblique",
+   "hemisphere": "left",
+   "color": "rgb(110,110,114)",
+   "voxels": 530
+  },
+  "4016": {
+   "name": "right superior oblique",
+   "model": "Model_4016_right_superior_oblique",
+   "hemisphere": "right",
+   "color": "rgb(110,119,160)",
+   "voxels": 477
+  },
+  "4017": {
+   "name": "left inferior rectus",
+   "model": "Model_4017_left_inferior_rectus",
+   "hemisphere": "left",
+   "color": "rgb(130,110,114)",
+   "voxels": 667
+  },
+  "4018": {
+   "name": "right inferior rectus",
+   "model": "Model_4018_right_inferior_rectus",
+   "hemisphere": "right",
+   "color": "rgb(130,119,160)",
+   "voxels": 692
+  },
+  "4019": {
+   "name": "left lateral rectus",
+   "model": "Model_4019_left_lateral_rectus",
+   "hemisphere": "left",
+   "color": "rgb(149,110,114)",
+   "voxels": 1301
+  },
+  "4020": {
+   "name": "right lateral rectus",
+   "model": "Model_4020_right_lateral_rectus",
+   "hemisphere": "right",
+   "color": "rgb(149,119,160)",
+   "voxels": 1499
+  },
+  "4021": {
+   "name": "left levator palpebrae superioris",
+   "model": "Model_4021_left_levator_palpebrae_superioris",
+   "hemisphere": "left",
+   "color": "rgb(170,110,114)",
+   "voxels": 705
+  },
+  "4022": {
+   "name": "right levator palpebrae superioris",
+   "model": "Model_4022_right_levator_palpebrae_superioris",
+   "hemisphere": "right",
+   "color": "rgb(170,119,160)",
+   "voxels": 779
+  },
+  "4027": {
+   "name": "left eyeball",
+   "model": "Model_4027_left_eyeball",
+   "hemisphere": "left",
+   "color": "rgb(186,214,200)",
+   "voxels": 7026
+  },
+  "4028": {
+   "name": "right eyeball",
+   "model": "Model_4028_right_eyeball",
+   "hemisphere": "right",
+   "color": "rgb(186,214,200)",
+   "voxels": 7342
+  },
+  "4030": {
+   "name": "uvula",
+   "model": "Model_4030_uvula",
+   "hemisphere": null,
+   "color": "rgb(179,75,20)",
+   "voxels": 69
+  },
+  "4031": {
+   "name": "left tensor veli palatini",
+   "model": "Model_4031_left_tensor_veli_palatini",
+   "hemisphere": "left",
+   "color": "rgb(124,84,24)",
+   "voxels": 209
+  },
+  "4032": {
+   "name": "right tensor veli palatini",
+   "model": "Model_4032_right_tensor_veli_palatini",
+   "hemisphere": "right",
+   "color": "rgb(163,84,24)",
+   "voxels": 234
+  },
+  "4033": {
+   "name": "left palatoglossus",
+   "model": "Model_4033_left_palatoglossus",
+   "hemisphere": "left",
+   "color": "rgb(160,84,24)",
+   "voxels": 1034
+  },
+  "4034": {
+   "name": "right palatoglossus",
+   "model": "Model_4034_right_palatoglossus",
+   "hemisphere": "right",
+   "color": "rgb(209,84,24)",
+   "voxels": 995
+  },
+  "4035": {
+   "name": "left levator veli palatini",
+   "model": "Model_4035_left_levator_veli_palatini",
+   "hemisphere": "left",
+   "color": "rgb(135,84,24)",
+   "voxels": 400
+  },
+  "4036": {
+   "name": "right levator veli palatini",
+   "model": "Model_4036_right_levator_veli_palatini",
+   "hemisphere": "right",
+   "color": "rgb(175,84,24)",
+   "voxels": 410
+  },
+  "4037": {
+   "name": "left palatopharyngeus",
+   "model": "Model_4037_left_palatopharyngeus",
+   "hemisphere": "left",
+   "color": "rgb(147,84,24)",
+   "voxels": 452
+  },
+  "4038": {
+   "name": "right palatopharyngeus",
+   "model": "Model_4038_right_palatopharyngeus",
+   "hemisphere": "right",
+   "color": "rgb(198,84,24)",
+   "voxels": 355
+  },
+  "4041": {
+   "name": "left zygomaticus major",
+   "model": "Model_4041_left_zygomaticus_major",
+   "hemisphere": "left",
+   "color": "rgb(160,124,124)",
+   "voxels": 1433
+  },
+  "4042": {
+   "name": "right zygomaticus major",
+   "model": "Model_4042_right_zygomaticus_major",
+   "hemisphere": "right",
+   "color": "rgb(200,124,124)",
+   "voxels": 1437
+  },
+  "4043": {
+   "name": "left nasalis",
+   "model": "Model_4043_left_nasalis",
+   "hemisphere": "left",
+   "color": "rgb(179,124,124)",
+   "voxels": 385
+  },
+  "4044": {
+   "name": "right nasalis",
+   "model": "Model_4044_right_nasalis",
+   "hemisphere": "right",
+   "color": "rgb(219,124,124)",
+   "voxels": 426
+  },
+  "4045": {
+   "name": "left levator labii superioris",
+   "model": "Model_4045_left_levator_labii_superioris",
+   "hemisphere": "left",
+   "color": "rgb(170,124,124)",
+   "voxels": 449
+  },
+  "4046": {
+   "name": "right levator labii superioris",
+   "model": "Model_4046_right_levator_labii_superioris",
+   "hemisphere": "right",
+   "color": "rgb(209,124,124)",
+   "voxels": 423
+  },
+  "4047": {
+   "name": "left buccinator",
+   "model": "Model_4047_left_buccinator",
+   "hemisphere": "left",
+   "color": "rgb(149,124,124)",
+   "voxels": 4081
+  },
+  "4048": {
+   "name": "right buccinator",
+   "model": "Model_4048_right_buccinator",
+   "hemisphere": "right",
+   "color": "rgb(189,124,124)",
+   "voxels": 3746
+  },
+  "4050": {
+   "name": "tongue",
+   "model": "Model_4050_tongue",
+   "hemisphere": null,
+   "color": "rgb(200,170,170)",
+   "voxels": 69168
+  },
+  "4051": {
+   "name": "left hyoglossus",
+   "model": "Model_4051_left_hyoglossus",
+   "hemisphere": "left",
+   "color": "rgb(179,114,114)",
+   "voxels": 679
+  },
+  "4052": {
+   "name": "right hyoglossus",
+   "model": "Model_4052_right_hyoglossus",
+   "hemisphere": "right",
+   "color": "rgb(151,114,114)",
+   "voxels": 689
+  },
+  "4060": {
+   "name": "middle constrictor",
+   "model": "Model_4060_middle_constrictor",
+   "hemisphere": null,
+   "color": "rgb(149,70,70)",
+   "voxels": 8957
+  },
+  "4061": {
+   "name": "left stylopharyngeus",
+   "model": "Model_4061_left_stylopharyngeus",
+   "hemisphere": "left",
+   "color": "rgb(170,70,70)",
+   "voxels": 163
+  },
+  "4062": {
+   "name": "right stylopharyngeus",
+   "model": "Model_4062_right_stylopharyngeus",
+   "hemisphere": "right",
+   "color": "rgb(179,70,70)",
+   "voxels": 178
+  },
+  "4071": {
+   "name": "left rectus capitis posterior minor",
+   "model": "Model_4071_left_rectus_capitis_posterior_minor",
+   "hemisphere": "left",
+   "color": "rgb(144,79,100)",
+   "voxels": 1407
+  },
+  "4072": {
+   "name": "right rectus capitis posterior minor",
+   "model": "Model_4072_right_rectus_capitis_posterior_minor",
+   "hemisphere": "right",
+   "color": "rgb(144,100,79)",
+   "voxels": 1334
+  },
+  "4073": {
+   "name": "left longissimus capitis",
+   "model": "Model_4073_left_longissimus_capitis",
+   "hemisphere": "left",
+   "color": "rgb(195,79,100)",
+   "voxels": 1714
+  },
+  "4074": {
+   "name": "right longissimus capitis",
+   "model": "Model_4074_right_longissimus_capitis",
+   "hemisphere": "right",
+   "color": "rgb(195,100,79)",
+   "voxels": 1901
+  },
+  "4075": {
+   "name": "left semispinalis capitis",
+   "model": "Model_4075_left_semispinalis_capitis",
+   "hemisphere": "left",
+   "color": "rgb(189,79,100)",
+   "voxels": 21124
+  },
+  "4076": {
+   "name": "right semispinalis capitis",
+   "model": "Model_4076_right_semispinalis_capitis",
+   "hemisphere": "right",
+   "color": "rgb(189,100,79)",
+   "voxels": 23776
+  },
+  "4077": {
+   "name": "left longus colli",
+   "model": "Model_4077_left_longus_colli",
+   "hemisphere": "left",
+   "color": "rgb(149,79,100)",
+   "voxels": 1524
+  },
+  "4078": {
+   "name": "right longus colli",
+   "model": "Model_4078_right_longus_colli",
+   "hemisphere": "right",
+   "color": "rgb(149,100,79)",
+   "voxels": 1553
+  },
+  "4079": {
+   "name": "left superior oblique capitis",
+   "model": "Model_4079_left_superior_oblique_capitis",
+   "hemisphere": "left",
+   "color": "rgb(200,79,100)",
+   "voxels": 3642
+  },
+  "4080": {
+   "name": "right superior oblique capitis",
+   "model": "Model_4080_right_superior_oblique_capitis",
+   "hemisphere": "right",
+   "color": "rgb(200,100,79)",
+   "voxels": 2821
+  },
+  "4081": {
+   "name": "left stylohyoid",
+   "model": "Model_4081_left_stylohyoid",
+   "hemisphere": "left",
+   "color": "rgb(175,79,100)",
+   "voxels": 45
+  },
+  "4082": {
+   "name": "right stylohyoid",
+   "model": "Model_4082_right_stylohyoid",
+   "hemisphere": "right",
+   "color": "rgb(175,100,79)",
+   "voxels": 72
+  },
+  "4083": {
+   "name": "left anterior rectus capitis",
+   "model": "Model_4083_left_anterior_rectus_capitis",
+   "hemisphere": "left",
+   "color": "rgb(205,79,100)",
+   "voxels": 883
+  },
+  "4084": {
+   "name": "right anterior rectus capitis",
+   "model": "Model_4084_right_anterior_rectus_capitis",
+   "hemisphere": "right",
+   "color": "rgb(214,100,79)",
+   "voxels": 831
+  },
+  "4085": {
+   "name": "left trapezius",
+   "model": "Model_4085_left_trapezius",
+   "hemisphere": "left",
+   "color": "rgb(154,79,100)",
+   "voxels": 2107
+  },
+  "4086": {
+   "name": "right trapezius",
+   "model": "Model_4086_right_trapezius",
+   "hemisphere": "right",
+   "color": "rgb(154,100,79)",
+   "voxels": 2399
+  },
+  "4087": {
+   "name": "left longus capitis",
+   "model": "Model_4087_left_longus_capitis",
+   "hemisphere": "left",
+   "color": "rgb(209,79,100)",
+   "voxels": 6282
+  },
+  "4088": {
+   "name": "right longus capitis",
+   "model": "Model_4088_right_longus_capitis",
+   "hemisphere": "right",
+   "color": "rgb(205,100,79)",
+   "voxels": 6156
+  },
+  "4089": {
+   "name": "left sternocleidomastoid",
+   "model": "Model_4089_left_sternocleidomastoid",
+   "hemisphere": "left",
+   "color": "rgb(160,79,100)",
+   "voxels": 8943
+  },
+  "4090": {
+   "name": "right sternocleidomastoid",
+   "model": "Model_4090_right_sternocleidomastoid",
+   "hemisphere": "right",
+   "color": "rgb(160,100,79)",
+   "voxels": 5773
+  },
+  "4091": {
+   "name": "left middle scalenus",
+   "model": "Model_4091_left_middle_scalenus",
+   "hemisphere": "left",
+   "color": "rgb(165,79,100)",
+   "voxels": 4293
+  },
+  "4092": {
+   "name": "right middle scalenus",
+   "model": "Model_4092_right_middle_scalenus",
+   "hemisphere": "right",
+   "color": "rgb(165,100,79)",
+   "voxels": 3955
+  },
+  "4093": {
+   "name": "left digastric",
+   "model": "Model_4093_left_digastric",
+   "hemisphere": "left",
+   "color": "rgb(170,79,100)",
+   "voxels": 3602
+  },
+  "4094": {
+   "name": "right digastric",
+   "model": "Model_4094_right_digastric",
+   "hemisphere": "right",
+   "color": "rgb(170,100,79)",
+   "voxels": 3564
+  },
+  "4095": {
+   "name": "left splenius capitis",
+   "model": "Model_4095_left_splenius_capitis",
+   "hemisphere": "left",
+   "color": "rgb(179,79,100)",
+   "voxels": 13343
+  },
+  "4096": {
+   "name": "right splenius capitis",
+   "model": "Model_4096_right_splenius_capitis",
+   "hemisphere": "right",
+   "color": "rgb(179,100,79)",
+   "voxels": 14553
+  },
+  "4097": {
+   "name": "left inferior oblique capitis",
+   "model": "Model_4097_left_inferior_oblique_capitis",
+   "hemisphere": "left",
+   "color": "rgb(184,79,100)",
+   "voxels": 6986
+  },
+  "4098": {
+   "name": "right inferior oblique capitis",
+   "model": "Model_4098_right_inferior_oblique_capitis",
+   "hemisphere": "right",
+   "color": "rgb(184,100,79)",
+   "voxels": 7460
+  },
+  "4099": {
+   "name": "left rectus capitis posterior major",
+   "model": "Model_4099_left_rectus_capitis_posterior_major",
+   "hemisphere": "left",
+   "color": "rgb(214,79,100)",
+   "voxels": 3322
+  },
+  "4100": {
+   "name": "right rectus capitis posterior major",
+   "model": "Model_4100_right_rectus_capitis_posterior_major",
+   "hemisphere": "right",
+   "color": "rgb(209,100,79)",
+   "voxels": 3003
+  }
+ }
+}
