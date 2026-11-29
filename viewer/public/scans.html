@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Move through real MRI slices of one healthy volunteer's brain and tap any spot to see which structure it is.">
+<link rel="icon" href="./assets/favicon.svg">
+<link rel="canonical" href="https://gyrafold.com/scans.html">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0b1120">
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon-180.png">
+<title>Real scans: Gyrafold</title>
+<style>
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("./vendor/fonts/atkinson-hyperlegible-next-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("./vendor/fonts/bricolage-grotesque-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  --bg-0:#060912; --bg-1:#0b1120; --bg-2:#111a2e;
+  --surface:rgba(16,24,42,.72); --surface-solid:#121b30; --border:rgba(148,163,209,.16);
+  --text:#e8ecf6; --muted:#9aa5bd; --faint:#6b7590;
+  --violet:#8b6cff; --cyan:#22d3ee; --pink:#f472b6; --green:#34d399; --amber:#fbbf24; --red:#f87171;
+  --grad:linear-gradient(135deg,#8b6cff 0%,#22d3ee 100%);
+  --radius:14px; --radius-sm:10px; --shadow:0 10px 40px rgba(0,0,0,.45);
+  --link:#a5b4fc;
+}
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--bg-0);color:var(--text);font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;font-size:16px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;z-index:0}
+body::after{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 60vw 60vw at 0% 0%,rgba(139,108,255,.18) 0%,transparent 65%),radial-gradient(ellipse 55vw 55vw at 100% 100%,rgba(34,211,238,.16) 0%,transparent 65%);filter:blur(120px);pointer-events:none;z-index:0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+a{color:var(--link)}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.2;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header (same as imaging.html) */
+#topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:8px clamp(14px,4vw,48px);min-height:60px;background:rgba(10,15,28,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:1.1rem;color:var(--text);min-height:44px}
+.modes{display:flex;gap:4px;flex-wrap:wrap}
+.modes a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:.88rem;border:1px solid transparent}
+.modes a:hover{color:var(--text)}
+.modes a[aria-current="page"]{color:var(--text);border-color:rgba(139,108,255,.55);background:rgba(139,108,255,.14)}
+
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 clamp(14px,4vw,40px) 40px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+#opening{padding:26px 0 14px}
+#opening h1{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:8px}
+#opening h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);max-width:68ch}
+.lede strong{color:var(--text);font-weight:600}
+
+/* controls */
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:3px;background:var(--surface-solid)}
+.seg button{min-height:40px;min-width:44px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:.9rem;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--grad);color:#060912;font-weight:600}
+#plane-box{width:100%;max-width:520px;margin-bottom:10px}
+#planes{display:flex;width:100%}
+#planes button{flex:1 1 0;padding:0 8px}
+.plane-hint{color:var(--muted);font-size:.88rem;margin:6px 2px 0;min-height:1.4em}
+.row{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:12px}
+.row .lbl{color:var(--muted);font-size:.88rem}
+.check{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.9rem;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--violet)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface-solid);color:var(--text);font-weight:600;text-decoration:none}
+.btn.primary{background:var(--grad);color:#060912;border:0}
+.btn:hover{border-color:rgba(139,108,255,.55)}
+.btn.small{min-height:44px;padding:0 14px;font-size:.88rem}
+
+/* viewer layout */
+#viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:22px;align-items:start}
+#stage-col{display:flex;flex-direction:column;align-items:center;min-width:0}
+#stage{position:relative;width:min(100%, max(240px, calc((100vh - 150px) * var(--ar,0.73))));background:#000;border-radius:var(--radius-sm);border:1px solid var(--border);overflow:hidden;touch-action:manipulation}
+#scan{display:block;width:100%;height:auto;cursor:crosshair;image-rendering:auto}
+#scan:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:0}
+.mk{position:absolute;pointer-events:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:.82rem;color:#fff;background:rgba(6,9,18,.72);border-radius:6px;padding:1px 7px;line-height:1.5}
+.mk.l{left:6px;top:50%;transform:translateY(-50%)}
+.mk.r{right:6px;top:50%;transform:translateY(-50%)}
+.mk.t{top:6px;left:50%;transform:translateX(-50%)}
+.mk.b{bottom:6px;left:50%;transform:translateX(-50%)}
+.xh{position:absolute;pointer-events:none;background:rgba(34,211,238,.55)}
+.xh.v{top:0;bottom:0;width:1px}
+.xh.h{left:0;right:0;height:1px}
+.xh[hidden]{display:none}
+#status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--muted);background:rgba(6,9,18,.8)}
+#status[hidden]{display:none}
+#orient{color:var(--muted);font-size:.86rem;margin-top:8px;text-align:center}
+
+.slicer{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px}
+.slicer input[type=range]{flex:1;min-width:0;height:44px;accent-color:var(--cyan)}
+.step{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface-solid);font-size:1.2rem;line-height:1}
+#pos{font-size:.95rem;text-align:center;margin-top:2px}
+#pos small{color:var(--muted);font-size:.82rem}
+
+#result{margin-top:12px;min-height:5.2em;padding:14px 16px;border-radius:var(--radius-sm);background:var(--surface-solid);border:1px solid var(--border)}
+#result .name{font-family:"Bricolage Grotesque",sans-serif;font-size:1.2rem;font-weight:600;display:flex;align-items:center;gap:10px}
+#result .sw{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid rgba(255,255,255,.35)}
+#result p{color:var(--muted);font-size:.9rem;margin-top:4px}
+#result .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#hover{color:var(--muted);font-size:.86rem;min-height:1.4em;margin-top:8px}
+.pad{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
+.pad .step{font-size:1rem}
+.seg button:disabled{opacity:.5;cursor:default}
+#type-msg{min-height:1.2em;margin-top:6px}
+
+#about{margin-top:30px}
+#about h2{font-size:1.25rem;margin-bottom:10px}
+#about p{margin:8px 0;max-width:72ch}
+.note-small{color:var(--muted);font-size:.85rem}
+
+/* cite markers (same as imaging.html) */
+.cite{position:relative;display:inline-block;margin:0 1px 0 3px;padding:1px 6px;min-width:22px;border:0;border-radius:5px;background:rgba(88,166,255,.14);color:#9ccbff;font-size:.72rem;line-height:1.5;vertical-align:super;font-weight:600}
+.cite::after{content:"";position:absolute;left:0;right:0;top:50%;height:40px;transform:translateY(-50%)}
+.cite:hover{background:rgba(88,166,255,.28)}
+@media (max-width:760px){
+  .cite{margin:0 3px 0 4px;padding:2px 8px;min-width:26px;vertical-align:super}
+  .cite::after{left:-4px;right:-4px;height:44px}
+}
+#cite-pop{position:absolute;z-index:80;max-width:min(420px,calc(100vw - 24px));padding:14px 16px;background:#16213b;border:1px solid rgba(148,163,209,.35);border-radius:var(--radius-sm);box-shadow:var(--shadow);font-size:.88rem;color:var(--text)}
+#cite-pop[hidden]{display:none}
+#cite-pop p{margin-bottom:6px;padding-right:30px}
+#cite-pop a{word-break:break-all}
+#cite-pop .close{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:1.2rem}
+ol.srcs{padding-left:28px}
+ol.srcs li{margin:8px 0;color:var(--text);font-size:.9rem}
+ol.srcs a{word-break:break-all}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18px clamp(14px,4vw,40px);color:var(--muted);font-size:.88rem;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;max-width:1180px;margin:0 auto}
+#foot-sources{max-width:1180px;margin:0 auto;padding:0 clamp(14px,4vw,40px) 30px;position:relative;z-index:1}
+
+/* phones and narrow windows: one column, the scan as large as the screen allows */
+@media (max-width:860px){
+  #viewer{grid-template-columns:1fr;gap:14px}
+  #stage{width:min(100%, max(240px, calc((100svh - 330px) * var(--ar,0.73))))}
+}
+@media (max-width:760px){
+  #topbar{position:relative}
+  .modes a{padding:0 10px;font-size:.84rem}
+  #opening{padding:18px 0 10px}
+  .card{padding:14px}
+}
+@media (max-width:400px){
+  .brand{font-size:1rem}
+  .modes a{padding:0 8px}
+  .seg button{padding:0 10px}
+}
+</style>
+</head>
+<body>
+
+<header id="topbar">
+  <a href="./index.html" class="brand" aria-label="Gyrafold home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ng" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#8b6cff"/>
+          <stop offset="100%" stop-color="#22d3ee"/>
+        </linearGradient>
+      </defs>
+      <circle cx="15" cy="15" r="4.5" stroke="url(#ng)" stroke-width="1.8" fill="none"/>
+      <path d="M15 10.5 C14 6, 10 4, 8 2" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M15 10.5 C16.5 7, 20 5.5, 22 3.5" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M18.9 13 C22 12, 25.5 10, 28 9" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M18.9 17 C22 19, 26 20.5, 28 22" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M15 19.5 C14 23, 11 26, 9 28" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M11.1 17 C8 18.5, 5 20, 2 21" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    </svg>
+    Gyrafold
+  </a>
+  <nav class="modes" aria-label="Modes">
+    <a href="./index.html">Home</a>
+    <a href="./atlas-viewer.html">Whole brain</a>
+    <a href="./imaging.html">Imaging</a>
+    <a href="./scans.html" aria-current="page">Real scans</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section id="opening" aria-labelledby="h-open">
+    <h1 id="h-open">Real <span>brain scans</span></h1>
+    <p class="lede" id="lede">MRI slices of one healthy volunteer: the same person the 3D atlas was built from. <strong>Tap any spot to see what it is.</strong></p>
+  </section>
+
+  <div id="viewer">
+    <div id="stage-col">
+      <div id="plane-box">
+        <div class="seg" id="planes" role="group" aria-label="Which way to cut">
+          <button type="button" data-plane="h" aria-pressed="true">Horizontal</button>
+          <button type="button" data-plane="f" aria-pressed="false">Front</button>
+          <button type="button" data-plane="s" aria-pressed="false">Side</button>
+        </div>
+        <p class="plane-hint" id="plane-hint"></p>
+      </div>
+      <div id="stage">
+        <canvas id="scan" width="162" height="222" tabindex="0" role="application" aria-roledescription="scan" aria-label="MRI slice. Arrow keys move the pointer, Enter shows what is under it, Page Up and Page Down change the slice." aria-describedby="plane-hint orient hover"></canvas>
+        <div class="xh v" id="xh-v" hidden></div>
+        <div class="xh h" id="xh-h" hidden></div>
+        <span class="mk l" id="mk-l" aria-hidden="true"></span>
+        <span class="mk r" id="mk-r" aria-hidden="true"></span>
+        <span class="mk t" id="mk-t" aria-hidden="true"></span>
+        <span class="mk b" id="mk-b" aria-hidden="true"></span>
+        <div id="status" role="status">Loading the scans…</div>
+      </div>
+      <p id="orient"></p>
+      <div class="pad" role="group" aria-label="Move the pointer on the scan">
+        <button type="button" class="step" data-move="-1,0" aria-label="Move the pointer left">←</button>
+        <button type="button" class="step" data-move="0,-1" aria-label="Move the pointer up">↑</button>
+        <button type="button" class="step" data-move="0,1" aria-label="Move the pointer down">↓</button>
+        <button type="button" class="step" data-move="1,0" aria-label="Move the pointer right">→</button>
+        <button type="button" class="btn small" id="here">What is here?</button>
+      </div>
+    </div>
+
+    <div id="controls">
+      <div class="slicer">
+        <button type="button" class="step" id="prev" aria-label="Previous slice">‹</button>
+        <input type="range" id="slider" min="0" max="220" value="100" aria-label="Slice" aria-describedby="pos">
+        <button type="button" class="step" id="next" aria-label="Next slice">›</button>
+      </div>
+      <p id="pos"></p>
+
+      <div id="result" aria-live="polite"><p>Tap any spot on the scan to see which structure it is.</p></div>
+      <p id="hover"></p>
+      <p id="announce" class="sr-only" aria-live="polite"></p>
+
+      <div class="row">
+        <span class="lbl" id="type-lbl">Scan type:</span>
+        <div class="seg" id="types" role="group" aria-labelledby="type-lbl">
+          <button type="button" data-type="t1" aria-pressed="true" disabled>T1</button>
+          <button type="button" data-type="t2" aria-pressed="false" disabled>T2</button>
+        </div>
+        <label class="check"><input type="checkbox" id="all" autocomplete="off"> Show all labels</label>
+      </div>
+      <p class="note-small" id="type-msg" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <section id="about" aria-labelledby="h-about">
+    <h2 id="h-about">About these scans</h2>
+    <div class="card" id="about-body">
+      <p id="about-data"></p>
+      <p id="about-mri" hidden></p>
+      <p id="about-struct" hidden></p>
+      <p id="about-voxel" hidden></p>
+      <p class="note-small" id="about-credit"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Educational use only; not medical advice.</span>
+  <a href="./index.html">Home</a>
+  <button type="button" class="btn" id="foot-src-btn" aria-expanded="false" aria-controls="foot-sources">Sources</button>
+</footer>
+<div id="foot-sources" hidden><ol class="srcs" id="foot-src-list"></ol></div>
+
+<div id="cite-pop" role="dialog" aria-label="Source" hidden></div>
+
+<script type="module">
+// Plane geometry. Volumes are [z][y][x]: z = 0 at the top of the head, y = 0 at the front,
+// x = 0 at the person's right. Each plane maps a picture pixel (u, v) to a voxel.
+const PLANES = {
+  h: { axis: 'z', hint: 'Flat cuts, from the top of the head down (axial).',
+       orient: 'The left side of the picture is the person’s right side.',
+       marks: { l: 'R', r: 'L', t: 'Front', b: 'Back' } },
+  f: { axis: 'y', hint: 'Face-on cuts, from the front of the head to the back (coronal).',
+       orient: 'The left side of the picture is the person’s right side.',
+       marks: { l: 'R', r: 'L', t: 'Top', b: '' } },
+  s: { axis: 'x', hint: 'Side-on cuts, from the person’s right side to their left (sagittal).',
+       orient: 'The front of the head is on the left of the picture.',
+       marks: { l: 'Front', r: 'Back', t: 'Top', b: '' } }
+};
+const reducedMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+let meta = null, labels = {}, NX = 0, NY = 0, NZ = 0;
+const vols = { t1: null, t2: null };
+let lab = null;                       // Uint16Array label volume
+let colorLUT = null, hasColor = null; // per label value
+let atlasIdForValue = new Map();      // label value -> atlas_id (for atlas-viewer.html#<atlas_id>)
+let valuesForAtlasId = new Map();     // atlas_id -> label values
+let head = { top: 0, front: 0, right: 0, left: 0 };
+let plane = 'h', type = 't1', showAll = false;
+const cur = { x: 0, y: 0, z: 0 };     // the shared point: slice positions in all three planes
+let picked = false;                   // a spot has been tapped, so the crosshair is shown
+let sel = null;                       // Set of selected label values
+let kbd = false;                      // keyboard pointer active
+let padOn = false;                    // pointer moved with the buttons under the scan
+const loading = {};               // scan type -> pending load
+let requestedType = 't1';         // the type last asked for; only it may be shown
+const loadedFiles = new Set();     // image files read, so they can be saved for offline use
+
+const $ = id => document.getElementById(id);
+const canvas = $('scan'), ctx = canvas.getContext('2d');
+
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null) n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return n;
+}
+// Only http(s) links may be built from data files (blocks javascript:, data:, etc.)
+function safeUrl(u) {
+  try { const url = new URL(String(u), window.location.href);
+    return (url.protocol === 'https:' || url.protocol === 'http:') ? url.href : null; } catch (e) { return null; }
+}
+const ATLAS_ID_RE = /^[A-Za-z0-9_.-]+$/;
+
+// ── loading ──
+async function getJSON(path) {
+  const res = await fetch(path, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(path + ': ' + res.status);
+  return res.json();
+}
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('could not load ' + src));
+    img.src = src;
+  });
+}
+// Read one sheet into a volume, one grid row of tiles (one band) at a time, so a full-sheet
+// ImageData is never held. Each band's bitmap and pixels are released before the next.
+async function readSheet(file, out, isLabel) {
+  const img = await loadImage('./scans/' + file);
+  const cols = meta.grid.cols, W = cols * NX, H = meta.grid.rows * NY;
+  try {
+    if (img.naturalWidth !== W || img.naturalHeight !== H) throw new Error(file + ' has an unexpected size');
+    const c = document.createElement('canvas'); c.width = W; c.height = NY;
+    const cx = c.getContext('2d', { willReadFrequently: true });
+    let crop = typeof createImageBitmap === 'function';
+    for (let r = 0; r < meta.grid.rows; r++) {
+      let bmp = null;
+      // ask for the stored bytes, without colour management, so label values stay exact
+      if (crop) {
+        try { bmp = await createImageBitmap(img, 0, r * NY, W, NY, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }); }
+        catch (e) { crop = false; bmp = null; }
+      }
+      cx.clearRect(0, 0, W, NY);
+      if (bmp) { cx.drawImage(bmp, 0, 0); bmp.close(); }
+      else cx.drawImage(img, 0, r * NY, W, NY, 0, 0, W, NY);
+      let data = cx.getImageData(0, 0, W, NY).data;
+      for (let c0 = 0; c0 < cols; c0++) {
+        const k = r * cols + c0;
+        if (k >= NZ) break;
+        for (let y = 0; y < NY; y++) {
+          let q = (y * W + c0 * NX) * 4;
+          const d = (k * NY + y) * NX;
+          if (isLabel) for (let x = 0; x < NX; x++, q += 4) out[d + x] = data[q] + 256 * data[q + 1];
+          else for (let x = 0; x < NX; x++, q += 4) out[d + x] = data[q];
+        }
+      }
+      data = null;
+    }
+    c.width = c.height = 0;
+    return out;
+  } finally {
+    img.removeAttribute('src'); // let the browser drop the decoded sheet
+  }
+}
+async function loadScan(t) {
+  const v = await readSheet(meta.scans[t].file, new Uint8Array(NX * NY * NZ), false);
+  vols[t] = v;
+  loadedFiles.add('./scans/' + meta.scans[t].file);
+  return v;
+}
+
+// Head extents from the T1 picture itself (slices with a clear amount of signal), for the position wording.
+function measureHead() {
+  const v = vols.t1, thr = 16, minCount = 30;
+  const zc = new Uint32Array(NZ), yc = new Uint32Array(NY), xc = new Uint32Array(NX);
+  for (let z = 0, i = 0; z < NZ; z++) for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++, i++)
+    if (v[i] > thr) { zc[z]++; yc[y]++; xc[x]++; }
+  const first = a => { for (let i = 0; i < a.length; i++) if (a[i] >= minCount) return i; return 0; };
+  const last = a => { for (let i = a.length - 1; i >= 0; i--) if (a[i] >= minCount) return i; return a.length - 1; };
+  head = { top: first(zc), front: first(yc), right: first(xc), left: last(xc) };
+}
+function centreOf(values) {
+  let sx = 0, sy = 0, sz = 0, n = 0;
+  for (let z = 0, i = 0; z < NZ; z++) for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++, i++)
+    if (values.has(lab[i])) { sx += x; sy += y; sz += z; n++; }
+  if (!n) return null;
+  const c = { x: sx / n, y: sy / n, z: sz / n };
+  // the average can fall outside a curved structure: use the structure's own voxel nearest to it
+  let best = null, bd = Infinity;
+  for (let z = 0, i = 0; z < NZ; z++) for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++, i++)
+    if (values.has(lab[i])) { const d = (x - c.x) ** 2 + (y - c.y) ** 2 + (z - c.z) ** 2; if (d < bd) { bd = d; best = { x, y, z }; } }
+  return best;
+}
+
+function parseRGB(s) {
+  // scans.json uses rgb(r,g,b) and, for one label, rgba(r,g,b,a); the alpha is ignored
+  const m = /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*[\d.]+\s*)?\)/.exec(String(s || ''));
+  return m ? [+m[1], +m[2], +m[3]].map(n => Math.min(255, n)) : null;
+}
+function buildLabelTables(manifest) {
+  const maxV = Math.max(0, ...Object.keys(labels).map(Number)) + 1;
+  colorLUT = new Uint8Array(maxV * 3); hasColor = new Uint8Array(maxV);
+  for (const [k, info] of Object.entries(labels)) {
+    const v = +k, c = parseRGB(info.color);
+    if (c) { colorLUT.set(c, v * 3); hasColor[v] = 1; }
+  }
+  const byModel = new Map((manifest && manifest.models || []).map(m => [m.id, m]));
+  for (const [k, info] of Object.entries(labels)) {
+    const mod = info.model && byModel.get(info.model);
+    if (!mod) continue;
+    const ss = mod.structures || [];
+    const s = ss.find(x => x.label_value === +k) || ss[0];
+    if (s && ATLAS_ID_RE.test(s.atlas_id)) atlasIdForValue.set(+k, s.atlas_id);
+  }
+  // the atlas link uses any atlas_id of a model; map each to the label values of that model
+  for (const mod of byModel.values()) {
+    const vals = Object.keys(labels).filter(k => labels[k].model === mod.id).map(Number);
+    for (const s of mod.structures || []) if (ATLAS_ID_RE.test(s.atlas_id)) valuesForAtlasId.set(s.atlas_id, vals);
+  }
+}
+
+// ── geometry ──
+function dims(p) { return p === 'h' ? [NX, NY, NZ] : p === 'f' ? [NX, NZ, NY] : [NY, NZ, NX]; }
+function sliceOf(p) { return cur[PLANES[p].axis]; }
+function voxel(p, u, v, s) { // -> [x, y, z]
+  return p === 'h' ? [u, v, s] : p === 'f' ? [u, s, v] : [s, u, v];
+}
+function uvOf(p) { return p === 'h' ? [cur.x, cur.y] : p === 'f' ? [cur.x, cur.z] : [cur.y, cur.z]; }
+function setUV(p, u, v) {
+  if (p === 'h') { cur.x = u; cur.y = v; } else if (p === 'f') { cur.x = u; cur.z = v; } else { cur.y = u; cur.z = v; }
+}
+const idx = (x, y, z) => (z * NY + y) * NX + x;
+function strides(p, s) { // [base, du, dv] for voxel index base + u * du + v * dv
+  return p === 'h' ? [s * NY * NX, 1, NX] : p === 'f' ? [s * NX, 1, NY * NX] : [s, NX, NY * NX];
+}
+
+// ── drawing ──
+let img = null;
+function render() {
+  const vol = vols[type];
+  if (!vol || !lab) return;
+  const [w, h] = dims(plane), s = sliceOf(plane);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; img = null; }
+  if (!img) img = ctx.createImageData(w, h);
+  const out = img.data;
+  // voxel(plane, u, v, s) as one index: base + u * du + v * dv (checked against voxel() for every plane)
+  const [base, du, dv] = strides(plane, s);
+  let selRGB = null;
+  if (sel && sel.size) {
+    const v0 = [...sel][0];
+    selRGB = hasColor[v0] ? [colorLUT[v0 * 3], colorLUT[v0 * 3 + 1], colorLUT[v0 * 3 + 2]] : [34, 211, 238];
+  }
+  // a very pale structure colour gets an amber outline so the edge still shows on a grey scan
+  const edgeRGB = selRGB && (0.299 * selRGB[0] + 0.587 * selRGB[1] + 0.114 * selRGB[2]) > 200 ? [251, 191, 36] : selRGB;
+  for (let v = 0, o = 0; v < h; v++) for (let u = 0, i = base + v * dv; u < w; u++, o += 4, i += du) {
+    let r = vol[i], g = r, b = r;
+    const L = lab[i];
+    if (selRGB && sel.has(L)) {
+      const edge = u === 0 || u === w - 1 || v === 0 || v === h - 1 ||
+        !sel.has(lab[i - du]) || !sel.has(lab[i + du]) || !sel.has(lab[i - dv]) || !sel.has(lab[i + dv]);
+      if (edge) { r = edgeRGB[0]; g = edgeRGB[1]; b = edgeRGB[2]; }
+      else { r = r * 0.4 + selRGB[0] * 0.6; g = g * 0.4 + selRGB[1] * 0.6; b = b * 0.4 + selRGB[2] * 0.6; }
+    } else if (showAll && L && L < hasColor.length && hasColor[L]) {
+      r = r * 0.55 + colorLUT[L * 3] * 0.45; g = g * 0.55 + colorLUT[L * 3 + 1] * 0.45; b = b * 0.55 + colorLUT[L * 3 + 2] * 0.45;
+    }
+    out[o] = r; out[o + 1] = g; out[o + 2] = b; out[o + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+  drawCross();
+}
+function drawCross() {
+  const [w, h] = dims(plane), [u, v] = uvOf(plane);
+  const show = picked || kbd || padOn;
+  $('xh-v').hidden = $('xh-h').hidden = !show;
+  if (show) { $('xh-v').style.left = ((u + 0.5) / w * 100) + '%'; $('xh-h').style.top = ((v + 0.5) / h * 100) + '%'; }
+}
+function positionText() {
+  const s = sliceOf(plane);
+  if (plane === 'h') {
+    const d = s - head.top;
+    return d < 0 ? 'Above the top of the head' : d + ' mm below the top of the head';
+  }
+  if (plane === 'f') {
+    const d = s - head.front;
+    return d < 0 ? 'In front of the face' : d + ' mm behind the front of the head';
+  }
+  const mid = Math.round((head.right + head.left) / 2), d = s - mid;
+  if (d === 0) return 'Through the middle of the head';
+  return Math.abs(d) + ' mm toward the person’s ' + (d < 0 ? 'right' : 'left') + ' from the middle of the head';
+}
+function updatePlaneUI() {
+  const P = PLANES[plane], [w, h, n] = dims(plane);
+  document.querySelectorAll('#planes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.plane === plane)));
+  $('plane-hint').textContent = P.hint;
+  $('orient').textContent = P.orient;
+  for (const k of ['l', 'r', 't', 'b']) { const m = $('mk-' + k); m.textContent = P.marks[k]; m.hidden = !P.marks[k]; }
+  $('stage').style.setProperty('--ar', String(w / h));
+  const sl = $('slider'); sl.max = String(n - 1);
+  updateSlice();
+}
+function updateSlice() {
+  const [, , n] = dims(plane), s = sliceOf(plane);
+  $('slider').value = String(s);
+  $('slider').setAttribute('aria-valuetext', positionText());
+  const pos = $('pos');
+  pos.replaceChildren(positionText(), ' ', el('small', { text: '(slice ' + (s + 1) + ' of ' + n + ')' }));
+  render();
+}
+function setSlice(s, announce) {
+  if (!lab) return;
+  const [, , n] = dims(plane);
+  cur[PLANES[plane].axis] = Math.max(0, Math.min(n - 1, s));
+  updateSlice();
+  const pointer = kbd || padOn;
+  if (pointer) showHover(...uvOf(plane));
+  if (announce) say(positionText() + (pointer ? '. ' + hoverText(...uvOf(plane)) : ''));
+}
+
+// ── what is under a point ──
+function labelAt(x, y, z) { return lab[idx(x, y, z)]; }
+function nameOf(v) {
+  const info = labels[String(v)];
+  if (!info) return null;
+  return /^label \d+$/.test(info.name) ? 'An atlas label without a name' : info.name;
+}
+// The hover line is not a live region (mouse moves would flood screen readers);
+// keyboard and button moves are announced through #announce instead.
+function hoverText(u, v) {
+  const [x, y, z] = voxel(plane, u, v, sliceOf(plane)), L = labelAt(x, y, z);
+  return L ? 'Under the pointer: ' + (nameOf(L) || 'an unknown label') : 'Under the pointer: no label';
+}
+function showHover(u, v, announce) {
+  const t = hoverText(u, v);
+  $('hover').textContent = t;
+  if (announce) say(t);
+}
+function say(t) { $('announce').textContent = t; }
+function pick(u, v) {
+  setUV(plane, u, v);
+  picked = true;
+  const L = labelAt(cur.x, cur.y, cur.z);
+  sel = L ? new Set([L]) : null;
+  showResult(L);
+  const aid = L && atlasIdForValue.get(L);
+  try { history.replaceState(null, '', aid ? '#' + aid : location.pathname + location.search); } catch (e) {}
+  render();
+}
+function showResult(L) {
+  const box = $('result');
+  if (!L) {
+    box.replaceChildren(el('div', { class: 'name', text: 'No label here' }),
+      el('p', { text: 'The atlas has no label for this spot. Try a spot inside the brain.' }));
+    return;
+  }
+  const info = labels[String(L)];
+  const c = hasColor[L] ? 'rgb(' + colorLUT[L * 3] + ',' + colorLUT[L * 3 + 1] + ',' + colorLUT[L * 3 + 2] + ')' : '#22d3ee';
+  const aid = atlasIdForValue.get(L);
+  const acts = el('div', { class: 'acts' });
+  if (aid) acts.append(el('a', { class: 'btn primary small', href: './atlas-viewer.html#' + aid, text: 'See it in 3D' }));
+  acts.append(el('button', { type: 'button', class: 'btn small', text: 'Clear', onclick: clearPick }));
+  box.replaceChildren(
+    el('div', { class: 'name' }, el('span', { class: 'sw', style: 'background:' + c, 'aria-hidden': 'true' }), nameOf(L) || 'An unknown label'),
+    info && !info.model ? el('p', { text: 'This label has no 3D model in the atlas.' }) : el('p', { text: 'Tinted wherever it appears in this slice.' }),
+    acts);
+}
+function clearPick() {
+  resetSelection();
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  render();
+  canvas.focus();
+}
+function eventUV(e) {
+  const r = canvas.getBoundingClientRect(), [w, h] = dims(plane);
+  if (!r.width || !r.height || !w || !h) return null;
+  const u = Math.floor((e.clientX - r.left) / r.width * w), v = Math.floor((e.clientY - r.top) / r.height * h);
+  if (!Number.isFinite(u) || !Number.isFinite(v)) return null;
+  return (u < 0 || v < 0 || u >= w || v >= h) ? null : [u, v];
+}
+
+// ── deep link: scans.html#<atlas_id> opens at that structure's centre ──
+function resetSelection() {
+  picked = false; sel = null;
+  $('result').replaceChildren(el('p', { text: 'Tap any spot on the scan to see which structure it is.' }));
+}
+function applyHash() {
+  let id = '';
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { id = ''; }
+  const vals = id && ATLAS_ID_RE.test(id) ? valuesForAtlasId.get(id) : null;
+  if (!vals) { resetSelection(); render(); return; }   // empty or unknown: nothing highlighted
+  const set = new Set(vals);
+  const c = vals.length ? centreOf(set) : null;
+  if (!c) {
+    picked = false; sel = null;
+    $('result').replaceChildren(el('div', { class: 'name', text: 'Not in these scans' }),
+      el('p', { text: 'The atlas label map has no voxels for this structure, so it cannot be shown on the scans.' }));
+    render();
+    return;
+  }
+  Object.assign(cur, c);
+  picked = true; sel = set;
+  showResult(vals.find(v => labelAt(c.x, c.y, c.z) === v) || vals[0]);
+  plane = 'h';
+  updatePlaneUI();
+}
+
+// ── controls ──
+$('planes').addEventListener('click', e => {
+  const b = e.target.closest('button[data-plane]'); if (!b || !lab) return;
+  plane = b.dataset.plane; updatePlaneUI();
+});
+$('slider').addEventListener('input', e => { if (lab) setSlice(+e.target.value); });
+$('prev').addEventListener('click', () => setSlice(sliceOf(plane) - 1, true));
+$('next').addEventListener('click', () => setSlice(sliceOf(plane) + 1, true));
+$('all').addEventListener('change', e => { showAll = e.target.checked; if (lab) render(); });
+function pressTypes() {
+  document.querySelectorAll('#types button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.type === requestedType)));
+}
+$('types').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-type]'); if (!b || b.disabled || !lab) return;
+  const t = b.dataset.type;
+  if (t === requestedType) return;
+  requestedType = t; pressTypes();
+  $('type-msg').textContent = '';
+  const st = $('status');
+  if (!vols[t]) {
+    st.textContent = 'Loading the ' + t.toUpperCase() + ' scan…'; st.hidden = false;
+    try { loading[t] = loading[t] || loadScan(t); await loading[t]; }
+    catch (err) {
+      if (requestedType === t) {
+        st.hidden = true;
+        $('type-msg').textContent = !navigator.onLine
+          ? 'The ' + t.toUpperCase() + ' scan is not saved on this device yet. Open it once while online to keep it for offline use.'
+          : 'The ' + t.toUpperCase() + ' scan could not be loaded. Please try again.';
+        requestedType = type; pressTypes();
+      }
+      return;
+    } finally { loading[t] = null; }
+    cacheForOffline();
+  }
+  if (requestedType !== t) return; // another type was asked for while this one loaded
+  st.hidden = true;
+  type = t;
+  // keep only the scan on show: the other is read again (from the saved copy) if chosen later
+  for (const k of Object.keys(vols)) if (k !== type) vols[k] = null;
+  render();
+});
+canvas.addEventListener('click', e => { if (!lab) return; const p = eventUV(e); if (p) { kbd = false; padOn = false; pick(p[0], p[1]); } });
+let hoverRaf = 0, hoverEv = null;
+canvas.addEventListener('pointermove', e => {
+  if (e.pointerType !== 'mouse' || !lab) return;
+  hoverEv = e;
+  if (!hoverRaf) hoverRaf = requestAnimationFrame(() => { hoverRaf = 0; const p = eventUV(hoverEv); if (p) showHover(p[0], p[1]); });
+});
+canvas.addEventListener('pointerleave', () => { if (!kbd) $('hover').textContent = ''; });
+canvas.addEventListener('keydown', e => {
+  if (!lab) return;
+  const [w, h] = dims(plane);
+  let [u, v] = uvOf(plane);
+  const step = e.shiftKey ? 5 : 1;
+  const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+  if (moves[e.key]) {
+    e.preventDefault();
+    kbd = true;
+    u = Math.max(0, Math.min(w - 1, u + moves[e.key][0])); v = Math.max(0, Math.min(h - 1, v + moves[e.key][1]));
+    setUV(plane, u, v); drawCross(); showHover(u, v, true);
+  } else if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault(); kbd = true; pick(u, v); showHover(u, v);
+  } else if (e.key === 'PageUp' || e.key === 'PageDown') {
+    e.preventDefault(); setSlice(sliceOf(plane) + (e.key === 'PageDown' ? 1 : -1) * (e.shiftKey ? 10 : 1), true);
+  }
+});
+function movePointer(du, dv) {
+  if (!lab) return;
+  const [w, h] = dims(plane);
+  let [u, v] = uvOf(plane);
+  u = Math.max(0, Math.min(w - 1, u + du)); v = Math.max(0, Math.min(h - 1, v + dv));
+  setUV(plane, u, v); drawCross(); showHover(u, v, true);
+}
+$('stage-col').querySelector('.pad').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !lab) return;
+  padOn = true;
+  if (b.id === 'here') { const [u, v] = uvOf(plane); pick(u, v); showHover(u, v); return; }
+  const [du, dv] = b.dataset.move.split(',').map(Number);
+  movePointer(du * 2, dv * 2);
+});
+canvas.addEventListener('focus', () => { if (lab && picked) showHover(...uvOf(plane)); });
+canvas.addEventListener('blur', () => { kbd = false; if (lab) drawCross(); });
+
+// ── citations (same pattern as imaging.html) ──
+let imgData = null;
+const citeNum = new Map();
+function citeButtons(ids) {
+  return (ids || []).filter(id => imgData.sources[id]).map(id => {
+    if (!citeNum.has(id)) citeNum.set(id, citeNum.size + 1);
+    const n = citeNum.get(id);
+    return el('button', { type: 'button', class: 'cite', 'data-src': id, 'aria-label': 'Source ' + n + ': ' + imgData.sources[id].citation, 'aria-expanded': 'false', text: String(n) });
+  });
+}
+const pop = $('cite-pop');
+let popOwner = null;
+function closePop(returnFocus) {
+  if (pop.hidden) return;
+  pop.hidden = true;
+  if (popOwner) { popOwner.setAttribute('aria-expanded', 'false'); if (returnFocus) popOwner.focus(); }
+  popOwner = null;
+}
+function openPop(btn) {
+  const id = btn.dataset.src, s = imgData && imgData.sources[id];
+  if (!s) return;
+  if (popOwner === btn) { closePop(true); return; }
+  closePop(false);
+  pop.replaceChildren();
+  pop.append(el('button', { type: 'button', class: 'close', 'aria-label': 'Close', text: '×', onclick: () => closePop(true) }));
+  pop.append(el('p', { text: '[' + citeNum.get(id) + '] ' + s.citation }));
+  const href = safeUrl(s.url);
+  if (href) pop.append(el('p', null, el('a', { href, target: '_blank', rel: 'noopener noreferrer', text: href })));
+  pop.hidden = false;
+  const r = btn.getBoundingClientRect();
+  const pw = pop.offsetWidth, ph = pop.offsetHeight;
+  let left = r.left + window.scrollX - 20;
+  left = Math.max(window.scrollX + 12, Math.min(left, window.scrollX + document.documentElement.clientWidth - pw - 12));
+  let top = r.bottom + window.scrollY + 8;
+  if (r.bottom + ph + 16 > window.innerHeight && r.top > ph + 16) top = r.top + window.scrollY - ph - 8;
+  pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  popOwner = btn; btn.setAttribute('aria-expanded', 'true');
+  const a = pop.querySelector('a'); (a || pop.querySelector('.close')).focus();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.cite');
+  if (b) { e.preventDefault(); openPop(b); return; }
+  if (!pop.hidden && !pop.contains(e.target)) closePop(false);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(true); });
+const fBtn = $('foot-src-btn');
+fBtn.addEventListener('click', () => {
+  const box = $('foot-sources');
+  box.hidden = !box.hidden; fBtn.setAttribute('aria-expanded', String(!box.hidden));
+  if (!box.hidden) box.scrollIntoView({ block: 'nearest', behavior: reducedMQ.matches ? 'auto' : 'smooth' });
+});
+
+// ── about: dataset facts from scans.json, MRI facts reused word for word from content/imaging.json ──
+function renderAbout() {
+  const src = meta.source || {};
+  const cite = safeUrl(src.citation_url), lic = safeUrl(src.license_url);
+  $('about-data').replaceChildren('These are the original MRI scans of one healthy volunteer, from the ',
+    cite ? el('a', { href: cite, target: '_blank', rel: 'noopener noreferrer', text: src.name || 'brain atlas' }) : (src.name || 'brain atlas'),
+    ' (release ' + (src.release || '') + '). The labels and the 3D models in this app come from the same atlas.');
+  $('about-credit').replaceChildren((src.acknowledgement || '') + ' Released under the ',
+    lic ? el('a', { href: lic, target: '_blank', rel: 'noopener noreferrer', text: '3D Slicer License' }) : '3D Slicer License',
+    '. For research and education; not for clinical use.');
+  if (!imgData) return;
+  const mri = (imgData.methods || []).find(m => m.id === 'mri');
+  const vox = (imgData.glossary || []).find(g => g.term === 'Voxel');
+  if (mri && mri.measures) {
+    $('about-mri').replaceChildren(el('strong', { text: 'What MRI measures: ' }), mri.measures.text, ' ', ...citeButtons(mri.measures.cite));
+    $('about-mri').hidden = false;
+  }
+  if (mri && mri.misconception) {
+    $('about-struct').replaceChildren(el('strong', { text: 'Structure, not activity: ' }), mri.misconception.correction, ' ', ...citeButtons(mri.misconception.cite));
+    $('about-struct').hidden = false;
+  }
+  if (vox) {
+    $('about-voxel').replaceChildren(el('strong', { text: vox.term + ': ' }), vox.definition, ' ', ...citeButtons(vox.cite),
+      ' In these scans, each voxel is ' + meta.voxel_mm + ' mm on every side.');
+    $('about-voxel').hidden = false;
+  }
+  $('foot-src-list').replaceChildren(...[...citeNum.entries()].map(([id, n]) => {
+    const s = imgData.sources[id], href = safeUrl(s.url);
+    return el('li', { value: String(n) }, s.citation, ' ', href ? el('a', { href, target: '_blank', rel: 'noopener noreferrer', text: href }) : null);
+  }));
+}
+
+// ── start ──
+async function init() {
+  const st = $('status');
+  try {
+    const [m, manifest, im] = await Promise.all([
+      getJSON('./scans/scans.json'),
+      getJSON('./atlas-manifest.json').catch(() => null),
+      getJSON('./content/imaging.json').catch(() => null)]);
+    meta = m; imgData = im; labels = m.labels || {};
+    NX = m.size.x; NY = m.size.y; NZ = m.size.z;
+    buildLabelTables(manifest);
+    renderAbout();
+    await loadScan('t1');
+    lab = await readSheet(m.label_file, new Uint16Array(NX * NY * NZ), true);
+    loadedFiles.add('./scans/' + m.label_file);
+    measureHead();
+    // start at the middle of the labelled brain
+    const all = new Set(Object.keys(labels).map(Number));
+    let sx = 0, sy = 0, sz = 0, n = 0;
+    for (let z = 0, i = 0; z < NZ; z++) for (let y = 0; y < NY; y++) for (let x = 0; x < NX; x++, i++)
+      if (lab[i] && all.has(lab[i])) { sx += x; sy += y; sz += z; n++; }
+    if (n) Object.assign(cur, { x: Math.round(sx / n), y: Math.round(sy / n), z: Math.round(sz / n) });
+    else Object.assign(cur, { x: NX >> 1, y: NY >> 1, z: NZ >> 1 });
+    st.hidden = true;
+    updatePlaneUI();
+    applyHash();
+    document.querySelectorAll('#types button').forEach(x => { x.disabled = false; });
+    cacheForOffline();
+  } catch (err) {
+    st.textContent = 'The scans could not be loaded. Please reload the page.';
+    st.hidden = false;
+  }
+}
+async function cacheForOffline() {
+  try {
+    if (!('serviceWorker' in navigator) || !('caches' in window)) return;
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) {
+      // the worker activates and claims this page; wait for that (at most 10 s)
+      await new Promise(res => {
+        const t = setTimeout(res, 10000);
+        navigator.serviceWorker.addEventListener('controllerchange', () => { clearTimeout(t); res(); }, { once: true });
+      });
+      if (!navigator.serviceWorker.controller) return;
+    }
+    // ask through the worker for any image it has not saved yet; it keeps a copy as it answers
+    for (const url of loadedFiles) {
+      if (await caches.match(url)) continue;
+      const res = await fetch(url);
+      if (res.ok) await res.arrayBuffer();
+    }
+  } catch (e) { /* offline saving is best effort */ }
+}
+window.addEventListener('hashchange', () => { if (lab) applyHash(); });
+// "Show all labels" is not stored anywhere; start it off even if the browser restores the form
+$('all').checked = false;
+window.addEventListener('pageshow', () => { $('all').checked = showAll; });
+$('plane-hint').textContent = PLANES.h.hint;
+$('orient').textContent = PLANES.h.orient;
+init();
+</script>
+<script>
+/* Offline support: register the service worker (https or localhost only). */
+(function () {
+  try {
+    var h = location.hostname, local = h === "localhost" || h === "127.0.0.1" || h === "[::1]";
+    if (!("serviceWorker" in navigator) || !(location.protocol === "https:" || local)) return;
+    window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); });
+  } catch (e) { /* no offline support here */ }
+})();
+</script>
+</body>
+</html>

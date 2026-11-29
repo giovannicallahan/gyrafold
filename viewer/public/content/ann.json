@@ -25,6 +25,36 @@
       "url": "https://d2l.ai/chapter_multilayer-perceptrons/backprop.html",
       "license": "CC BY-SA 4.0",
       "checked": "https://d2l.ai/chapter_multilayer-perceptrons/backprop.html"
+    },
+    "d2l_web_intro": {
+      "citation": "Zhang, A., Lipton, Z. C., Li, M., & Smola, A. J. Dive into deep learning, online edition (Introduction). d2l.ai, read 29 November 2026.",
+      "url": "https://d2l.ai/chapter_introduction/index.html",
+      "license": "CC BY-SA 4.0",
+      "checked": "https://d2l.ai/chapter_introduction/index.html"
+    },
+    "d2l_web_mlp_ch": {
+      "citation": "Zhang, A., Lipton, Z. C., Li, M., & Smola, A. J. Dive into deep learning, online edition (Chapter 4: Multilayer perceptrons). d2l.ai, read 29 November 2026.",
+      "url": "https://d2l.ai/chapter_multilayer-perceptrons/index.html",
+      "license": "CC BY-SA 4.0",
+      "checked": "https://d2l.ai/chapter_multilayer-perceptrons/index.html"
+    },
+    "d2l_web_mlp": {
+      "citation": "Zhang, A., Lipton, Z. C., Li, M., & Smola, A. J. Dive into deep learning, online edition (Section 4.1: Multilayer perceptrons). d2l.ai, read 29 November 2026.",
+      "url": "https://d2l.ai/chapter_multilayer-perceptrons/mlp.html",
+      "license": "CC BY-SA 4.0",
+      "checked": "https://d2l.ai/chapter_multilayer-perceptrons/mlp.html"
+    },
+    "d2l_web_backprop": {
+      "citation": "Zhang, A., Lipton, Z. C., Li, M., & Smola, A. J. Dive into deep learning, online edition (Section 4.3: Backpropagation). d2l.ai, read 29 November 2026.",
+      "url": "https://d2l.ai/chapter_multilayer-perceptrons/backprop.html",
+      "license": "CC BY-SA 4.0",
+      "checked": "https://d2l.ai/chapter_multilayer-perceptrons/backprop.html"
+    },
+    "d2l_web_init": {
+      "citation": "Zhang, A., Lipton, Z. C., Li, M., & Smola, A. J. Dive into deep learning, online edition (Section 4.4: Numerical stability and initialization). d2l.ai, read 29 November 2026.",
+      "url": "https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html",
+      "license": "CC BY-SA 4.0",
+      "checked": "https://d2l.ai/chapter_multilayer-perceptrons/numerical-stability-and-init.html"
     }
   },
   "intro": {
@@ -200,6 +230,69 @@
       }
     ]
   },
+  "deep3d": {
+    "lede": "Here is a deep network you can turn around. Each ring of dots is one layer. A signal enters at the input layer, passes through each hidden layer in turn, and leaves at the output layer.",
+    "points": [
+      {
+        "text": "Deep learning takes its name from its models, which chain many layers of transformations one after another.",
+        "cite": ["d2l_web_intro"]
+      },
+      {
+        "text": "A multilayer perceptron places one or more hidden layers between the inputs and the output layer. A deeper network stacks more hidden layers, each on top of the one before.",
+        "cite": ["d2l_web_mlp"]
+      },
+      {
+        "text": "Every neuron in a hidden layer works like the single neuron you met earlier: it takes a weighted sum of the previous layer's outputs plus a bias, then applies an activation function such as ReLU.",
+        "cite": ["d2l_web_mlp_ch", "d2l_web_mlp"]
+      },
+      {
+        "text": "Each layer works on the output of the layer before it. Layer by layer, the network builds a hierarchy of representations, from the raw inputs to the outputs.",
+        "cite": ["d2l_web_mlp"]
+      },
+      {
+        "text": "The output layer at the end is linear: it makes the final prediction from the last hidden layer, with no activation function.",
+        "cite": ["d2l_web_mlp"]
+      },
+      {
+        "text": "The activation function is what makes the layers worth stacking. Without a nonlinear one, all the layers together collapse into a single affine transformation.",
+        "cite": ["d2l_web_mlp"]
+      },
+      {
+        "text": "All the layers are trained together, using backpropagation.",
+        "cite": ["d2l_web_mlp_ch"]
+      },
+      {
+        "text": "The weights start at random, not all equal. If they all started at the same constant, every hidden neuron in a layer would compute the same value, and the layer would act like a single neuron.",
+        "cite": ["d2l_web_init"]
+      }
+    ],
+    "forward": {
+      "text": "Sending a signal is the forward pass: each layer's values are calculated from the layer before it, from the inputs through to the outputs. The values in between are kept, because training needs them for the backward pass.",
+      "cite": ["d2l_web_mlp", "d2l_web_backprop"]
+    },
+    "expert": [
+      {
+        "text": "Stacking rule: H⁽ᵏ⁾ = φ(H⁽ᵏ⁻¹⁾W⁽ᵏ⁾ + b⁽ᵏ⁾) for k = 1, …, K − 1, with H⁽⁰⁾ = X. A K-layer MLP has K − 1 hidden layers, followed by a linear output layer.",
+        "cite": ["d2l_web_mlp"]
+      },
+      {
+        "text": "Universal approximation says a single wide enough hidden layer can approximate continuous functions to any precision, but it says nothing about how many units that layer needs.",
+        "cite": ["d2l_web_mlp"]
+      },
+      {
+        "text": "Depth can be far more efficient than width. In one worked example, 10 layers of 2 ReLU units each (20 units in all) build a function with 1,024 linear pieces; a single hidden layer needs at least 1,023 units to match it.",
+        "cite": ["d2l_web_mlp"]
+      },
+      {
+        "text": "Across many layers, signals and gradients can shrink towards zero or blow up, exponentially with depth. Initialization schemes scale the random weights to keep signals steady from layer to layer: Xavier initialization for linear and tanh layers, He initialization for ReLU layers.",
+        "cite": ["d2l_web_init"]
+      },
+      {
+        "text": "Training must keep the intermediate activations of the forward pass for the backward pass, so its memory grows with depth and batch size. Prediction alone can discard them after each layer.",
+        "cite": ["d2l_web_backprop"]
+      }
+    ]
+  },
   "training": {
     "lede": "Nobody types in the weights. A network is created by training: it typically starts out random and is adjusted, little by little, using examples.",
     "steps": [
@@ -320,6 +413,34 @@
       "answer": 2,
       "explain": "The loss measures the distance between predicted and real values. Smaller is better, and a perfect prediction scores 0.",
       "cite": ["d2l_linreg"]
+    },
+    {
+      "q": "How do you make a multilayer perceptron deeper?",
+      "options": ["Give it larger inputs", "Stack more hidden layers between the inputs and the output layer", "Remove the activation function", "Use fewer training examples"],
+      "answer": 1,
+      "explain": "A multilayer perceptron has one or more hidden layers between the inputs and the output layer. A deeper network stacks more hidden layers.",
+      "cite": ["d2l_web_mlp"]
+    },
+    {
+      "q": "What does each neuron in a hidden layer compute?",
+      "options": ["The average of all the inputs to the network", "A random number", "A weighted sum of the previous layer's outputs plus a bias, then an activation function", "The loss of the whole network"],
+      "answer": 2,
+      "explain": "Each hidden layer applies a weighted sum plus a bias to the previous layer's outputs, then an activation function such as ReLU.",
+      "cite": ["d2l_web_mlp"]
+    },
+    {
+      "q": "In a forward pass, in what order are the layers calculated?",
+      "options": ["From the input layer to the output layer, one after another", "From the output layer back to the input layer", "All layers at the same moment, in any order", "Only the output layer is calculated"],
+      "answer": 0,
+      "explain": "In the forward pass each layer is calculated from the layer before it, so the values go in order from the input layer to the output layer.",
+      "cite": ["d2l_web_mlp", "d2l_web_backprop"]
+    },
+    {
+      "q": "Why do a network's weights start at random instead of all equal?",
+      "options": ["Random numbers make training finish instantly", "Equal weights are not allowed by the activation function", "So the network never needs training", "So the neurons in a layer do not all compute the same value"],
+      "answer": 3,
+      "explain": "If every weight started at the same constant, every hidden neuron in a layer would compute the same value, and the layer would act like a single neuron.",
+      "cite": ["d2l_web_init"]
     }
   ],
   "glossary": [
@@ -337,6 +458,9 @@
     { "term": "Learning rate", "definition": "A small positive number that sets the size of each gradient descent step.", "cite": ["d2l_linreg"] },
     { "term": "Forward propagation", "definition": "Calculating and storing a network's values in order, from the input layer to the output layer.", "cite": ["d2l_backprop"] },
     { "term": "Backpropagation", "definition": "The method for calculating the gradient of every parameter, working in reverse from the output layer to the input layer with the chain rule.", "cite": ["d2l_backprop"] },
-    { "term": "Overfitting", "definition": "When a model does well on its training data but fails on data it has not seen.", "cite": ["d2l_intro"] }
+    { "term": "Overfitting", "definition": "When a model does well on its training data but fails on data it has not seen.", "cite": ["d2l_intro"] },
+    { "term": "Deep neural network", "definition": "A neural network that chains many layers one after another. Each hidden layer works on the output of the layer before it.", "cite": ["d2l_web_intro", "d2l_web_mlp"] },
+    { "term": "Pre-activation", "definition": "A neuron's weighted sum plus bias, before the activation function is applied. The activation function turns pre-activations into activations.", "cite": ["d2l_web_mlp"] },
+    { "term": "Output layer", "definition": "The last layer of a network. In a multilayer perceptron it is a linear layer that makes the final prediction from the last hidden layer.", "cite": ["d2l_web_mlp"] }
   ]
 }

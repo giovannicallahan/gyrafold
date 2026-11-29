@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon-180.png">
 <title>Brain imaging: Gyrafold</title>
 <style>
-@font-face{font-family:"Inter";src:url("./vendor/fonts/inter-var.woff2") format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Space Grotesk";src:url("./vendor/fonts/space-grotesk-var.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("./vendor/fonts/atkinson-hyperlegible-next-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("./vendor/fonts/bricolage-grotesque-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
 :root{
   --bg-0:#060912; --bg-1:#0b1120; --bg-2:#111a2e;
   --surface:rgba(16,24,42,.72); --surface-solid:#121b30; --border:rgba(148,163,209,.16);
@@ -27,18 +27,18 @@
 *,::before,::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{background:var(--bg-0);color:var(--text);font-family:"Inter",system-ui,sans-serif;font-size:15px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+body{background:var(--bg-0);color:var(--text);font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;font-size:16px;line-height:1.6;min-height:100vh;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;z-index:0}
 body::after{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 60vw 60vw at 0% 0%,rgba(139,108,255,.18) 0%,transparent 65%),radial-gradient(ellipse 55vw 55vw at 100% 100%,rgba(34,211,238,.16) 0%,transparent 65%);filter:blur(120px);pointer-events:none;z-index:0}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
 a{color:var(--link)}
-h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.2;font-weight:600}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.2;font-weight:600}
 button{font:inherit;color:inherit;cursor:pointer}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* header */
 #topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:8px clamp(14px,4vw,48px);min-height:60px;background:rgba(10,15,28,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:1.1rem;color:var(--text);min-height:44px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:1.1rem;color:var(--text);min-height:44px}
 .modes{display:flex;gap:4px;flex-wrap:wrap}
 .modes a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:.88rem;border:1px solid transparent}
 .modes a:hover{color:var(--text)}
@@ -77,7 +77,7 @@ section > h2{font-size:clamp(1.35rem,2.6vw,1.8rem);margin-bottom:8px}
 /* chart */
 #chart-wrap{position:relative;padding:4px 10px 6px}
 #chart{display:block;width:100%;height:auto;overflow:visible}
-#chart text{font-family:"Inter",sans-serif;fill:var(--muted)}
+#chart text{font-family:"Atkinson Hyperlegible Next",sans-serif;fill:var(--muted)}
 #chart .bar{cursor:pointer}
 #chart .bar:focus{outline:none}
 #chart .bar:focus-visible rect.hit{stroke:var(--text);stroke-width:2;stroke-dasharray:4 3}
@@ -88,7 +88,7 @@ section > h2{font-size:clamp(1.35rem,2.6vw,1.8rem);margin-bottom:8px}
 .picker button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-solid);font-weight:600;display:inline-flex;align-items:center;gap:7px}
 .picker button[aria-pressed="true"]{border-color:var(--text);background:rgba(255,255,255,.1)}
 #res-detail{min-height:3.2em;padding:14px 16px;border-radius:var(--radius-sm);background:var(--surface-solid);border:1px solid var(--border)}
-#res-detail strong{font-family:"Space Grotesk",sans-serif}
+#res-detail strong{font-family:"Bricolage Grotesque",sans-serif}
 .tbl-wrap{overflow-x:auto;margin-top:16px}
 table{border-collapse:collapse;width:100%;font-size:.9rem}
 caption{text-align:left;color:var(--muted);padding:0 0 8px;font-size:.88rem}
@@ -98,7 +98,7 @@ td{color:var(--text)}
 /* stacked card view for the resolution table on narrow phones */
 #res-cards{display:none}
 .res-card{background:var(--surface-solid);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:10px}
-.res-card h4{font-family:"Space Grotesk",sans-serif;font-size:1rem;font-weight:600;margin:0 0 8px}
+.res-card h4{font-family:"Bricolage Grotesque",sans-serif;font-size:1rem;font-weight:600;margin:0 0 8px}
 .res-card dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;font-size:.88rem}
 .res-card dt{font-weight:600;color:var(--muted)}
 .res-card dd{color:var(--text);margin:0}
@@ -117,8 +117,8 @@ td{color:var(--text)}
 .mbody{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:22px;padding:20px}
 .schem{background:var(--bg-1);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px}
 .schem svg{display:block;width:100%;height:auto}
-.schem svg text{font-family:"Inter",sans-serif;font-size:11px;fill:var(--muted)}
-.mcol h4{font-family:"Space Grotesk",sans-serif;font-size:1rem;margin:16px 0 6px;color:var(--text)}
+.schem svg text{font-family:"Atkinson Hyperlegible Next",sans-serif;font-size:11px;fill:var(--muted)}
+.mcol h4{font-family:"Bricolage Grotesque",sans-serif;font-size:1rem;margin:16px 0 6px;color:var(--text)}
 .mcol h4:first-child{margin-top:0}
 .mcol p,.mcol li{color:var(--text)}
 .mcol ul{padding-left:20px}
@@ -146,7 +146,7 @@ td{color:var(--text)}
 }
 #cite-pop{position:absolute;z-index:80;max-width:min(420px,calc(100vw - 24px));padding:14px 16px;background:#16213b;border:1px solid rgba(148,163,209,.35);border-radius:var(--radius-sm);box-shadow:var(--shadow);font-size:.88rem;color:var(--text)}
 #cite-pop[hidden]{display:none}
-#cite-pop p{margin-bottom:6px}
+#cite-pop p{margin-bottom:6px;padding-right:30px}
 #cite-pop a{word-break:break-all}
 #cite-pop .close{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:1.2rem}
 
@@ -160,7 +160,7 @@ td{color:var(--text)}
 .el[aria-pressed="true"] span{background:var(--cyan);color:#060912;border-color:var(--cyan)}
 .el:hover span{border-color:var(--cyan)}
 #el-detail{margin-top:12px;min-height:5.4em}
-#el-detail .big{font-family:"Space Grotesk",sans-serif;font-size:1.5rem;font-weight:600}
+#el-detail .big{font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;font-weight:600}
 .bands{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
 .bands button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-solid);font-weight:600}
 .bands button[aria-pressed="true"]{border-color:var(--green);background:rgba(52,211,153,.15)}
@@ -190,7 +190,7 @@ td{color:var(--text)}
 /* glossary & sources */
 dl.gloss{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 dl.gloss div{padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm)}
-dl.gloss dt{font-weight:700;font-family:"Space Grotesk",sans-serif}
+dl.gloss dt{font-weight:700;font-family:"Bricolage Grotesque",sans-serif}
 dl.gloss dd{color:var(--text);margin-top:4px}
 ol.srcs{padding-left:28px}
 ol.srcs li{margin:8px 0;color:var(--text);font-size:.9rem}
@@ -796,6 +796,7 @@ function renderCards() {
           el('div', { class: 'twocol' },
             el('div', null, el('h4', { text: 'Good for' }), listOf(m.good_for)),
             el('div', null, el('h4', { text: 'Limits' }), listOf(m.limits))),
+          m.id === 'mri' ? el('p', { style: 'margin-top:12px' }, el('a', { class: 'btn', href: './scans.html', text: 'See real MRI slices of a brain' })) : null,
           el('h4', { text: 'What it is like' }),
           withCites('p', m.experience.text, m.experience.cite),
           el('h4', { text: 'Resolution' }),

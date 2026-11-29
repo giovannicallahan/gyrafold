@@ -21,6 +21,12 @@ Modifications made by this project (`scripts/convert_atlas.py`):
 - 31 source files that are byte-identical copies of other files were not converted.
 - Structure names, colors, group hierarchy and RadLex IDs were copied into `atlas-manifest.json` from the atlas's `atlasStructure.json` and label table.
 
+`viewer/public/scans/*` (the Real scans page) is also a **modified version** of files from the same release, made by `scripts/pack_scans.py`:
+
+- The 1 mm T1 and T2 MRI volumes (`volumes/imaging/A1_grayT1-1mm_resample.nrrd`, `A1_grayT2-1mm_resample.nrrd`) were cropped to the head, scaled from 16-bit to 8-bit brightness and stored as WebP images holding every horizontal slice.
+- The label map (`volumes/labels/hncma-atlas.nrrd`) was cropped the same way and stored losslessly as a PNG; label values are unchanged.
+- `scans.json` lists the label values with the structure names and colours already in `atlas-manifest.json`.
+
 Citation: Halle, M., Talos, I.-F., Jakab, M., Makris, N., Meier, D., Wald, L. L., Fischl, B., & Kikinis, R. (2017). *Multi-modality MRI-based atlas of the brain* [Data set]. Surgical Planning Laboratory, Brigham and Women's Hospital. http://www.spl.harvard.edu/publications/item/view/1265
 
 The atlas was developed with support from the National Institutes of Health under grants P41 EB015902/RR/NIBIB (Neuroimage Analysis Center), P41 RR013218/RR/NCRR and R01 MH050740/MH/NIMH, and a Google Research Grant.
@@ -37,9 +43,9 @@ MIT License, copyright 2010-2023 three.js authors. See `viewer/public/vendor/thr
 
 ## Fonts
 
-`viewer/public/vendor/fonts/` contains the Inter and Space Grotesk variable fonts (latin subset,
-from the Fontsource npm packages `@fontsource-variable/inter` and
-`@fontsource-variable/space-grotesk` 5.3.0), licensed under the SIL Open Font License 1.1.
+`viewer/public/vendor/fonts/` contains the Atkinson Hyperlegible Next and Bricolage Grotesque variable fonts (latin subset,
+from the Fontsource npm packages `@fontsource-variable/atkinson-hyperlegible-next` and
+`@fontsource-variable/bricolage-grotesque` 5.3.0), licensed under the SIL Open Font License 1.1.
 The license texts are in the same folder.
 
 ## Learning content sources

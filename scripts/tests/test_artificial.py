@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PUBLIC = ROOT / "viewer" / "public"
 SHOTS = Path("/home/claude/stage/shots6")
 VIEWS = [("overview", "Overview"), ("one", "One neuron"), ("compare", "Real and artificial"),
-         ("network", "Deep network"), ("training", "Training"), ("quiz", "Quiz"), ("glossary", "Words and sources")]
+         ("network", "Deep network"), ("deep3d", "Deep network in 3D"), ("training", "Training"), ("quiz", "Quiz"), ("glossary", "Words and sources")]
 SECTIONS = ["opening", "one", "compare", "network", "training", "quiz", "glossary", "sources"]
 
 results = []
