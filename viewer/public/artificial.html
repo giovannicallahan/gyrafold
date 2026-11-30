@@ -1212,13 +1212,23 @@ function d3Label() {
   if (c) c.setAttribute('aria-label', '3D view of a deep network: ' + D3_IN + ' inputs, ' + dn.L + ' hidden layer' + (dn.L > 1 ? 's' : '') + ' of ' + dn.M + ' neurons each, and ' + D3_OUT + ' outputs. Drag to turn it. The same neurons can be chosen from the list next to it.');
 }
 // A tall, narrow box (a phone) has spare height and little width: grow the rings and the neurons to use it.
-function d3K() { const b = d3Box(); return b.w && b.h && b.w / b.h < 1.6 ? 1.6 : 1; }
+function d3K() { const b = d3Box(); return d3Up() ? 1.25 : b.w && b.h && b.w / b.h < 1.6 ? 1.6 : 1; }
+// On a phone the layers stack top to bottom (inputs on top), so each layer gets the full width.
+const D3_UP_SPACING = 1.8;
+function d3Up() { const w = $('d3-wrap').clientWidth; return w > 0 && w < 480; }
+// upright mode: the box grows with the number of layers, up to most of the screen
+function d3UpHeight() {
+  const wrap = $('d3-wrap');
+  if (!d3.up) { wrap.style.height = ''; return; }
+  const want = 160 + (dn.sizes.length - 1) * 70;
+  wrap.style.height = Math.round(Math.max(260, Math.min(want, window.innerHeight * 0.72))) + 'px';
+}
 function d3Pos(l, j) {
   const n = dn.sizes[l], cols = dn.sizes.length;
-  const x = (l - (cols - 1) / 2) * D3_SPACING;
-  if (n === 1) return [x, 0, 0];
+  const x = (l - (cols - 1) / 2) * (d3.up ? D3_UP_SPACING : D3_SPACING);
+  if (n === 1) return d3.up ? [0, -x, 0] : [x, 0, 0];
   const r = (d3.k || 1) * (n === 2 ? 0.55 : 0.3 + 0.19 * n), t = Math.PI / 2 + 2 * Math.PI * j / n;
-  return [x, r * Math.sin(t), r * Math.cos(t)];
+  return d3.up ? [r * Math.cos(t), -x, r * Math.sin(t)] : [x, r * Math.sin(t), r * Math.cos(t)];
 }
 function d3Text(text) {
   const T = d3.THREE, cv = document.createElement('canvas');
@@ -1243,7 +1253,7 @@ function d3BuildNet() {
   const T = d3.THREE;
   if (d3.net) { d3.scene.remove(d3.net); d3DisposeObj(d3.net); }
   const g = new T.Group();
-  d3.k = d3K();
+  d3.up = d3Up(); d3.k = d3K(); d3UpHeight();
   d3.nodes = []; d3.edges = [];
   const last = dn.sizes.length - 1;
   // connections: one LineSegments per gap between layers, coloured per weight
@@ -1275,7 +1285,8 @@ function d3BuildNet() {
     d3.nodes.push(row);
     const top = Math.max(...Array.from({ length: dn.sizes[l] }, (_, j) => d3Pos(l, j)[1]));
     const lab = d3Text(l === 0 ? 'Inputs' : l === last ? 'Outputs' : 'Hidden ' + l);
-    lab.position.set(d3Pos(l, 0)[0], top + 0.75 + 0.27 * (d3.k - 1), 0);
+    if (d3.up) lab.position.set(-(d3MaxR() + D3_R * d3.k + 1.25), d3Pos(l, 0)[1], 0);
+    else lab.position.set(d3Pos(l, 0)[0], top + 0.75 + 0.27 * (d3.k - 1), 0);
     g.add(lab);
   }
   // highlight ring for the chosen neuron, and the travelling pulses
@@ -1328,7 +1339,21 @@ function d3PulseAt(f) {
   d3.pulseFrom.forEach((a, i) => { const b = d3.pulseTo[i]; p.setXYZ(i, a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f); });
   p.needsUpdate = true;
 }
+function d3MaxR() { return (d3.k || 1) * Math.max(...dn.sizes.map(n => n === 1 ? 0 : n === 2 ? 0.55 : 0.3 + 0.19 * n)); }
+function d3FitUp() {
+  const T = d3.THREE, cam = d3.camera, maxR = d3MaxR(), r = D3_R * d3.k;
+  // the labels sit to the left of the stack, so the picture is centred between the label edge and the right of the rings
+  const left = maxR + r + 2.5, right = maxR + r + 0.25, cx = (right - left) / 2;
+  const halfW = (left + right) / 2, halfH = (dn.sizes.length - 1) / 2 * D3_UP_SPACING + maxR * 0.5 + 0.7;
+  const tv = Math.tan(cam.fov * Math.PI / 360);
+  const dist = 1.03 * Math.max(halfH / tv, halfW / (tv * cam.aspect)) + maxR;
+  cam.position.copy(new T.Vector3(0.25, 0.42, 1).normalize().multiplyScalar(dist)).x += cx;
+  d3.controls.target.set(cx, 0, 0);
+  cam.near = 0.1; cam.far = dist * 4; cam.updateProjectionMatrix();
+  d3.controls.update();
+}
 function d3Fit() {
+  if (d3.up) return d3FitUp();
   const T = d3.THREE, cam = d3.camera;
   const cols = dn.sizes.length, halfW = (cols - 1) / 2 * D3_SPACING + (d3.k > 1 ? 0.75 : 0.9);
   const maxR = (d3.k || 1) * Math.max(...dn.sizes.map(n => n === 1 ? 0 : n === 2 ? 0.55 : 0.3 + 0.19 * n));
@@ -1353,8 +1378,9 @@ function d3Resize() {
   d3.renderer.setSize(w, h, false);
   d3.camera.aspect = w / h; d3.camera.updateProjectionMatrix();
   /* A new width (rotating a phone, resizing a window) needs a new camera distance, or the network ends up tiny or cut off. */
-  if (d3.net && d3K() !== d3.k) { d3BuildNet(); d3.fitW = -1; }
-  if (d3.fitW !== w) { d3.fitW = w; d3Fit(); }
+  if (d3.net && (d3Up() !== d3.up || d3K() !== d3.k)) { d3BuildNet(); d3.fitW = ''; }
+  const key = w + 'x' + (d3.up ? h : 0);
+  if (d3.fitW !== key) { d3.fitW = key; d3Fit(); }
   d3Render();
 }
 // neurons are small on phones: pick the neuron whose centre is nearest the tap on screen, within

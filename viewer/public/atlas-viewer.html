@@ -678,7 +678,7 @@ body.quizzing #nav-back,body.quizzing #nav-reset,body.touring #nav-back,body.tou
    scrolls as one column. */
 .sheet-bar{display:none}
 @media (max-width:760px){
-  body{font-size:14px;--sheet-h:min(calc(56dvh + 92px + env(safe-area-inset-bottom)), calc(100dvh - 170px))}
+  body{font-size:14px;--sheet-h:min(calc(50dvh + env(safe-area-inset-bottom)), calc(100dvh - 170px))}
   body[data-sheet="read"]{--sheet-h:calc(100dvh - env(safe-area-inset-top) - 56px)}
   body[data-sheet="model"]{--sheet-h:calc(91px + env(safe-area-inset-bottom))}
   #canvas-wrap{left:0}
@@ -6006,7 +6006,7 @@ sheetBar.querySelectorAll('[data-size]').forEach(b => b.addEventListener('click'
   let y0 = 0, h0 = 0, pid = null, dragging = false, moved = false;
   const heights = () => {
     const vh = window.innerHeight;
-    return { read: vh - 56, split: Math.min(vh * 0.56 + 92, vh - 170), model: 91 };
+    return { read: vh - 56, split: Math.min(vh * 0.5, vh - 170), model: 91 };
   };
   sheetBar.addEventListener('pointerdown', e => {
     if (!isMobile() || (e.pointerType === 'mouse' && e.button !== 0)) return;
