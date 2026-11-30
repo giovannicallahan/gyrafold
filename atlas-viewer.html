@@ -3683,6 +3683,10 @@ function markTopicSeen(topicId) {
         card.querySelectorAll('.onboard-level-btn').forEach(b => { if (b !== btn) b.style.display = 'none'; });
         btn.style.borderColor = '#388bfd';
         btn.style.color       = '#58a6ff';
+        // The choice is made: remember it and show Guided Tours now, not only after Brain 101 starts
+        learnerProfile.onboarded = true;
+        saveProfile();
+        document.getElementById('tour-btn-wrap').style.display = 'block';
       } else {
         finishOnboarding(level);
       }
