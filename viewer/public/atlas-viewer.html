@@ -820,6 +820,7 @@ body.quizzing #nav-back,body.quizzing #nav-reset,body.touring #nav-back,body.tou
 #label-lines circle{fill:#e8ecf6}
 .lbl{position:absolute;pointer-events:auto;box-sizing:border-box;font:inherit;font-size:12px;line-height:1.2;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;background:rgba(13,17,23,.85);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);cursor:pointer}
 .lbl.right{text-align:right}
+@media (max-width:760px){.lbl{font-size:11px;padding:0 6px}}
 .lbl.first{border-color:var(--violet)}
 .lbl:hover{border-color:rgba(139,108,255,.6)}
 .lbl:focus-visible{outline:2px solid #58a6ff;outline-offset:1px}
@@ -7461,7 +7462,7 @@ function drawLabels() {
   if (!modelsReady || peelQuizBusy() || (phone && !viewBand)) { labelLayer.hidden = true; return; }
   const W = canvas.clientWidth, H = canvas.clientHeight;
   const max = phone ? 6 : 10;
-  const LW = phone ? 116 : 160, LH = phone ? 32 : 24, GAP = 4;
+  const LW = phone ? 96 : 160, LH = phone ? 24 : 24, GAP = phone ? 3 : 4;
   const top = phone ? Math.max(viewBand.y + 6, 72) : 60;     // under the floating buttons and the phone gizmo
   const bottomL = phone ? viewBand.y + viewBand.h - 6 : H - 16;
   const bottomR = phone ? bottomL : H - 110;                  // above the desktop gizmo and tour close button
