@@ -6851,7 +6851,7 @@ function updateSurgBtn() {
 }
 
 // While the view is on: the target solid and highlighted, the structures the line passes through
-// in their own colour at partial opacity, every other structure hidden. leaveSurg() undoes it.
+// in their own colour at partial opacity (unless peeled away), every other structure hidden. leaveSurg() undoes it.
 const SURG_THROUGH_OPACITY = 0.16;
 function applySurgLook() {
   if (!surg) return;
@@ -6864,7 +6864,7 @@ function applySurgLook() {
         m.material.transparent = false;
       });
     } else if (surg.through.has(mid)) {
-      setMeshVisible(entry.mesh, true);
+      setMeshVisible(entry.mesh, !isPeeled(mid));   // peeled layers come off the path too
       entry.meshes.forEach(m => {
         if (!surg.saved.has(m)) surg.saved.set(m, { depthWrite: m.material.depthWrite, renderOrder: m.renderOrder,
           opacity: m.material.opacity, transparent: m.material.transparent, emissive: m.material.emissive.getHex() });
