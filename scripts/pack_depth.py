@@ -48,6 +48,37 @@ def ras(idx):
     return np.stack([128 - idx[..., 0], 128 - idx[..., 2], 128 - idx[..., 1]], axis=-1)
 
 
+def line_through(lab, by_label, mid, e, t):
+    """length of the straight line e -> t (voxel indices) and the labelled structures on it, first met first"""
+    e = np.asarray(e, dtype=float); t = np.asarray(t, dtype=float)
+    length = float(np.linalg.norm(e - t))
+    # every voxel within CORRIDOR_MM of the segment, each counted once, with how far along the line it sits
+    steps = int(length * 4) + 1
+    pts = e + (t - e) * (np.arange(steps + 1) / steps)[:, None]
+    r = CORRIDOR_MM
+    offs = np.array([(a, b, c) for a in range(-r, r + 1) for b in range(-r, r + 1) for c in range(-r, r + 1)
+                     if a * a + b * b + c * c <= r * r])
+    vox = (np.round(pts).astype(int)[:, None, :] + offs[None, :, :]).reshape(-1, 3)
+    along = np.repeat(np.arange(steps + 1) / steps * length, len(offs))
+    ok = ((vox >= 0) & (vox < 256)).all(1)
+    vox, along = vox[ok], along[ok]
+    key = vox[:, 0] * 65536 + vox[:, 1] * 256 + vox[:, 2]
+    first = np.argsort(along, kind='stable')
+    _, keep = np.unique(key[first], return_index=True)
+    vox, along = vox[first][keep], along[first][keep]
+    vals_on = lab[vox[:, 0], vox[:, 1], vox[:, 2]]
+    seen, reach = {}, {}
+    for v in np.unique(vals_on):
+        m2 = by_label.get(int(v))
+        if not m2 or m2 == mid:
+            continue
+        sel = vals_on == v
+        seen[m2] = seen.get(m2, 0) + int(sel.sum())
+        reach[m2] = min(reach.get(m2, 1e9), float(along[sel].min()))
+    order = sorted(seen, key=lambda m2: reach[m2])
+    return length, [m2 for m2 in order if seen[m2] >= MIN_HITS]
+
+
 def main():
     lab = read_nrrd(os.path.join(ATLAS, 'volumes/labels/hncma-atlas.nrrd'))
     t1 = read_nrrd(os.path.join(ATLAS, 'volumes/imaging/A1_grayT1-1mm_resample.nrrd'))
@@ -134,35 +165,29 @@ def main():
         t = idx[np.argmin(((idx - c) ** 2).sum(1))]
         e = near[:, t[0] + 1, t[1] + 1, t[2] + 1] - 1          # nearest outside voxel
         e = np.clip(e, 0, 255)
-        length = float(np.linalg.norm(e - t))
-        # every voxel within CORRIDOR_MM of the segment, each counted once, with how far along the line it sits
-        steps = int(length * 4) + 1
-        pts = e + (t - e) * (np.arange(steps + 1) / steps)[:, None]
-        r = CORRIDOR_MM
-        offs = np.array([(a, b, c) for a in range(-r, r + 1) for b in range(-r, r + 1) for c in range(-r, r + 1)
-                         if a * a + b * b + c * c <= r * r])
-        vox = (np.round(pts).astype(int)[:, None, :] + offs[None, :, :]).reshape(-1, 3)
-        along = np.repeat(np.arange(steps + 1) / steps * length, len(offs))
-        ok = ((vox >= 0) & (vox < 256)).all(1)
-        vox, along = vox[ok], along[ok]
-        key = vox[:, 0] * 65536 + vox[:, 1] * 256 + vox[:, 2]
-        first = np.argsort(along, kind='stable')
-        _, keep = np.unique(key[first], return_index=True)
-        vox, along = vox[first][keep], along[first][keep]
-        vals_on = lab[vox[:, 0], vox[:, 1], vox[:, 2]]
-        seen, reach = {}, {}
-        for v in np.unique(vals_on):
-            m2 = by_label.get(int(v))
-            if not m2 or m2 == mid:
-                continue
-            sel = vals_on == v
-            seen[m2] = seen.get(m2, 0) + int(sel.sum())
-            reach[m2] = min(reach.get(m2, 1e9), float(along[sel].min()))
-        order = sorted(seen, key=lambda m2: reach[m2])
+        length, through = line_through(lab, by_label, mid, e, t)
         rec['from'] = [round(float(x), 1) for x in ras(e)]
         rec['to'] = [round(float(x), 1) for x in ras(t)]
         rec['length'] = round(length, 1)
-        rec['through'] = [m2 for m2 in order if seen[m2] >= MIN_HITS]
+        rec['through'] = through
+        # fixed straight routes to the same point: from above, from the front, and from the nearer side
+        def exit_point(d):
+            q = np.array(t)
+            while ((q >= 0) & (q < 256)).all() and head[tuple(q)]:
+                q = q + d
+            return np.clip(q, 0, 255)
+        # the side route enters from whichever side is nearer (index 0 grows to the left)
+        el, er = exit_point((1, 0, 0)), exit_point((-1, 0, 0))
+        side = 1 if np.linalg.norm(el - t) <= np.linalg.norm(er - t) else -1
+        routes = {'sup': (0, -1, 0), 'ant': (0, 0, -1), 'lat': (side, 0, 0)}
+        rec['approaches'] = {}
+        for key, d in routes.items():
+            q = exit_point(d)
+            ln, th = line_through(lab, by_label, mid, q, t)
+            a = {'from': [round(float(x), 1) for x in ras(q)], 'length': round(ln, 1), 'through': th}
+            if key == 'lat':
+                a['side'] = 'left' if side == 1 else 'right'
+            rec['approaches'][key] = a
         out[mid] = rec
 
     depths = sorted(r['depth'] for r in out.values())
@@ -170,7 +195,8 @@ def main():
         'note': 'Geometry measured on the SPL-PNL brain atlas label map (1 mm voxels). depth = median distance below '
                 'the outer surface of the brain, in mm. from/to = shortest straight line from the scalp to the '
                 'structure, in model coordinates (right, front, up). through = labelled structures within 1 mm of that line, '
-                'surface first. Bone, fluid and other unlabelled tissue are not listed. Not a surgical plan.',
+                'surface first. approaches = the same for three fixed straight routes to the same point: sup from above, ant from the front, '
+                'lat from the nearer side. Bone, fluid and other unlabelled tissue are not listed. Not a surgical plan.',
         'corridor_mm': CORRIDOR_MM,
         'max_depth': depths[-1],
         'models': out,
@@ -183,6 +209,8 @@ def main():
         for mid, r in out.items():
             if name[mid] == want:
                 print('%-22s depth %5.1f  path %5.1f mm from %s  through: %s' % (want, r['depth'], r['length'], r['from'], ', '.join(name[x] for x in r['through'])))
+                for k, a in r['approaches'].items():
+                    print('    %s %5.1f mm: %s' % (k, a['length'], ', '.join(name[x] for x in a['through'])))
 
 
 if __name__ == '__main__':
