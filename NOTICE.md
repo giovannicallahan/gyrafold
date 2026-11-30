@@ -27,6 +27,8 @@ Modifications made by this project (`scripts/convert_atlas.py`):
 - The label map (`volumes/labels/hncma-atlas.nrrd`) was cropped the same way and stored losslessly as a PNG; label values are unchanged.
 - `scans.json` lists the label values with the structure names and colours already in `atlas-manifest.json`.
 
+`viewer/public/content/atlas-depth.json` is **derived from** the same release by `scripts/pack_depth.py`: for each brain structure, its depth below the brain's outer surface and the shortest straight line from the scalp, measured on the label map and the T1 volume. It holds measurements only, no image data.
+
 Citation: Halle, M., Talos, I.-F., Jakab, M., Makris, N., Meier, D., Wald, L. L., Fischl, B., & Kikinis, R. (2017). *Multi-modality MRI-based atlas of the brain* [Data set]. Surgical Planning Laboratory, Brigham and Women's Hospital. http://www.spl.harvard.edu/publications/item/view/1265
 
 The atlas was developed with support from the National Institutes of Health under grants P41 EB015902/RR/NIBIB (Neuroimage Analysis Center), P41 RR013218/RR/NCRR and R01 MH050740/MH/NIMH, and a Google Research Grant.

@@ -670,6 +670,13 @@ body{
 #nav-float a:hover,#nav-float button:hover{border-color:rgba(139,108,255,.6);background:rgba(22,27,34,.92)}
 #nav-float a:focus-visible,#nav-float button:focus-visible{outline:2px solid #8b6cff;outline-offset:2px}
 #nav-back[hidden],#nav-reset[hidden]{display:none!important}
+/* Desktop: the side panel can be hidden so the model has the whole window */
+@media (min-width:761px){
+  body.panel-hidden #panel{display:none}
+  body.panel-hidden #canvas-wrap,body.panel-hidden #status,body.panel-hidden #tour-hud,body.panel-hidden #quiz-hud{left:0}
+  body.panel-hidden #nav-float{left:12px}
+}
+@media (max-width:760px){ #nav-panel{display:none!important} }
 body.quizzing #nav-back,body.quizzing #nav-reset,body.touring #nav-back,body.touring #nav-reset{display:none!important}
 
 /* ══ MOBILE LAYOUT (≤760px): the side panel becomes a bottom sheet ══ */
@@ -770,6 +777,38 @@ body.quizzing #nav-back,body.quizzing #nav-reset,body.touring #nav-back,body.tou
   .summ-btn,.tour-list-close,#btn-close-about,#btn-learn-card-continue{padding:10px 16px;font-size:14px}
   #learn-card-summary,#about-box p{font-size:14px}
 }
+/* Layer by layer (Tools) */
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#peel-section{margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #21262d}
+#peel-section h2{font-family:"Bricolage Grotesque",sans-serif;font-size:12px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0;margin-bottom:5px}
+.peel-bar{display:flex;flex-wrap:wrap;gap:6px}
+.peel-bar .tog-btn{font:inherit;font-size:12px;cursor:pointer}
+.peel-bar .tog-btn:disabled{opacity:.45;cursor:default}
+#peel-status{margin:6px 0 0;font-size:12px;line-height:1.5;color:var(--text)}
+.peel-note{margin:4px 0 0;font-size:12px;line-height:1.45;color:var(--muted)}
+.peel-bar .tog-btn:focus-visible,#foc-surgeon:focus-visible,#surg-panel button:focus-visible{outline:2px solid #58a6ff;outline-offset:1px}
+/* Surgeon's-eye view (focus header) */
+#foc-surgeon[hidden],#surg-panel[hidden]{display:none}
+#foc-surgeon{font:inherit;font-size:12px}
+#foc-surgeon[aria-pressed="true"]{border-color:var(--violet);color:var(--cyan)}
+#surg-panel{margin-top:8px;padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-solid);font-size:12px;line-height:1.5;color:var(--text);max-height:40vh;overflow-y:auto}
+#surg-panel h2{font-family:"Bricolage Grotesque",sans-serif;font-size:13px;font-weight:600;margin:0 0 4px;outline:none}
+#surg-panel p{margin:0 0 6px}
+#surg-through{margin:0 0 6px;padding:0;list-style:none;counter-reset:surg}
+#surg-through li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:6px;align-items:baseline;margin:2px 0;counter-increment:surg}
+#surg-through li::before{content:counter(surg) ".";color:var(--muted);text-align:right;min-width:1.4em}
+#surg-through button{display:block;width:100%;min-width:0;font:inherit;font-size:12px;background:none;border:none;padding:2px 0;color:#58a6ff;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+#surg-panel .surg-note{color:var(--muted)}
+#surg-leave{font:inherit;font-size:12px}
+@media (max-width:760px){
+  .peel-bar .tog-btn{min-height:44px;flex:1 1 30%}
+  #foc-surgeon,#surg-leave{min-height:44px;font-size:13px}
+  #surg-panel{max-height:none;overflow:visible;font-size:13px}
+  #surg-title{scroll-margin-top:100px}   /* clear of the sticky sheet bar and tabs */
+  #surg-through li{align-items:center}
+  #surg-through button{min-height:44px;font-size:13px;padding:6px 0}
+  #peel-status,.peel-note{font-size:12.5px}
+}
 /* touch screens have no hover: the hover tooltip would only get stuck */
 @media (hover:none){ #tooltip{display:none!important} }
 @media (prefers-reduced-motion:reduce){ #panel{transition:none!important} }
@@ -783,6 +822,7 @@ body.quizzing #nav-back,body.quizzing #nav-reset,body.touring #nav-back,body.tou
 
 <div id="canvas-wrap"><canvas id="c"></canvas></div>
 <nav id="nav-float" aria-label="Navigation">
+  <button id="nav-panel" type="button" aria-controls="panel" aria-expanded="true">Hide panel</button>
   <a id="nav-home" href="./index.html">
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1L1 7h2v7h4v-4h2v4h4V7h2L8 1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Home</a>
   <button id="nav-back" type="button" hidden aria-label="Go back to the previous view">
@@ -863,6 +903,15 @@ body.quizzing #nav-back,body.quizzing #nav-reset,body.touring #nav-back,body.tou
           <button class="foc-btn danger" id="foc-deselect">Deselect</button>
           <button class="foc-btn" id="foc-share" title="Copy a link that opens this structure from this angle">Copy link</button>
           <a class="foc-btn" id="foc-scan" href="./scans.html" title="Open the real MRI slices at this structure">See on a real scan</a>
+          <button class="foc-btn" id="foc-surgeon" type="button" aria-pressed="false" aria-controls="surg-panel" hidden>Surgeon's-eye view</button>
+        </div>
+        <div id="surg-panel" role="region" aria-labelledby="surg-title" hidden>
+          <h2 id="surg-title" tabindex="-1">Surgeon's-eye view</h2>
+          <p id="surg-line"></p>
+          <p id="surg-through-intro"></p>
+          <ol id="surg-through" role="list"></ol>
+          <p class="surg-note">Measured on this atlas. Bone, fluid and other unlabelled tissue are not listed. This is geometry, not a surgical plan.</p>
+          <button class="foc-btn" id="surg-leave" type="button">Leave this view</button>
         </div>
       </div>
       <!-- sub-tab bar -->
@@ -1097,6 +1146,17 @@ body.quizzing #nav-back,body.quizzing #nav-reset,body.touring #nav-back,body.tou
         </div>
       </div>
 
+      <div id="peel-section">
+        <h2>Layer by layer</h2>
+        <div class="peel-bar">
+          <button class="tog-btn" id="btn-peel" type="button">Peel one layer</button>
+          <button class="tog-btn" id="btn-unpeel" type="button" disabled>Put one back</button>
+          <button class="tog-btn" id="btn-peel-all" type="button" disabled>Show all</button>
+        </div>
+        <p id="peel-status" aria-live="polite">Nothing peeled.</p>
+        <p class="peel-note">Depth is measured on this atlas: the middle of each structure below the brain's outer surface.</p>
+      </div>
+
       <div id="ctx-section" style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #21262d;display:flex;align-items:center;gap:6px;font-size:12px;color:#8b949e">
         <label for="ctx-opacity" style="flex-shrink:0">Context opacity</label>
         <input type="range" id="ctx-opacity" min="0" max="30" value="8" style="flex:1;accent-color:#388bfd">
@@ -1181,6 +1241,7 @@ body.quizzing #nav-back,body.quizzing #nav-reset,body.touring #nav-back,body.tou
 </div>
 
 <div id="status">Loading manifest…</div>
+<p id="peel-announce" class="visually-hidden" aria-live="polite"></p>
 
 <!-- ── Loading overlay (item 5) ── -->
 <div id="loader" role="status" aria-label="Loading Gyrafold">
@@ -1347,7 +1408,8 @@ function isMobile() { return MOBILE_QUERY.matches; }
 
 let viewBand = null;   // phones: the free band of the canvas between the top buttons and the sheet
 function onResize() {
-  const w = window.innerWidth - (isMobile() ? 0 : PANEL_W), h = window.innerHeight;
+  const panelOff = isMobile() || document.body.classList.contains('panel-hidden');   // phones: the sheet; desktop: panel hidden
+  const w = window.innerWidth - (panelOff ? 0 : PANEL_W), h = window.innerHeight;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   // On phones the bottom sheet (and a quiz or tour box) covers the lower part of the canvas and
@@ -1440,6 +1502,10 @@ const defaultHiddenIds = new Set();   // model.ids hidden by default (skin+HNM)
 let selectedModelId    = null;
 let isIsolated         = false;
 let contextOpacity     = 0.08;        // controlled by slider
+// Layer by layer: depth data (content/atlas-depth.json, loaded on first use) and how much is peeled.
+// peelState.outer = skin, eyes and muscles peeled; peelState.bands = brain depth bands peeled (0..5).
+let depthData  = null;               // { models: { id: { depth, from, to, length, through } } }
+const peelState = { outer: false, bands: 0 };
 
 // Hemisphere visibility (all true = show all)
 const hemiVisible = { left: true, right: true, mid: true };
@@ -1849,6 +1915,12 @@ function isHnm(modelId) {
 // Returns true if this model should be visible given current toggle state
 // (skin/hnm + hemisphere), ignoring selection/isolation
 function isModelVisibleByToggles(modelId) {
+  // Layer by layer: a peeled structure is hidden, except the one that is selected
+  if (modelId !== selectedModelId && isPeeled(modelId)) return false;
+  return isVisibleBySwitches(modelId);
+}
+// The same, ignoring Layer by layer (skin / muscles switches and hemispheres only)
+function isVisibleBySwitches(modelId) {
   // skin / hnm default-hidden check
   if (defaultHiddenIds.has(modelId)) {
     if (!(isSkin(modelId) ? skinVisible : hnmVisible)) return false;
@@ -6569,6 +6641,544 @@ window.__atlas = {
     if (e.key === 'Backspace' && steps.length) { e.preventDefault(); goBack(); }
   });
   refresh();
+})();
+
+// ══════════════════════════════════════════════════════════════════════════════
+// LAYER BY LAYER and SURGEON'S-EYE VIEW (data: content/atlas-depth.json, made by scripts/pack_depth.py)
+// ══════════════════════════════════════════════════════════════════════════════
+// Peel is one more input to the single visibility decision, isModelVisibleByToggles():
+// a peeled structure is hidden (so it cannot be picked or hovered), except the selected one.
+const PEEL_LIMITS = [6, 12, 18, 26, 34];   // mm below the brain's surface; deeper than 34 mm is never peeled
+let depthPromise = null;
+let depthFailed  = false;
+let outerIds     = null;    // models with no depth entry that are not brain: skin, eyes and muscles
+let surg         = null;    // Surgeon's-eye view while on: { id, line, wasIsolated }
+
+const peelBtn     = document.getElementById('btn-peel');
+const unpeelBtn   = document.getElementById('btn-unpeel');
+const peelAllBtn  = document.getElementById('btn-peel-all');
+const peelStatus  = document.getElementById('peel-status');
+const surgBtn     = document.getElementById('foc-surgeon');
+const surgPanel   = document.getElementById('surg-panel');
+const surgTitle   = document.getElementById('surg-title');
+const surgLineEl  = document.getElementById('surg-line');
+const surgIntroEl = document.getElementById('surg-through-intro');
+const surgListEl  = document.getElementById('surg-through');
+
+function loadDepth() {
+  if (!depthPromise) {
+    depthPromise = fetch('./content/atlas-depth.json')
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(j => {
+        if (!j || !j.models || typeof j.models !== 'object') throw new Error('unexpected depth data');
+        const brain = getModelIdsForGroup('Brain');
+        outerIds = new Set([...meshMap.keys()].filter(id => !j.models[id] && !brain.has(id)));
+        depthData = j;
+        updateSurgBtn();
+        return j;
+      })
+      .catch(err => {
+        depthFailed = true;
+        console.warn('Depth data failed to load:', err);
+        peelStatus.textContent = 'The depth data could not be loaded, so Layer by layer and Surgeon’s-eye view are off.';
+        peelAnnounce(peelStatus.textContent);
+        [peelBtn, unpeelBtn, peelAllBtn].forEach(b => { b.disabled = true; });
+        surgBtn.hidden = true;
+        throw err;
+      });
+  }
+  return depthPromise;
+}
+
+function isPeeled(modelId) {
+  if (!depthData) return false;
+  const d = depthData.models[modelId];
+  if (!d) return !!(outerIds && outerIds.has(modelId) && peelState.outer);
+  return peelState.bands > 0 && typeof d.depth === 'number' && d.depth < PEEL_LIMITS[peelState.bands - 1];
+}
+
+// The skin, eyes and muscles count as a layer only while some of them are switched on
+function outerLayerExists() {
+  if (!outerIds) return false;
+  for (const id of outerIds) if (isVisibleBySwitches(id)) return true;
+  return false;
+}
+function anythingPeeled() { return peelState.bands > 0 || (peelState.outer && outerLayerExists()); }
+function peelQuizBusy() { return !!quizCurrentQ || document.body.classList.contains('quizzing'); }
+
+// #peel-status is in the Tools pane; when another pane is open, say it in a live region that is always there
+function peelAnnounce(msg) {
+  const tools = document.getElementById('pane-tools');
+  if (tools && tools.classList.contains('active')) return;   // #peel-status already speaks
+  const el = document.getElementById('peel-announce');
+  if (el) { el.textContent = ''; requestAnimationFrame(() => { el.textContent = msg; }); }
+}
+function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+
+function updatePeelUi(prefix) {
+  if (depthFailed) return;
+  const outer = outerLayerExists();
+  const total = (outer ? 1 : 0) + PEEL_LIMITS.length;
+  const layer = (outer && peelState.outer ? 1 : 0) + peelState.bands;
+  const busy  = peelQuizBusy();
+  const had   = document.activeElement;
+  peelBtn.disabled    = busy || (peelState.bands >= PEEL_LIMITS.length && (!outer || peelState.outer));
+  unpeelBtn.disabled  = busy || !anythingPeeled();
+  peelAllBtn.disabled = busy || !anythingPeeled();
+  // a pressed button that just became disabled hands focus to one that still works
+  if (had && had.disabled && [peelBtn, unpeelBtn, peelAllBtn].includes(had)) {
+    const next = [peelBtn, unpeelBtn, peelAllBtn].find(b => !b.disabled);
+    if (next) next.focus(); else { peelStatus.setAttribute('tabindex', '-1'); peelStatus.focus(); }
+  }
+  if (prefix) peelAnnounce(prefix);
+  if (!depthData) { if (prefix) peelStatus.textContent = prefix; return; }
+
+  let hidOuter = 0, hidBrain = 0, showing = 0;
+  meshMap.forEach((entry, id) => {
+    if (surg ? isModelVisibleByToggles(id) : entry.mesh.visible) showing++;
+    if (id === selectedModelId || !isPeeled(id) || !isVisibleBySwitches(id)) return;
+    if (outerIds.has(id)) hidOuter++; else hidBrain++;
+  });
+  let msg;
+  if (!layer) {
+    msg = 'Nothing peeled. ' + showing + ' showing.';
+  } else if (peelState.bands === 0) {
+    msg = 'Layer 1 of ' + total + ' peeled: hiding the skin, eyes and muscles (' + plural(hidOuter, 'structure', 'structures') + '). ' + showing + ' showing.';
+  } else {
+    msg = 'Layer ' + layer + ' of ' + total + ' peeled: hiding ' +
+      (hidOuter ? 'the skin, eyes and muscles and ' : '') +
+      plural(hidBrain, 'structure', 'structures') + ' whose middle is less than ' +
+      PEEL_LIMITS[peelState.bands - 1] + ' mm below the brain’s surface. ' + showing + ' showing.';
+  }
+  if (layer && selectedModelId && isPeeled(selectedModelId)) msg += ' The selected structure stays shown.';
+  if (layer && isIsolated) msg += ' Isolate is on.';
+  peelStatus.textContent = (prefix ? prefix + ' ' : '') + msg;
+}
+
+// Like selectGroup's look: the group's members bright, the rest faded
+function dimForGroup(groupId) {
+  const members = getModelIdsForGroup(groupId);
+  meshMap.forEach((entry, mid) => {
+    if (!isModelVisibleByToggles(mid)) return;
+    const on = members.has(mid);
+    entry.meshes.forEach(m => {
+      m.material.emissive.setHex(on ? 0x112233 : 0x000000);
+      m.material.opacity     = on ? 1 : contextOpacity;
+      m.material.transparent = !on;
+    });
+  });
+}
+
+// Re-run the visibility decision for every model after the peel (or the selection) changed
+function applyPeelVisibility(prefix) {
+  if (modelsReady && !isIsolated && !quizCurrentQ) {
+    meshMap.forEach((entry, id) => setMeshVisible(entry.mesh, isModelVisibleByToggles(id)));
+    if (selectedModelId) highlightSelected(selectedModelId);
+    else if (focusCurrentType === 'group' && focusCurrentId) dimForGroup(focusCurrentId);
+    else meshMap.forEach(entry => entry.meshes.forEach(m => {
+      m.material.emissive && m.material.emissive.setHex(0x000000);
+      m.material.opacity     = entry._baseOpacity ?? 1;
+      m.material.transparent = entry._baseTransparent ?? false;
+    }));
+    if (surg) applySurgLook();
+  }
+  updatePeelUi(prefix);
+}
+
+let peelGen = 0;   // bumped on every reset: a peel press still waiting for the data is dropped
+function resetPeel() {
+  peelGen++;
+  if (!peelState.outer && !peelState.bands) return;
+  peelState.outer = false; peelState.bands = 0;
+  applyPeelVisibility();
+}
+
+// Put back just enough layers for this structure to show; returns how many
+function unpeelFor(modelId) {
+  if (!depthData || !isPeeled(modelId)) return 0;
+  const layers = () => (peelState.outer && outerLayerExists() ? 1 : 0) + peelState.bands;
+  const before = layers();
+  const d = depthData.models[modelId];
+  if (!d) { peelState.outer = false; peelState.bands = 0; }
+  else while (peelState.bands > 0 && d.depth < PEEL_LIMITS[peelState.bands - 1]) peelState.bands--;
+  return before - layers();
+}
+
+function onPeelButton(fn) {
+  if (peelQuizBusy()) return;
+  if (!modelsReady) { peelStatus.textContent = 'Wait for the brain to finish loading.'; return; }
+  const gen = peelGen;
+  loadDepth().then(() => {
+    if (gen !== peelGen || peelQuizBusy()) return;   // reset, quiz or tour started while loading
+    fn(); applyPeelVisibility();
+  }).catch(() => {});
+}
+peelBtn.addEventListener('click', () => onPeelButton(() => {
+  if (outerLayerExists() && !peelState.outer) peelState.outer = true;
+  else if (peelState.bands < PEEL_LIMITS.length) peelState.bands++;
+}));
+unpeelBtn.addEventListener('click', () => onPeelButton(() => {
+  if (peelState.bands > 0) peelState.bands--;
+  else peelState.outer = false;
+}));
+peelAllBtn.addEventListener('click', () => onPeelButton(() => { peelState.outer = false; peelState.bands = 0; }));
+
+// The skin / muscles switches and hemispheres change the layer count and what shows
+['btn-skin', 'btn-hnm', 'hemi-left', 'hemi-right', 'hemi-mid'].forEach(id => {
+  document.getElementById(id).addEventListener(id.startsWith('hemi') ? 'change' : 'click', () => {
+    // the outer layer is gone once Skin and Muscles are both off: forget that it was peeled
+    if (peelState.outer && depthData && !outerLayerExists()) { peelState.outer = false; applyPeelVisibility(); }
+    if (surg) applySurgLook();
+    updatePeelUi();
+  });
+});
+// The context opacity slider re-fades everything; keep the view's own look
+document.getElementById('ctx-opacity').addEventListener('input', () => { if (surg) applySurgLook(); });
+
+// ── Surgeon's-eye view ────────────────────────────────────────────────────────
+function surgDataFor(id) {
+  const d = depthData && depthData.models[id];
+  const ok = v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite);
+  return d && ok(d.from) && ok(d.to) ? d : null;
+}
+
+function updateSurgBtn() {
+  const id = focusCurrentType === 'model' ? selectedModelId : null;
+  let show = false;
+  if (id && !depthFailed && depthData && !peelQuizBusy()) show = !!surgDataFor(id);   // hidden until the data says a path exists
+  surgBtn.hidden = !show;
+  surgBtn.setAttribute('aria-pressed', surg && surg.id === id ? 'true' : 'false');
+}
+
+// While the view is on: the target solid and highlighted, the structures the line passes through
+// in their own colour at partial opacity, every other structure hidden. leaveSurg() undoes it.
+const SURG_THROUGH_OPACITY = 0.16;
+function applySurgLook() {
+  if (!surg) return;
+  meshMap.forEach((entry, mid) => {
+    if (mid === surg.id) {
+      setMeshVisible(entry.mesh, true);
+      entry.meshes.forEach(m => {
+        m.material.emissive.setHex(0x223344);
+        m.material.opacity     = 1;
+        m.material.transparent = false;
+      });
+    } else if (surg.through.has(mid)) {
+      setMeshVisible(entry.mesh, true);
+      entry.meshes.forEach(m => {
+        if (!surg.saved.has(m)) surg.saved.set(m, { depthWrite: m.material.depthWrite, renderOrder: m.renderOrder,
+          opacity: m.material.opacity, transparent: m.material.transparent, emissive: m.material.emissive.getHex() });
+        m.material.emissive.setHex(0x000000);
+        m.material.opacity     = SURG_THROUGH_OPACITY;
+        m.material.transparent = true;
+        m.material.depthWrite  = false;   // the solid target reads through them
+        m.renderOrder          = 2;
+      });
+    } else {
+      setMeshVisible(entry.mesh, false);   // hidden meshes are not picked or hovered
+    }
+  });
+}
+
+// World-space bounding sphere of the brain structures (meshes never move)
+let brainSphereCache = null;
+function brainSphere() {
+  if (brainSphereCache || !depthData) return brainSphereCache;
+  const box = new THREE.Box3();
+  meshMap.forEach((entry, id) => { if (depthData.models[id]) entry.meshes.forEach(m => box.union(worldBoxOf(m))); });
+  if (!box.isEmpty()) brainSphereCache = box.getBoundingSphere(new THREE.Sphere());
+  return brainSphereCache;
+}
+
+let surgToken = 0;   // bumped by every leave: a start still waiting for the data is dropped
+let surgAnim  = null;
+const SURG_TILT = THREE.MathUtils.degToRad(13);   // off the path's axis, so the line shows as a line
+
+// Own camera move (same easing and reduced-motion rule as animateCamera), so leaving can cancel it
+function surgFly(pos, tgt, up) {
+  if (presetAnim) { cancelAnimationFrame(presetAnim); presetAnim = null; }
+  if (surgAnim) cancelAnimationFrame(surgAnim);
+  surgAnim = null;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    camera.position.copy(pos); controls.target.copy(tgt); camera.up.copy(up); controls.update(); return;
+  }
+  const p0 = camera.position.clone(), t0v = controls.target.clone(), u0 = camera.up.clone(), t0 = performance.now();
+  (function step() {
+    const t = Math.min((performance.now() - t0) / 450, 1), e = t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
+    camera.position.lerpVectors(p0, pos, e); controls.target.lerpVectors(t0v, tgt, e);
+    camera.up.lerpVectors(u0, up, e).normalize(); controls.update();
+    surgAnim = t < 1 ? requestAnimationFrame(step) : null;
+  })();
+}
+function stopSurgFly() { if (surgAnim) { cancelAnimationFrame(surgAnim); surgAnim = null; } }
+controls.addEventListener('start', stopSurgFly);   // the user takes over the camera
+
+// Isolate without a history step (same look as the Isolate button)
+function isolateQuiet() {
+  if (!selectedModelId) return;
+  isIsolated = true;
+  meshMap.forEach((entry, mid) => {
+    setMeshVisible(entry.mesh, mid === selectedModelId);
+    entry.meshes.forEach(m => {
+      m.material.emissive.setHex(mid === selectedModelId ? 0x112233 : 0x000000);
+      m.material.opacity     = 1;
+      m.material.transparent = false;
+    });
+  });
+}
+
+// Cutting planes are suspended while the view is on, and put back exactly on leave
+const CLIP_CONTROLS = '#clip-section input, #clip-section .clip-flip';
+function suspendClips(s) {
+  s.clips = { en: {}, sectionSaved, sectionAim };
+  ['sag','cor','axi'].forEach(ax => { s.clips.en[ax] = clipState[ax].enabled; clipState[ax].enabled = false; });
+  document.querySelectorAll(CLIP_CONTROLS).forEach(el => { el.disabled = true; });
+  if (Object.values(s.clips.en).some(Boolean)) applyClipPlanes();
+}
+function restoreClips(s, withSection) {
+  if (!s.clips) return;
+  ['sag','cor','axi'].forEach(ax => { clipState[ax].enabled = s.clips.en[ax]; });
+  document.querySelectorAll(CLIP_CONTROLS).forEach(el => { el.disabled = false; });
+  if (Object.values(s.clips.en).some(Boolean)) {
+    applyClipPlanes();
+    // Section view only comes back with the camera (a deliberate leave); otherwise it stays off
+    if (withSection) {
+      sectionSaved = s.clips.sectionSaved; sectionAim = s.clips.sectionAim;
+      if (activeAxes().length === 1) setSectionBtn(!!sectionSaved);
+    }
+  }
+}
+
+// Camera: outside the head, about 13 degrees off the line to -> from, looking at to
+function surgCamera(s) {
+  onResize();                                // current projection (the phone sheet may just have moved)
+  group.updateMatrixWorld(true);
+  const wFrom = group.localToWorld(s.pFrom.clone()), wTo = group.localToWorld(s.pTo.clone());
+  const dir = wFrom.clone().sub(wTo);
+  const len = dir.length();
+  if (len < 1e-3) dir.subVectors(camera.position, controls.target);
+  dir.normalize();
+  const rasDir = s.pFrom.clone().sub(s.pTo).normalize();
+  const upRas  = Math.abs(rasDir.z) > 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(0, 0, 1);
+  const worldUp = upRas.transformDirection(group.matrixWorld).normalize();
+  const side = new THREE.Vector3().crossVectors(worldUp, dir);
+  if (side.lengthSq() > 1e-6) dir.applyAxisAngle(side.normalize(), SURG_TILT);
+  // Far enough out for the whole head-sized path and the whole brain to be in frame
+  const halfV = THREE.MathUtils.degToRad(camera.fov / 2);
+  const half  = Math.min(halfV, Math.atan(Math.tan(halfV) * camera.aspect));   // narrower of the two
+  const entry = meshMap.get(s.id);
+  const sphere = new THREE.Box3().setFromObject(entry.mesh).getBoundingSphere(new THREE.Sphere());
+  const fit  = (sphere.radius / Math.sin(half)) * 1.8;
+  const bs   = brainSphere();
+  const needBrain   = bs ? wTo.distanceTo(bs.center) + bs.radius / Math.sin(half) : 0;
+  const needDefault = defaultCamPos && defaultTarget ? defaultCamPos.distanceTo(defaultTarget) : 0;
+  const dist = Math.min(controls.maxDistance * 0.95, Math.max(len + 220, fit, needBrain * 0.72, needDefault * 0.85));
+  surgFly(wTo.clone().addScaledVector(dir, dist), wTo.clone(), worldUp);
+}
+
+function startSurg() {
+  const id = selectedModelId;
+  if (!id || focusCurrentType !== 'model' || peelQuizBusy()) return;
+  const token = surgToken;
+  loadDepth().then(() => {
+    if (token !== surgToken || selectedModelId !== id || surg || peelQuizBusy()) return;
+    const d = surgDataFor(id), entry = meshMap.get(id);
+    if (!d || !entry) { updateSurgBtn(); setStatus('There is no path for this structure in the depth data.'); return; }
+    const wasIsolated = isIsolated;
+    const cam = { pos: camera.position.clone(), tgt: controls.target.clone(), up: camera.up.clone() };
+    if (isIsolated) showAll();              // the structures on the line must be in view
+    highlightSelected(id);
+
+    // from/to are raw atlas (RAS) mesh coordinates: as children of the shared group the line and
+    // the entry ring get the same transform as the meshes (rotation.x = -90 degrees)
+    const pFrom = new THREE.Vector3(d.from[0], d.from[1], d.from[2]);
+    const pTo   = new THREE.Vector3(d.to[0], d.to[1], d.to[2]);
+    const mat   = new THREE.LineBasicMaterial({ color: 0xfbbf24, depthTest: false, depthWrite: false, transparent: true });
+    const line  = new THREE.Line(new THREE.BufferGeometry().setFromPoints([pFrom, pTo]), mat);
+    // Ring at the scalp entry point, square to the line
+    const axis = pTo.clone().sub(pFrom).normalize();
+    const u = new THREE.Vector3().crossVectors(axis, Math.abs(axis.z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0)).normalize();
+    const v = new THREE.Vector3().crossVectors(axis, u).normalize();
+    const pts = [];
+    for (let k = 0; k < 32; k++) {
+      const a = k / 32 * Math.PI * 2;
+      pts.push(pFrom.clone().addScaledVector(u, 4 * Math.cos(a)).addScaledVector(v, 4 * Math.sin(a)));
+    }
+    const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), mat);
+    [line, ring].forEach(o => { o.renderOrder = 1000; o.raycast = () => {}; group.add(o); });   // never picked or hovered
+    const throughIds = new Set((Array.isArray(d.through) ? d.through : []).filter(tid => tid !== id && meshMap.has(tid)));
+    surg = { id, line, ring, wasIsolated, cam, pFrom, pTo, through: throughIds, saved: new Map(), clips: null, timer: 0 };
+    suspendClips(surg);
+    applySurgLook();
+
+    // Phone in Read size: settle the sheet at Split first, then frame with the new projection
+    const s = surg;
+    if (isMobile() && sheetSize() === 'read') {
+      setSheet('split', { remember: false });
+      s.timer = setTimeout(() => { if (surg === s) surgCamera(s); }, 340);
+    } else surgCamera(s);
+
+    // Panel
+    const length = Number.isFinite(d.length) ? d.length : pFrom.distanceTo(pTo);
+    surgLineEl.textContent = 'The shortest straight line from the scalp to the ' + entry.modelDef.name + ': about ' + Math.round(length) + ' mm.';
+    surgListEl.textContent = '';
+    const through = [...throughIds];
+    through.forEach(tid => {
+      const li = document.createElement('li');
+      const b  = document.createElement('button');
+      b.type = 'button';
+      b.textContent = meshMap.get(tid).modelDef.name;
+      b.addEventListener('click', () => {
+        selectModel(tid);
+        // the pressed button is gone: move focus to the new structure's name
+        focusHeaderName.setAttribute('tabindex', '-1');
+        try { focusHeaderName.focus(); } catch (e) { /* old browser */ }
+      });
+      li.appendChild(b);
+      surgListEl.appendChild(li);
+    });
+    surgIntroEl.textContent = through.length ? 'It passes through, surface first:' : 'No labelled structure lies on this line.';
+    surgListEl.hidden = !through.length;
+    surgPanel.hidden = false;
+    updateSurgBtn();
+    try { surgTitle.focus({ preventScroll: false }); } catch (e) { /* old browser */ }
+  }).catch(() => {});
+}
+
+// opts.restore: the user left on purpose (Leave button or the toggle): put back the look,
+// Isolate and the camera from before the view
+function leaveSurg(opts = {}) {
+  surgToken++;
+  stopSurgFly();                             // also the fly back after a Leave
+  if (!surg) return;
+  const s = surg;
+  surg = null;
+  clearTimeout(s.timer);
+  stopSurgFly();
+  [s.line, s.ring].forEach(o => { group.remove(o); o.geometry.dispose(); });
+  s.line.material.dispose();                 // shared by the line and the ring
+  surgPanel.hidden = true;
+  surgListEl.textContent = '';
+  // Put back what the view changed: depth writing, draw order, and visibility from the
+  // switches and the peel (both derived from their own state, so they return as they were)
+  s.saved.forEach((v, m) => {
+    m.material.depthWrite = v.depthWrite; m.renderOrder = v.renderOrder;
+    m.material.opacity = v.opacity; m.material.transparent = v.transparent; m.material.emissive.setHex(v.emissive);
+  });
+  if (!isIsolated) {
+    meshMap.forEach((entry, mid) => setMeshVisible(entry.mesh, isModelVisibleByToggles(mid)));
+    if (selectedModelId) highlightSelected(selectedModelId);
+  }
+  restoreClips(s, !!opts.restore);
+  updateSurgBtn();
+  if (opts.restore) {
+    if (s.wasIsolated && selectedModelId === s.id && !isIsolated) isolateQuiet();
+    surgFly(s.cam.pos, s.cam.tgt, s.cam.up);
+  } else {
+    camera.up.copy(s.cam.up);                // the view may have used another up direction
+    controls.update();
+  }
+}
+
+surgBtn.addEventListener('click', () => {
+  if (surg) { leaveSurg({ restore: true }); surgBtn.focus(); }
+  else startSurg();
+});
+document.getElementById('surg-leave').addEventListener('click', () => {
+  leaveSurg({ restore: true });
+  if (!surgBtn.hidden) surgBtn.focus();
+});
+
+// ── Hooks into the rest of the viewer ────────────────────────────────────────
+// Isolate leaves the view first (capture runs before the button's own handler)
+document.addEventListener('click', e => {
+  if (e.target.closest && e.target.closest('#btn-isolate,#btn-reset-view')) leaveSurg();
+}, true);
+// Mastery colours reset every material: keep the view's own look
+document.getElementById('btn-mastery-map').addEventListener('click', () => { if (surg) applySurgLook(); });
+// Reset View also puts every layer back (runs after its own handler)
+document.getElementById('btn-reset-view').addEventListener('click', () => { resetPeel(); updatePeelUi(); });
+
+{
+  const _sm = selectModel;
+  selectModel = function (modelId) {
+    leaveSurg();
+    if (!depthPromise && meshMap.has(modelId)) loadDepth().catch(() => {});   // first selection: fetch, so the button shows only with a path
+    const put = unpeelFor(modelId);
+    const wasIso = isIsolated;
+    const r = _sm.apply(this, arguments);
+    // selectModel ends Isolate without showing the rest again: re-run the visibility decision
+    if (put || anythingPeeled() || (wasIso && !isIsolated)) {
+      const name = meshMap.get(modelId) ? meshMap.get(modelId).modelDef.name : 'this structure';
+      applyPeelVisibility(put ? 'Put back ' + plural(put, 'layer', 'layers') + ' to show the ' + name + '.' : '');
+    }
+    updateSurgBtn();
+    return r;
+  };
+  const _sg = selectGroup;
+  selectGroup = function () {
+    leaveSurg();
+    const r = _sg.apply(this, arguments);
+    if (anythingPeeled()) applyPeelVisibility();
+    updateSurgBtn();
+    return r;
+  };
+  const _cs = clearSelection;
+  clearSelection = function () {
+    leaveSurg();
+    const r = _cs.apply(this, arguments);
+    updateSurgBtn();
+    if (depthData) updatePeelUi();
+    return r;
+  };
+  // Group links in the focus page (Part of, breadcrumb, Parts rows) call selectGroupFocus directly
+  const _sgf = selectGroupFocus;
+  selectGroupFocus = function () {
+    leaveSurg();
+    const r = _sgf.apply(this, arguments);
+    if (anythingPeeled()) applyPeelVisibility();
+    updateSurgBtn();
+    return r;
+  };
+  const _sa = showAll;
+  showAll = function () { leaveSurg(); return _sa.apply(this, arguments); };
+  const _ac = animateCamera;
+  animateCamera = function () { stopSurgFly(); return _ac.apply(this, arguments); };
+  const _rfm = renderFocusModel;
+  renderFocusModel = function () { const r = _rfm.apply(this, arguments); updateSurgBtn(); return r; };
+  const _rfg = renderFocusGroup;
+  renderFocusGroup = function () { const r = _rfg.apply(this, arguments); updateSurgBtn(); return r; };
+  // A quiz or a tour starts with every layer back and without the Surgeon's-eye view
+  const _eq = enterQuizMode;
+  enterQuizMode = function () {
+    leaveSurg(); resetPeel();
+    const r = _eq.apply(this, arguments);
+    updatePeelUi();
+    return r;
+  };
+  const _lq = leaveQuizMode;
+  leaveQuizMode = function () { const r = _lq.apply(this, arguments); updatePeelUi(); return r; };
+  const _st = startTour;
+  startTour = function () { leaveSurg(); resetPeel(); return _st.apply(this, arguments); };
+}
+updatePeelUi();
+
+// ── Desktop: hide / show the side panel (phones use the sheet's "Model" size instead) ──
+(function panelToggle() {
+  const KEY = 'neuroapp.panel.hidden';   // this session only, like the sheet size
+  const btn = document.getElementById('nav-panel');
+  function set(hidden, remember) {
+    document.body.classList.toggle('panel-hidden', hidden);
+    btn.textContent = hidden ? 'Show panel' : 'Hide panel';
+    btn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+    if (remember) { try { sessionStorage.setItem(KEY, hidden ? '1' : '0'); } catch (e) { /* private mode */ } }
+    onResize();
+  }
+  let start = false;
+  try { start = sessionStorage.getItem(KEY) === '1'; } catch (e) { /* storage blocked */ }
+  set(start, false);
+  btn.addEventListener('click', () => set(!document.body.classList.contains('panel-hidden'), true));
+  MOBILE_QUERY.addEventListener('change', () => onResize());
 })();
 </script>
 <script>

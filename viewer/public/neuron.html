@@ -61,6 +61,9 @@ a{color:var(--cyan)}
 .sides a:hover{color:var(--text)}
 .sides a[aria-current="page"]{color:var(--text);border-color:rgba(139,108,255,.5);background:rgba(139,108,255,.14)}
 .sides a:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+#btn-panel{position:absolute;right:12px;top:62px;z-index:6}
+@media (min-width:761px){body.panel-hidden{--panel-w:0px} body.panel-hidden #panel{display:none}}
+@media (max-width:760px){#btn-panel{display:none}}
 #stage-note{position:absolute;left:12px;bottom:10px;font-size:11.5px;color:var(--muted);background:rgba(6,9,18,.6);padding:3px 8px;border-radius:6px;z-index:4}
 #arrive-chip{position:absolute;right:12px;bottom:10px;z-index:7;display:none;align-items:center;gap:8px;background:rgba(18,27,48,.95);border:1px solid var(--pink);
   border-radius:999px;padding:6px 8px 6px 14px;font-size:12.5px}
@@ -175,7 +178,12 @@ ul.points li::before{content:"";position:absolute;left:3px;top:8px;width:6px;hei
 .inh{background:rgba(248,113,113,.16);border:1px solid var(--red);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600}
 
 /* compare */
-#cmp-svg{width:100%;height:auto;display:block;background:rgba(6,9,18,.5);border:1px solid var(--border);border-radius:var(--radius-sm)}
+/* the diagram stays in sight while the rows under it scroll */
+#cmp-svg{width:100%;height:auto;max-height:44vh;display:block;position:sticky;top:0;z-index:2;background:#0a0f1d;border:1px solid var(--border);border-radius:var(--radius-sm)}
+@media (max-width:760px){
+  #cmp-svg{position:static;max-height:none}
+  body[data-sheet="read"] #cmp-svg{position:sticky;top:86px;max-height:38dvh}
+}
 #cmp-svg .hl{stroke:var(--amber)!important;fill-opacity:1}
 #cmp-svg text{font-family:Inter,sans-serif}
 .cmp-rows{list-style:none;display:flex;flex-direction:column;gap:6px;margin:10px 0}
@@ -258,7 +266,7 @@ ul.points li::before{content:"";position:absolute;left:3px;top:8px;width:6px;hei
    level switch and search included, scrolls as one column, footer last. */
 .sheet-bar{display:none}
 @media (max-width:760px){
-  body{--sheet-h:min(calc(56dvh + 92px + env(safe-area-inset-bottom)), calc(100dvh - var(--head-h) - 156px))}
+  body{--sheet-h:min(calc(48dvh + env(safe-area-inset-bottom)), calc(100dvh - var(--head-h) - 156px))}
   body[data-sheet="read"]{--sheet-h:calc(100dvh - var(--head-h))}
   body[data-sheet="model"]{--sheet-h:calc(91px + env(safe-area-inset-bottom))}
   body[data-sheet="read"] #stage{visibility:hidden}
@@ -333,9 +341,11 @@ ul.points li::before{content:"";position:absolute;left:3px;top:8px;width:6px;hei
   <nav class="sides" aria-label="Biological or artificial neuron"><a href="./neuron.html" aria-current="page">Biological</a><a href="./artificial.html">Artificial</a></nav>
   <div id="hud">
     <button class="hud-btn" id="btn-reset" type="button">Reset view</button>
+    <button class="hud-btn" id="btn-move" type="button" aria-pressed="false" title="When on, dragging slides the model instead of turning it">Move</button>
     <button class="hud-btn" id="btn-labels" type="button" aria-pressed="false">Labels</button>
     <button class="hud-btn" id="btn-inside" type="button" aria-pressed="false">Look inside</button>
   </div>
+  <button class="hud-btn" id="btn-panel" type="button" aria-expanded="true" aria-controls="panel">Hide panel</button>
   <div id="stage-note">Illustration, not to scale</div>
   <div id="arrive-chip" role="status"><span>Signal reached the terminals</span><button type="button" id="btn-arrive">Synapse close-up</button></div>
   <div id="scale-note" role="note"><div id="scale-note-text"></div><button class="btn2" type="button" id="btn-scale-close">Got it</button></div>
@@ -571,6 +581,8 @@ controls.enableDamping = true;
 controls.dampingFactor = 0.08;
 controls.minDistance = 1.2;
 controls.maxDistance = 60;
+controls.zoomToCursor = true;      // zoom toward the pointer (or the pinch), not the middle of the model
+controls.screenSpacePanning = true;
 
 scene.add(new THREE.HemisphereLight(0xcfd8ff, 0x1a1030, 1.1));
 const key = new THREE.DirectionalLight(0xffffff, 1.6);
@@ -1257,6 +1269,22 @@ startLoop();
 
 // HUD buttons
 $('btn-reset').addEventListener('click', () => { stopIdle(); resetView(true); });
+// Move: a plain drag (or one finger) slides the model, so the dendrites or the terminals can be brought to the middle
+$('btn-move').addEventListener('click', () => {
+  const on = $('btn-move').getAttribute('aria-pressed') !== 'true';
+  $('btn-move').setAttribute('aria-pressed', String(on));
+  controls.mouseButtons.LEFT = on ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
+  controls.touches.ONE = on ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
+  canvas.style.cursor = on ? 'move' : '';
+});
+// Desktop: fold the side panel away to look at the model alone
+$('btn-panel').addEventListener('click', () => {
+  const hide = !document.body.classList.contains('panel-hidden');
+  document.body.classList.toggle('panel-hidden', hide);
+  $('btn-panel').setAttribute('aria-expanded', String(!hide));
+  $('btn-panel').textContent = hide ? 'Show panel' : 'Hide panel';
+  resize();
+});
 $('btn-labels').addEventListener('click', () => { labelsOn = !labelsOn; $('btn-labels').setAttribute('aria-pressed', String(labelsOn)); });
 $('btn-inside').addEventListener('click', () => { autoInside = false; setLookInside(!lookInside); });
 
@@ -2375,7 +2403,7 @@ document.querySelectorAll('#sheet-bar [data-size]').forEach(b => b.addEventListe
   let y0 = 0, h0 = 0, pid = null, dragging = false, moved = false;
   const heights = () => {
     const vh = window.innerHeight, head = $('topbar').offsetHeight;
-    return { read: vh - head, split: Math.min(vh * 0.56 + 92, vh - head - 140), model: 91 };
+    return { read: vh - head, split: Math.min(vh * 0.48, vh - head - 140), model: 91 };
   };
   bar.addEventListener('pointerdown', e => {
     if (!MOBILE_QUERY.matches || (e.pointerType === 'mouse' && e.button !== 0)) return;
