@@ -800,11 +800,39 @@ body.quizzing #nav-back,body.quizzing #nav-reset,body.touring #nav-back,body.tou
 #surg-through button{display:block;width:100%;min-width:0;font:inherit;font-size:12px;background:none;border:none;padding:2px 0;color:#58a6ff;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
 #surg-panel .surg-note{color:var(--muted)}
 #surg-leave{font:inherit;font-size:12px}
+.surg-bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.surg-bar .foc-btn{font:inherit;font-size:12px;cursor:pointer}
+.surg-bar .foc-btn:disabled{opacity:.45;cursor:default}
+#surg-routes{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+#surg-routes[hidden],#surg-steps[hidden]{display:none}
+#surg-routes button{font:inherit;font-size:12px;padding:4px 9px;background:var(--surface-solid);border:1px solid var(--border);border-radius:999px;color:var(--muted);cursor:pointer}
+#surg-routes button[aria-checked="true"]{border-color:var(--violet);color:var(--text);background:rgba(139,108,255,.18)}
+#surg-routes button:focus-visible,.surg-bar .foc-btn:focus-visible{outline:2px solid #58a6ff;outline-offset:1px}
+#surg-steps{margin:6px 0;padding-top:6px;border-top:1px solid var(--border)}
+#surg-step-count{color:var(--muted)}
+#surg-step-name{font-weight:600}
+#surg-step-lesson .learn-points{margin:4px 0 0}
+/* Leader-line labels over the 3D view */
+#label-layer{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+#label-layer[hidden]{display:none}
+#label-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#label-lines line{stroke:rgba(230,237,246,.65);stroke-width:1}
+#label-lines circle{fill:#e8ecf6}
+.lbl{position:absolute;pointer-events:auto;box-sizing:border-box;font:inherit;font-size:12px;line-height:1.2;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left;background:rgba(13,17,23,.85);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);cursor:pointer}
+.lbl.right{text-align:right}
+.lbl.first{border-color:var(--violet)}
+.lbl:hover{border-color:rgba(139,108,255,.6)}
+.lbl:focus-visible{outline:2px solid #58a6ff;outline-offset:1px}
+.tour-list-group{font-family:"Bricolage Grotesque",sans-serif;font-size:13px;font-weight:600;color:var(--text);margin:12px 0 6px}
+button.tour-list-item{display:block;width:100%;text-align:left;font:inherit;font-size:13px;color:var(--text);background:transparent}
+button.tour-list-item:focus-visible{outline:2px solid #58a6ff;outline-offset:1px}
 @media (max-width:760px){
   .peel-bar .tog-btn{min-height:44px;flex:1 1 30%}
   #foc-surgeon,#surg-leave{min-height:44px;font-size:13px}
   #surg-panel{max-height:none;overflow:visible;font-size:13px}
-  #surg-title{scroll-margin-top:100px}   /* clear of the sticky sheet bar and tabs */
+  #surg-title{scroll-margin-top:100px}
+  #surg-routes button,.surg-bar .foc-btn{min-height:44px;font-size:13px}
+  button.tour-list-item{min-height:44px}   /* clear of the sticky sheet bar and tabs */
   #surg-through li{align-items:center}
   #surg-through button{min-height:44px;font-size:13px;padding:6px 0}
   #peel-status,.peel-note{font-size:12.5px}
@@ -820,7 +848,7 @@ body.quizzing #nav-back,body.quizzing #nav-reset,body.touring #nav-back,body.tou
 (function () { try { var s = sessionStorage.getItem('gyrafold.panel.size'); if (s === 'read' || s === 'model' || s === 'split') document.body.dataset.sheet = s; } catch (e) { /* storage blocked */ } })();
 </script>
 
-<div id="canvas-wrap"><canvas id="c"></canvas></div>
+<div id="canvas-wrap"><canvas id="c"></canvas><div id="label-layer" role="group" aria-label="Structure labels" hidden><svg id="label-lines" aria-hidden="true"></svg></div></div>
 <nav id="nav-float" aria-label="Navigation">
   <button id="nav-panel" type="button" aria-controls="panel" aria-expanded="true">Hide panel</button>
   <a id="nav-home" href="./index.html">
@@ -907,11 +935,28 @@ body.quizzing #nav-back,body.quizzing #nav-reset,body.touring #nav-back,body.tou
         </div>
         <div id="surg-panel" role="region" aria-labelledby="surg-title" hidden>
           <h2 id="surg-title" tabindex="-1">Surgeon's-eye view</h2>
+          <div id="surg-routes" role="radiogroup" aria-label="Route" hidden></div>
           <p id="surg-line"></p>
           <p id="surg-through-intro"></p>
           <ol id="surg-through" role="list"></ol>
+          <div id="surg-steps" hidden>
+            <div id="surg-step-live" aria-live="polite">
+              <p id="surg-step-count"></p>
+              <p id="surg-step-name"></p>
+            </div>
+            <p id="surg-step-depth"></p>
+            <div id="surg-step-lesson"></div>
+            <div class="surg-bar">
+              <button class="foc-btn" id="surg-step-prev" type="button">Back</button>
+              <button class="foc-btn" id="surg-step-next" type="button">Next</button>
+              <button class="foc-btn" id="surg-step-end" type="button">Show whole route</button>
+            </div>
+          </div>
           <p class="surg-note">Measured on this atlas. Bone, fluid and other unlabelled tissue are not listed. This is geometry, not a surgical plan.</p>
-          <button class="foc-btn" id="surg-leave" type="button">Leave this view</button>
+          <div class="surg-bar">
+            <button class="foc-btn" id="surg-step-start" type="button">Step through it</button>
+            <button class="foc-btn" id="surg-leave" type="button">Leave this view</button>
+          </div>
         </div>
       </div>
       <!-- sub-tab bar -->
@@ -968,6 +1013,7 @@ body.quizzing #nav-back,body.quizzing #nav-reset,body.touring #nav-back,body.tou
     <div style="padding:0 12px 6px;flex-shrink:0">
       <div id="toggle-bar">
         <button class="tog-btn" id="btn-reset-view">Reset View</button>
+        <button class="tog-btn" id="btn-labels" type="button" aria-pressed="false">Labels</button>
         <button class="tog-btn" id="btn-mastery-map">Mastery</button>
       </div>
       <div id="preset-bar">
@@ -6771,6 +6817,7 @@ function dimForGroup(groupId) {
 
 // Re-run the visibility decision for every model after the peel (or the selection) changed
 function applyPeelVisibility(prefix) {
+  scheduleLabels(true);
   if (modelsReady && !isIsolated && !quizCurrentQ) {
     meshMap.forEach((entry, id) => setMeshVisible(entry.mesh, isModelVisibleByToggles(id)));
     if (selectedModelId) highlightSelected(selectedModelId);
@@ -6853,31 +6900,49 @@ function updateSurgBtn() {
 // While the view is on: the target solid and highlighted, the structures the line passes through
 // in their own colour at partial opacity (unless peeled away), every other structure hidden. leaveSurg() undoes it.
 const SURG_THROUGH_OPACITY = 0.16;
+function surgSave(m) {
+  if (!surg.saved.has(m)) surg.saved.set(m, { depthWrite: m.material.depthWrite, renderOrder: m.renderOrder,
+    opacity: m.material.opacity, transparent: m.material.transparent, emissive: m.material.emissive.getHex() });
+}
+function surgSolid(entry) {
+  entry.meshes.forEach(m => {
+    surgSave(m);
+    m.material.emissive.setHex(0x223344);
+    m.material.opacity     = 1;
+    m.material.transparent = false;
+    m.material.depthWrite  = true;
+    m.renderOrder          = 0;
+  });
+}
+function surgFaded(entry) {
+  entry.meshes.forEach(m => {
+    surgSave(m);
+    m.material.emissive.setHex(0x000000);
+    m.material.opacity     = SURG_THROUGH_OPACITY;
+    m.material.transparent = true;
+    m.material.depthWrite  = false;   // the solid structure reads through them
+    m.renderOrder          = 2;
+  });
+}
+// Stepping (surg.step = k): route structure k solid, the ones before it hidden, later ones faded;
+// the last step (k = number of route structures) is the target.
 function applySurgLook() {
   if (!surg) return;
+  const k = surg.step;
+  const idx = new Map(surg.order.map((tid, i) => [tid, i]));
   meshMap.forEach((entry, mid) => {
     if (mid === surg.id) {
       setMeshVisible(entry.mesh, true);
-      entry.meshes.forEach(m => {
-        m.material.emissive.setHex(0x223344);
-        m.material.opacity     = 1;
-        m.material.transparent = false;
-      });
-    } else if (surg.through.has(mid)) {
-      setMeshVisible(entry.mesh, !isPeeled(mid));   // peeled layers come off the path too
-      entry.meshes.forEach(m => {
-        if (!surg.saved.has(m)) surg.saved.set(m, { depthWrite: m.material.depthWrite, renderOrder: m.renderOrder,
-          opacity: m.material.opacity, transparent: m.material.transparent, emissive: m.material.emissive.getHex() });
-        m.material.emissive.setHex(0x000000);
-        m.material.opacity     = SURG_THROUGH_OPACITY;
-        m.material.transparent = true;
-        m.material.depthWrite  = false;   // the solid target reads through them
-        m.renderOrder          = 2;
-      });
-    } else {
-      setMeshVisible(entry.mesh, false);   // hidden meshes are not picked or hovered
+      if (k === null || k >= surg.order.length) surgSolid(entry); else surgFaded(entry);
+      return;
     }
+    const i = idx.get(mid);
+    if (i === undefined || (k !== null && i < k)) { setMeshVisible(entry.mesh, false); return; }   // hidden: not picked or hovered
+    // peeled layers come off the path too, except the structure of the current step
+    setMeshVisible(entry.mesh, (k !== null && i === k) || !isPeeled(mid));
+    if (k !== null && i === k) surgSolid(entry); else surgFaded(entry);
   });
+  scheduleLabels(true);
 }
 
 // World-space bounding sphere of the brain structures (meshes never move)
@@ -6911,7 +6976,7 @@ function surgFly(pos, tgt, up) {
   })();
 }
 function stopSurgFly() { if (surgAnim) { cancelAnimationFrame(surgAnim); surgAnim = null; } }
-controls.addEventListener('start', stopSurgFly);   // the user takes over the camera
+controls.addEventListener('start', () => { stopSurgFly(); if (surg) clearTimeout(surg.timer); });   // the user takes over the camera
 
 // Isolate without a history step (same look as the Isolate button)
 function isolateQuiet() {
@@ -6972,11 +7037,205 @@ function surgCamera(s) {
   const bs   = brainSphere();
   const needBrain   = bs ? wTo.distanceTo(bs.center) + bs.radius / Math.sin(half) : 0;
   const needDefault = defaultCamPos && defaultTarget ? defaultCamPos.distanceTo(defaultTarget) : 0;
-  const dist = Math.min(controls.maxDistance * 0.95, Math.max(len + 220, fit, needBrain * 0.72, needDefault * 0.85));
+  let dist = Math.min(controls.maxDistance * 0.95, Math.max(len + 220, fit, needBrain * 0.72, needDefault * 0.85));
+  // A route of small structures only (no cortex or white matter, nothing 30 mm or more in radius):
+  // frame the target, the route structures shown and the entry point instead of the whole brain
+  const shown = (s.order || []).filter(tid => { const e = meshMap.get(tid); return e && !isPeeled(tid); });
+  const big = shown.some(tid => { const mc = modelCentre(tid); return mc && mc.r >= 30; });
+  if (!big) {
+    const box = new THREE.Box3().setFromObject(entry.mesh);
+    shown.forEach(tid => meshMap.get(tid).meshes.forEach(m => box.union(worldBoxOf(m))));
+    box.expandByPoint(wFrom);
+    const local = box.getBoundingSphere(new THREE.Sphere());
+    const needLocal = (wTo.distanceTo(local.center) + local.radius / Math.sin(half)) * 1.15;
+    dist = Math.min(controls.maxDistance * 0.95, Math.max(needLocal, fit, len + 20, controls.minDistance));
+  }
   surgFly(wTo.clone().addScaledVector(dir, dist), wTo.clone(), worldUp);
 }
 
-function startSurg() {
+// ── Routes: the shortest line, or one of the fixed approaches in the data ──
+const surgRoutesEl  = document.getElementById('surg-routes');
+const surgStepsEl   = document.getElementById('surg-steps');
+const surgStepStart = document.getElementById('surg-step-start');
+const surgStepPrev  = document.getElementById('surg-step-prev');
+const surgStepNext  = document.getElementById('surg-step-next');
+const surgStepEndB  = document.getElementById('surg-step-end');
+const ROUTE_KEYS = ['short', 'sup', 'ant', 'lat'];
+
+function surgRoute(d, key) {
+  const ok = v => Array.isArray(v) && v.length === 3 && v.every(Number.isFinite);
+  if (key === 'short') return { key, from: d.from, length: d.length, through: d.through };
+  const a = d.approaches && d.approaches[key];
+  if (!a || !ok(a.from)) return null;
+  const side = a.side === 'left' || a.side === 'right' ? a.side : (a.from[0] > d.to[0] ? 'right' : 'left');
+  return { key, from: a.from, length: a.length, through: a.through, side };
+}
+function routeLabel(r) {
+  return r.key === 'short' ? 'Shortest' : r.key === 'sup' ? 'From above' : r.key === 'ant' ? 'From the front' : 'From the ' + r.side + ' side';
+}
+function routePhrase(r) {
+  return r.key === 'sup' ? 'from above' : r.key === 'ant' ? 'from the front' : 'from the ' + r.side + ' side';
+}
+
+// Line and entry ring for the current route (raw RAS coordinates, children of the shared group)
+function buildSurgLine(s) {
+  if (s.line) {
+    [s.line, s.ring].forEach(o => { group.remove(o); o.geometry.dispose(); });
+    s.line.material.dispose();
+  }
+  const pFrom = s.pFrom, pTo = s.pTo;
+  const mat  = new THREE.LineBasicMaterial({ color: 0xfbbf24, depthTest: false, depthWrite: false, transparent: true });
+  const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints([pFrom, pTo]), mat);
+  const axis = pTo.clone().sub(pFrom).normalize();
+  const u = new THREE.Vector3().crossVectors(axis, Math.abs(axis.z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0)).normalize();
+  const v = new THREE.Vector3().crossVectors(axis, u).normalize();
+  const pts = [];
+  for (let k = 0; k < 32; k++) {
+    const a = k / 32 * Math.PI * 2;
+    pts.push(pFrom.clone().addScaledVector(u, 4 * Math.cos(a)).addScaledVector(v, 4 * Math.sin(a)));
+  }
+  const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), mat);
+  [line, ring].forEach(o => { o.renderOrder = 1000; o.raycast = () => {}; group.add(o); });   // never picked or hovered
+  s.line = line; s.ring = ring;
+}
+
+// Switch the open view to another route: line, ring, faded set, text and camera. The state saved
+// at entry (materials, camera, clips, Isolate) is kept as it is.
+function setSurgRoute(s, key, opts = {}) {
+  const d = surgDataFor(s.id), entry = meshMap.get(s.id);
+  const r = d && entry && surgRoute(d, key);
+  if (!r) return false;
+  clearTimeout(s.timer);                     // a pending phone-sheet framing would restart the fly
+  s.route = key;
+  s.step  = null;
+  s.pFrom = new THREE.Vector3(r.from[0], r.from[1], r.from[2]);
+  buildSurgLine(s);
+  s.order   = (Array.isArray(r.through) ? r.through : []).filter(tid => tid !== s.id && meshMap.has(tid));
+  s.through = new Set(s.order);
+  applySurgLook();
+
+  const length = Number.isFinite(r.length) ? r.length : s.pFrom.distanceTo(s.pTo);
+  surgLineEl.textContent = (key === 'short'
+    ? 'The shortest straight line from the scalp to the '
+    : 'A straight line ' + routePhrase(r) + ' to the ') + entry.modelDef.name + ': about ' + Math.round(length) + ' mm.';
+  surgListEl.textContent = '';
+  s.order.forEach(tid => {
+    const li = document.createElement('li');
+    const b  = document.createElement('button');
+    b.type = 'button';
+    b.textContent = meshMap.get(tid).modelDef.name;
+    b.addEventListener('click', () => {
+      selectModel(tid);
+      // the pressed button is gone: move focus to the new structure's name
+      focusHeaderName.setAttribute('tabindex', '-1');
+      try { focusHeaderName.focus(); } catch (e) { /* old browser */ }
+    });
+    li.appendChild(b);
+    surgListEl.appendChild(li);
+  });
+  surgIntroEl.textContent = s.order.length ? 'It passes through, surface first:' : 'No labelled structures lie on this line.';
+  showStepUi(false);
+  surgRoutesEl.querySelectorAll('[role="radio"]').forEach(b => {
+    const on = b.dataset.route === key;
+    b.setAttribute('aria-checked', on ? 'true' : 'false');
+    b.tabIndex = on ? 0 : -1;
+  });
+  if (opts.camera !== false) surgCamera(s);
+  scheduleLabels();
+  return true;
+}
+
+function buildRouteButtons(s, d) {
+  surgRoutesEl.textContent = '';
+  const routes = ROUTE_KEYS.map(k => surgRoute(d, k)).filter(Boolean);
+  routes.forEach(r => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'radio');
+    b.dataset.route = r.key;
+    b.textContent = routeLabel(r);
+    b.addEventListener('click', () => { if (surg === s && s.route !== r.key) setSurgRoute(s, r.key); });
+    surgRoutesEl.appendChild(b);
+  });
+  surgRoutesEl.hidden = routes.length < 2;   // older data without approaches: no choice to show
+}
+// Radio-group keys: arrows move and choose
+surgRoutesEl.addEventListener('keydown', e => {
+  if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
+  const btns = [...surgRoutesEl.querySelectorAll('[role="radio"]')];
+  let i = btns.indexOf(document.activeElement);
+  if (i < 0) return;
+  e.preventDefault(); e.stopPropagation();
+  if (e.key === 'Home') i = 0;
+  else if (e.key === 'End') i = btns.length - 1;
+  else i = (i + (e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 1) + btns.length) % btns.length;
+  btns[i].focus();
+  btns[i].click();
+});
+
+// ── Step through it: the current route, surface first, then the target ──
+function showStepUi(on) {
+  surgStepsEl.hidden = !on;
+  surgStepStart.hidden = on;
+  surgIntroEl.hidden = on;
+  surgListEl.hidden = on || !(surg && surg.order && surg.order.length);
+}
+
+function surgStepTo(k) {
+  const s = surg;
+  if (!s) return;
+  const n = s.order.length + 1;
+  s.step = Math.max(0, Math.min(n - 1, k));
+  applySurgLook();
+  const id = s.step < s.order.length ? s.order[s.step] : s.id;
+  const mod = meshMap.get(id).modelDef;
+  showStepUi(true);
+  document.getElementById('surg-step-count').textContent = 'Step ' + (s.step + 1) + ' of ' + n;
+  document.getElementById('surg-step-name').textContent = mod.name;
+  const dd = depthData && depthData.models[id];
+  const depthEl = document.getElementById('surg-step-depth');
+  depthEl.textContent = dd && Number.isFinite(dd.depth) ? 'Its middle is about ' + Math.round(dd.depth) + ' mm below the brain’s surface.' : '';
+  depthEl.hidden = !depthEl.textContent;
+  // The first anatomy statement the page already shows in Overview, with its own citation marks
+  const lessonEl = document.getElementById('surg-step-lesson');
+  lessonEl.textContent = '';
+  const topic = getOwnTopicForModel(mod);
+  if (topic) {
+    const lv = topic.levels || {};
+    const beg = (lv.beginner || {}).points || [], exp = (lv.expert || {}).points || [];
+    const pts = learnerProfile.level === 'expert' ? (exp.length ? exp : beg) : beg;
+    const first = pts.find(p => p.tab === 'anatomy');
+    if (first) _renderPointsList(lessonEl, [first], learningData.sources || {});
+  }
+  const had = document.activeElement;
+  surgStepPrev.disabled = s.step === 0;
+  surgStepNext.disabled = s.step === n - 1;
+  if (had && had.disabled) (surgStepNext.disabled ? surgStepPrev.disabled ? surgStepEndB : surgStepPrev : surgStepNext).focus();
+  scheduleLabels();
+}
+function surgStepEnd() {
+  const s = surg;
+  if (!s || s.step === null) return;
+  s.step = null;
+  applySurgLook();
+  showStepUi(false);
+  surgStepStart.focus();
+  scheduleLabels();
+}
+surgStepStart.addEventListener('click', () => { surgStepTo(0); surgStepNext.disabled ? surgStepEndB.focus() : surgStepNext.focus(); });
+surgStepPrev.addEventListener('click', () => { if (surg && surg.step !== null) surgStepTo(surg.step - 1); });
+surgStepNext.addEventListener('click', () => { if (surg && surg.step !== null) surgStepTo(surg.step + 1); });
+surgStepEndB.addEventListener('click', surgStepEnd);
+// Left / Right step while focus is in the panel (the route choice keeps its own arrows)
+surgPanel.addEventListener('keydown', e => {
+  if (!surg || surg.step === null || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  if (e.target.closest && e.target.closest('[role="radiogroup"]')) return;
+  e.preventDefault(); e.stopPropagation();
+  surgStepTo(surg.step + (e.key === 'ArrowRight' ? 1 : -1));
+});
+
+function startSurg(opts = {}) {
   const id = selectedModelId;
   if (!id || focusCurrentType !== 'model' || peelQuizBusy()) return;
   const token = surgToken;
@@ -6989,59 +7248,22 @@ function startSurg() {
     if (isIsolated) showAll();              // the structures on the line must be in view
     highlightSelected(id);
 
-    // from/to are raw atlas (RAS) mesh coordinates: as children of the shared group the line and
-    // the entry ring get the same transform as the meshes (rotation.x = -90 degrees)
-    const pFrom = new THREE.Vector3(d.from[0], d.from[1], d.from[2]);
-    const pTo   = new THREE.Vector3(d.to[0], d.to[1], d.to[2]);
-    const mat   = new THREE.LineBasicMaterial({ color: 0xfbbf24, depthTest: false, depthWrite: false, transparent: true });
-    const line  = new THREE.Line(new THREE.BufferGeometry().setFromPoints([pFrom, pTo]), mat);
-    // Ring at the scalp entry point, square to the line
-    const axis = pTo.clone().sub(pFrom).normalize();
-    const u = new THREE.Vector3().crossVectors(axis, Math.abs(axis.z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0)).normalize();
-    const v = new THREE.Vector3().crossVectors(axis, u).normalize();
-    const pts = [];
-    for (let k = 0; k < 32; k++) {
-      const a = k / 32 * Math.PI * 2;
-      pts.push(pFrom.clone().addScaledVector(u, 4 * Math.cos(a)).addScaledVector(v, 4 * Math.sin(a)));
-    }
-    const ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), mat);
-    [line, ring].forEach(o => { o.renderOrder = 1000; o.raycast = () => {}; group.add(o); });   // never picked or hovered
-    const throughIds = new Set((Array.isArray(d.through) ? d.through : []).filter(tid => tid !== id && meshMap.has(tid)));
-    surg = { id, line, ring, wasIsolated, cam, pFrom, pTo, through: throughIds, saved: new Map(), clips: null, timer: 0 };
-    suspendClips(surg);
-    applySurgLook();
-
+    const s = { id, line: null, ring: null, wasIsolated, cam, route: 'short', step: null, order: [],
+      pFrom: null, pTo: new THREE.Vector3(d.to[0], d.to[1], d.to[2]), through: new Set(), saved: new Map(), clips: null, timer: 0 };
+    surg = s;
+    suspendClips(s);
+    buildRouteButtons(s, d);
     // Phone in Read size: settle the sheet at Split first, then frame with the new projection
-    const s = surg;
-    if (isMobile() && sheetSize() === 'read') {
-      setSheet('split', { remember: false });
-      s.timer = setTimeout(() => { if (surg === s) surgCamera(s); }, 340);
-    } else surgCamera(s);
+    // (a dissection from the Tours dialog also opens the "Model" size, so its steps can be read)
+    const settle = isMobile() && (sheetSize() === 'read' || (opts.step && sheetSize() === 'model'));
+    if (settle) setSheet('split', { remember: false });
+    setSurgRoute(s, 'short', { camera: !settle });
+    if (settle) s.timer = setTimeout(() => { if (surg === s) surgCamera(s); }, 340);
 
-    // Panel
-    const length = Number.isFinite(d.length) ? d.length : pFrom.distanceTo(pTo);
-    surgLineEl.textContent = 'The shortest straight line from the scalp to the ' + entry.modelDef.name + ': about ' + Math.round(length) + ' mm.';
-    surgListEl.textContent = '';
-    const through = [...throughIds];
-    through.forEach(tid => {
-      const li = document.createElement('li');
-      const b  = document.createElement('button');
-      b.type = 'button';
-      b.textContent = meshMap.get(tid).modelDef.name;
-      b.addEventListener('click', () => {
-        selectModel(tid);
-        // the pressed button is gone: move focus to the new structure's name
-        focusHeaderName.setAttribute('tabindex', '-1');
-        try { focusHeaderName.focus(); } catch (e) { /* old browser */ }
-      });
-      li.appendChild(b);
-      surgListEl.appendChild(li);
-    });
-    surgIntroEl.textContent = through.length ? 'It passes through, surface first:' : 'No labelled structure lies on this line.';
-    surgListEl.hidden = !through.length;
     surgPanel.hidden = false;
     updateSurgBtn();
-    try { surgTitle.focus({ preventScroll: false }); } catch (e) { /* old browser */ }
+    if (opts.step) { surgStepTo(0); try { surgStepsEl.scrollIntoView({ block: 'nearest' }); } catch (e) {} surgStepNext.disabled ? surgStepEndB.focus() : surgStepNext.focus(); }
+    else { try { surgTitle.focus({ preventScroll: false }); } catch (e) { /* old browser */ } }
   }).catch(() => {});
 }
 
@@ -7059,6 +7281,9 @@ function leaveSurg(opts = {}) {
   s.line.material.dispose();                 // shared by the line and the ring
   surgPanel.hidden = true;
   surgListEl.textContent = '';
+  surgRoutesEl.textContent = '';
+  document.getElementById('surg-step-lesson').textContent = '';
+  showStepUi(false);
   // Put back what the view changed: depth writing, draw order, and visibility from the
   // switches and the peel (both derived from their own state, so they return as they were)
   s.saved.forEach((v, m) => {
@@ -7092,7 +7317,8 @@ document.getElementById('surg-leave').addEventListener('click', () => {
 // ── Hooks into the rest of the viewer ────────────────────────────────────────
 // Isolate leaves the view first (capture runs before the button's own handler)
 document.addEventListener('click', e => {
-  if (e.target.closest && e.target.closest('#btn-isolate,#btn-reset-view')) leaveSurg();
+  if (e.target.closest && e.target.closest('#btn-isolate,#btn-reset-view')) { leaveSurg(); scheduleLabels(true); }
+  if (e.target.closest && e.target.closest('#btn-skin,#btn-hnm,#btn-show-all,#btn-deselect,.clip-flip')) scheduleLabels(true);
 }, true);
 // Mastery colours reset every material: keep the view's own look
 document.getElementById('btn-mastery-map').addEventListener('click', () => { if (surg) applySurgLook(); });
@@ -7113,6 +7339,7 @@ document.getElementById('btn-reset-view').addEventListener('click', () => { rese
       applyPeelVisibility(put ? 'Put back ' + plural(put, 'layer', 'layers') + ' to show the ' + name + '.' : '');
     }
     updateSurgBtn();
+    scheduleLabels(true);
     return r;
   };
   const _sg = selectGroup;
@@ -7129,6 +7356,7 @@ document.getElementById('btn-reset-view').addEventListener('click', () => { rese
     const r = _cs.apply(this, arguments);
     updateSurgBtn();
     if (depthData) updatePeelUi();
+    scheduleLabels(true);
     return r;
   };
   // Group links in the focus page (Part of, breadcrumb, Parts rows) call selectGroupFocus directly
@@ -7141,7 +7369,7 @@ document.getElementById('btn-reset-view').addEventListener('click', () => { rese
     return r;
   };
   const _sa = showAll;
-  showAll = function () { leaveSurg(); return _sa.apply(this, arguments); };
+  showAll = function () { leaveSurg(); scheduleLabels(true); return _sa.apply(this, arguments); };
   const _ac = animateCamera;
   animateCamera = function () { stopSurgFly(); return _ac.apply(this, arguments); };
   const _rfm = renderFocusModel;
@@ -7161,6 +7389,268 @@ document.getElementById('btn-reset-view').addEventListener('click', () => { rese
   const _st = startTour;
   startTour = function () { leaveSurg(); resetPeel(); return _st.apply(this, arguments); };
 }
+// ── Dissections in the Guided Tours dialog: select, open the Surgeon's-eye view, start stepping ──
+const DISSECTIONS = ['Model_51_right_putamen', 'Model_17_left_hippocampus', 'Model_35_pons', 'Model_510_right_dorsomedial_thalamic_nucleus'];
+function startDissection(id) {
+  tourListOverlay.classList.remove('open');
+  if (peelQuizBusy() || !meshMap.has(id)) return;
+  if (activeTour) endTour();
+  selectModel(id);
+  startSurg({ step: true });
+}
+// openTourList rebuilds the list on every open; this runs after it (same button, added later)
+document.getElementById('btn-tours').addEventListener('click', () => {
+  const itemsEl = document.getElementById('tour-list-items');
+  const ids = DISSECTIONS.filter(id => meshMap.has(id));
+  if (!itemsEl || !ids.length || depthFailed) return;
+  const h = document.createElement('h3');
+  h.className = 'tour-list-group';
+  h.textContent = 'Dissections';
+  itemsEl.appendChild(h);
+  ids.forEach(id => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tour-list-item';
+    b.textContent = 'Surface to ' + meshMap.get(id).modelDef.name;
+    b.addEventListener('click', () => startDissection(id));
+    itemsEl.appendChild(b);
+  });
+});
+
+// ── Leader-line labels: names in the stage margins with a thin line to each structure ──
+const LABEL_KEY  = 'neuroapp.labels.on';   // this session only
+const labelsBtn  = document.getElementById('btn-labels');
+const labelLayer = document.getElementById('label-layer');
+const labelSvg   = document.getElementById('label-lines');
+const SVG_NS     = 'http://www.w3.org/2000/svg';
+let labelsOn = false, labelTimer = 0, labelPoll = 0, labelSig = '';
+const labelRay = new THREE.Raycaster();
+const centreCache = new Map();   // model id -> { c: world centre, r: radius } (meshes never move)
+
+function modelCentre(id) {
+  if (centreCache.has(id)) return centreCache.get(id);
+  const e = meshMap.get(id);
+  let out = null;
+  if (e) {
+    const box = new THREE.Box3();
+    e.meshes.forEach(m => box.union(worldBoxOf(m)));
+    if (!box.isEmpty()) { const sp = box.getBoundingSphere(new THREE.Sphere()); out = { c: sp.center, r: sp.radius }; }
+  }
+  centreCache.set(id, out);
+  return out;
+}
+function cameraFlying() { return !!(presetAnim || surgAnim); }
+function clearLabels() {
+  labelLayer.querySelectorAll('.lbl').forEach(el => el.remove());
+  labelSvg.textContent = '';
+}
+// Recompute after the camera has been still for a moment (hidden while it moves)
+function scheduleLabels(hideNow) {
+  if (!labelsOn) return;
+  if (hideNow) labelLayer.hidden = true;
+  clearTimeout(labelTimer);
+  labelTimer = setTimeout(drawLabels, 200);
+}
+
+function drawLabels() {
+  labelTimer = 0;
+  if (!labelsOn) return;
+  if (cameraFlying()) { scheduleLabels(true); return; }
+  clearLabels();
+  const phone = isMobile();
+  if (!modelsReady || peelQuizBusy() || (phone && !viewBand)) { labelLayer.hidden = true; return; }
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  const max = phone ? 6 : 10;
+  const LW = phone ? 116 : 160, LH = phone ? 32 : 24, GAP = 4;
+  const top = phone ? Math.max(viewBand.y + 6, 72) : 60;     // under the floating buttons and the phone gizmo
+  const bottomL = phone ? viewBand.y + viewBand.h - 6 : H - 16;
+  const bottomR = phone ? bottomL : H - 110;                  // above the desktop gizmo and tour close button
+  if (W < 2 * LW + 80 || bottomL - top < LH) { labelLayer.hidden = true; return; }
+
+  camera.updateMatrixWorld();
+  const P5 = camera.projectionMatrix.elements[5];
+  const planes = activeAxes().map(ax => THREE_PLANES[ax]);
+  const v = new THREE.Vector3();
+  const cands = new Map();
+  meshMap.forEach((entry, id) => {
+    if (!isShown(entry.mesh)) return;
+    const mc = modelCentre(id);
+    if (!mc || planes.some(p => p.distanceToPoint(mc.c) < 0)) return;
+    v.copy(mc.c).applyMatrix4(camera.matrixWorldInverse);
+    const depth = -v.z;
+    if (depth <= camera.near) return;
+    v.copy(mc.c).project(camera);
+    if (Math.abs(v.x) > 1 || Math.abs(v.y) > 1) return;
+    const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H;
+    if (y < top || y > bottomL || x < LW + 24 || x > W - LW - 24) return;
+    cands.set(id, { id, x, y, size: mc.r * P5 / depth });
+  });
+  let pick;
+  if (surg) {
+    pick = [surg.id, ...surg.order].map(id => cands.get(id)).filter(Boolean);
+  } else {
+    // Normal view: only what is actually seen. Rays from a coarse grid hit the shown, solid meshes;
+    // structures rank by hits and each label points at its own hit nearest the centroid of its hits.
+    const solid = [];
+    meshMap.forEach(entry => entry.meshes.forEach(m => {
+      if (isShown(m) && (!m.material.transparent || m.material.opacity >= 0.9)) solid.push(m);
+    }));
+    const hits = new Map();   // id -> [{x, y}]
+    const x0 = LW + 24, x1 = W - LW - 24, NX = 12, NY = 8;
+    for (let iy = 0; iy < NY; iy++) for (let ix = 0; ix < NX; ix++) {
+      const px = x0 + (ix + 0.5) / NX * (x1 - x0), py = top + (iy + 0.5) / NY * (bottomL - top);
+      labelRay.setFromCamera(new THREE.Vector2(px / W * 2 - 1, -(py / H * 2 - 1)), camera);
+      // nearest visible hit, as canvas picking does: kept side of every plane, or the cut face in front
+      const kept = labelRay.intersectObjects(solid, false).filter(h => planes.every(p => p.distanceToPoint(h.point) >= 0));
+      const hit = (planes.length ? capHit(labelRay.ray, kept.length ? kept[0].distance : Infinity) : null) || kept[0];
+      const id = hit && hit.object.userData.modelId;
+      if (!id) continue;
+      if (!hits.has(id)) hits.set(id, []);
+      hits.get(id).push({ x: px, y: py });
+    }
+    pick = [...hits.entries()].map(([id, pts]) => {
+      const cx = pts.reduce((a, p) => a + p.x, 0) / pts.length, cy = pts.reduce((a, p) => a + p.y, 0) / pts.length;
+      const best = pts.reduce((a, p) => (Math.hypot(p.x - cx, p.y - cy) < Math.hypot(a.x - cx, a.y - cy) ? p : a));
+      return { id, x: best.x, y: best.y, size: pts.length };
+    }).sort((a, b) => b.size - a.size);
+    // The selected structure keeps first place if it was hit or is drawn solid
+    if (selectedModelId) {
+      let sel = pick.find(c => c.id === selectedModelId);
+      const e = meshMap.get(selectedModelId);
+      if (!sel && e && e.meshes.some(m => solid.includes(m))) sel = cands.get(selectedModelId);
+      if (sel) pick = [sel, ...pick.filter(c => c !== sel)];
+    }
+  }
+  pick = pick.slice(0, max);
+  pick.forEach((c, i) => { c.pri = i; });
+
+  // Columns: each label on its own side, moved across only when a side is full
+  const capL = Math.floor((bottomL - top + GAP) / (LH + GAP)), capR = Math.floor((bottomR - top + GAP) / (LH + GAP));
+  const left = pick.filter(c => c.x < W / 2), right = pick.filter(c => c.x >= W / 2);
+  while (left.length > capL && right.length < capR) { left.sort((a, b) => b.x - a.x); right.push(left.shift()); }
+  while (right.length > capR && left.length < capL) { right.sort((a, b) => a.x - b.x); left.push(right.shift()); }
+  const place = (col, cap, bottom) => {
+    col.sort((a, b) => a.pri - b.pri);
+    col.length = Math.min(col.length, Math.max(cap, 0));
+    col.sort((a, b) => a.y - b.y);
+    col.forEach((c, i) => {
+      c.ly = Math.min(Math.max(c.y - LH / 2, top), bottom - LH);
+      if (i) c.ly = Math.max(c.ly, col[i - 1].ly + LH + GAP);
+    });
+    for (let i = col.length - 1; i >= 0; i--) {
+      const lim = i === col.length - 1 ? bottom - LH : col[i + 1].ly - LH - GAP;
+      if (col[i].ly > lim) col[i].ly = lim;
+    }
+  };
+  place(left, capL, bottomL);
+  place(right, capR, bottomR);
+
+  labelSvg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  const draw = (c, isLeft) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lbl' + (isLeft ? '' : ' right') + (c.pri === 0 && (surg || selectedModelId === c.id) ? ' first' : '');
+    const name = meshMap.get(c.id).modelDef.name;
+    b.textContent = name;
+    b.title = name;
+    b.style.width = LW + 'px';
+    b.style.height = LH + 'px';
+    b.style.top = c.ly + 'px';
+    if (isLeft) b.style.left = '8px'; else b.style.right = '8px';
+    b.addEventListener('click', e => {
+      const en = meshMap.get(c.id);
+      // the view may have changed since this label was drawn
+      if (!labelsOn || peelQuizBusy() || !en || !isShown(en.mesh)) { scheduleLabels(true); return; }
+      selectModel(c.id);
+      if (e.detail === 0) {                  // keyboard: this button is about to be redrawn away
+        focusHeaderName.setAttribute('tabindex', '-1');
+        try { focusHeaderName.focus(); } catch (err) { /* old browser */ }
+      }
+    });
+    labelLayer.appendChild(b);
+    const ln = document.createElementNS(SVG_NS, 'line');
+    ln.setAttribute('x1', isLeft ? 8 + LW : W - 8 - LW);
+    ln.setAttribute('y1', c.ly + LH / 2);
+    ln.setAttribute('x2', c.x); ln.setAttribute('y2', c.y);
+    labelSvg.appendChild(ln);
+    const dot = document.createElementNS(SVG_NS, 'circle');
+    dot.setAttribute('cx', c.x); dot.setAttribute('cy', c.y); dot.setAttribute('r', 2.5);
+    labelSvg.appendChild(dot);
+  };
+  left.forEach(c => draw(c, true));
+  right.forEach(c => draw(c, false));
+  labelLayer.hidden = !(left.length || right.length);
+}
+
+// Something besides the camera changed what is visible (any path, including the quiz): redraw
+function labelSignature() {
+  let vis = '';
+  meshMap.forEach(e => { vis += e.mesh.visible ? '1' : '0'; });
+  const clips = ['sag', 'cor', 'axi'].map(a => clipState[a].enabled ? clipState[a].value + (clipState[a].flipped ? 'f' : '') : '').join();
+  const band = viewBand ? viewBand.y + ':' + viewBand.h : '';
+  return [vis, selectedModelId, surg ? surg.route + ':' + surg.step : '', clips, band, peelQuizBusy(), canvas.clientWidth, canvas.clientHeight].join('|');
+}
+function setLabels(on, remember) {
+  labelsOn = on;
+  labelsBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  labelsBtn.classList.toggle('active', on);
+  if (remember) { try { sessionStorage.setItem(LABEL_KEY, on ? '1' : '0'); } catch (e) { /* private mode */ } }
+  clearInterval(labelPoll);
+  clearTimeout(labelTimer);
+  if (!on) { clearLabels(); labelLayer.hidden = true; return; }
+  labelSig = '';
+  labelPoll = setInterval(() => {
+    const sig = labelSignature();
+    if (sig !== labelSig) { labelSig = sig; scheduleLabels(true); }
+  }, 500);
+  scheduleLabels();
+}
+labelsBtn.addEventListener('click', () => setLabels(!labelsOn, true));
+controls.addEventListener('change', () => scheduleLabels(true));
+window.addEventListener('resize', () => scheduleLabels(true));
+try { if (sessionStorage.getItem(LABEL_KEY) === '1') setLabels(true, false); } catch (e) { /* storage blocked */ }
+['hemi-left', 'hemi-right', 'hemi-mid', 'clip-sag-en', 'clip-cor-en', 'clip-axi-en', 'clip-sag-sl', 'clip-cor-sl', 'clip-axi-sl'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener(id.includes('-sl') ? 'input' : 'change', () => scheduleLabels(true));
+});
+// The phone sheet moves the free band and the projection without resizing the canvas
+{
+  const _or = onResize;
+  onResize = function () {
+    const before = viewBand ? viewBand.y + ':' + viewBand.h : '';
+    const r = _or.apply(this, arguments);
+    if ((viewBand ? viewBand.y + ':' + viewBand.h : '') !== before) scheduleLabels(true);
+    return r;
+  };
+}
+
+// Guided Tours dialog: focus moves in on open, Tab stays inside, focus returns on close
+(function tourDialogFocus() {
+  let opener = null;
+  const focusables = () => [...tourListOverlay.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')]
+    .filter(el => el.offsetParent !== null);
+  new MutationObserver(() => {
+    const open = tourListOverlay.classList.contains('open');
+    if (open && !opener) {
+      opener = document.activeElement;
+      setTimeout(() => { const f = focusables(); if (f.length && tourListOverlay.classList.contains('open')) f[0].focus(); }, 0);
+    } else if (!open && opener) {
+      const o = opener; opener = null;
+      if (o && document.body.contains(o) && typeof o.focus === 'function') o.focus();
+    }
+  }).observe(tourListOverlay, { attributes: true, attributeFilter: ['class'] });
+  tourListOverlay.addEventListener('keydown', e => {
+    if (!tourListOverlay.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); tourListOverlay.classList.remove('open'); return; }
+    if (e.key !== 'Tab') return;
+    const f = focusables();
+    if (!f.length) return;
+    const i = f.indexOf(document.activeElement);
+    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && (i === -1 || i === f.length - 1)) { e.preventDefault(); f[0].focus(); }
+  });
+})();
+
 updatePeelUi();
 
 // ── Desktop: hide / show the side panel (phones use the sheet's "Model" size instead) ──
