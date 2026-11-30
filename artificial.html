@@ -1254,7 +1254,7 @@ function d3BuildNet() {
   if (d3.net) { d3.scene.remove(d3.net); d3DisposeObj(d3.net); }
   const g = new T.Group();
   d3.up = d3Up(); d3.k = d3K(); d3UpHeight();
-  d3.nodes = []; d3.edges = [];
+  d3.nodes = []; d3.edges = []; d3.labels = [];
   const last = dn.sizes.length - 1;
   // connections: one LineSegments per gap between layers, coloured per weight
   for (let l = 0; l < last; l++) {
@@ -1285,7 +1285,7 @@ function d3BuildNet() {
     d3.nodes.push(row);
     const top = Math.max(...Array.from({ length: dn.sizes[l] }, (_, j) => d3Pos(l, j)[1]));
     const lab = d3Text(l === 0 ? 'Inputs' : l === last ? 'Outputs' : 'Hidden ' + l);
-    if (d3.up) lab.position.set(-(d3MaxR() + D3_R * d3.k + 1.25), d3Pos(l, 0)[1], 0);
+    if (d3.up) { lab.userData.y = d3Pos(l, 0)[1]; d3.labels.push(lab); }
     else lab.position.set(d3Pos(l, 0)[0], top + 0.75 + 0.27 * (d3.k - 1), 0);
     g.add(lab);
   }
@@ -1343,17 +1343,28 @@ function d3MaxR() { return (d3.k || 1) * Math.max(...dn.sizes.map(n => n === 1 ?
 function d3FitUp() {
   const T = d3.THREE, cam = d3.camera, maxR = d3MaxR(), r = D3_R * d3.k;
   // the labels sit to the left of the stack, so the picture is centred between the label edge and the right of the rings
-  const left = maxR + r + 2.5, right = maxR + r + 0.25, cx = (right - left) / 2;
+  const left = maxR + r + 2.5, right = maxR + r + 0.25;
   const halfW = (left + right) / 2, halfH = (dn.sizes.length - 1) / 2 * D3_UP_SPACING + maxR * 0.5 + 0.7;
   const tv = Math.tan(cam.fov * Math.PI / 360);
   const dist = 1.03 * Math.max(halfH / tv, halfW / (tv * cam.aspect)) + maxR;
-  cam.position.copy(new T.Vector3(0.25, 0.42, 1).normalize().multiplyScalar(dist)).x += cx;
-  d3.controls.target.set(cx, 0, 0);
+  // The stack turns about its own axis. The picture is slid to the right inside the box to leave room for the names.
+  cam.position.copy(new T.Vector3(0.25, 0.42, 1).normalize().multiplyScalar(dist));
+  d3.controls.target.set(0, 0, 0);
+  const b = d3Box(), shift = (left - right) / 2 * b.h / (2 * tv * (dist - maxR));
+  cam.setViewOffset(b.w, b.h, -shift, 0, b.w, b.h);
   cam.near = 0.1; cam.far = dist * 4; cam.updateProjectionMatrix();
   d3.controls.update();
 }
+// upright mode: the layer names stay at the left of the screen however the stack is turned
+function d3PlaceLabels() {
+  if (!d3.up || !d3.labels || !d3.labels.length) return;
+  const e = d3.camera.matrixWorld.elements, n = Math.hypot(e[0], e[2]) || 1;
+  const off = d3MaxR() + D3_R * d3.k + 1.25;
+  for (const lab of d3.labels) lab.position.set(-e[0] / n * off, lab.userData.y, -e[2] / n * off);
+}
 function d3Fit() {
   if (d3.up) return d3FitUp();
+  d3.camera.clearViewOffset();
   const T = d3.THREE, cam = d3.camera;
   const cols = dn.sizes.length, halfW = (cols - 1) / 2 * D3_SPACING + (d3.k > 1 ? 0.75 : 0.9);
   const maxR = (d3.k || 1) * Math.max(...dn.sizes.map(n => n === 1 ? 0 : n === 2 ? 0.55 : 0.3 + 0.19 * n));
@@ -1365,7 +1376,7 @@ function d3Fit() {
   cam.near = 0.1; cam.far = dist * 4; cam.updateProjectionMatrix();
   d3.controls.update();
 }
-function d3Render() { if (d3.renderer) d3.renderer.render(d3.scene, d3.camera); }
+function d3Render() { if (d3.renderer) { d3.camera.updateMatrixWorld(); d3PlaceLabels(); d3.renderer.render(d3.scene, d3.camera); } }
 // the drawing area: the box without its padding
 function d3Box() {
   const wrap = $('d3-wrap'), cs = getComputedStyle(wrap);
