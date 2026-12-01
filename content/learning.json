@@ -2249,7 +2249,7 @@
        "tab": "function"
       },
       {
-       "text": "Inferior olive neurons project via the inferior cerebellar peduncle to synapse on Purkinje cell bodies.",
+       "text": "Inferior olive neurons project via the inferior cerebellar peduncle to synapse on Purkinje cells.",
        "cite": [
         "sp_medulla"
        ],
@@ -2386,6 +2386,13 @@
        "cite": [
         "sp_cerebellum"
        ]
+      },
+      {
+       "text": "It is not only for movement: language, working-memory and executive tasks also activate its posterior lobe.",
+       "cite": [
+        "pmc_stoodley2010"
+       ],
+       "tab": "function"
       }
      ]
     },
@@ -2426,6 +2433,13 @@
        "text": "Three functional zones: vestibulocerebellum (balance and eye control), spinocerebellum (vermis and paravermis: muscle tone and coordination) and cerebrocerebellum (lateral hemispheres: planning and timing).",
        "cite": [
         "sp_cereb_dys"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "A proposed functional map: the anterior lobe and lobule VIII hold the sensorimotor cerebellum, lobules VI and VII of the posterior lobe the cognitive cerebellum, and the posterior vermis the limbic cerebellum.",
+       "cite": [
+        "pmc_stoodley2010"
        ],
        "tab": "function"
       }
@@ -2475,7 +2489,7 @@
    "checks": [
     {
      "level": "beginner",
-     "q": "The cerebellum's main job is to…",
+     "q": "The cerebellum's best-known job is to…",
      "options": [
       "Coordinate and correct movement",
       "Store long-term memories",
