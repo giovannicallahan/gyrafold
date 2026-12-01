@@ -145,6 +145,106 @@ def geometry_kind(path):
     return p.GetNumberOfPolys(), p.GetNumberOfStrips(), p.GetNumberOfLines(), p.GetNumberOfVerts()
 
 
+# ── Cerebellar lobules: readable names and lobe groups ───────────────────────
+# The atlas names its 58 cerebellar lobule models with raw labels such as
+# "left-III-v" or "left-VIIA crusI-l1". These add, without changing any id or name:
+#   * "display_name" on each lobule model and its structure, derived only from the label;
+#   * "display_name" on the cerebellar zone groups (two groups share each name, one per side);
+#   * three lobe groups, appended after the atlas groups and listed in "cerebellum".
+# The appended groups come last on purpose: the viewer takes a structure's first group
+# as its parent, so the atlas hierarchy stays the primary one.
+LOBULE_RE = re.compile(r"^(left|right)-(I II|III|IV|V|VI|VIIA crusI|VIIA crusII|VIIB|VIIIA|VIIIB|IX|X)-(v|m|l|l1|l2)$")
+LOBULE_ZONE = {
+    "v":  "vermis",
+    "m":  "medial hemispheric zone",
+    "l":  "lateral hemispheric zone 1",   # the atlas groups "-l" with "-l1" (lateral_hemispheric_zone_1)
+    "l1": "lateral hemispheric zone 1",
+    "l2": "lateral hemispheric zone 2",
+}
+LOBES = [
+    ("anterior_lobe_of_cerebellum", "anterior lobe of cerebellum",
+     {"I II", "III", "IV", "V"},
+     "Lobules I to V, both sides, all zones."),
+    ("posterior_lobe_of_cerebellum", "posterior lobe of cerebellum",
+     {"VI", "VIIA crusI", "VIIA crusII", "VIIB", "VIIIA", "VIIIB", "IX"},
+     "Lobules VI to IX (crus I and crus II of lobule VIIA, VIIB, VIIIA, VIIIB), both sides, all zones."),
+    ("flocculonodular_lobe_of_cerebellum", "flocculonodular lobe of cerebellum (vermal lobule X only)",
+     {"X"},
+     "This atlas labels lobule X only in the vermis; the flocculus is not labelled, "
+     "so this group holds vermal lobule X, both sides."),
+]
+
+
+def lobule_display_name(label):
+    """'left-III-v' -> 'lobule III of vermis (left)'; None if the label is not a lobule."""
+    m = LOBULE_RE.match(label or "")
+    if not m:
+        return None
+    side, lob, zone = m.groups()
+    if lob == "I II":
+        part = "lobules I and II"
+    elif lob.startswith("VIIA crus"):
+        part = "crus " + lob[len("VIIA crus"):] + " (lobule VIIA)"
+    else:
+        part = "lobule " + lob
+    if zone == "v":
+        return f"{part} of vermis ({side})"
+    return f"{part}, {LOBULE_ZONE[zone]} ({side})"
+
+
+def add_cerebellar_lobes(manifest):
+    """Add lobule display names and lobe groups in place. Safe to run twice."""
+    groups = manifest["groups"]
+    by_id = {g["id"]: g for g in groups}
+    lobule_of = {}                                   # atlas_id -> lobule token
+
+    for mod in manifest["models"]:
+        names = set()
+        for s in mod.get("structures", []):
+            dn = lobule_display_name(s.get("name"))
+            if dn:
+                s["display_name"] = dn
+                names.add(dn)
+                lobule_of[s["atlas_id"]] = LOBULE_RE.match(s["name"]).group(2)
+                # the zone in the name must be the zone the atlas puts it in
+                zone = LOBULE_ZONE[LOBULE_RE.match(s["name"]).group(3)]
+                pg = [by_id[p["id"]]["name"] for p in s.get("parent_groups", []) if p["id"] in by_id]
+                if zone not in pg:
+                    sys.exit(f"ERROR: {s['name']} is named {zone!r} but its groups are {pg}")
+        if len(names) == 1:
+            mod["display_name"] = names.pop()
+
+    # Zone groups: "vermis", "medial hemispheric zone", ... exist once per side
+    for g in groups:
+        members = g.get("members", [])
+        if members and all(m in lobule_of for m in members):
+            sides = {m.split("-", 1)[0] for m in members}
+            if len(sides) == 1:
+                g["display_name"] = f"{g['name']} ({sides.pop()})"
+
+    # Lobe groups, after every atlas group, nested in "cerebellum"
+    for gid, name, lobules, note in LOBES:
+        members = sorted(a for a, lob in lobule_of.items() if lob in lobules)
+        first = next(s for mod in manifest["models"] for s in mod.get("structures", [])
+                     if s["atlas_id"] == members[0])
+        entry = {"id": gid, "name": name, "members": members, "color": first.get("color"),
+                 "derived": "Grouped by lobule number from the atlas labels; not in atlasStructure.json. " + note}
+        if gid in by_id:
+            by_id[gid].clear()
+            by_id[gid].update(entry)
+        else:
+            groups.append(entry)
+            by_id[gid] = entry
+        cb = by_id["cerebellum"]
+        if gid not in cb["members"]:
+            cb["members"].append(gid)
+
+    n = sum(1 for _ in lobule_of)
+    if n != 58:
+        sys.exit(f"ERROR: expected 58 cerebellar lobule structures, found {n}")
+    return manifest
+
+
 def main():
     _check_vtk()
     by_id, parents, groups, file_structs, header = load_metadata()
@@ -268,6 +368,8 @@ def main():
     accounted = len(exported) + len(duplicates) + len(curves) + len(unmapped) + len(failures)
     if accounted != len(files):
         sys.exit(f"ERROR: accounted for {accounted} of {len(files)} source files")
+
+    add_cerebellar_lobes(manifest)
 
     with open(MANIFEST, "w") as fh:
         json.dump(manifest, fh, indent=1)

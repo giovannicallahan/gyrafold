@@ -20,6 +20,7 @@ Modifications made by this project (`scripts/convert_atlas.py`):
 - Surface meshes (`.vtk`, binary legacy format) were triangulated and re-encoded as binary glTF 2.0 (`.glb`). Vertex coordinates are unchanged (RAS atlas space).
 - 31 source files that are byte-identical copies of other files were not converted.
 - Structure names, colors, group hierarchy and RadLex IDs were copied into `atlas-manifest.json` from the atlas's `atlasStructure.json` and label table.
+- The 58 cerebellar lobule models and their 8 zone groups were given a readable `display_name` derived from the atlas labels (the original names and ids are unchanged), and three groups not present in the atlas were added by grouping lobules by number: anterior lobe (I-V), posterior lobe (VI-IX) and flocculonodular lobe (vermal lobule X only; the atlas does not label the flocculus). See `scripts/add_cerebellar_lobes.py`.
 
 `viewer/public/scans/*` (the Real scans page) is also a **modified version** of files from the same release, made by `scripts/pack_scans.py`:
 

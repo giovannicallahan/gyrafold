@@ -8477,6 +8477,306 @@
    "short": "Balance lobule"
   },
   {
+   "id": "cerebellum-anterior-lobe-group",
+   "title": "Anterior lobe of cerebellum (lobules I-V)",
+   "applies_to": {
+    "atlas_ids": [],
+    "groups": [
+     "anterior_lobe_of_cerebellum"
+    ]
+   },
+   "core": false,
+   "levels": {
+    "beginner": {
+     "summary": "The anterior lobe is the front part of the cerebellum, lobules I to V, with a map of the body.",
+     "points": [
+      {
+       "text": "The primary fissure separates the anterior lobe, lobules I to V, from the posterior lobe.",
+       "cite": [
+        "pmc_lehman2020"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "In standard clinical views the anterior lobe lies above the posterior lobe.",
+       "cite": [
+        "pmc_lehman2020"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Movement-related activity on fMRI is largely found in the anterior lobe.",
+       "cite": [
+        "pmc_lehman2020"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Imaging shows a map of the body in the anterior lobe and lobule VI.",
+       "cite": [
+        "pmc_stoodley2010"
+       ],
+       "tab": "function"
+      }
+     ]
+    },
+    "expert": {
+     "summary": "Imaging studies place a sensorimotor body map in the anterior lobe and lobule VI, with a second representation in lobule VIII.",
+     "points": [
+      {
+       "text": "Leg and foot representations are seen in lobules II and III.",
+       "cite": [
+        "pmc_stoodley2010"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Hand touch activates lobule V on the same side, with a second area of activation in lobules VIIIB and IX.",
+       "cite": [
+        "pmc_stoodley2010"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Stoodley and Schmahmann describe the sensorimotor cerebellum as the anterior lobe and parts of medial lobule VI, together with lobule VIII.",
+       "cite": [
+        "pmc_stoodley2010"
+       ],
+       "tab": "function"
+      }
+     ]
+    }
+   },
+   "connections": [],
+   "clinical": [
+    {
+     "text": "A cerebellar motor syndrome results when lesions involve the anterior lobe and parts of lobule VI.",
+     "cite": [
+      "pmc_stoodley2010"
+     ]
+    },
+    {
+     "text": "Lesions of the anterior superior vermis can impair balance and gait.",
+     "cite": [
+      "pmc_stoodley2010"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Which fissure separates the anterior lobe from the posterior lobe?",
+     "options": [
+      "Primary fissure",
+      "Posterolateral fissure",
+      "Horizontal fissure"
+     ],
+     "answer": 0,
+     "explain": "The primary fissure separates the anterior lobe (I-V) from the posterior lobe.",
+     "cite": [
+      "sp_cerebellum"
+     ]
+    }
+   ],
+   "short": "Front lobe with a body map"
+  },
+  {
+   "id": "cerebellum-posterior-lobe-group",
+   "title": "Posterior lobe of cerebellum (lobules VI-IX)",
+   "applies_to": {
+    "atlas_ids": [],
+    "groups": [
+     "posterior_lobe_of_cerebellum"
+    ]
+   },
+   "core": false,
+   "levels": {
+    "beginner": {
+     "summary": "The posterior lobe is most of the cerebellum, lobules VI to IX, including Crus I and Crus II. It is linked to thinking tasks as well as movement.",
+     "points": [
+      {
+       "text": "The posterior lobe, lobules VI to IX, is separated from the flocculonodular lobe by the posterolateral fissure.",
+       "cite": [
+        "pmc_stoodley2010",
+        "sp_cerebellum"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "It makes up the bulk of the cerebellum.",
+       "cite": [
+        "pmc_lehman2020"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Crus I and Crus II make up most of the rear of the cerebellum.",
+       "cite": [
+        "pmc_lehman2020"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "In right-handed people, language tasks activate the right posterolateral cerebellum.",
+       "cite": [
+        "pmc_stoodley2010"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Working-memory and executive tasks activate the posterior lobe.",
+       "cite": [
+        "pmc_stoodley2010"
+       ],
+       "tab": "function"
+      }
+     ]
+    },
+    "expert": {
+     "summary": "Evidence links the posterior lobe to cognition and affect, but lobule VIII is placed with the sensorimotor cerebellum.",
+     "points": [
+      {
+       "text": "Stoodley and Schmahmann report cognitive impairments when posterior lobe lesions affect lobules VI and VII.",
+       "cite": [
+        "pmc_stoodley2010"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "They propose the posterior vermis as the anatomical substrate of the limbic cerebellum.",
+       "cite": [
+        "pmc_stoodley2010"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Affective tasks activate hemispheral lobule VI and vermal lobule VII quite consistently across the studies they review.",
+       "cite": [
+        "pmc_stoodley2010"
+       ],
+       "tab": "function"
+      },
+      {
+       "text": "Lobule VIII, in the posterior lobe, is called the putative second somatosensory area of the cerebellum.",
+       "cite": [
+        "pmc_stoodley2010"
+       ],
+       "tab": "function"
+      }
+     ]
+    }
+   },
+   "connections": [],
+   "clinical": [
+    {
+     "text": "Cerebellar cognitive affective syndrome follows lesions of the posterior lobe but not the anterior lobe.",
+     "cite": [
+      "pmc_stoodley2010"
+     ]
+    },
+    {
+     "text": "It involves a range of executive, visual-spatial, linguistic and affective deficits.",
+     "cite": [
+      "pmc_stoodley2010"
+     ]
+    }
+   ],
+   "checks": [
+    {
+     "level": "expert",
+     "q": "Cerebellar cognitive affective syndrome follows lesions of which lobe?",
+     "options": [
+      "Posterior lobe",
+      "Anterior lobe",
+      "Neither; it follows only cerebral lesions"
+     ],
+     "answer": 0,
+     "explain": "Stoodley and Schmahmann report it follows posterior lobe lesions but not anterior lobe lesions.",
+     "cite": [
+      "pmc_stoodley2010"
+     ]
+    }
+   ],
+   "short": "Largest lobe, linked to cognition"
+  },
+  {
+   "id": "cerebellum-flocculonodular-lobe-group",
+   "title": "Flocculonodular lobe of cerebellum (lobule X)",
+   "applies_to": {
+    "atlas_ids": [],
+    "groups": [
+     "flocculonodular_lobe_of_cerebellum"
+    ]
+   },
+   "core": false,
+   "levels": {
+    "beginner": {
+     "summary": "Lobule X forms the flocculonodular lobe, long linked to the balance (vestibular) system. This atlas shows only its midline part, the nodulus.",
+     "points": [
+      {
+       "text": "Lobule X forms the flocculonodular lobe.",
+       "cite": [
+        "pmc_lehman2020"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The posterolateral fissure separates it from the posterior lobe.",
+       "cite": [
+        "sp_cerebellum"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "The nodulus (lobule X) makes an impression on the fourth ventricle.",
+       "cite": [
+        "pmc_lehman2020"
+       ],
+       "tab": "anatomy"
+      },
+      {
+       "text": "Lobule X has long been thought to be the vestibulocerebellum.",
+       "cite": [
+        "pmc_stoodley2010"
+       ],
+       "tab": "function"
+      }
+     ]
+    },
+    "expert": {
+     "summary": "Lobule X is regarded as an essential node of the vestibular system.",
+     "points": [
+      {
+       "text": "Stoodley and Schmahmann state that lobule X remains an essential node in the vestibular system.",
+       "cite": [
+        "pmc_stoodley2010"
+       ],
+       "tab": "function"
+      }
+     ]
+    }
+   },
+   "connections": [],
+   "clinical": [],
+   "checks": [
+    {
+     "level": "beginner",
+     "q": "Which fissure separates the flocculonodular lobe from the posterior lobe?",
+     "options": [
+      "Posterolateral fissure",
+      "Primary fissure",
+      "Horizontal fissure"
+     ],
+     "answer": 0,
+     "explain": "The posterolateral fissure separates the posterior and flocculonodular lobes.",
+     "cite": [
+      "sp_cerebellum"
+     ]
+    }
+   ],
+   "short": "Small lobe tied to balance"
+  },
+  {
    "id": "cerebellum-white-matter",
    "title": "Cerebellar white matter and deep nuclei",
    "applies_to": {

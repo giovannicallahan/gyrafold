@@ -37,6 +37,8 @@ canvas{display:block;width:100%!important;height:100%!important}
 #search-results.open{display:block}
 .sr-item{padding:6px 10px;cursor:pointer;font-size:12px;line-height:1.4;color:#c9d1d9;
   border-bottom:1px solid #21262d}
+button.sr-item{display:block;width:100%;text-align:left;font-family:inherit;background:none;border:none;border-bottom:1px solid #21262d;border-radius:0}
+.sr-item:focus-visible{outline:2px solid #58a6ff;outline-offset:-2px;background:#1f2937;color:#e6edf3}
 .sr-item:last-child{border-bottom:none}
 .sr-item:hover,.sr-item.active{background:#1f2937;color:#e6edf3}
 .sr-item small{color:#8b949e;font-size:12px;display:block}
@@ -670,6 +672,15 @@ body{
 #nav-float a:hover,#nav-float button:hover{border-color:rgba(139,108,255,.6);background:rgba(22,27,34,.92)}
 #nav-float a:focus-visible,#nav-float button:focus-visible{outline:2px solid #8b6cff;outline-offset:2px}
 #nav-back[hidden],#nav-reset[hidden]{display:none!important}
+/* Open brain: a toggle; pressed looks like the other pressed buttons (violet edge, cyan text) */
+#nav-float #nav-open[aria-pressed="true"]{border-color:var(--violet,#8b6cff);color:var(--cyan,#22d3ee);background:rgba(139,108,255,.18)}
+body.quizzing #nav-open,body.touring #nav-open{display:none!important}
+/* "How to see it" line under a structure's action buttons */
+#foc-reach{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted,#8b949e);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#foc-reach[hidden]{display:none}
+#foc-reach .foc-btn{font:inherit;font-size:12px}
+#foc-reach .foc-btn:focus-visible{outline:2px solid #58a6ff;outline-offset:1px}
+@media (max-width:760px){ #foc-reach .foc-btn{min-height:44px;font-size:13px} }
 /* Desktop: the side panel can be hidden so the model has the whole window */
 @media (min-width:761px){
   body.panel-hidden #panel{display:none}
@@ -769,6 +780,8 @@ body.quizzing #nav-back,body.quizzing #nav-reset,body.touring #nav-back,body.tou
   #nav-float{top:calc(env(safe-area-inset-top) + 10px);left:76px}
   #nav-float{gap:6px}
   #nav-float a,#nav-float button{min-height:44px;padding:0 12px;font-size:13px}
+  #nav-float{right:8px;flex-wrap:nowrap;pointer-events:none}   /* one row; the breakpoints below make it fit */
+  #nav-float > *{pointer-events:auto}                          /* the empty part of the row still lets the model be dragged */
 
   /* modal boxes fit the screen */
   #tour-list-box,#learn-card-box,#about-box,#quiz-summary-box,#shortcuts-box{
@@ -776,6 +789,16 @@ body.quizzing #nav-back,body.quizzing #nav-reset,body.touring #nav-back,body.tou
   .tour-list-item{padding:12px}
   .summ-btn,.tour-list-close,#btn-close-about,#btn-learn-card-continue{padding:10px 16px;font-size:14px}
   #learn-card-summary,#about-box p{font-size:14px}
+}
+/* Phones up to 500 px: Home, Back and Reset view show only their icon (each keeps its accessible
+   name), so Home, Open brain, Back and Reset view fit on one row from 320 px up */
+@media (max-width:500px){
+  #nav-float{gap:6px}
+  #nav-float a,#nav-float button{padding:0 10px}
+  #nav-float #nav-home,#nav-float #nav-back,#nav-float #nav-reset{font-size:0;gap:0;padding:0 14px}
+}
+@media (max-width:360px){
+  #nav-float .nav-more{display:none}   /* "Open"; the accessible name stays "Open brain" */
 }
 /* Layer by layer (Tools) */
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -852,13 +875,16 @@ button.tour-list-item:focus-visible{outline:2px solid #58a6ff;outline-offset:1px
 <div id="canvas-wrap"><canvas id="c"></canvas><div id="label-layer" role="group" aria-label="Structure labels" hidden><svg id="label-lines" aria-hidden="true"></svg></div></div>
 <nav id="nav-float" aria-label="Navigation">
   <button id="nav-panel" type="button" aria-controls="panel" aria-expanded="true">Hide panel</button>
-  <a id="nav-home" href="./index.html">
+  <a id="nav-home" href="./index.html" aria-label="Home">
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1L1 7h2v7h4v-4h2v4h4V7h2L8 1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Home</a>
+  <button id="nav-open" type="button" aria-pressed="false" title="Hide one half of the brain and turn to its cut inner surface">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M7 2.5C4 2.5 1.5 5 1.5 8.2 1.5 11 3.6 13.5 7 13.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.5 2.5c3 .3 5 2.7 5 5.7s-2 5.4-5 5.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1.6 2"/></svg><span>Open<span class="nav-more"> brain</span></span></button>
   <button id="nav-back" type="button" hidden aria-label="Go back to the previous view">
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
-  <button id="nav-reset" type="button" hidden aria-label="Reset the view to the whole brain">
+  <button id="nav-reset" type="button" hidden aria-label="Reset view (whole brain)">
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2.5V5H5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Reset view</button>
 </nav>
+<p id="open-announce" class="visually-hidden" aria-live="polite"></p>
 
 <div id="panel">
   <div class="sheet-bar" id="sheet-bar">
@@ -934,6 +960,7 @@ button.tour-list-item:focus-visible{outline:2px solid #58a6ff;outline-offset:1px
           <a class="foc-btn" id="foc-scan" href="./scans.html" title="Open the real MRI slices at this structure">See on a real scan</a>
           <button class="foc-btn" id="foc-surgeon" type="button" aria-pressed="false" aria-controls="surg-panel" hidden>Surgeon's-eye view</button>
         </div>
+        <p id="foc-reach" hidden><span id="foc-reach-txt"></span><button class="foc-btn" id="foc-reach-btn" type="button"></button></p>
         <div id="surg-panel" role="region" aria-labelledby="surg-title" hidden>
           <h2 id="surg-title" tabindex="-1">Surgeon's-eye view</h2>
           <div id="surg-routes" role="radiogroup" aria-label="Route" hidden></div>
@@ -1498,7 +1525,21 @@ onResize();
 // ══════════════════════════════════════════════════════════════════════════════
 // FEATURE 1 — Camera framing (fixed: no double-transform; direction-preserving)
 // ══════════════════════════════════════════════════════════════════════════════
-let defaultCamPos, defaultTarget;
+let defaultCamPos, defaultTarget, defaultUp;
+
+// Stop any camera flight still under way, so an immediate camera set is not dragged back by it
+function stopCameraAnim() {
+  if (presetAnim) { cancelAnimationFrame(presetAnim); presetAnim = null; }
+  if (typeof stopSurgFly === 'function') stopSurgFly();
+}
+// The starting view: position, target and up
+function setDefaultCamera() {
+  stopCameraAnim();
+  camera.position.copy(defaultCamPos);
+  controls.target.copy(defaultTarget);
+  if (defaultUp) camera.up.copy(defaultUp);
+  controls.update();
+}
 
 function fitAll() {
   // setFromObject gives world-space box — pass directly to applyCameraToBox
@@ -1508,6 +1549,7 @@ function fitAll() {
   applyCameraToBox(box, 1.15);
   defaultCamPos = camera.position.clone();
   defaultTarget = controls.target.clone();
+  defaultUp     = camera.up.clone();
 }
 
 // selectModel calls this with the world-space box from setFromObject
@@ -1519,6 +1561,7 @@ function applyCameraToBox(worldBox, paddingFactor) {
   const sphere = new THREE.Sphere();
   worldBox.getBoundingSphere(sphere);
   const dist = (sphere.radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2))) * paddingFactor;
+  stopCameraAnim();
 
   // Move camera along the EXISTING view direction so we don't snap orientation
   const dir = new THREE.Vector3()
@@ -1598,6 +1641,7 @@ fetch('./atlas-manifest.json')
   .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
   .then(m => {
     manifest = m;
+    applyDisplayNames(m);
     setupFooter(m.atlas);
     buildGroupTree(m.groups);
     identifyHiddenModels(m);
@@ -1633,7 +1677,27 @@ function setupFooter(atlas) {
   });
 }
 
+// ── readable names ──────────────────────────────────────────────────────────
+// The manifest keeps the atlas's own names and adds "display_name" where those are raw labels
+// (cerebellar lobules such as "left-III-v", and the per-side zone groups). Everything on screen
+// uses .name, so swap it here once; the atlas name stays in .atlas_name. Ids never change.
+function applyDisplayNames(m) {
+  const swap = o => { if (o && o.display_name && o.display_name !== o.name) { o.atlas_name = o.name; o.name = o.display_name; } };
+  const groupName = new Map();
+  (m.groups || []).forEach(g => { swap(g); groupName.set(g.id, g.name); });
+  (m.models || []).forEach(mod => {
+    swap(mod);
+    (mod.structures || []).forEach(s => {
+      swap(s);
+      (s.parent_groups || []).forEach(p => { if (groupName.has(p.id)) p.name = groupName.get(p.id); });
+    });
+  });
+}
+
 // ── group tree ──────────────────────────────────────────────────────────────
+// A structure can sit in more than one group (a cerebellar lobule is in its zone group and
+// in a lobe group). Member sets are Sets, so nothing is counted twice; the first group that
+// lists a structure (atlas groups come first in the manifest) is its parent for breadcrumbs.
 const groupToModelIds = new Map();
 const groupIndex      = new Map();
 
@@ -1663,7 +1727,7 @@ function getModelIdsForGroup(gid) {
   if (groupToModelIds.has(gid)) return groupToModelIds.get(gid);
   const result = new Set();
   const g      = groupIndex.get(gid);
-  if (!g) { groupToModelIds.set(gid, result); return result; }
+  if (!g) { if (modelsReady) groupToModelIds.set(gid, result); return result; }
   (g.members || []).forEach(mid => {
     if (groupIndex.has(mid)) {
       getModelIdsForGroup(mid).forEach(id => result.add(id));
@@ -1672,7 +1736,7 @@ function getModelIdsForGroup(gid) {
       if (mId) result.add(mId);
     }
   });
-  groupToModelIds.set(gid, result);
+  if (modelsReady) groupToModelIds.set(gid, result);   // while loading, members are still arriving: do not cache
   return result;
 }
 
@@ -2019,11 +2083,7 @@ document.getElementById('btn-hnm').addEventListener('click', () => {
 document.getElementById('btn-reset-view').addEventListener('click', () => {
   clearSelection();
   showAll();
-  if (defaultCamPos) {
-    camera.position.copy(defaultCamPos);
-    controls.target.copy(defaultTarget);
-    controls.update();
-  }
+  if (defaultCamPos) setDefaultCamera();
 });
 
 // ══════════════════════════════════════════════════════════════════════════════
@@ -2499,9 +2559,24 @@ function buildSearchIndex() {
   if (!manifest) return;
   manifest.models.forEach(mod => {
     (mod.structures || []).forEach(s => {
-      searchIndex.push({ modelId: mod.id, name: s.name, atlasId: s.atlas_id });
+      searchIndex.push({ modelId: mod.id, name: s.name, atlasId: s.atlas_id, atlasName: s.atlas_name || '' });
     });
   });
+}
+
+// How well the query matches: 0 = as a whole word or phrase ("lobule v" in "lobule V of vermis"),
+// 1 = at the start of a word ("lobule v" in "lobule VI"), 2 = anywhere else, Infinity = no match.
+function searchRank(q, ...texts) {
+  let best = Infinity;
+  const esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const whole = new RegExp('(^|[^a-z0-9])' + esc + '($|[^a-z0-9])');
+  const start = new RegExp('(^|[^a-z0-9])' + esc);
+  texts.forEach(t => {
+    t = String(t || '').toLowerCase();
+    if (!t.includes(q)) return;
+    best = Math.min(best, whole.test(t) ? 0 : start.test(t) ? 1 : 2);
+  });
+  return best;
 }
 
 const searchEl  = document.getElementById('search');
@@ -2509,28 +2584,76 @@ const resultsEl = document.getElementById('search-results');
 
 searchEl.addEventListener('input', () => {
   const q = searchEl.value.trim().toLowerCase();
-  resultsEl.innerHTML = '';
+  resultsEl.textContent = '';
   if (q.length < 2) { resultsEl.classList.remove('open'); return; }
-  const hits = searchIndex.filter(e =>
-    e.name.toLowerCase().includes(q) || e.atlasId.toLowerCase().includes(q)
-  ).slice(0, 30);
-  if (!hits.length) { resultsEl.classList.remove('open'); return; }
-  hits.forEach(hit => {
-    const item = document.createElement('div');
+  const hits = searchIndex
+    .map((e, i) => ({ e, i, r: searchRank(q, e.name, e.atlasId, e.atlasName) }))
+    .filter(x => x.r < Infinity)
+    .sort((x, y) => x.r - y.r || x.i - y.i)
+    .slice(0, 30).map(x => x.e);
+  // Regions (groups such as "cerebellum") come first: they carry the main lesson
+  // for a region, which no single structure's page shows.
+  const groupHits = [];
+  groupIndex.forEach((g, gid) => {
+    const r = searchRank(q, g.name || gid, gid, g.atlas_name);
+    if (r < Infinity) groupHits.push({ gid, name: g.name || gid, r });
+  });
+  groupHits.sort((x, y) =>
+    (x.name.toLowerCase() === q ? 0 : 1) - (y.name.toLowerCase() === q ? 0 : 1) ||
+    x.r - y.r || x.name.length - y.name.length || x.name.localeCompare(y.name));
+  if (!hits.length && !groupHits.length) { resultsEl.classList.remove('open'); return; }
+  // Each result is a button. A pointer picks on mousedown (the field keeps focus, so the list
+  // does not close under the pointer); a keyboard picks on click (Enter / Space, detail 0).
+  const addResult = (title, subText, pick) => {
+    const item = document.createElement('button');
+    item.type = 'button';
     item.className = 'sr-item';
-    item.innerHTML = `${escHtml(hit.name)}<small>${escHtml(hit.atlasId)}</small>`;
-    item.addEventListener('mousedown', e => {
-      e.preventDefault();
-      selectModel(hit.modelId);
+    item.textContent = title;
+    const sub = document.createElement('small');
+    sub.textContent = subText;
+    item.appendChild(sub);
+    const go = byKeyboard => {
       searchEl.value = '';
       resultsEl.classList.remove('open');
-    });
+      pick();
+      if (byKeyboard) {   // the list is closed: focus the structure's name, as the labels do
+        focusHeaderName.setAttribute('tabindex', '-1');
+        try { focusHeaderName.focus(); } catch (err) { /* old browser */ }
+      }
+    };
+    item.addEventListener('mousedown', e => { if (e.button) return; e.preventDefault(); go(false); });
+    item.addEventListener('click', e => { if (e.detail === 0) go(true); });
     resultsEl.appendChild(item);
+  };
+  groupHits.slice(0, 6).forEach(hit => {
+    const n = getModelIdsForGroup(hit.gid).size;
+    addResult(hit.name, 'Region \u00b7 ' + n + (n === 1 ? ' structure' : ' structures'), () => selectGroup(hit.gid));
   });
+  hits.forEach(hit => addResult(hit.name, hit.atlasId, () => selectModel(hit.modelId)));
   resultsEl.classList.add('open');
 });
-searchEl.addEventListener('blur', () => {
-  setTimeout(() => resultsEl.classList.remove('open'), 150);
+// The list stays open while focus is in the field or in the list
+function closeResultsUnlessFocused() {
+  setTimeout(() => {
+    const a = document.activeElement;
+    if (a !== searchEl && !resultsEl.contains(a)) resultsEl.classList.remove('open');
+  }, 150);
+}
+searchEl.addEventListener('blur', closeResultsUnlessFocused);
+resultsEl.addEventListener('focusout', closeResultsUnlessFocused);
+const resultButtons = () => [...resultsEl.querySelectorAll('.sr-item')];
+// Enter opens the first result; the arrow keys move into and through the list; Escape returns to the field
+searchEl.addEventListener('keydown', e => {
+  const items = resultButtons();
+  if (!resultsEl.classList.contains('open') || !items.length) return;
+  if (e.key === 'Enter') { e.preventDefault(); items[0].click(); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); items[0].focus(); }
+});
+resultsEl.addEventListener('keydown', e => {
+  const items = resultButtons(), i = items.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') { e.preventDefault(); if (i < items.length - 1) items[i + 1].focus(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); (i > 0 ? items[i - 1] : searchEl).focus(); }
+  else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); resultsEl.classList.remove('open'); searchEl.focus(); }
 });
 
 // ══════════════════════════════════════════════════════════════════════════════
@@ -2846,11 +2969,7 @@ document.getElementById('btn-isolate').addEventListener('click', () => {
 
 document.getElementById('btn-show-all').addEventListener('click', () => {
   showAll();
-  if (defaultCamPos) {
-    camera.position.copy(defaultCamPos);
-    controls.target.copy(defaultTarget);
-    controls.update();
-  }
+  if (defaultCamPos) setDefaultCamera();
 });
 
 document.getElementById('btn-deselect').addEventListener('click', () => {
@@ -2869,7 +2988,9 @@ document.getElementById('foc-share').addEventListener('click', async e => {
   if (!s0) return;
   const n = v => Math.round(v * 10) / 10;
   const p = camera.position, t = controls.target;
-  const url = location.origin + location.pathname + '#' + s0.atlas_id + '&cam=' + [p.x, p.y, p.z, t.x, t.y, t.z].map(n).join(',');
+  const mask = hemiMaskString();   // '' when both halves and the midline show: old-style link
+  const url = location.origin + location.pathname + '#' + s0.atlas_id + '&cam=' + [p.x, p.y, p.z, t.x, t.y, t.z].map(n).join(',') +
+    (mask ? '&hemi=' + mask : '');
   let ok = false;
   try { await navigator.clipboard.writeText(url); ok = true; } catch (err) { /* no clipboard permission */ }
   // no clipboard access: leave the link in the address bar, where it can be copied by hand
@@ -2903,16 +3024,21 @@ function checkDeepLink() {
   const camPart = extra.find(x => x.startsWith('cam='));
   const cam = camPart ? camPart.slice(4).split(',').map(Number) : null;
   const camOk = cam && cam.length === 6 && cam.every(Number.isFinite);
+  // "&hemi=" (Copy link on an opened view): the halves that were shown, l / r / m, or "-" for none
+  const hemiPart = extra.find(x => x.startsWith('hemi='));
+  const hemiMask = hemiPart ? parseHemiMask(hemiPart.slice(5)) : null;
   const modelId = atlasIdToModelId.get(hash);
   if (modelId) {
     // Small delay to let fitAll settle first
     setTimeout(() => {
+      if (hemiMask) applyHemiMask(hemiMask);
       selectModel(modelId);
       // a link to one structure opens with its explanation in view, even if "Model" was the last size used
       if (isMobile() && sheetSize() === 'model') setSheet('split', { remember: false });
       if (camOk) {
         // after the automatic zoom has settled, restore the shared viewing angle
         setTimeout(() => {
+          stopCameraAnim();
           camera.position.set(cam[0], cam[1], cam[2]);
           controls.target.set(cam[3], cam[4], cam[5]);
           controls.update();
@@ -2944,6 +3070,7 @@ document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { searchEl.blur(); resultsEl.classList.remove('open'); }
     return;
   }
+  if (resultsEl.contains(document.activeElement)) return;   // a search result button: its own keys
   // During an active quiz, let the quiz handler handle all keys
   if (quizCurrentQ) return;
   switch (e.key) {
@@ -3149,11 +3276,7 @@ const btnQuitQuiz = document.getElementById('btn-quit-quiz');
 
 function enterQuizMode() {
   // Start every quiz from the whole-brain view, not wherever the last selection zoomed in.
-  if (defaultCamPos) {
-    camera.position.copy(defaultCamPos);
-    controls.target.copy(defaultTarget);
-    controls.update();
-  }
+  if (defaultCamPos) setDefaultCamera();
   // Hide explore-only UI
   document.getElementById('search-wrap').style.display    = 'none';
   document.getElementById('info').style.display           = 'none';
@@ -6574,6 +6697,9 @@ window.__atlas = {
       type: focusCurrentType, id: focusCurrentType === 'model' ? selectedModelId : focusCurrentId,
       iso: isIsolated,
       pos: camera.position.clone(), tgt: controls.target.clone(), up: camera.up.clone(),
+      // the hemisphere switches as they were before this change (a selection may flip them first)
+      hemi: hemiSnapOverride ? { ...hemiSnapOverride.mask } : { ...hemiVisible },
+      byBtn: hemiSnapOverride ? hemiSnapOverride.byBtn : openByBtn,
     };
   }
   function sameView(a, b) {
@@ -6616,9 +6742,10 @@ window.__atlas = {
   function restore(snap) {
     restoring = true;
     try {
+      if (snap.hemi) applyHemiMask(snap.hemi, snap.byBtn);
       if (!snap.type || !snap.id) { clearSelection(); showAll(); }
       else if (snap.type === 'model') { selectModel(snap.id); if (snap.iso) document.getElementById('btn-isolate').click(); }
-      else { showAll(); selectGroup(snap.id); }
+      else { showAll(); lobeSuppress = !snap.iso; selectGroup(snap.id); lobeSuppress = false; }   // a lobe view was an iso state
       focusStack = snap.type && snap.id ? [{ type: snap.type, id: snap.id }] : [];
       flyTo(snap.pos, snap.tgt, snap.up);
     } finally { restoring = false; }
@@ -6659,6 +6786,13 @@ window.__atlas = {
     if (!restoring && !(focusCurrentType === 'group' && focusCurrentId === groupId)) record();
     const r = _sg.apply(this, arguments); refresh(); return r;
   };
+  // Parts rows, breadcrumbs and "Part of" links call selectGroupFocus directly: record those too
+  // (selectGroup above already captured the unwrapped one, so nothing is recorded twice)
+  const _sgf = selectGroupFocus;
+  selectGroupFocus = function (groupId) {
+    if (!restoring && !(focusCurrentType === 'group' && focusCurrentId === groupId)) record();
+    const r = _sgf.apply(this, arguments); refresh(); return r;
+  };
   const _cs = clearSelection;
   clearSelection = function () {
     if (!restoring && focusCurrentType) record();
@@ -6667,7 +6801,7 @@ window.__atlas = {
   // Isolate: document capture runs before the button's own handler, for clicks, keys and .click()
   document.addEventListener('click', e => {
     if (e.target.closest && e.target.closest('#btn-isolate') && selectedModelId && !isIsolated) record();
-    if (e.target.closest && e.target.closest('#btn-isolate,#btn-show-all,#foc-isolate,#foc-show-all,.preset-btn')) setTimeout(refresh, 600);
+    if (e.target.closest && e.target.closest('#btn-isolate,#btn-show-all,#foc-isolate,#foc-show-all,.preset-btn,#nav-open,#foc-reach-btn')) setTimeout(refresh, 600);
   }, true);
 
   // The panel's own Back button now steps through the same history
@@ -7657,6 +7791,403 @@ try { if (sessionStorage.getItem(LABEL_KEY) === '1') setLabels(true, false); } c
 })();
 
 updatePeelUi();
+
+// ══════════════════════════════════════════════════════════════════════════════
+// OPEN BRAIN (button over the 3D view) and "how to see it" for medial or deep structures
+// ══════════════════════════════════════════════════════════════════════════════
+// Open brain is the Tools tab's Hemisphere switches in one tap: one cerebral half off (midline
+// structures stay), camera on that side facing the cut inner surface. Its pressed state is read
+// from the switches, so either control updates the other. A cerebellar lobe region is shown with
+// the cerebrum hidden ("lobe view", an Isolate of the hindbrain), framed from a side that shows it.
+const openBtn  = document.getElementById('nav-open');
+const reachEl  = document.getElementById('foc-reach');
+const reachTxt = document.getElementById('foc-reach-txt');
+const reachBtn = document.getElementById('foc-reach-btn');
+const HEMI_SWITCH = side => document.getElementById('hemi-' + side);
+const otherSide = s => (s === 'left' ? 'right' : 'left');
+let openSaved  = null;     // camera before Open brain was pressed: { pos, tgt, up, key }
+let openByBtn  = false;    // the open state came from the button (quiz, tours and Reset view undo only that)
+let openSyncing = false;
+let lobeView   = null;     // group id while a lobe view is on
+let lobeSuppress = false;  // Back to a region that was left with Show all: no lobe view
+let reachAct   = null;
+let peelPausedForLobe = false;  // Layer by layer's buttons are paused for a lobe view
+let hemiSnapOverride = null;   // { mask, byBtn } before a selection flipped the halves (for Back)
+
+// The hidden half when exactly one cerebral side is off, else null
+function openSide() {
+  if (hemiVisible.left === hemiVisible.right) return null;
+  return hemiVisible.left ? 'right' : 'left';
+}
+function focusKey() { return (focusCurrentType || '') + ':' + (focusCurrentType === 'model' ? selectedModelId : (focusCurrentId || '')); }
+function focusModelIds() {
+  if (focusCurrentType === 'model' && selectedModelId) return [selectedModelId];
+  if (focusCurrentType === 'group' && focusCurrentId) return [...getModelIdsForGroup(focusCurrentId)];
+  return null;
+}
+function sidesOf(ids) {
+  const s = new Set();
+  (ids || []).forEach(id => { const e = meshMap.get(id); if (e) s.add(e.modelDef.hemisphere); });
+  return s;
+}
+// Hide the half the selection is not on (the left one when nothing one-sided is selected)
+function sideToHide() {
+  const s = sidesOf(focusModelIds());
+  return s.size === 1 && s.has('left') ? 'right' : 'left';
+}
+
+function setHemiSwitch(side, on) {
+  const el = HEMI_SWITCH(side);
+  if (!el || el.checked === on) return;
+  el.checked = on;
+  el.dispatchEvent(new Event('change', { bubbles: true }));   // the switches' own listeners do the rest
+}
+// Set the three switches (switching on before off, so nothing flashes empty). Surgeon's-eye view
+// is left first: while it is on, its route decides what shows.
+function setHemiMask(mask) {
+  leaveSurg();
+  openSyncing = true;
+  try {
+    ['mid', 'left', 'right'].forEach(k => { if (mask[k]) setHemiSwitch(k, true); });
+    ['mid', 'left', 'right'].forEach(k => { if (!mask[k]) setHemiSwitch(k, false); });
+  } finally { openSyncing = false; }
+  reapplyLobe();
+  syncOpenBtn();
+}
+// hide = 'left' | 'right' | null (null: both halves and the midline on)
+function setHemis(hide) {
+  setHemiMask({ mid: true, left: hide !== 'left', right: hide !== 'right' });
+}
+// Restore a saved mask (Back, a shared link). byBtn: whether Open brain made it; a link that
+// shows one half and the midline counts as opened, so the button closes it.
+function applyHemiMask(mask, byBtn) {
+  const m = { left: !!mask.left, right: !!mask.right, mid: !!mask.mid };
+  setHemiMask(m);
+  openByBtn = byBtn === undefined ? !!(openSide() && m.mid) : !!(byBtn && openSide());
+  openSaved = null;
+}
+function hemiMaskString() {
+  const v = hemiVisible;
+  if (v.left && v.right && v.mid) return '';
+  return (v.left ? 'l' : '') + (v.right ? 'r' : '') + (v.mid ? 'm' : '') || '-';
+}
+function parseHemiMask(str) {
+  if (!/^(-|[lrm]{1,3})$/.test(str || '')) return null;   // anything else: ignore it, as old links do
+  return { left: str.includes('l'), right: str.includes('r'), mid: str.includes('m') };
+}
+// Quiz and tour starts: every half shows, so a Find-it target or a tour stop is never hidden
+function showAllHalves() {
+  openSaved = null; openByBtn = false;
+  if (!(hemiVisible.left && hemiVisible.right && hemiVisible.mid)) setHemis(null);
+}
+
+// Camera on the hidden side, facing the cut surface; framed on the selection if there is one
+function faceCut(hide) {
+  const ids = focusModelIds();
+  const box = new THREE.Box3();
+  if (ids) ids.forEach(id => { const e = meshMap.get(id); if (e && isShown(e.mesh)) box.expandByObject(e.mesh); });
+  const framed = !box.isEmpty();
+  if (!framed) group.traverse(c => { if (c.isMesh && isShown(c)) box.expandByObject(c); });
+  if (box.isEmpty()) return;
+  let wide = false;
+  if (framed) wide = widenCutBox(box);   // a small selection: show it in its surroundings
+  const p   = PRESET_RAS[hide];
+  const dir = p.camDir.clone().transformDirection(group.matrixWorld).normalize();
+  const up  = p.up.clone().transformDirection(group.matrixWorld).normalize();
+  const sp  = box.getBoundingSphere(new THREE.Sphere());
+  let dist = sp.radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * (framed ? 1.8 : 1.4);
+  if (wide) {
+    // fit the widened box's extent on screen (as Section view does), not its whole bounding sphere
+    const right = new THREE.Vector3().crossVectors(up, dir).normalize();
+    const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), d = new THREE.Vector3();
+    let hw = 0, hh = 0, hd = 0;
+    for (let i = 0; i < 8; i++) {
+      d.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(sp.center);
+      hw = Math.max(hw, Math.abs(d.dot(right))); hh = Math.max(hh, Math.abs(d.dot(up))); hd = Math.max(hd, Math.abs(d.dot(dir)));
+    }
+    dist = hd + Math.max(hh / tan, hw / (tan * camera.aspect)) * 1.1;
+  }
+  animateCamera(sp.center.clone().addScaledVector(dir, dist), sp.center.clone(), up);
+}
+
+// Open brain only (not normal selection framing): the cut view of a small selection is framed on a
+// box at least CUT_MIN_MM across front-to-back and top-to-bottom (the two directions seen on the
+// cut face), centred on the selection and kept inside the whole brain's bounds. Larger selections
+// keep their own box. Works in atlas RAS millimetres; changes `box` (world) in place.
+const CUT_MIN_MM = 110;
+let brainRasBox = null;
+function widenCutBox(box) {
+  const toRas = group.matrixWorld.clone().invert();
+  if (!brainRasBox) {
+    const b = new THREE.Box3();
+    getModelIdsForGroup('Brain').forEach(id => { const e = meshMap.get(id); if (e) e.meshes.forEach(m => b.union(worldBoxOf(m))); });
+    if (b.isEmpty()) return false;
+    brainRasBox = b.applyMatrix4(toRas);
+  }
+  const r = box.clone().applyMatrix4(toRas);
+  let grew = false;
+  ['y', 'z'].forEach(ax => {   // y: anterior-posterior, z: superior-inferior
+    const lo = brainRasBox.min[ax], hi = brainRasBox.max[ax];
+    const span = Math.min(CUT_MIN_MM, hi - lo);
+    if (r.max[ax] - r.min[ax] >= span) return;
+    let a = (r.min[ax] + r.max[ax]) / 2 - span / 2;
+    a = Math.min(Math.max(a, lo), hi - span);           // slide the window back inside the brain
+    r.min[ax] = a; r.max[ax] = a + span;
+    grew = true;
+  });
+  if (grew) box.copy(r.applyMatrix4(group.matrixWorld));
+  return grew;
+}
+
+// Said once in a polite live region (the title is not read reliably)
+function announceOpen(msg) {
+  const el = document.getElementById('open-announce');
+  if (!el) return;
+  el.textContent = '';
+  requestAnimationFrame(() => { el.textContent = msg; });
+}
+const halfName = s => (s === 'left' ? 'Left' : 'Right');
+function announceCut(hide) {
+  announceOpen(halfName(hide) + ' half hidden. Showing the inner surface of the ' + otherSide(hide) + ' half.');
+}
+
+function openBrain(hide) {
+  if (!modelsReady) { announceOpen('Wait for the brain to finish loading.'); return; }   // fitAll has not set the start view yet
+  if (peelQuizBusy() || activeTour) return;
+  leaveSurg();
+  if (!openSide()) openSaved = { pos: camera.position.clone(), tgt: controls.target.clone(), up: camera.up.clone(), key: focusKey() };
+  openByBtn = true;
+  setHemis(hide);
+  // Isolate shows one structure whatever the switches say: leave it, so the cut shows
+  if (isIsolated && !lobeActive()) showAll();
+  faceCut(hide);
+  announceCut(hide);
+}
+function closeBrain(flyBack) {
+  const s = openSaved;
+  openSaved = null; openByBtn = false;
+  setHemis(null);   // leaves Surgeon's-eye view first
+  if (flyBack && s && s.key === focusKey()) animateCamera(s.pos, s.tgt, s.up);
+  announceOpen('Whole brain shown.');
+}
+
+function syncOpenBtn() {
+  const side = openSide();
+  openBtn.setAttribute('aria-pressed', side ? 'true' : 'false');
+  openBtn.title = side ? 'Show the whole brain again' : 'Hide one half of the brain and turn to its cut inner surface';
+  updateReach();
+}
+openBtn.addEventListener('click', () => { if (openSide()) closeBrain(true); else openBrain(sideToHide()); });
+// The Tools tab switches: the button follows them
+['left', 'right', 'mid'].forEach(side => HEMI_SWITCH(side).addEventListener('change', () => {
+  if (openSyncing) return;
+  if (!openSide()) { openSaved = null; openByBtn = false; }
+  reapplyLobe();
+  syncOpenBtn();
+}));
+// Reset view means the whole brain: close what the button opened (runs after its own handler)
+document.getElementById('btn-reset-view').addEventListener('click', () => { if (openByBtn && openSide()) closeBrain(false); });
+
+// ── Lobe view: a cerebellar lobe is under the occipital lobes and the tentorial surface ──
+const LOBE_VIEW = {   // camera direction and up, in RAS (+x right, +y front, +z up)
+  anterior_lobe_of_cerebellum:        { dir: [0, 0.3, 1],    up: [0, 1, 0] },   // from above: the upper surface, front part
+  posterior_lobe_of_cerebellum:       { dir: [0, -1, -0.35], up: [0, 0, 1] },   // from behind and a little below
+  flocculonodular_lobe_of_cerebellum: { dir: [-1, 0, -0.15], up: [0, 0, 1] },   // from the side, at the midline
+};
+function lobeActive() { return !!lobeView && isIsolated && focusCurrentType === 'group' && focusCurrentId === lobeView; }
+// Lobe bright, the rest of the hindbrain and midbrain faded for context, everything else hidden
+function applyLobeLook() {
+  const members = getModelIdsForGroup(lobeView);
+  const keep = new Set([...getModelIdsForGroup('rhombencephalon'), ...getModelIdsForGroup('midbrain')]);
+  meshMap.forEach((entry, mid) => {
+    const on = members.has(mid);
+    setMeshVisible(entry.mesh, (on || keep.has(mid)) && isVisibleBySwitches(mid));
+    entry.meshes.forEach(m => {
+      m.material.emissive.setHex(on ? 0x112233 : 0x000000);
+      m.material.opacity     = on ? 1 : contextOpacity;
+      m.material.transparent = !on;
+    });
+  });
+  scheduleLabels(true);
+}
+function reapplyLobe() { if (lobeActive()) applyLobeLook(); }
+function showLobe(gid) {
+  const v = LOBE_VIEW[gid];
+  if (!v || !modelsReady) return;
+  lobeView = gid;
+  isIsolated = true;
+  applyLobeLook();
+  updatePeelUi();
+  const box = new THREE.Box3();
+  getModelIdsForGroup(gid).forEach(id => { const e = meshMap.get(id); if (e && e.mesh.visible) box.expandByObject(e.mesh); });
+  if (box.isEmpty()) return;
+  const side = openSide();   // brain open: look at the cut face instead
+  const dir = side ? PRESET_RAS[side].camDir.clone() : new THREE.Vector3(...v.dir).normalize();
+  const up  = side ? PRESET_RAS[side].up.clone() : new THREE.Vector3(...v.up);
+  dir.transformDirection(group.matrixWorld).normalize();
+  up.transformDirection(group.matrixWorld).normalize();
+  const sp = box.getBoundingSphere(new THREE.Sphere());
+  const dist = sp.radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.7;
+  animateCamera(sp.center.clone().addScaledVector(dir, dist), sp.center.clone(), up);
+}
+document.getElementById('ctx-opacity').addEventListener('input', reapplyLobe);
+// Mastery colours reset every material: keep the lobe view's look (as Surgeon's-eye view does)
+document.getElementById('btn-mastery-map').addEventListener('click', reapplyLobe);
+
+// Leaving a lobe view: its camera may be rolled (the anterior lobe is seen from above with the
+// front at the top). Put the starting up direction back, and if the camera then looks along it,
+// turn to the starting viewing direction so the view is not degenerate.
+function restoreUpAfterLobe() {
+  if (!defaultUp || lobeActive()) return;
+  stopCameraAnim();
+  const off = camera.position.clone().sub(controls.target);
+  const d = off.length();
+  if (d > 0 && Math.abs(off.clone().normalize().dot(defaultUp)) > 0.85 && defaultCamPos) {
+    camera.position.copy(controls.target).addScaledVector(defaultCamPos.clone().sub(defaultTarget).normalize(), d);
+  }
+  camera.up.copy(defaultUp);
+  controls.update();
+}
+
+// ── "How to see it": one line under a structure's buttons, reusing Open brain or Isolate ──
+// Medial: a one-sided structure reaching within 4.5 mm of the midline (x = 0.5 mm in this atlas)
+// whose middle is at least 8 mm below the brain's outer surface (content/atlas-depth.json).
+// Deep: any other brain structure 10 mm or more below it. Midline: unpaired, 10 mm or more.
+const MID_X = 0.5, MID_TOL = 4.5;
+function reachKind(mod) {
+  if (!mod || !getModelIdsForGroup('Brain').has(mod.id)) return null;
+  const d = depthData && depthData.models[mod.id];
+  const depth = d && typeof d.depth === 'number' ? d.depth : null;
+  if (!mod.hemisphere) return depth !== null && depth >= 10 ? 'midline' : null;
+  const b = mod.bounds_ras;
+  const medial = Array.isArray(b) && (mod.hemisphere === 'left' ? b[1][0] >= MID_X - MID_TOL : b[0][0] <= MID_X + MID_TOL);
+  if (medial) return depth === null || depth >= 8 ? 'medial' : null;
+  return depth !== null && depth >= 10 ? 'deep' : null;
+}
+function updateReach() {
+  let txt = '', label = '';
+  reachAct = null;
+  const busy = peelQuizBusy() || !!activeTour;
+  if (!busy && lobeActive()) {
+    txt = 'The cerebrum is hidden so this lobe can be seen.'; label = 'Show all';
+    reachAct = () => focusAndClick('foc-show-all');
+  } else if (!busy && !openSide()) {
+    const ids = focusModelIds() || [];
+    const kinds = ids.map(id => reachKind((meshMap.get(id) || {}).modelDef));
+    const inner = kinds.filter(k => k === 'medial' || k === 'midline').length;
+    if (focusCurrentType === 'model' && (kinds[0] === 'medial' || kinds[0] === 'midline')) {
+      txt = kinds[0] === 'midline' ? 'This lies at the midline, between the two halves.' : 'This is on the inner (medial) surface, facing the other half.';
+    } else if (focusCurrentType === 'group' && ids.length && inner * 2 >= ids.length) {
+      txt = 'Much of this is on the inner (medial) surface.';
+    }
+    if (txt) {
+      label = 'Open brain';
+      reachAct = () => { openBrain(sideToHide()); try { openBtn.focus(); } catch (e) { /* old browser */ } };
+    } else if (focusCurrentType === 'model' && kinds[0] === 'deep' && !isIsolated) {
+      txt = 'This lies inside the brain, under other structures.'; label = 'Isolate';
+      reachAct = () => focusAndClick('foc-isolate');
+    }
+  }
+  reachTxt.textContent = txt;
+  reachBtn.textContent = label;
+  reachEl.hidden = !reachAct;
+  if (peelPausedForLobe !== lobeActive()) updatePeelUi();   // a lobe view began or ended
+  // the depth data decides some of this: fetch it once (local file), then decide again
+  if (focusCurrentType && modelsReady && !depthData && !depthFailed) loadDepth().then(updateReach).catch(() => {});
+}
+// The hint hides itself once used: focus first goes to the lasting button that does the same thing
+function focusAndClick(id) {
+  const b = document.getElementById(id);
+  try { b.focus(); } catch (e) { /* old browser */ }
+  b.click();
+}
+reachBtn.addEventListener('click', () => { const f = reachAct; if (f) f(); updateReach(); });
+
+// Layer by layer cannot act inside a lobe view (it is an Isolate): pause its buttons and say so
+{
+  const _up = updatePeelUi;
+  updatePeelUi = function () {
+    const r = _up.apply(this, arguments);
+    peelPausedForLobe = lobeActive();
+    if (peelPausedForLobe && !depthFailed) {
+      const had = document.activeElement;
+      [peelBtn, unpeelBtn, peelAllBtn].forEach(b => { b.disabled = true; });
+      peelStatus.textContent = 'Layer by layer is paused while a cerebellar lobe is shown on its own. Use Show all to go back.';
+      if ([peelBtn, unpeelBtn, peelAllBtn].includes(had)) { peelStatus.setAttribute('tabindex', '-1'); peelStatus.focus(); }
+    }
+    return r;
+  };
+}
+document.addEventListener('click', e => {
+  if (e.target.closest && e.target.closest('#btn-isolate,#btn-show-all,#btn-deselect')) setTimeout(updateReach, 0);
+});
+
+// ── Hooks: selection follows the open half, lobe view on lobe regions, quiz and tours start whole ──
+{
+  const _sm = selectModel;
+  selectModel = function (modelId) {
+    const wasLobe = lobeActive();
+    lobeView = null;
+    const side = openSide(), e = meshMap.get(modelId);
+    // only a cut made by Open brain follows the selection; switches set by hand in Tools stay as set
+    const flip = !!(openByBtn && side && e && e.modelDef.hemisphere === side && !peelQuizBusy());
+    hemiSnapOverride = { mask: { ...hemiVisible }, byBtn: openByBtn };   // Back returns to the halves before this
+    if (flip) setHemis(otherSide(side));        // the structure is in the hidden half: open the other one
+    let r;
+    try { r = _sm.apply(this, arguments); } finally { hemiSnapOverride = null; }
+    if (flip) { faceCut(otherSide(side)); announceCut(otherSide(side)); }
+    else if (wasLobe) restoreUpAfterLobe();
+    updateReach();
+    return r;
+  };
+  const wrapGroup = fn => function (groupId) {
+    const wasLobe = lobeActive();
+    lobeView = null;
+    // selectGroup ends Isolate (or a lobe view) without showing the rest again: show it first
+    if (isIsolated && modelsReady) meshMap.forEach((en, id) => setMeshVisible(en.mesh, isModelVisibleByToggles(id)));
+    const side = openSide(), sides = sidesOf([...getModelIdsForGroup(groupId)]);
+    const flip = !!(openByBtn && side && sides.size === 1 && sides.has(side) && !peelQuizBusy());
+    const noLobe = lobeSuppress;
+    lobeSuppress = false;
+    hemiSnapOverride = { mask: { ...hemiVisible }, byBtn: openByBtn };
+    if (flip) setHemis(otherSide(side));
+    let r;
+    try { r = fn.apply(this, arguments); } finally { hemiSnapOverride = null; }
+    if (LOBE_VIEW[groupId] && !noLobe && !peelQuizBusy() && !activeTour) showLobe(groupId);
+    else if (flip) { faceCut(otherSide(side)); announceCut(otherSide(side)); }
+    else if (wasLobe) restoreUpAfterLobe();
+    updateReach();
+    return r;
+  };
+  selectGroup = wrapGroup(selectGroup);
+  selectGroupFocus = wrapGroup(selectGroupFocus);
+  const _cs = clearSelection;
+  clearSelection = function () {
+    const wasLobe = lobeActive();
+    lobeView = null;
+    const r = _cs.apply(this, arguments);
+    if (wasLobe) restoreUpAfterLobe();
+    updateReach();
+    return r;
+  };
+  const _eq = enterQuizMode;
+  enterQuizMode = function () { showAllHalves(); lobeView = null; const r = _eq.apply(this, arguments); updateReach(); return r; };
+  const _lq = leaveQuizMode;
+  leaveQuizMode = function () { const r = _lq.apply(this, arguments); updateReach(); return r; };
+  const _st = startTour;
+  startTour = function () { showAllHalves(); lobeView = null; const r = _st.apply(this, arguments); updateReach(); return r; };
+  const _et = endTour;
+  endTour = function () { const r = _et.apply(this, arguments); updateReach(); return r; };
+}
+syncOpenBtn();
+// Back / Reset view appearing can change the floating row's size: recompute the phone's free band
+if (typeof ResizeObserver === 'function') {
+  let navH = -1;
+  new ResizeObserver(() => {
+    const h = document.getElementById('nav-float').getBoundingClientRect().height;
+    if (h !== navH) { navH = h; onResize(); }
+  }).observe(document.getElementById('nav-float'));
+}
 
 // ── Desktop: hide / show the side panel (phones use the sheet's "Model" size instead) ──
 (function panelToggle() {
