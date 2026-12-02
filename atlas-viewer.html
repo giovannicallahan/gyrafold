@@ -668,12 +668,23 @@ body{
 #nav-float a,#nav-float button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;
   font:inherit;font-size:13px;font-weight:500;color:#e6edf3;text-decoration:none;cursor:pointer;
   background:rgba(13,17,23,.82);border:1px solid #30363d;border-radius:999px;backdrop-filter:blur(6px);
-  transition:border-color .15s,background .15s}
+  transition:border-color .15s,background .15s;white-space:nowrap;flex-shrink:0}
 #nav-float a:hover,#nav-float button:hover{border-color:rgba(139,108,255,.6);background:rgba(22,27,34,.92)}
 #nav-float a:focus-visible,#nav-float button:focus-visible{outline:2px solid #8b6cff;outline-offset:2px}
 #nav-back[hidden],#nav-reset[hidden]{display:none!important}
 /* Open brain: a toggle; pressed looks like the other pressed buttons (violet edge, cyan text) */
 #nav-float #nav-open[aria-pressed="true"]{border-color:var(--violet,#8b6cff);color:var(--cyan,#22d3ee);background:rgba(139,108,255,.18)}
+/* Whole brain is the main way back inside the atlas (filled violet); Site home leaves the atlas (quiet) */
+#nav-float #nav-reset{background:#5f43d6;border-color:#8b6cff;color:#fff}
+#nav-float #nav-reset:hover{background:#6c50e0;border-color:#a891ff}
+#nav-float #nav-home{color:#8b949e;background:rgba(13,17,23,.6)}
+#nav-float #nav-home:hover{color:#e6edf3}
+/* Narrow desktops with the side panel shown (the row starts at 282 px): Site home (and Back)
+   show only their icon so the row stays on screen. With the panel hidden there is room for words. */
+@media (min-width:761px) and (max-width:960px){ body:not(.panel-hidden) #nav-float #nav-home{font-size:0;gap:0;padding:0 14px} }
+@media (min-width:761px) and (max-width:860px){ body:not(.panel-hidden) #nav-float #nav-back{font-size:0;gap:0;padding:0 14px} }
+/* Phones 501-600 px: "Site home" in words does not fit beside Open brain, Back and Whole brain */
+@media (min-width:501px) and (max-width:600px){ #nav-float #nav-home{font-size:0;gap:0;padding:0 14px} }
 body.quizzing #nav-open,body.touring #nav-open{display:none!important}
 /* "How to see it" line under a structure's action buttons */
 #foc-reach{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted,#8b949e);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
@@ -790,15 +801,24 @@ body.quizzing #nav-back,body.quizzing #nav-reset,body.touring #nav-back,body.tou
   .summ-btn,.tour-list-close,#btn-close-about,#btn-learn-card-continue{padding:10px 16px;font-size:14px}
   #learn-card-summary,#about-box p{font-size:14px}
 }
-/* Phones up to 500 px: Home, Back and Reset view show only their icon (each keeps its accessible
-   name), so Home, Open brain, Back and Reset view fit on one row from 320 px up */
+/* Phones up to 500 px: Site home and Back show only their icon (each keeps its accessible name).
+   Whole brain keeps its words as long as it can: Site home, Open brain, Back and Whole brain stay
+   on one row from 320 px up. */
 @media (max-width:500px){
   #nav-float{gap:6px}
   #nav-float a,#nav-float button{padding:0 10px}
-  #nav-float #nav-home,#nav-float #nav-back,#nav-float #nav-reset{font-size:0;gap:0;padding:0 14px}
+  #nav-float #nav-home,#nav-float #nav-back{font-size:0;gap:0;padding:0 14px}
 }
-@media (max-width:360px){
-  #nav-float .nav-more{display:none}   /* "Open"; the accessible name stays "Open brain" */
+@media (max-width:440px){
+  #nav-float .nav-more{display:none}   /* "Open"; the aria-label keeps the name "Open brain" */
+  #nav-float #nav-reset svg{display:none}   /* the words "Whole brain" only */
+}
+@media (max-width:380px){
+  #nav-float #nav-open{font-size:0;gap:0;padding:0 14px}
+}
+@media (max-width:350px){
+  #nav-float #nav-reset{font-size:0;gap:0;padding:0 14px}
+  #nav-float #nav-reset svg{display:block}
 }
 /* Layer by layer (Tools) */
 .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -875,14 +895,14 @@ button.tour-list-item:focus-visible{outline:2px solid #58a6ff;outline-offset:1px
 <div id="canvas-wrap"><canvas id="c"></canvas><div id="label-layer" role="group" aria-label="Structure labels" hidden><svg id="label-lines" aria-hidden="true"></svg></div></div>
 <nav id="nav-float" aria-label="Navigation">
   <button id="nav-panel" type="button" aria-controls="panel" aria-expanded="true">Hide panel</button>
-  <a id="nav-home" href="./index.html" aria-label="Home">
-    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1L1 7h2v7h4v-4h2v4h4V7h2L8 1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Home</a>
-  <button id="nav-open" type="button" aria-pressed="false" title="Hide one half of the brain and turn to its cut inner surface">
+  <a id="nav-home" href="./index.html" aria-label="Gyrafold site home" title="Leave the atlas for the Gyrafold home page">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1L1 7h2v7h4v-4h2v4h4V7h2L8 1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Site home</a>
+  <button id="nav-open" type="button" aria-pressed="false" aria-label="Open brain" title="Hide one half of the brain and turn to its cut inner surface">
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M7 2.5C4 2.5 1.5 5 1.5 8.2 1.5 11 3.6 13.5 7 13.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.5 2.5c3 .3 5 2.7 5 5.7s-2 5.4-5 5.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1.6 2"/></svg><span>Open<span class="nav-more"> brain</span></span></button>
   <button id="nav-back" type="button" hidden aria-label="Go back to the previous view">
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
-  <button id="nav-reset" type="button" hidden aria-label="Reset view (whole brain)">
-    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2.5V5H5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Reset view</button>
+  <button id="nav-reset" type="button" hidden aria-label="Whole brain" title="Back to the whole brain: nothing selected, starting view">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8a5.5 5.5 0 1 0 1.7-4M2.5 2.5V5H5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Whole brain</button>
 </nav>
 <p id="open-announce" class="visually-hidden" aria-live="polite"></p>
 
@@ -1242,11 +1262,11 @@ button.tour-list-item:focus-visible{outline:2px solid #58a6ff;outline-offset:1px
       </div>
       <!-- Home link for mobile (panel-top is hidden on phones) -->
       <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
-        <a href="./index.html" class="home-link" style="display:inline-flex" aria-label="Back to home">
+        <a href="./index.html" class="home-link" style="display:inline-flex" aria-label="Gyrafold site home">
           <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M8 1L1 7h2v7h4v-4h2v4h4V7h2L8 1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
           </svg>
-          Home
+          Site home
         </a>
         <a href="./neuron.html?from=atlas" class="home-link" style="display:inline-flex;margin-left:6px">Neuron</a>
         <a href="./imaging.html" class="home-link" style="display:inline-flex;margin-left:6px">Imaging</a>
@@ -1526,6 +1546,8 @@ onResize();
 // FEATURE 1 — Camera framing (fixed: no double-transform; direction-preserving)
 // ══════════════════════════════════════════════════════════════════════════════
 let defaultCamPos, defaultTarget, defaultUp;
+let navRefreshHook = () => {};   // set by NAV HISTORY: re-decides Back / Whole brain when a change commits
+let deepLinkGen = 0;             // bumped by Whole brain: a shared link's pending camera restore is dropped
 
 // Stop any camera flight still under way, so an immediate camera set is not dragged back by it
 function stopCameraAnim() {
@@ -2156,7 +2178,7 @@ function animateCamera(endPos, endTgt, worldUp) {
     camera.up.lerpVectors(startUp, worldUp, e).normalize();
     controls.update();
     if (t < 1) presetAnim = requestAnimationFrame(step);
-    else { presetAnim = null; camera.up.copy(worldUp); controls.update(); }
+    else { presetAnim = null; camera.up.copy(worldUp); controls.update(); navRefreshHook(); }
   }
   presetAnim = requestAnimationFrame(step);
 }
@@ -2850,7 +2872,7 @@ function clearSelection() {
   });
   document.getElementById('info-placeholder').style.display = '';
   document.getElementById('info-content').style.display     = 'none';
-  history.replaceState(null, '', window.location.pathname + window.location.search);
+  history.replaceState(history.state, '', window.location.pathname + window.location.search);
 }
 
 // ══════════════════════════════════════════════════════════════════════════════
@@ -2994,7 +3016,7 @@ document.getElementById('foc-share').addEventListener('click', async e => {
   let ok = false;
   try { await navigator.clipboard.writeText(url); ok = true; } catch (err) { /* no clipboard permission */ }
   // no clipboard access: leave the link in the address bar, where it can be copied by hand
-  if (!ok) history.replaceState(null, '', url);
+  if (!ok) history.replaceState(history.state, '', url);
   btn.textContent = ok ? 'Link copied' : 'Link is in the address bar';
   setTimeout(() => { btn.textContent = 'Copy link'; }, 1800);
 });
@@ -3002,7 +3024,7 @@ document.getElementById('foc-share').addEventListener('click', async e => {
 function updateHash(mod) {
   const s0 = (mod.structures || [])[0];
   if (!s0) return;
-  history.replaceState(null, '', '#' + s0.atlas_id);
+  history.replaceState(history.state, '', '#' + s0.atlas_id);
   setScanLink(mod);
 }
 
@@ -3029,8 +3051,10 @@ function checkDeepLink() {
   const hemiMask = hemiPart ? parseHemiMask(hemiPart.slice(5)) : null;
   const modelId = atlasIdToModelId.get(hash);
   if (modelId) {
+    const gen = ++deepLinkGen;
     // Small delay to let fitAll settle first
     setTimeout(() => {
+      if (gen !== deepLinkGen) return;   // Whole brain came first
       if (hemiMask) applyHemiMask(hemiMask);
       selectModel(modelId);
       // a link to one structure opens with its explanation in view, even if "Model" was the last size used
@@ -3038,11 +3062,13 @@ function checkDeepLink() {
       if (camOk) {
         // after the automatic zoom has settled, restore the shared viewing angle
         setTimeout(() => {
+          // dropped after Whole brain, or once another structure (or none) has been selected
+          if (gen !== deepLinkGen || selectedModelId !== modelId) return;
           stopCameraAnim();
           camera.position.set(cam[0], cam[1], cam[2]);
           controls.target.set(cam[3], cam[4], cam[5]);
           controls.update();
-          history.replaceState(null, '', '#' + hash);
+          history.replaceState(history.state, '', '#' + hash);
         }, 1200);
       }
     }, 200);
@@ -6449,7 +6475,7 @@ window.__atlas = {
       retry.style.cssText = 'color:var(--text);font-size:.9rem;text-decoration:underline;text-underline-offset:3px;padding:12px 12px 0';
       retry.addEventListener('click', e => { e.preventDefault(); location.reload(); });
       loaderEl.appendChild(retry);
-      home.textContent = 'Back to home';
+      home.textContent = 'Back to site home';
       home.style.cssText = 'color:var(--muted);font-size:.8rem;text-decoration:underline;text-underline-offset:3px;padding:12px';
       loaderEl.appendChild(home);
     }
@@ -6700,6 +6726,8 @@ window.__atlas = {
       // the hemisphere switches as they were before this change (a selection may flip them first)
       hemi: hemiSnapOverride ? { ...hemiSnapOverride.mask } : { ...hemiVisible },
       byBtn: hemiSnapOverride ? hemiSnapOverride.byBtn : openByBtn,
+      // the camera Open brain returns to when it is pressed again (kept through Back)
+      openSaved: openSaved,   // closeBrain flies back only when its focus key still matches
     };
   }
   function sameView(a, b) {
@@ -6718,9 +6746,24 @@ window.__atlas = {
     const d = defaultCamPos.distanceTo(defaultTarget) || 1;
     return camera.position.distanceTo(defaultCamPos) > d * 0.02 || controls.target.distanceTo(defaultTarget) > d * 0.02;
   }
+  // What a Back step can restore differs from the whole brain: selection, Isolate / lobe view,
+  // the halves shown, the camera. Only then does Whole brain record a step (else Back would do nothing).
+  function viewDiffers() {
+    return !!(focusCurrentType || isIsolated || moved() || !(hemiVisible.left && hemiVisible.right && hemiVisible.mid));
+  }
+  // Anything that differs from the starting state of Explore (declared further down: guarded)
+  function changedFromStart() {
+    if (viewDiffers()) return true;
+    if (document.getElementById('group-filter').value) return true;   // Tools > Filter by Group
+    try {
+      if (surg || lobeView || masteryMapOn || skinVisible || hnmVisible || anythingPeeled()) return true;
+      if (['sag', 'cor', 'axi'].some(ax => clipState[ax].enabled)) return true;
+    } catch (e) { /* still starting up */ }
+    return false;
+  }
   function refresh() {
     navBackBtn.hidden = steps.length === 0;
-    navResetBtn.hidden = !(focusCurrentType || isIsolated || moved());
+    navResetBtn.hidden = !changedFromStart();
     document.body.classList.toggle('touring', btnCloseTourEl.classList.contains('visible'));
     const fb = document.getElementById('focus-back-btn'); if (fb) fb.classList.toggle('visible', steps.length > 0);
   }
@@ -6747,6 +6790,7 @@ window.__atlas = {
       else if (snap.type === 'model') { selectModel(snap.id); if (snap.iso) document.getElementById('btn-isolate').click(); }
       else { showAll(); lobeSuppress = !snap.iso; selectGroup(snap.id); lobeSuppress = false; }   // a lobe view was an iso state
       focusStack = snap.type && snap.id ? [{ type: snap.type, id: snap.id }] : [];
+      if (snap.hemi && snap.openSaved && openByBtn && openSide()) openSaved = snap.openSaved;
       flyTo(snap.pos, snap.tgt, snap.up);
     } finally { restoring = false; }
     refresh();
@@ -6764,14 +6808,55 @@ window.__atlas = {
     else restore(steps.pop());
   }
   navBackBtn.addEventListener('click', goBack);
-  // Reset view: whole brain, nothing selected, starting camera. Back can undo it.
-  navResetBtn.addEventListener('click', () => {
-    if (!focusCurrentType && moved()) record();      // a selection is recorded by clearSelection itself
-    restoring = false;
-    document.getElementById('btn-reset-view').click();
+  // Whole brain: back to the starting state of Explore in one tap. It is one recorded step, so Back
+  // returns to the selection, Isolate / lobe view, open half and camera from before it (not to
+  // peeled layers, cutting planes, skin / muscles, Mastery colours or Surgeon's-eye view).
+  // Quiz progress, level and saved data are not touched. Hidden during a quiz or tour (CSS).
+  navResetBtn.addEventListener('click', ev => {
+    if (quizzing() || activeTour) return;
+    const hadFocus = document.activeElement === navResetBtn;
+    if (!modelsReady || !defaultCamPos) { announceOpen('Wait for the brain to finish loading.'); return; }
+    deepLinkGen++;                                          // a shared link's pending camera restore is dropped
+    if (viewDiffers()) record();
+    restoring = true;
+    try {
+      stopCameraAnim();
+      leaveSurg();
+      if (masteryMapOn) document.getElementById('btn-mastery-map').click();
+      if (skinVisible) document.getElementById('btn-skin').click();
+      if (hnmVisible) document.getElementById('btn-hnm').click();
+      ['sag', 'cor', 'axi'].forEach(ax => {
+        const el = document.getElementById('clip-' + ax + '-en');
+        if (el && el.checked) { el.checked = false; el.dispatchEvent(new Event('change', { bubbles: true })); }
+      });
+      const gf = document.getElementById('group-filter');
+      if (gf.value) { gf.value = ''; gf.dispatchEvent(new Event('change', { bubbles: true })); }   // its own path: shows every structure
+      setHemiMask({ left: true, right: true, mid: true });   // closes Open brain and the hand-set switches
+      openSaved = null; openByBtn = false;
+      syncOpenBtn();
+      // clears the selection, Isolate and a lobe view, puts back peeled layers, starting camera
+      document.getElementById('btn-reset-view').click();
+      focusStack = [];
+    } finally { restoring = false; }
+    setDefaultCamera();                                     // after the lobe view's up fix and any flight
+    if (searchEl.value) { searchEl.value = ''; searchEl.dispatchEvent(new Event('input')); }
+    switchToExplorePane();
+    if (isMobile()) document.getElementById('panel').scrollTop = 0;
+    announceOpen('Whole brain shown.');
     refresh();
+    // The button hides itself: focus stays in the toolbar, on Open brain
+    if (hadFocus || document.activeElement === document.body) {
+      try { openBtn.focus({ preventScroll: true }); } catch (e) { /* old browser */ }
+    }
   });
   controls.addEventListener('end', refresh);
+  // Whole brain also shows for changes made in Tools. Changes that commit later (a peel or
+  // Surgeon's-eye view waiting for data, a camera flight) call navRefreshHook where they commit.
+  navRefreshHook = () => { try { refresh(); } catch (e) { /* still starting up */ } };
+  const refreshSoon = () => { setTimeout(refresh, 0); };
+  document.addEventListener('click', refreshSoon);
+  document.addEventListener('change', refreshSoon);
+  document.addEventListener('keyup', refreshSoon);
   new MutationObserver(refresh).observe(btnCloseTourEl, { attributes: true, attributeFilter: ['class'] });
 
   // Wrap every way the view changes
@@ -6969,6 +7054,7 @@ function applyPeelVisibility(prefix) {
     if (surg) applySurgLook();
   }
   updatePeelUi(prefix);
+  navRefreshHook();   // a peel can commit after a data wait: the Whole brain pill follows
 }
 
 let peelGen = 0;   // bumped on every reset: a peel press still waiting for the data is dropped
@@ -7112,6 +7198,7 @@ function surgFly(pos, tgt, up) {
     camera.position.lerpVectors(p0, pos, e); controls.target.lerpVectors(t0v, tgt, e);
     camera.up.lerpVectors(u0, up, e).normalize(); controls.update();
     surgAnim = t < 1 ? requestAnimationFrame(step) : null;
+    if (t >= 1) navRefreshHook();
   })();
 }
 function stopSurgFly() { if (surgAnim) { cancelAnimationFrame(surgAnim); surgAnim = null; } }
@@ -7390,6 +7477,7 @@ function startSurg(opts = {}) {
     const s = { id, line: null, ring: null, wasIsolated, cam, route: 'short', step: null, order: [],
       pFrom: null, pTo: new THREE.Vector3(d.to[0], d.to[1], d.to[2]), through: new Set(), saved: new Map(), clips: null, timer: 0 };
     surg = s;
+    navRefreshHook();                       // the Whole brain pill follows (it may come after a data wait)
     suspendClips(s);
     buildRouteButtons(s, d);
     // Phone in Read size: settle the sheet at Split first, then frame with the new projection
@@ -7442,6 +7530,7 @@ function leaveSurg(opts = {}) {
     camera.up.copy(s.cam.up);                // the view may have used another up direction
     controls.update();
   }
+  navRefreshHook();
 }
 
 surgBtn.addEventListener('click', () => {

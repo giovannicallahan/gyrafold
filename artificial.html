@@ -279,7 +279,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
     Gyrafold
   </a>
   <nav class="modes" aria-label="Modes">
-    <a href="./index.html">Home</a>
+    <a href="./index.html">Site home</a>
     <a href="./atlas-viewer.html">Whole brain</a>
     <a href="./neuron.html" aria-current="page">Neuron</a>
     <a href="./imaging.html">Imaging</a>
@@ -340,7 +340,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
       <div class="sliders" id="sliders"></div>
       <div class="row more-row"><button type="button" class="btn" id="more-ctl" aria-expanded="false" aria-controls="more-sliders">More controls</button></div>
       <div class="sliders" id="more-sliders" hidden></div>
-      <div class="row" style="margin-top:8px"><button type="button" class="btn" id="n-reset">Reset</button></div>
+      <div class="row" style="margin-top:8px"><button type="button" class="btn" id="n-reset">Starting values</button></div>
       <p class="readout" id="n-readout" aria-live="polite"></p>
       <dl class="parts" id="parts"></dl>
       <div id="neuron-expert"></div>
@@ -420,7 +420,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
           <div class="row" style="margin-top:12px">
             <button type="button" class="btn primary" id="d3-send">Send a signal</button>
             <button type="button" class="btn" id="d3-step">Step one layer</button>
-            <button type="button" class="btn" id="d3-reset">Reset view</button>
+            <button type="button" class="btn" id="d3-reset">Whole network</button>
           </div>
           <p id="d3-caption" aria-live="polite"></p>
           <p class="illus" style="margin-top:6px">Illustration: the weights are fixed random numbers, the same on every visit (picked so that no layer goes completely dark), not a trained network. Hidden layers use ReLU; the output layer has no activation function. Cyan lines are positive weights, pink lines negative; brighter lines are larger weights. A brighter neuron has a larger output; a dark hidden neuron has output 0.</p>
@@ -517,7 +517,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
     <h2 style="font-size:1.3rem;margin-top:34px">Keep exploring</h2>
     <div class="closing">
       <a class="btn primary" href="./neuron.html">Look inside a real neuron</a>
-      <a class="btn" href="./index.html">Home</a>
+      <a class="btn" href="./index.html">Site home</a>
     </div>
   </section>
 </div>
@@ -525,7 +525,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
 
 <footer>
   <span>Educational use only.</span>
-  <a class="btn" href="./index.html">Home</a>
+  <a class="btn" href="./index.html">Site home</a>
 </footer>
 
 <div id="cite-pop" role="dialog" aria-label="Source" hidden></div>
@@ -1200,7 +1200,17 @@ function dnConfigure(L, M) {
 }
 $('d3-send').addEventListener('click', dnSend);
 $('d3-step').addEventListener('click', dnStep);
-$('d3-reset').addEventListener('click', () => { if (d3.scene) { d3Fit(); d3Render(); } });
+// Whole network: camera back to the full view, no neuron chosen, no signal shown (layer sizes stay as chosen)
+$('d3-reset').addEventListener('click', () => {
+  dnStop(); dn.lit = 0; dnSelect(null);
+  if (d3.scene) {
+    // a touch drag may have locked the tilt: restore the normal range before fitting
+    d3.controls.minPolarAngle = 0.35; d3.controls.maxPolarAngle = Math.PI - 0.35;
+    d3Fit(); d3Render();
+  }
+  dnCaption('');   // clear first so a repeat press is announced again
+  requestAnimationFrame(() => dnCaption('Back to the whole network. Press "Send a signal" to run it.'));
+});
 
 // ── the 3D scene ──
 const d3 = { THREE: null, Orbit: null, loading: null, want: false, renderer: null, scene: null, camera: null, controls: null,
