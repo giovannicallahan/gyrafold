@@ -326,7 +326,7 @@ ul.points li::before{content:"";position:absolute;left:3px;top:8px;width:6px;hei
     Gyrafold
   </a>
   <nav class="modes" aria-label="Modes">
-    <a href="./index.html">Home</a>
+    <a href="./index.html">Site home</a>
     <a href="./atlas-viewer.html">Whole brain</a>
     <a href="./neuron.html" aria-current="page">Neuron</a>
     <a href="./imaging.html">Imaging</a>
@@ -340,7 +340,7 @@ ul.points li::before{content:"";position:absolute;left:3px;top:8px;width:6px;hei
   <div id="tooltip" aria-hidden="true"></div>
   <nav class="sides" aria-label="Biological or artificial neuron"><a href="./neuron.html" aria-current="page">Biological</a><a href="./artificial.html">Artificial</a></nav>
   <div id="hud">
-    <button class="hud-btn" id="btn-reset" type="button">Reset view</button>
+    <button class="hud-btn" id="btn-reset" type="button" title="Back to the whole neuron: clears the selected part, the close-up and Look inside, and recentres the view">Whole neuron</button>
     <button class="hud-btn" id="btn-move" type="button" aria-pressed="false" title="When on, dragging slides the model instead of turning it">Move</button>
     <button class="hud-btn" id="btn-labels" type="button" aria-pressed="false">Labels</button>
     <button class="hud-btn" id="btn-inside" type="button" aria-pressed="false">Look inside</button>
@@ -1268,7 +1268,21 @@ document.addEventListener('visibilitychange', () => { document.hidden ? stopLoop
 startLoop();
 
 // HUD buttons
-$('btn-reset').addEventListener('click', () => { stopIdle(); resetView(true); });
+// Whole neuron: one tap back to the starting view. Clears a selected part, an open process or
+// synapse close-up and Look inside, and recentres the camera. Quiz highlights are left alone.
+$('btn-reset').addEventListener('click', () => {
+  stopIdle();
+  $('arrive-chip').style.display = 'none';
+  if (currentTab === 'quiz') { closeSynPanel(); resetView(true); return; }
+  const sb = $('search');
+  if (sb.value) { sb.value = ''; if (currentTab === 'explore') sb.dispatchEvent(new Event('input')); else renderExplore(); }
+  run = null; pulse.visible = false; clearTimeout(chipTimer);   // stop a travelling signal, hide the pulse and the arrive chip
+  if (openProc) { closeProcessScene(); renderHowList(); }
+  if (selected) deselect();
+  if (lookInside) { autoInside = false; setLookInside(false); }
+  closeSynPanel();
+  resetView(true);
+});
 // Move: a plain drag (or one finger) slides the model, so the dendrites or the terminals can be brought to the middle
 $('btn-move').addEventListener('click', () => {
   const on = $('btn-move').getAttribute('aria-pressed') !== 'true';

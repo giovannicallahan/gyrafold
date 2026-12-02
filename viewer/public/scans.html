@@ -170,7 +170,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
     Gyrafold
   </a>
   <nav class="modes" aria-label="Modes">
-    <a href="./index.html">Home</a>
+    <a href="./index.html">Site home</a>
     <a href="./atlas-viewer.html">Whole brain</a>
     <a href="./imaging.html">Imaging</a>
     <a href="./scans.html" aria-current="page">Real scans</a>
@@ -220,6 +220,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
         <button type="button" class="step" id="next" aria-label="Next slice">›</button>
       </div>
       <p id="pos"></p>
+      <div class="row" style="justify-content:center"><button type="button" class="btn small" id="start-view" title="Back to the first view: horizontal, middle slice, T1, nothing picked">Back to start</button></div>
 
       <div id="result" aria-live="polite"><p>Tap any spot on the scan to see which structure it is.</p></div>
       <p id="hover"></p>
@@ -251,7 +252,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
 
 <footer>
   <span>Educational use only; not medical advice.</span>
-  <a href="./index.html">Home</a>
+  <a href="./index.html">Site home</a>
   <button type="button" class="btn" id="foot-src-btn" aria-expanded="false" aria-controls="foot-sources">Sources</button>
 </footer>
 <div id="foot-sources" hidden><ol class="srcs" id="foot-src-list"></ol></div>
@@ -283,6 +284,7 @@ let valuesForAtlasId = new Map();     // atlas_id -> label values
 let head = { top: 0, front: 0, right: 0, left: 0 };
 let plane = 'h', type = 't1', showAll = false;
 const cur = { x: 0, y: 0, z: 0 };     // the shared point: slice positions in all three planes
+const startPt = { x: 0, y: 0, z: 0 }; // where the page opens: the middle of the labelled brain
 let picked = false;                   // a spot has been tapped, so the crosshair is shown
 let sel = null;                       // Set of selected label values
 let kbd = false;                      // keyboard pointer active
@@ -538,7 +540,13 @@ function showHover(u, v, announce) {
   $('hover').textContent = t;
   if (announce) say(t);
 }
-function say(t) { $('announce').textContent = t; }
+// clear first and set on the next frame, so a repeated message is announced again
+let sayRaf = 0;
+function say(t) {
+  const a = $('announce'); a.textContent = '';
+  cancelAnimationFrame(sayRaf);
+  sayRaf = requestAnimationFrame(() => { a.textContent = t; });
+}
 function pick(u, v) {
   setUV(plane, u, v);
   picked = true;
@@ -619,9 +627,11 @@ $('all').addEventListener('change', e => { showAll = e.target.checked; if (lab) 
 function pressTypes() {
   document.querySelectorAll('#types button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.type === requestedType)));
 }
-$('types').addEventListener('click', async e => {
+$('types').addEventListener('click', e => {
   const b = e.target.closest('button[data-type]'); if (!b || b.disabled || !lab) return;
-  const t = b.dataset.type;
+  switchType(b.dataset.type);
+});
+async function switchType(t) {
   if (t === requestedType) return;
   requestedType = t; pressTypes();
   $('type-msg').textContent = '';
@@ -647,6 +657,21 @@ $('types').addEventListener('click', async e => {
   // keep only the scan on show: the other is read again (from the saved copy) if chosen later
   for (const k of Object.keys(vols)) if (k !== type) vols[k] = null;
   render();
+}
+// Start view: back to the opening view (horizontal, middle slice, T1, nothing picked, no extra labels)
+$('start-view').addEventListener('click', async () => {
+  if (!lab) return;
+  Object.assign(cur, startPt);
+  plane = 'h'; showAll = false; $('all').checked = false;
+  kbd = false; padOn = false; $('hover').textContent = '';
+  resetSelection();
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  updatePlaneUI();
+  const t1 = document.querySelector('#types button[data-type="t1"]');
+  if (t1 && !t1.disabled && requestedType !== 't1') await switchType('t1');
+  if (requestedType !== 't1') return;   // another scan type was asked for meanwhile: that request speaks for itself
+  if (type === 't1') { $('type-msg').textContent = ''; say('Back to the start: horizontal, ' + positionText() + '.'); }
+  else say('Position reset to ' + positionText() + ', but the T1 scan could not be loaded.');
 });
 canvas.addEventListener('click', e => { if (!lab) return; const p = eventUV(e); if (p) { kbd = false; padOn = false; pick(p[0], p[1]); } });
 let hoverRaf = 0, hoverEv = null;
@@ -797,6 +822,7 @@ async function init() {
       if (lab[i] && all.has(lab[i])) { sx += x; sy += y; sz += z; n++; }
     if (n) Object.assign(cur, { x: Math.round(sx / n), y: Math.round(sy / n), z: Math.round(sz / n) });
     else Object.assign(cur, { x: NX >> 1, y: NY >> 1, z: NZ >> 1 });
+    Object.assign(startPt, cur);
     st.hidden = true;
     updatePlaneUI();
     applyHash();

@@ -283,7 +283,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
     Gyrafold
   </a>
   <nav class="modes" aria-label="Modes">
-    <a href="./index.html">Home</a>
+    <a href="./index.html">Site home</a>
     <a href="./atlas-viewer.html">Whole brain</a>
     <a href="./neuron.html">Neuron</a>
     <a href="./imaging.html" aria-current="page">Imaging</a>
@@ -668,7 +668,14 @@ function applySelectionStyles() {
     g.classList.toggle('dim', !!selectedMethod && g.dataset.method !== selectedMethod);
     g.setAttribute('aria-pressed', String(g.dataset.method === selectedMethod));
   });
-  document.querySelectorAll('#picker button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.method === selectedMethod)));
+  // the "All methods" button carries data-method="" and is pressed while nothing is chosen
+  document.querySelectorAll('#picker button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.method === (selectedMethod || ''))));
+}
+// back to the starting chart: no method chosen, no bar dimmed, detail box empty
+function clearMethod() {
+  selectedMethod = null;
+  applySelectionStyles();
+  document.getElementById('res-detail').replaceChildren('Showing all methods. Select a box or a button to read the numbers.');
 }
 function selectMethod(id) {
   selectedMethod = id;
@@ -680,8 +687,9 @@ function selectMethod(id) {
 }
 function renderPicker() {
   const box = document.getElementById('picker');
-  box.replaceChildren(...data.methods.map(m => el('button', { type: 'button', 'data-method': m.id, 'aria-pressed': 'false', onclick: () => selectMethod(m.id) },
+  box.replaceChildren(el('button', { type: 'button', 'data-method': '', 'aria-pressed': String(!selectedMethod), onclick: clearMethod }, 'All methods'), ...data.methods.map(m => el('button', { type: 'button', 'data-method': m.id, 'aria-pressed': 'false', onclick: () => selectMethod(m.id) },
     el('span', { class: 'dot', style: 'background:' + COLORS[m.id], 'aria-hidden': 'true' }), m.name)));
+  if (!selectedMethod) document.getElementById('res-detail').replaceChildren('Showing all methods. Select a box or a button to read the numbers.');
   const cap = document.getElementById('chart-caption');
   cap.replaceChildren(data.chart.caption.text, ' ', ...citeButtons(data.chart.caption.cite));
 }

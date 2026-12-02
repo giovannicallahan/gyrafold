@@ -415,7 +415,7 @@ def run_sheet(browser, base, w, h):
     sizes['model'] = m
     shot(page, f'sheet-{w}-model')
     check(f'[{tag}] Model: 3D view >= 60% of the height', m['stage']['height'] / m['vh'] >= 0.60, round(m['stage']['height'] / m['vh'], 3))
-    check(f'[{tag}] Model: Reset view / Labels / Look inside and Biological/Artificial uncovered', m['hudHit'] and m['sidesHit'], (m['hudHit'], m['sidesHit']))
+    check(f'[{tag}] Model: Whole neuron / Labels / Look inside and Biological/Artificial uncovered', m['hudHit'] and m['sidesHit'], (m['hudHit'], m['sidesHit']))
     for k, v in sizes.items():
         check(f'[{tag}] {k}: size row and tabs >= 44 px and visible', v['bar']['height'] >= 44 and v['tabs']['height'] >= 44 and v['barHit'] and v['tabsHit'],
               (v['bar']['height'], v['tabs']['height'], v['barHit'], v['tabsHit']))

@@ -52,11 +52,11 @@ def sheet_checks(b, w, h):
     chk(t+'Split: reading area >= 55% of the height', m['reading']/m['vh']>=0.55); print('   reading', round(m['reading']/m['vh'],3))
     br=m['brain']; top=m['panel']['top']
     chk(t+'Split: brain box inside the visible view, below the buttons', br and br['left']>=-1 and br['right']<=w+1 and br['top']>=m['nav']['bottom']-1 and br['bottom']<=top+1); print('   brain', br, 'panel top', top)
-    # select a structure (tap the middle of the brain) so Back / Reset view show too
+    # select a structure (tap the middle of the brain) so Back / Whole brain show too
     pg.touchscreen.tap((br['left']+br['right'])/2, (br['top']+br['bottom'])/2); pg.wait_for_timeout(2000)
     m=M(); sizes['split+selected']=m
     chk(t+'Split: tapping the brain selects; title follows', pg.evaluate("getComputedStyle(document.getElementById('focus-page')).display")=='flex' and pg.inner_text('#sheet-title')==pg.inner_text('#focus-header-name'))
-    chk(t+'Split: Home / Back / Reset view uncovered', m['homeHit'] and m['backHit'] and m['resetHit'] and not pg.locator('#nav-back').is_hidden())
+    chk(t+'Split: Site home / Back / Whole brain uncovered', m['homeHit'] and m['backHit'] and m['resetHit'] and not pg.locator('#nav-back').is_hidden())
     pg.screenshot(path=f'/home/claude/stage/nav/sheet-{w}-split-selected.png')
     m=size('read'); sizes['read']=m
     pg.screenshot(path=f'/home/claude/stage/nav/sheet-{w}-read.png')
@@ -82,7 +82,7 @@ def sheet_checks(b, w, h):
     for k,v in sizes.items():
         chk(t+k+': size row and tabs >= 44 px and visible', v['bar']['height']>=44 and v['tabs']['height']>=44 and v['barHit'] and v['tabsHit'])
         chk(t+k+': Home reachable, no horizontal scroll', v['homeHit'] and not v['hscroll'])
-        if k!='read': chk(t+k+': Home / Back / Reset view not covered by the sheet', v['nav']['bottom']<=v['panel']['top'] and v['homeHit'] and v['backHit'] and v['resetHit'])
+        if k!='read': chk(t+k+': Site home / Back / Whole brain not covered by the sheet', v['nav']['bottom']<=v['panel']['top'] and v['homeHit'] and v['backHit'] and v['resetHit'])
     # tapping a structure in Model brings the sheet back to Split
     # the view is zoomed on the selected structure here, so tap the middle of the visible 3D view
     pg.touchscreen.tap(w/2, (m['nav']['bottom']+m['panel']['top'])/2); pg.wait_for_timeout(2500)
