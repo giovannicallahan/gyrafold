@@ -15,7 +15,7 @@ It is designed for two kinds of learners at once:
 Every factual statement in the lessons cites an open, checkable source.
 
 **Live demo:** https://gyrafold.com/ (works in any modern desktop browser;
-the first load downloads about 55 MB of 3D models).
+the first load downloads about 15 MB of 3D models, which are then kept for offline use).
 
 > Educational use only. Not medical advice. The underlying atlas is not FDA-reviewed and
 > is not intended for clinical use.
@@ -29,6 +29,17 @@ the first load downloads about 55 MB of 3D models).
   orientation compass.
 - Sagittal, coronal and axial cutting planes; left/right/midline hemisphere toggles;
   isolate a structure or a whole group such as a lobe.
+- **Open brain** hides one half so deep structures can be seen and clicked; **Whole brain**
+  appears as soon as anything is selected or moved and returns everything to the start in
+  one tap. **Site home** leaves the atlas for the welcome page.
+- The 58 cerebellar lobules have readable names (for example "Vermis, lobule VI"), and the
+  anterior, posterior and flocculonodular lobes can be shown as regions. Regions come first
+  in search results.
+- Cut faces are solid, with a section view and orientation markers; tap a cut face to name
+  what it shows.
+- Surgeon's-eye view, a layer-by-layer peel from the scalp inwards, approach routes to a
+  deep structure (depth and straight-line distance measured on the atlas), step-through
+  dissections, and leader-line labels.
 - Shareable deep links, e.g. `atlas-viewer.html#left_hippocampus`, plus start links:
   `?start=tour` opens the Brain 101 tour, `?start=quiz` starts a quick quiz, and
   `?level=beginner|some|expert` sets the lesson depth.
@@ -44,9 +55,13 @@ the first load downloads about 55 MB of 3D models).
 - **Artificial neuron mode** (`artificial.html`): the artificial side of Neuron mode. It teaches
   the weighted sum, activation functions, a comparison with the biological neuron, a deep
   network and how it trains, with a quiz. A Biological/Artificial switch links the two pages.
+- **Real scans** (`scans.html`): the atlas's own T1 and T2 MRI volumes, slice by slice in
+  three planes. Tap a spot to name the structure there, or show all labels.
 - **Brain-imaging guide** (`imaging.html`): what MRI, DTI, CT, fMRI, PET, EEG and MEG
   measure, a time-against-space trade-off chart, an EEG electrode and rhythm explorer, and
   a "which tool would you use?" quiz.
+- Every page has one named button that returns it to its starting state: Whole brain, Whole
+  neuron, Whole network, Starting values, All methods, and Back to start.
 
 **Practice**
 - *Find it*: the app names a structure, you click it on the brain.
@@ -95,12 +110,19 @@ Your learning progress is stored only in your own browser (`localStorage`).
 
 ## Rebuilding the 3D models (optional)
 
-The converted models are already in `viewer/public/models/`. To regenerate them:
+The converted models are already in `viewer/public/models/`: 328 single `.glb` files and
+two compressed packs (`brain.*.gfpk`, `extras.*.gfpk`, about 15 MB together) that the brain
+page loads first, falling back to the single files. To regenerate them:
 
 1. Download the atlas: https://www.openanatomy.org/atlases/nac/brain-2017-01.zip and unzip
    it into the repository root as `brain-2017-01/`.
 2. `pip install vtk`
 3. `python3 scripts/convert_atlas.py`
+4. `python3 scripts/pack_models.py` to rebuild the two packs (needs numpy).
+
+`scripts/pack_scans.py` builds the Real scans images, `scripts/pack_depth.py` the depth and
+approach-route measurements, and `scripts/add_cerebellar_lobes.py` the readable lobule names
+and the three cerebellar lobe groups (also applied by the converter).
 
 The converter accounts for every source file (exported, byte-identical duplicate, curve,
 unmapped, or failed), keeps the atlas's original coordinates, and writes
@@ -110,30 +132,47 @@ unmapped, or failed), keeps the atlas's original coordinates, and writes
 
 ```
 scripts/convert_atlas.py         VTK -> glTF converter and manifest builder
+scripts/add_cerebellar_lobes.py  readable lobule names and cerebellar lobe groups
+scripts/pack_models.py           builds the two compressed model packs
+scripts/pack_scans.py            builds the Real scans images from the MRI volumes
+scripts/pack_depth.py            depth and approach-route measurements
 scripts/check_atlas_samples.py   3-mesh sanity check (shared reader/writer)
+scripts/tests/                   content validators and browser tests
 viewer/public/index.html         the welcome page
+viewer/public/atlas-viewer.html  the brain atlas (Three.js, no build step)
 viewer/public/neuron.html        neuron mode (content/neuron.json)
 viewer/public/artificial.html    artificial neuron mode (content/ann.json)
 viewer/public/imaging.html       brain-imaging guide (content/imaging.json)
-viewer/public/atlas-viewer.html  the app (Three.js, no build step)
+viewer/public/scans.html         real MRI scans (scans/)
 viewer/public/atlas-manifest.json  structure names, hierarchy, colors, RadLex IDs
-viewer/public/models/            328 binary glTF meshes
+viewer/public/models/            328 binary glTF meshes and two compressed packs
 viewer/public/content/learning.json  cited lessons, glossary, tours, questions
-viewer/public/content/ann.json   cited artificial-neuron lessons, glossary, quiz
-viewer/public/vendor/three/      pinned, checksum-verified three.js r160
+viewer/public/content/atlas-depth.json  depth and route measurements per structure
+viewer/public/sw.js              offline cache; bump VERSION on every release
+viewer/public/vendor/            pinned three.js r160 and self-hosted fonts
 docs/tasks/                      the build specifications used during development
 ```
 
 ## Content and accuracy
 
-`content/learning.json` is a **pilot**: 62 topics, 20 glossary terms and 6 tours, each
-statement paraphrased from and cited to OpenStax or StatPearls. Content should be checked
-against its sources before being marked reviewed. Corrections are welcome as issues.
+`content/learning.json` is a **pilot**: 141 topics, 20 glossary terms and 6 tours, citing
+92 sources. Each statement is paraphrased from and cited to its source, mostly StatPearls
+and other NCBI Bookshelf chapters and open-access journal articles, with OpenStax for the
+earliest lessons. Content should be checked against its sources before being marked
+reviewed. Corrections are welcome as issues.
+
+Check the content files after any edit:
+
+```bash
+cd scripts/tests
+python3 validate_content.py ../../viewer/public/content/learning.json
+python3 test_artificial_content.py
+```
 
 ## Security and privacy
 
 - Runs entirely on your machine; no network calls except loading its own files.
-- three.js is vendored and pinned by checksum instead of loaded from a CDN.
+- three.js and the fonts are vendored instead of loaded from a CDN; three.js is pinned by checksum.
 - All text from data files is escaped before display; a Content Security Policy limits
   what the page may load.
 - No analytics, cookies, accounts or personal data.
@@ -166,7 +205,9 @@ three.js is MIT, and cited works remain under their publishers' terms. See
 - 3D anatomy: SPL/NAC Multi-modality MRI-based Atlas of the Brain (Halle et al., 2017),
   Surgical Planning Laboratory, Brigham and Women's Hospital, under the 3D Slicer license.
   See [NOTICE.md](NOTICE.md).
+- MRI scans on the Real scans page: the same atlas release.
 - Rendering: [three.js](https://threejs.org) (MIT).
-- Lesson sources: OpenStax (CC BY 4.0) and StatPearls (NCBI Bookshelf), and for the artificial side *Dive into Deep Learning* (Zhang, Lipton, Li and Smola; CC BY-SA 4.0).
+- Fonts: Atkinson Hyperlegible Next and Bricolage Grotesque (SIL Open Font License 1.1).
+- Lesson sources: StatPearls and other NCBI Bookshelf chapters, open-access journal articles and OpenStax (CC BY 4.0), and for the artificial side *Dive into Deep Learning* (Zhang, Lipton, Li and Smola; CC BY-SA 4.0).
 
 Built by Giovanni Callahan.
