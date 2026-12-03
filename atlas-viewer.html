@@ -2170,12 +2170,36 @@ function animateCamera(endPos, endTgt, worldUp) {
   const t0       = performance.now();
   if (presetAnim) cancelAnimationFrame(presetAnim);
 
+  // Swing around the target at a steady distance. A straight line between two opposite
+  // views (front to back, left to right) runs through the middle of the brain, which
+  // filled the screen with its inside for a moment.
+  const startOff = startPos.clone().sub(startTgt), endOff = endPos.clone().sub(endTgt);
+  const r0 = startOff.length(), r1 = endOff.length();
+  const arc = r0 > 1e-3 && r1 > 1e-3;
+  const swing = new THREE.Quaternion(), part = new THREE.Quaternion(), ident = new THREE.Quaternion();
+  const upTmp = new THREE.Vector3();
+  if (arc) {
+    const a = startOff.clone().divideScalar(r0), b = endOff.clone().divideScalar(r1);
+    if (a.dot(b) < -0.9999) {
+      // Exactly opposite: turn half a circle about the starting "up", so the brain stays upright
+      let axis = startUp.clone().addScaledVector(a, -startUp.dot(a));
+      if (axis.lengthSq() < 1e-6) axis = worldUp.clone().addScaledVector(a, -worldUp.dot(a));
+      if (axis.lengthSq() < 1e-6) axis.set(1, 0, 0).addScaledVector(a, -a.x);
+      swing.setFromAxisAngle(axis.normalize(), Math.PI);
+    } else swing.setFromUnitVectors(a, b);
+  }
+
   function step() {
     const t = duration ? Math.min((performance.now() - t0) / duration, 1) : 1;
     const e = t < 0.5 ? 2*t*t : -1+(4-2*t)*t;  // ease-in-out quad
-    camera.position.lerpVectors(startPos, endPos, e);
     controls.target.lerpVectors(startTgt, endTgt, e);
-    camera.up.lerpVectors(startUp, worldUp, e).normalize();
+    if (arc && t < 1) {
+      part.slerpQuaternions(ident, swing, e);
+      camera.position.copy(startOff).applyQuaternion(part).setLength(r0 + (r1 - r0) * e).add(controls.target);
+    } else camera.position.lerpVectors(startPos, endPos, e);
+    // Two opposite "up" directions cancel out half way: keep the last good one then
+    upTmp.lerpVectors(startUp, worldUp, e);
+    if (upTmp.lengthSq() > 1e-4) camera.up.copy(upTmp).normalize();
     controls.update();
     if (t < 1) presetAnim = requestAnimationFrame(step);
     else { presetAnim = null; camera.up.copy(worldUp); controls.update(); navRefreshHook(); }
