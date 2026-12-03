@@ -685,7 +685,15 @@ body{
 @media (min-width:761px) and (max-width:860px){ body:not(.panel-hidden) #nav-float #nav-back{font-size:0;gap:0;padding:0 14px} }
 /* Phones 501-600 px: "Site home" in words does not fit beside Open brain, Back and Whole brain */
 @media (min-width:501px) and (max-width:600px){ #nav-float #nav-home{font-size:0;gap:0;padding:0 14px} }
-body.quizzing #nav-open,body.touring #nav-open{display:none!important}
+body.quizzing #nav-open,body.touring #nav-open,body.quizzing #nav-flip,body.touring #nav-flip{display:none!important}
+#nav-float #nav-flip{color:var(--cyan,#22d3ee)}
+/* "Other half" shows beside Open brain only while the brain is open. Below 1041 px it is an icon
+   (its accessible name stays), and Open brain gives up its words to make room on narrow rows. */
+@media (max-width:1040px){ #nav-float #nav-flip{font-size:0;gap:0;padding:0 14px} }
+@media (min-width:761px) and (max-width:1040px){ body.brain-open:not(.panel-hidden) #nav-float #nav-open{font-size:0;gap:0;padding:0 14px} }
+@media (max-width:500px){ body.brain-open #nav-float #nav-open{font-size:0;gap:0;padding:0 14px} }
+@media (max-width:400px){ body.brain-open #nav-float #nav-reset{font-size:0;gap:0;padding:0 14px} body.brain-open #nav-float #nav-reset svg{display:block} }
+@media (max-width:340px){ body.brain-open #nav-float{gap:4px} }   /* five icons clear the edge at 320 px */
 /* "How to see it" line under a structure's action buttons */
 #foc-reach{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted,#8b949e);display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 #foc-reach[hidden]{display:none}
@@ -899,6 +907,8 @@ button.tour-list-item:focus-visible{outline:2px solid #58a6ff;outline-offset:1px
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1L1 7h2v7h4v-4h2v4h4V7h2L8 1z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Site home</a>
   <button id="nav-open" type="button" aria-pressed="false" aria-label="Open brain" title="Hide one half of the brain and turn to its cut inner surface">
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M7 2.5C4 2.5 1.5 5 1.5 8.2 1.5 11 3.6 13.5 7 13.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.5 2.5c3 .3 5 2.7 5 5.7s-2 5.4-5 5.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1.6 2"/></svg><span>Open<span class="nav-more"> brain</span></span></button>
+  <button id="nav-flip" type="button" hidden aria-label="Show the other half" title="Hide the half that is showing and show the other one">
+    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 5.5h11M10.5 3 13 5.5 10.5 8M14 10.5H3M5.5 8 3 10.5 5.5 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Other half</span></button>
   <button id="nav-back" type="button" hidden aria-label="Go back to the previous view">
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back</button>
   <button id="nav-reset" type="button" hidden aria-label="Whole brain" title="Back to the whole brain: nothing selected, starting view">
@@ -6910,7 +6920,7 @@ window.__atlas = {
   // Isolate: document capture runs before the button's own handler, for clicks, keys and .click()
   document.addEventListener('click', e => {
     if (e.target.closest && e.target.closest('#btn-isolate') && selectedModelId && !isIsolated) record();
-    if (e.target.closest && e.target.closest('#btn-isolate,#btn-show-all,#foc-isolate,#foc-show-all,.preset-btn,#nav-open,#foc-reach-btn')) setTimeout(refresh, 600);
+    if (e.target.closest && e.target.closest('#btn-isolate,#btn-show-all,#foc-isolate,#foc-show-all,.preset-btn,#nav-open,#nav-flip,#foc-reach-btn')) setTimeout(refresh, 600);
   }, true);
 
   // The panel's own Back button now steps through the same history
@@ -7913,6 +7923,7 @@ updatePeelUi();
 // from the switches, so either control updates the other. A cerebellar lobe region is shown with
 // the cerebrum hidden ("lobe view", an Isolate of the hindbrain), framed from a side that shows it.
 const openBtn  = document.getElementById('nav-open');
+const flipBtn  = document.getElementById('nav-flip');
 const reachEl  = document.getElementById('foc-reach');
 const reachTxt = document.getElementById('foc-reach-txt');
 const reachBtn = document.getElementById('foc-reach-btn');
@@ -8087,10 +8098,14 @@ function closeBrain(flyBack) {
 function syncOpenBtn() {
   const side = openSide();
   openBtn.setAttribute('aria-pressed', side ? 'true' : 'false');
+  flipBtn.hidden = !side;
+  document.body.classList.toggle('brain-open', !!side);
   openBtn.title = side ? 'Show the whole brain again' : 'Hide one half of the brain and turn to its cut inner surface';
   updateReach();
 }
 openBtn.addEventListener('click', () => { if (openSide()) closeBrain(true); else openBrain(sideToHide()); });
+// Other half: swap which half is hidden and turn to the new cut face. Focus stays on the button.
+flipBtn.addEventListener('click', () => { const side = openSide(); if (side) openBrain(otherSide(side)); });
 // The Tools tab switches: the button follows them
 ['left', 'right', 'mid'].forEach(side => HEMI_SWITCH(side).addEventListener('change', () => {
   if (openSyncing) return;
