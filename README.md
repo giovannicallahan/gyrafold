@@ -29,9 +29,9 @@ the first load downloads about 15 MB of 3D models, which are then kept for offli
   orientation compass.
 - Sagittal, coronal and axial cutting planes; left/right/midline hemisphere toggles;
   isolate a structure or a whole group such as a lobe.
-- **Open brain** hides one half so deep structures can be seen and clicked; **Whole brain**
-  appears as soon as anything is selected or moved and returns everything to the start in
-  one tap. **Site home** leaves the atlas for the welcome page.
+- **Open brain** hides one half so deep structures can be seen and clicked, and **Other half**
+  (shown while the brain is open) swaps which half is hidden; **Whole brain** appears as soon
+  as anything is selected or moved and returns everything to the start in one tap. **Site home** leaves the atlas for the welcome page.
 - The 58 cerebellar lobules have readable names (for example "Vermis, lobule VI"), and the
   anterior, posterior and flocculonodular lobes can be shown as regions. Regions come first
   in search results.
