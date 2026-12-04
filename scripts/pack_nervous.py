@@ -12,7 +12,8 @@ What is changed from the source (also listed in NOTICE.md):
     (x, y, z) -> (x, z, -y).
   - Nerves are curves in the source and were turned into tubes at twice the source radius.
   - The brain and the skeleton are context only: their parts are merged and simplified by
-    vertex clustering. Eyes, ears, brainstem nuclei and text labels are left out.
+    vertex clustering, except the relay stations, cortex strips and cranial nerve nuclei listed below,
+    which stay separate so pathways can show them. Eyes, ears and text labels are left out.
   - Left and right objects of one structure share one entry; names are the source's, except a
     source misspelling ("Automatic division") and the group names added here.
 
@@ -32,8 +33,15 @@ TRACT = re.compile(r"tract$|fasciculus|Posterolateral")
 GREY = re.compile(r"horn of spinal cord|Intermedio|intermediate substance|Nucleus proprius|reticular process")
 BRAIN_PARTS = {"Cerebrum": ("Cerebrum", 0.004), "Cerebellum": ("Cerebellum", 0.003)}
 STEM = ("Midbrain", "Pons", "Medulla oblongata")
+# Parts kept as their own structures so a pathway can light them up one by one.
+RELAYS = ("Precentral gyrus", "Postcentral gyrus", "Thalamus", "Hypothalamus", "Lateral geniculate body", "Medial geniculate body",
+          "Optic chiasm", "Optic tract", "Superior colliculus", "Inferior colliculus", "Red nucleus")
+NUCLEI = ("Nucleus of oculomotor nerve", "Accessory nucleus of oculomotor nerve", "Nucleus of trochlear nerve", "Nucleus of abducens nerve",
+          "Motor nucleus of facial nerve", "Superior salivatory nucleus", "Inferior salivatory nucleus", "Vestibular nuclei",
+          "Anterior cochlear nucleus", "Posterior cochlear nucleus", "Nucleus of solitary tract", "Nucleus ambiguus",
+          "Posterior nucleus of vagus nerve", "Nucleus of hypoglossal nerve", "Nucleus of accessory nerve")
 PALETTE = {  # one colour per top group, chosen to read on the site's dark background
-    "brain": "#8a93a8", "spinal-cord": "#f2c14e", "tracts": "#5fb3ff", "grey": "#c9a27e", "meninges": "#b48ead",
+    "brain": "#8a93a8", "relay": "#a9b4ff", "nuclei": "#ffb86b", "spinal-cord": "#f2c14e", "tracts": "#5fb3ff", "grey": "#c9a27e", "meninges": "#b48ead",
     "cranial": "#ff8a5c", "roots": "#ffd166", "cervical": "#7bd389", "brachial": "#4dd0c8", "thoracic": "#9bb7ff",
     "lumbar": "#e58fd0", "sacral": "#ff6b8b", "autonomic": "#c3e86b", "other": "#d9d9d9", "context": "#5b6170"}
 
@@ -103,11 +111,20 @@ def main():
     # ---- CNS: brain as context-level structures
     g_brain = group("brain", "Brain", "cns", None, "brain")
     for key, (label, cell) in BRAIN_PARTS.items():
-        part = [o for o in objs if o["kind"] == "mesh" and any(key in p for p in o["paths"]) and "Central nervous system" in sum(o["paths"], [])]
+        part = [o for o in objs if o["kind"] == "mesh" and any(key in p for p in o["paths"]) and "Central nervous system" in sum(o["paths"], [])
+                and re.sub(r"\.(l|r)$", "", o["name"]) not in RELAYS + NUCLEI]
         add(merge(part, cell), label, "cns", g_brain)
     for nm in STEM:
         part = [o for o in objs if re.sub(r"\.(l|r)$", "", o["name"]) == nm]
         add(merge(part, 0.0012), nm, "cns", g_brain)
+
+    g_relay = group("brain-relays", "Relay stations and cortex areas", "cns", g_brain, "relay")
+    g_nuc = group("brainstem-nuclei", "Cranial nerve nuclei", "cns", g_brain, "nuclei")
+    for o in objs:
+        n, side = side_of(o["name"])
+        if o["kind"] != "mesh": continue
+        if n in RELAYS: add(o, n, "cns", g_relay, side)
+        elif n in NUCLEI: add(o, n, "cns", g_nuc, side)
 
     # ---- CNS: spinal cord, meninges
     g_cord = group("spinal-cord", "Spinal cord", "cns", None, "spinal-cord")
@@ -117,7 +134,7 @@ def main():
     g_roots = group("spinal-roots", "Spinal roots and ganglia", "pns", None, "roots")
     for o in objs:
         n, side = side_of(o["name"])
-        if o["kind"] == "context" or best_path(o, "Peripheral nervous system") is not None: continue
+        if o["kind"] == "context" or best_path(o, "Peripheral nervous system") is not None or n in RELAYS + NUCLEI: continue
         if n in ("White matter of spinal cord", "Central canal"): add(o, n, "cns", g_cord)
         elif TRACT.search(n) and not n.startswith(("Nucleus", "Optic")): add(o, n, "cns", g_tr)
         elif GREY.search(n): add(o, n, "cns", g_gr)
@@ -149,6 +166,14 @@ def main():
             cn = next((lvl for lvl in path if re.search(r"\([IVX]+\)$", lvl)), None)
             if cn and cn != n: gid = group(slug(cn) + "-branches", "Branches of the " + cn[0].lower() + cn[1:], "pns", gid, key)
         add(o, n, "pns", gid, side)
+
+    # A pair whose source names carry only one side suffix: the unsuffixed twin is the other side.
+    for s_ in structures.values():
+        sides = [m["side"] for m in s_["meshes"]]
+        if len(sides) == 2 and "midline" in sides and sides.count("midline") == 1:
+            other = {"left": "right", "right": "left"}[next(x for x in sides if x != "midline")]
+            for m in s_["meshes"]:
+                if m["side"] == "midline": m["side"] = other
 
     # ---- context
     sk = next(o for o in objs if o["name"] == "Skeleton")

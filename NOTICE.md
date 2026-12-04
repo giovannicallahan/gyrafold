@@ -66,7 +66,9 @@ Changes made by this project (`scripts/export_zanatomy.py`, `scripts/pack_nervou
 
 - Nerves are curves in the source. They were turned into tubes at twice the source radius.
 - The brain (cerebrum, cerebellum, midbrain, pons, medulla oblongata) and the skeleton are shown
-  for orientation only: their parts were merged and simplified by vertex clustering.
+  for orientation only: their parts were merged and simplified by vertex clustering. The thalamus,
+  hypothalamus, precentral and postcentral gyri, geniculate bodies, colliculi, red nucleus, optic
+  chiasm and tract, and fifteen cranial nerve nuclei are kept as separate, unsimplified parts.
 - Axes were changed from +Z up to +Y up; units stay metres. Positions were stored at 16-bit precision.
 - Left and right objects of one structure share one list entry. Nerves are listed by plexus or
   nerve family following the source's collection tree, with these corrections: the sural nerves,

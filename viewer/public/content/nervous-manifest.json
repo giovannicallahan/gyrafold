@@ -17,9 +17,9 @@
   ]
  },
  "pack": {
-  "url": "./models_nervous/nervous.3c2b2e36d0.gfpk",
-  "bytes": 2087378,
-  "meshes": 293
+  "url": "./models_nervous/nervous.6a26468ec2.gfpk",
+  "bytes": 2247428,
+  "meshes": 344
  },
  "context": [
   {
@@ -35,6 +35,20 @@
    "division": "cns",
    "parent": null,
    "color": "#8a93a8"
+  },
+  {
+   "id": "brain-relays",
+   "name": "Relay stations and cortex areas",
+   "division": "cns",
+   "parent": "brain",
+   "color": "#a9b4ff"
+  },
+  {
+   "id": "brainstem-nuclei",
+   "name": "Cranial nerve nuclei",
+   "division": "cns",
+   "parent": "brain",
+   "color": "#ffb86b"
   },
   {
    "id": "spinal-cord",
@@ -193,6 +207,418 @@
     {
      "id": "pons",
      "side": "midline"
+    }
+   ]
+  },
+  {
+   "id": "hypothalamus",
+   "name": "Hypothalamus",
+   "division": "cns",
+   "group": "brain-relays",
+   "meshes": [
+    {
+     "id": "hypothalamus",
+     "side": "midline"
+    }
+   ]
+  },
+  {
+   "id": "inferior-colliculus",
+   "name": "Inferior colliculus",
+   "division": "cns",
+   "group": "brain-relays",
+   "meshes": [
+    {
+     "id": "inferior-colliculus.l",
+     "side": "left"
+    },
+    {
+     "id": "inferior-colliculus.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "lateral-geniculate-body",
+   "name": "Lateral geniculate body",
+   "division": "cns",
+   "group": "brain-relays",
+   "meshes": [
+    {
+     "id": "lateral-geniculate-body.l",
+     "side": "left"
+    },
+    {
+     "id": "lateral-geniculate-body.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "medial-geniculate-body",
+   "name": "Medial geniculate body",
+   "division": "cns",
+   "group": "brain-relays",
+   "meshes": [
+    {
+     "id": "medial-geniculate-body.l",
+     "side": "left"
+    },
+    {
+     "id": "medial-geniculate-body.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "optic-chiasm",
+   "name": "Optic chiasm",
+   "division": "cns",
+   "group": "brain-relays",
+   "meshes": [
+    {
+     "id": "optic-chiasm.l",
+     "side": "left"
+    },
+    {
+     "id": "optic-chiasm.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "optic-tract",
+   "name": "Optic tract",
+   "division": "cns",
+   "group": "brain-relays",
+   "meshes": [
+    {
+     "id": "optic-tract.l",
+     "side": "left"
+    },
+    {
+     "id": "optic-tract.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "postcentral-gyrus",
+   "name": "Postcentral gyrus",
+   "division": "cns",
+   "group": "brain-relays",
+   "meshes": [
+    {
+     "id": "postcentral-gyrus.l",
+     "side": "left"
+    },
+    {
+     "id": "postcentral-gyrus.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "precentral-gyrus",
+   "name": "Precentral gyrus",
+   "division": "cns",
+   "group": "brain-relays",
+   "meshes": [
+    {
+     "id": "precentral-gyrus.l",
+     "side": "left"
+    },
+    {
+     "id": "precentral-gyrus.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "red-nucleus",
+   "name": "Red nucleus",
+   "division": "cns",
+   "group": "brain-relays",
+   "meshes": [
+    {
+     "id": "red-nucleus.l",
+     "side": "left"
+    },
+    {
+     "id": "red-nucleus.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "superior-colliculus",
+   "name": "Superior colliculus",
+   "division": "cns",
+   "group": "brain-relays",
+   "meshes": [
+    {
+     "id": "superior-colliculus.l",
+     "side": "left"
+    },
+    {
+     "id": "superior-colliculus.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "thalamus",
+   "name": "Thalamus",
+   "division": "cns",
+   "group": "brain-relays",
+   "meshes": [
+    {
+     "id": "thalamus.l",
+     "side": "left"
+    },
+    {
+     "id": "thalamus.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "accessory-nucleus-of-oculomotor-nerve",
+   "name": "Accessory nucleus of oculomotor nerve",
+   "division": "cns",
+   "group": "brainstem-nuclei",
+   "meshes": [
+    {
+     "id": "accessory-nucleus-of-oculomotor-nerve.l",
+     "side": "left"
+    },
+    {
+     "id": "accessory-nucleus-of-oculomotor-nerve.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "anterior-cochlear-nucleus",
+   "name": "Anterior cochlear nucleus",
+   "division": "cns",
+   "group": "brainstem-nuclei",
+   "meshes": [
+    {
+     "id": "anterior-cochlear-nucleus.l",
+     "side": "left"
+    },
+    {
+     "id": "anterior-cochlear-nucleus.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "inferior-salivatory-nucleus",
+   "name": "Inferior salivatory nucleus",
+   "division": "cns",
+   "group": "brainstem-nuclei",
+   "meshes": [
+    {
+     "id": "inferior-salivatory-nucleus.l",
+     "side": "left"
+    },
+    {
+     "id": "inferior-salivatory-nucleus.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "motor-nucleus-of-facial-nerve",
+   "name": "Motor nucleus of facial nerve",
+   "division": "cns",
+   "group": "brainstem-nuclei",
+   "meshes": [
+    {
+     "id": "motor-nucleus-of-facial-nerve.l",
+     "side": "left"
+    },
+    {
+     "id": "motor-nucleus-of-facial-nerve.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "nucleus-ambiguus",
+   "name": "Nucleus ambiguus",
+   "division": "cns",
+   "group": "brainstem-nuclei",
+   "meshes": [
+    {
+     "id": "nucleus-ambiguus.l",
+     "side": "left"
+    },
+    {
+     "id": "nucleus-ambiguus.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "nucleus-of-abducens-nerve",
+   "name": "Nucleus of abducens nerve",
+   "division": "cns",
+   "group": "brainstem-nuclei",
+   "meshes": [
+    {
+     "id": "nucleus-of-abducens-nerve.l",
+     "side": "left"
+    },
+    {
+     "id": "nucleus-of-abducens-nerve.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "nucleus-of-accessory-nerve",
+   "name": "Nucleus of accessory nerve",
+   "division": "cns",
+   "group": "brainstem-nuclei",
+   "meshes": [
+    {
+     "id": "nucleus-of-accessory-nerve.l",
+     "side": "left"
+    },
+    {
+     "id": "nucleus-of-accessory-nerve.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "nucleus-of-hypoglossal-nerve",
+   "name": "Nucleus of hypoglossal nerve",
+   "division": "cns",
+   "group": "brainstem-nuclei",
+   "meshes": [
+    {
+     "id": "nucleus-of-hypoglossal-nerve.l",
+     "side": "left"
+    },
+    {
+     "id": "nucleus-of-hypoglossal-nerve.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "nucleus-of-oculomotor-nerve",
+   "name": "Nucleus of oculomotor nerve",
+   "division": "cns",
+   "group": "brainstem-nuclei",
+   "meshes": [
+    {
+     "id": "nucleus-of-oculomotor-nerve.l",
+     "side": "left"
+    },
+    {
+     "id": "nucleus-of-oculomotor-nerve.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "nucleus-of-solitary-tract",
+   "name": "Nucleus of solitary tract",
+   "division": "cns",
+   "group": "brainstem-nuclei",
+   "meshes": [
+    {
+     "id": "nucleus-of-solitary-tract.l",
+     "side": "left"
+    },
+    {
+     "id": "nucleus-of-solitary-tract.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "nucleus-of-trochlear-nerve",
+   "name": "Nucleus of trochlear nerve",
+   "division": "cns",
+   "group": "brainstem-nuclei",
+   "meshes": [
+    {
+     "id": "nucleus-of-trochlear-nerve.l",
+     "side": "left"
+    },
+    {
+     "id": "nucleus-of-trochlear-nerve.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "posterior-cochlear-nucleus",
+   "name": "Posterior cochlear nucleus",
+   "division": "cns",
+   "group": "brainstem-nuclei",
+   "meshes": [
+    {
+     "id": "posterior-cochlear-nucleus.l",
+     "side": "left"
+    },
+    {
+     "id": "posterior-cochlear-nucleus.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "posterior-nucleus-of-vagus-nerve",
+   "name": "Posterior nucleus of vagus nerve",
+   "division": "cns",
+   "group": "brainstem-nuclei",
+   "meshes": [
+    {
+     "id": "posterior-nucleus-of-vagus-nerve.l",
+     "side": "left"
+    },
+    {
+     "id": "posterior-nucleus-of-vagus-nerve.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "superior-salivatory-nucleus",
+   "name": "Superior salivatory nucleus",
+   "division": "cns",
+   "group": "brainstem-nuclei",
+   "meshes": [
+    {
+     "id": "superior-salivatory-nucleus.l",
+     "side": "left"
+    },
+    {
+     "id": "superior-salivatory-nucleus.r",
+     "side": "right"
+    }
+   ]
+  },
+  {
+   "id": "vestibular-nuclei",
+   "name": "Vestibular nuclei",
+   "division": "cns",
+   "group": "brainstem-nuclei",
+   "meshes": [
+    {
+     "id": "vestibular-nuclei.l",
+     "side": "left"
+    },
+    {
+     "id": "vestibular-nuclei.r",
+     "side": "right"
     }
    ]
   },
@@ -1912,7 +2338,7 @@
     },
     {
      "id": "common-plantar-digital-branches-of-medial-plantar-nerve",
-     "side": "midline"
+     "side": "right"
     }
    ]
   },
@@ -2592,7 +3018,7 @@
    "meshes": [
     {
      "id": "cochlear-nerve",
-     "side": "midline"
+     "side": "right"
     },
     {
      "id": "cochlear-nerve.l",

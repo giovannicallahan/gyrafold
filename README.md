@@ -58,7 +58,8 @@ the first load downloads about 15 MB of 3D models, which are then kept for offli
 - **Real scans** (`scans.html`): the atlas's own T1 and T2 MRI volumes, slice by slice in
   three planes. Tap a spot to name the structure there, or show all labels.
 - **Nervous system** (`nervous.html`): the brain, spinal cord and nerves in one 3D body, with a
-  Central (CNS) and a Peripheral (PNS) tab, cited lessons at two levels and check questions.
+  Central (CNS) and a Peripheral (PNS) tab, cited lessons at two levels and check questions. A
+  Pathways tab lights up a route step by step (for example touch from the hand to the cortex).
 - **Brain-imaging guide** (`imaging.html`): what MRI, DTI, CT, fMRI, PET, EEG and MEG
   measure, a time-against-space trade-off chart, an EEG electrode and rhythm explorer, and
   a "which tool would you use?" quiz.

@@ -75,12 +75,13 @@ main{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 clamp(
 #sel-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:8px;min-height:44px;font-size:.92rem}
 #sel-bar .txt{flex:1 1 180px;min-width:0;color:var(--muted);overflow-wrap:anywhere}
 #sel-bar .txt strong{color:var(--text)}
+#sel-bar.route .txt{flex-basis:100%}
 .ctl-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
 .ctl-row .lbl{color:var(--muted);font-size:.86rem;margin-right:2px}
 
 #panel{min-width:0}
 #tabs{display:flex;width:100%;border:1px solid var(--border);border-radius:999px;padding:3px;background:var(--surface-solid)}
-#tabs button{flex:1 1 0;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-weight:500}
+#tabs button{flex:1 1 0;min-width:0;min-height:44px;padding:4px 6px;line-height:1.25;border:0;border-radius:999px;background:transparent;color:var(--muted);font-weight:500;overflow-wrap:anywhere}
 #tabs button[aria-selected="true"]{background:var(--grad);color:#060912;font-weight:600}
 .tabpanel{margin-top:12px}
 .tabpanel[hidden]{display:none}
@@ -106,6 +107,26 @@ main{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 clamp(
 .item span:last-child{min-width:0;overflow-wrap:anywhere}
 .sw{flex:none;width:12px;height:12px;border-radius:3px;border:1px solid rgba(255,255,255,.3)}
 .empty{color:var(--muted);padding:10px;font-size:.9rem}
+.empty[hidden],.list[hidden]{display:none}
+
+/* pathways */
+.route-item{flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px}
+.route-item .rt{font-weight:600;overflow-wrap:anywhere}
+.route-item .short{color:var(--muted);font-size:.86rem;font-weight:400;overflow-wrap:anywhere}
+.route-item[aria-pressed="true"] .short{color:var(--text)}
+.dir{display:inline-block;margin-top:2px;padding:0 8px;border-radius:999px;background:rgba(148,163,209,.12);color:var(--muted);font-size:.76rem;font-weight:500}
+.dir.to{background:rgba(34,211,238,.12);color:#8be9f7}
+.dir.from{background:rgba(139,108,255,.16);color:#c4b5fd}
+ol.steps{list-style:none;margin:8px 0}
+ol.steps li{margin:10px 0}
+.step{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface-solid);text-align:left;font-weight:600}
+.step:hover{border-color:rgba(139,108,255,.55)}
+.step .n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:rgba(148,163,209,.14);font-size:.82rem}
+.step .t{min-width:0;overflow-wrap:anywhere}
+.step[aria-current="step"]{border-color:rgba(34,211,238,.6);background:rgba(34,211,238,.14)}
+.step[aria-current="step"] .n{background:var(--grad);color:#060912}
+#lesson p.step-text{margin:4px 0 0 46px;font-size:.93rem}
+@media (max-width:400px){#lesson p.step-text{margin-left:12px}}
 
 #lesson{margin-top:14px}
 #lesson h2{font-size:1.3rem;margin-bottom:4px;overflow-wrap:anywhere}
@@ -166,6 +187,7 @@ footer p{margin:4px 0;max-width:90ch}
   .modes a{padding:0 8px}
   .btn.small{padding:0 10px}
   .seg button{padding:0 10px}
+  #tabs button{font-size:.88rem}
 }
 </style>
 </head>
@@ -203,7 +225,7 @@ footer p{margin:4px 0;max-width:90ch}
 <main id="main">
   <section id="opening" aria-labelledby="h-open">
     <h1 id="h-open">Nervous <span>system</span></h1>
-    <p class="lede">Choose Central or Peripheral, then tap a part in the 3D view or in the list to read about it.</p>
+    <p class="lede">Choose Central or Peripheral, then tap a part in the 3D view or in the list to read about it. Pathways shows how parts connect, step by step.</p>
   </section>
 
   <div id="layout">
@@ -214,6 +236,8 @@ footer p{margin:4px 0;max-width:90ch}
       </div>
       <div id="sel-bar" aria-live="polite">
         <span class="txt" id="sel-txt">Tap a part in the 3D view, or pick one from the list.</span>
+        <button type="button" class="btn small" id="sel-prev" hidden>Previous step</button>
+        <button type="button" class="btn small" id="sel-next" hidden>Next step</button>
         <button type="button" class="btn small" id="sel-read" hidden>Read about it</button>
         <button type="button" class="btn small" id="sel-clear" hidden>Clear</button>
       </div>
@@ -237,9 +261,10 @@ footer p{margin:4px 0;max-width:90ch}
     </div>
 
     <div id="panel">
-      <div id="tabs" role="tablist" aria-label="Division of the nervous system">
+      <div id="tabs" role="tablist" aria-label="Nervous system sections">
         <button type="button" role="tab" id="tab-cns" data-div="cns" aria-controls="tabpanel-cns" aria-selected="true" tabindex="0">Central (CNS)</button>
         <button type="button" role="tab" id="tab-pns" data-div="pns" aria-controls="tabpanel-pns" aria-selected="false" tabindex="-1">Peripheral (PNS)</button>
+        <button type="button" role="tab" id="tab-paths" data-div="paths" aria-controls="tabpanel-paths" aria-selected="false" tabindex="-1">Pathways</button>
       </div>
       <div class="tabpanel" id="tabpanel-cns" role="tabpanel" aria-labelledby="tab-cns" tabindex="0">
         <label class="sr-only" for="search-cns">Find a part of the central nervous system</label>
@@ -252,6 +277,11 @@ footer p{margin:4px 0;max-width:90ch}
         <input type="search" class="search" id="search-pns" data-div="pns" placeholder="Find a part by name" autocomplete="off">
         <div class="list" id="list-pns"></div>
         <p class="sr-only" id="found-pns" aria-live="polite"></p>
+      </div>
+      <div class="tabpanel" id="tabpanel-paths" role="tabpanel" aria-labelledby="tab-paths" tabindex="0" hidden>
+        <p class="note-small" id="paths-hint">Choose a pathway. Its parts light up in the 3D view one step after another.</p>
+        <div class="list" id="list-paths" role="group" aria-labelledby="paths-hint"></div>
+        <p class="empty" id="none-paths" hidden>No pathways yet.</p>
       </div>
       <section id="lesson" class="card" aria-label="Lesson"></section>
     </div>
@@ -284,9 +314,14 @@ footer p{margin:4px 0;max-width:90ch}
 // ── state ──
 const $ = id => document.getElementById(id);
 const reducedMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+const narrowMQ = window.matchMedia('(max-width: 860px)'); // where the layout stacks
 const STORE_KEY = 'neuroapp.nervous.v1';
 const DIVS = ['cns', 'pns'];
+const TABS = ['cns', 'pns', 'paths'];
 const DIV_LABEL = { cns: 'Central (CNS)', pns: 'Peripheral (PNS)' };
+const KIND_LABEL = { sensory: 'Sensory', motor: 'Motor', autonomic: 'Autonomic', special: 'Special sense' };
+const DIR_LABEL = { 'to-brain': 'to the brain', 'from-brain': 'from the brain' };
+const STEP_MS = 500;     // how long each step of a pathway takes to light up
 const COLOR_RE = /^#[0-9a-fA-F]{6}$/;
 
 let man = null;          // nervous-manifest.json
@@ -299,11 +334,18 @@ let level = 'beginner';
 const srcNum = new Map(); // source id -> number shown
 const listState = { cns: new Map(), pns: new Map() }; // group id -> list nodes
 const itemButtons = new Map(); // structure id -> list button
+let pathways = [];             // validated nervous.json "pathways"
+const pathwaysById = new Map();
+const pathsByStruct = new Map(); // structure id -> [pathway]
+const routeButtons = new Map();  // pathway id -> list button
+let route = null;   // open pathway: { p, step (-1 = whole route), drawn, drawing, ui }
+let drawTimer = null;
 
 // 3D
 let THREE = null, renderer = null, scene = null, camera = null, controls = null, raycaster = null;
 const meshesByStruct = new Map();
 const matByStruct = new Map();
+const altMatByStruct = new Map(); // structure id -> { mid, faint }: per-mesh looks for a pathway (one half lit, or dimmer steps)
 const baseColorByStruct = new Map();
 const pickables = [];
 let skeletonMesh = null, greyColor = null;
@@ -468,7 +510,8 @@ function markList() {
 const tabs = [...document.querySelectorAll('#tabs [role="tab"]')];
 function setTab(div, opts) {
   const o = opts || {};
-  if (!DIVS.includes(div)) div = 'cns';
+  if (!TABS.includes(div)) div = 'cns';
+  if (route && (div !== 'paths' || !o.keepSelection)) closeRouteState();
   activeDiv = div;
   for (const t of tabs) {
     const on = t.dataset.div === div;
@@ -527,9 +570,12 @@ function afterSelect() {
 }
 function clearSelection(e) {
   selection = null;
+  const backTo = route ? routeButtons.get(route.p.id) : null;
+  if (route) closeRouteState();
   markList(); renderLesson(); updateSelBar(); applyLook(); setUrl();
   if (e && e.type === 'click') {
     if (e.currentTarget && e.currentTarget.id === 'sel-clear') { const t = tabs.find(x => x.dataset.div === activeDiv); if (t) t.focus({ preventScroll: true }); }
+    else if (backTo) backTo.focus(); // back in the list, on the pathway that was open
     else { const h = $('lesson').querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
   }
 }
@@ -540,6 +586,18 @@ function selName() {
 }
 function updateSelBar() {
   const t = $('sel-txt');
+  if (route) {
+    const n = route.p.steps.length, k = route.step;
+    t.replaceChildren('Pathway: ', el('strong', { text: route.p.title }),
+      k >= 0 ? ', step ' + (k + 1) + ' of ' + n + ': ' + stepTitle(route.p, k) : ' (' + n + (n === 1 ? ' step)' : ' steps)'));
+    $('sel-read').hidden = $('sel-clear').hidden = false;
+    $('sel-bar').classList.add('route');
+    $('sel-prev').hidden = $('sel-next').hidden = false; // step through while the 3D view is on screen
+    $('sel-prev').disabled = k <= 0; $('sel-next').disabled = k >= n - 1;
+    return;
+  }
+  $('sel-bar').classList.remove('route');
+  $('sel-prev').hidden = $('sel-next').hidden = true;
   if (!selection) {
     t.replaceChildren('Tap a part in the 3D view, or pick one from the list.');
   } else {
@@ -550,6 +608,11 @@ function updateSelBar() {
   $('sel-read').hidden = $('sel-clear').hidden = !selection;
 }
 $('sel-clear').addEventListener('click', clearSelection);
+for (const [id, d] of [['sel-prev', -1], ['sel-next', 1]]) $(id).addEventListener('click', e => {
+  if (!route) return;
+  goStep(route.step + d);
+  if (e.currentTarget.disabled) $(d < 0 ? 'sel-next' : 'sel-prev').focus({ preventScroll: true }); // first or last step: keep focus on a live button
+});
 $('sel-read').addEventListener('click', () => {
   const box = $('lesson');
   box.scrollIntoView({ block: 'start', behavior: reducedMQ.matches ? 'auto' : 'smooth' });
@@ -557,17 +620,39 @@ $('sel-read').addEventListener('click', () => {
 });
 function setUrl() {
   try {
-    const q = selection && selection.kind === 'structure' ? '?s=' + encodeURIComponent(selection.id) : '';
+    let q = '';
+    if (activeDiv === 'paths') {
+      if (route) q = '?p=' + encodeURIComponent(route.p.id) + (route.step >= 0 ? '&step=' + (route.step + 1) : '');
+    } else if (selection && selection.kind === 'structure') q = '?s=' + encodeURIComponent(selection.id);
     history.replaceState(null, '', location.pathname + q + '#' + activeDiv);
   } catch (e) { /* ignore */ }
 }
+function readQuery() { // step in the address is 1-based; returned 0-based, -1 when absent
+  const out = { s: null, p: null, step: -1 };
+  try {
+    const u = new URLSearchParams(location.search);
+    out.s = u.get('s'); out.p = u.get('p');
+    const raw = u.get('step') || '';
+    if (/^[1-9]\d{0,3}$/.test(raw)) out.step = parseInt(raw, 10) - 1;
+  } catch (e) { /* ignore */ }
+  return out;
+}
 window.addEventListener('hashchange', () => {
   const h = location.hash.slice(1);
-  if (!DIVS.includes(h) || h === activeDiv) return;
-  let s = null;
-  try { s = new URLSearchParams(location.search).get('s'); } catch (e) { s = null; }
+  if (!TABS.includes(h)) return;
+  const q = readQuery();
+  if (h === 'paths') {
+    if (q.p && pathwaysById.has(q.p)) {
+      if (!route || route.p.id !== q.p) openRoute(q.p, { step: q.step });
+      else if (q.step !== route.step) { if (q.step >= 0 && q.step < route.p.steps.length) goStep(q.step); else wholeRoute(); }
+    }
+    else if (h !== activeDiv) setTab('paths');
+    else if (route) clearSelection();
+    return;
+  }
+  if (h === activeDiv) return;
   setTab(h);
-  if (s && structsById.has(s) && structsById.get(s).division === h) selectStructure(s, 'link');
+  if (q.s && structsById.has(q.s) && structsById.get(q.s).division === h) selectStructure(q.s, 'link');
 });
 
 // ── citations ──
@@ -678,6 +763,7 @@ function renderLesson() {
   const box = $('lesson');
   closePop(false);
   box.replaceChildren();
+  if (activeDiv === 'paths') { if (route) renderRouteLesson(box); else renderPathsOverview(box); return; }
   if (!selection) {
     box.append(el('h2', { text: 'Overview: ' + DIV_LABEL[activeDiv] }));
     const ov = lessons && lessons.overview && lessons.overview[activeDiv];
@@ -739,6 +825,13 @@ function renderLesson() {
       checks.forEach((c, qi) => box.append(buildCheck(c, qi)));
     }
   }
+  const inPaths = !isGroup ? pathsByStruct.get(obj.id) || [] : [];
+  if (inPaths.length) {
+    box.append(el('p', { class: 'meta', id: 'in-paths', text: 'Part of these pathways:' }));
+    const row = el('div', { class: 'acts', role: 'group', 'aria-labelledby': 'in-paths' });
+    for (const p of inPaths) row.append(el('button', { type: 'button', class: 'btn small', text: p.title, onclick: () => openRoute(p.id, { focus: true }) }));
+    box.append(row);
+  }
   box.append(el('div', { class: 'acts' }, el('button', { type: 'button', class: 'btn small', text: 'Back to overview', onclick: clearSelection })));
 }
 function buildCheck(c, qi) {
@@ -760,6 +853,225 @@ function buildCheck(c, qi) {
     opts.append(b);
   });
   return el('div', { class: 'q' }, el('p', { id: qid, text: str(c.q) }), opts, fb);
+}
+
+// ── pathways ──
+// Reads nervous.json "pathways" defensively: unknown structure ids are skipped, a bad side is ignored.
+function indexPathways() {
+  pathways = []; pathwaysById.clear(); pathsByStruct.clear();
+  const raw = lessons && Array.isArray(lessons.pathways) ? lessons.pathways : [];
+  for (const p of raw) {
+    if (!p || typeof p !== 'object' || typeof p.id !== 'string' || !p.id.trim() || pathwaysById.has(p.id)) continue;
+    const steps = [];
+    for (const st of arr(p.steps)) {
+      if (!st || typeof st !== 'object') continue;
+      const parts = [], seen = new Set();
+      for (const x of arr(st.structures)) {
+        const id = typeof x === 'string' ? x : (x && typeof x === 'object' ? x.id : null);
+        if (typeof id !== 'string' || !structsById.has(id)) continue;
+        const side = x && typeof x === 'object' && (x.side === 'left' || x.side === 'right') ? x.side : null;
+        const key = id + '|' + (side || '*');
+        if (seen.has(key)) continue;
+        seen.add(key); parts.push({ id, side });
+      }
+      if (!parts.length && !str(st.title) && !str(st.text)) continue;
+      steps.push({ title: str(st.title), parts, text: str(st.text), cite: arr(st.cite) });
+    }
+    if (!steps.length) continue;
+    const route1 = {
+      id: p.id, title: str(p.title) || p.id,
+      kind: typeof p.kind === 'string' && Object.hasOwn(KIND_LABEL, p.kind) ? p.kind : '',
+      direction: typeof p.direction === 'string' && Object.hasOwn(DIR_LABEL, p.direction) ? p.direction : '',
+      short: str(p.short), summary: str(p.summary), steps,
+      checks: arr(p.checks).filter(c => c && typeof c === 'object' && str(c.q) && arr(c.options).length &&
+        c.options.every(o => typeof o === 'string') && Number.isInteger(c.answer) && c.answer >= 0 && c.answer < c.options.length)
+    };
+    pathways.push(route1);
+    pathwaysById.set(route1.id, route1);
+    const used = new Set(steps.flatMap(s => s.parts.map(x => x.id)));
+    for (const sid of used) { if (!pathsByStruct.has(sid)) pathsByStruct.set(sid, []); pathsByStruct.get(sid).push(route1); }
+  }
+}
+function dirLabel(p) {
+  if (!p.direction) return null;
+  return el('span', { class: 'dir ' + (p.direction === 'to-brain' ? 'to' : 'from'), text: DIR_LABEL[p.direction] });
+}
+function buildRouteList() {
+  const root = $('list-paths');
+  root.replaceChildren(); routeButtons.clear();
+  for (const p of pathways) {
+    const btn = el('button', { type: 'button', class: 'item route-item', 'aria-pressed': 'false' },
+      el('span', { class: 'rt', text: p.title }),
+      p.short ? el('span', { class: 'short', text: p.short }) : null,
+      dirLabel(p));
+    btn.addEventListener('click', () => openRoute(p.id, { show: true }));
+    root.append(btn);
+    routeButtons.set(p.id, btn);
+  }
+  root.hidden = !pathways.length;
+  $('none-paths').hidden = !!pathways.length;
+  $('paths-hint').hidden = !pathways.length;
+}
+function markRoutes() {
+  for (const [id, b] of routeButtons) b.setAttribute('aria-pressed', String(!!route && route.p.id === id));
+}
+function stepTitle(p, k) {
+  const st = p.steps[k];
+  if (!st) return '';
+  return st.title || st.parts.map(x => str(structsById.get(x.id).name)).join(', ') || 'Step ' + (k + 1);
+}
+function stopDraw() { if (drawTimer) { clearTimeout(drawTimer); drawTimer = null; } if (route) route.drawing = false; }
+function closeRouteState() { stopDraw(); route = null; tween = null; markRoutes(); }
+function openRoute(id, opts) {
+  const o = opts || {};
+  const p = pathwaysById.get(id);
+  if (!p) return;
+  if (activeDiv !== 'paths') setTab('paths', { keepSelection: true });
+  stopDraw();
+  selection = null; markList();
+  route = { p, step: -1, drawn: p.steps.length, drawing: false, ui: null };
+  markRoutes();
+  renderLesson();
+  const k = Number.isInteger(o.step) && o.step >= 0 && o.step < p.steps.length ? o.step : -1;
+  if (k >= 0) { route.step = k; applyLook(); frameRoute(k, true); }
+  else { playRoute(); frameRoute(-1, true); }
+  updateRouteUi(); updateSelBar(); setUrl();
+  if (o.show && narrowMQ.matches) $('stage').scrollIntoView({ block: 'start', behavior: reducedMQ.matches ? 'auto' : 'smooth' }); // phone: the list sits below the 3D view
+  if (o.focus) {
+    const box = $('lesson'), h = box.querySelector('h2');
+    if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    box.scrollIntoView({ block: 'nearest', behavior: reducedMQ.matches ? 'auto' : 'smooth' });
+  }
+}
+// light the steps one after another; the newest step is brightest while drawing, then all stay lit
+function playRoute() {
+  if (!route) return;
+  stopDraw();
+  const r = route, n = r.p.steps.length;
+  r.step = -1;
+  if (reducedMQ.matches || !ready3D || n < 2) { r.drawn = n; applyLook(); return; }
+  r.drawn = 0; r.drawing = true;
+  const tick = () => {
+    drawTimer = null;
+    if (route !== r || !r.drawing) return;
+    if (r.drawn >= n) { r.drawing = false; applyLook(); return; }
+    r.drawn++;
+    applyLook();
+    drawTimer = setTimeout(tick, STEP_MS);
+  };
+  tick();
+}
+function goStep(k, from) {
+  if (!route || k < 0 || k >= route.p.steps.length) return;
+  stopDraw();
+  route.drawn = route.p.steps.length;
+  route.step = k;
+  applyLook(); frameRoute(k, true);
+  updateRouteUi(); updateSelBar(); setUrl();
+  if (from === 'lesson' && narrowMQ.matches) $('stage').scrollIntoView({ block: 'start', behavior: reducedMQ.matches ? 'auto' : 'smooth' }); // phone: the 3D view is above the lesson
+  if (from === 'key') { // the pressed button may now be disabled (first or last step): keep focus in the lesson
+    const b = route.ui && route.ui.stepBtns[k], a = document.activeElement;
+    if (b && (!a || a === document.body || a.disabled)) b.focus({ preventScroll: true });
+  }
+}
+function wholeRoute() {
+  if (!route) return;
+  stopDraw();
+  route.drawn = route.p.steps.length; route.step = -1;
+  applyLook(); frameRoute(-1, true);
+  updateRouteUi(); updateSelBar(); setUrl();
+}
+function partMeshes(part) {
+  return (meshesByStruct.get(part.id) || []).filter(m => !part.side || (m.userData.side !== 'left' && m.userData.side !== 'right') || m.userData.side === part.side);
+}
+function frameRoute(k, animate) {
+  if (!ready3D || !route) return;
+  const steps = k >= 0 ? [route.p.steps[k]] : route.p.steps;
+  const meshes = steps.flatMap(st => st ? st.parts.flatMap(partMeshes) : []);
+  const fit = list => { const b = new THREE.Box3(); let any = false; for (const m of list) { b.union(m.geometry.boundingBox); any = true; } return any ? b : null; };
+  const box = fit(meshes.filter(m => m.visible)) || fit(meshes);
+  if (box && k >= 0) box.expandByScalar(0.05); // one step: keep its neighbours on the route in view
+  if (box) frameBox(box, viewDir(), animate);
+}
+// sid -> Map(side key '*' | 'left' | 'right' -> level): 2 brightest, 1 lit but dimmer
+function routeLevels() {
+  const r = route, steps = r.p.steps;
+  const upto = Math.min(r.drawing ? r.drawn : steps.length, steps.length);
+  const focus = r.step >= 0 ? r.step : (r.drawing ? r.drawn - 1 : -1);
+  const L = new Map();
+  for (let i = 0; i < upto; i++) {
+    const lvl = focus < 0 || i === focus ? 2 : 1;
+    for (const part of steps[i].parts) {
+      let m = L.get(part.id);
+      if (!m) L.set(part.id, m = new Map());
+      const key = part.side || '*';
+      m.set(key, Math.max(m.get(key) || 0, lvl));
+    }
+  }
+  return L;
+}
+function meshLevel(m, side) {
+  if (!m) return 0;
+  let v = m.get('*') || 0;
+  if (side === 'left' || side === 'right') v = Math.max(v, m.get(side) || 0);
+  else for (const x of m.values()) v = Math.max(v, x); // a midline mesh of a sided part lights with it
+  return v;
+}
+function stepForPick(sid, side) { // next step (after the current one, wrapping) that uses this part
+  const steps = route.p.steps, n = steps.length;
+  const start = route.step >= 0 ? route.step + 1 : 0;
+  for (let j = 0; j < n; j++) {
+    const k = (start + j) % n;
+    if (steps[k].parts.some(x => x.id === sid && (!x.side || (side !== 'left' && side !== 'right') || x.side === side))) return k;
+  }
+  return -1;
+}
+function renderPathsOverview(box) {
+  box.append(el('h2', { text: 'Pathways' }));
+  if (!pathways.length) { box.append(el('p', { class: 'meta', text: 'No pathways yet.' })); return; }
+  box.append(el('p', { text: 'Choose a pathway from the list. Its parts light up in the 3D view one step after another, from start to end. Then step through them one at a time.' }));
+}
+function renderRouteLesson(box) {
+  const p = route.p;
+  box.append(el('h2', { text: p.title }));
+  const meta = [p.kind ? KIND_LABEL[p.kind] : '', p.direction ? 'Signal travels ' + DIR_LABEL[p.direction] : ''].filter(Boolean).join(' · ');
+  if (meta) box.append(el('p', { class: 'meta', text: meta }));
+  if (p.summary) box.append(el('p', { text: p.summary }));
+  else if (p.short) box.append(el('p', { text: p.short }));
+  box.append(el('h3', { id: 'steps-h', text: 'Steps' }));
+  const ol = el('ol', { class: 'steps', role: 'list', 'aria-labelledby': 'steps-h' });
+  const stepBtns = [];
+  p.steps.forEach((st, k) => {
+    const b = el('button', { type: 'button', class: 'step' },
+      el('span', { class: 'n', 'aria-hidden': 'true', text: String(k + 1) }),
+      el('span', { class: 'sr-only', text: 'Step ' + (k + 1) + ': ' }),
+      el('span', { class: 't', text: stepTitle(p, k) }));
+    b.addEventListener('click', () => goStep(k, 'lesson'));
+    stepBtns.push(b);
+    const li = el('li', null, b);
+    if (st.text || arr(st.cite).length) li.append(el('p', { class: 'step-text' }, st.text, ' ', ...citeButtons(st.cite)));
+    ol.append(li);
+  });
+  box.append(ol);
+  const prev = el('button', { type: 'button', class: 'btn small', text: 'Previous step', onclick: () => goStep(route.step - 1, 'key') });
+  const next = el('button', { type: 'button', class: 'btn small', text: 'Next step', onclick: () => goStep(route.step + 1, 'key') });
+  const again = el('button', { type: 'button', class: 'btn small', text: 'Play again', onclick: () => { playRoute(); frameRoute(-1, true); updateRouteUi(); updateSelBar(); setUrl(); } });
+  const whole = el('button', { type: 'button', class: 'btn small', text: 'Whole route', onclick: wholeRoute });
+  box.append(el('div', { class: 'acts', role: 'group', 'aria-label': 'Step through the pathway' }, prev, next, again, whole));
+  if (p.checks.length) {
+    box.append(el('h4', { text: 'Check yourself' }));
+    p.checks.forEach((c, qi) => box.append(buildCheck(c, qi)));
+  }
+  box.append(el('div', { class: 'acts' }, el('button', { type: 'button', class: 'btn small', text: 'Back to all pathways', onclick: clearSelection })));
+  route.ui = { stepBtns, prev, next, whole };
+}
+function updateRouteUi() {
+  if (!route || !route.ui) return;
+  const { stepBtns, prev, next, whole } = route.ui, k = route.step, n = stepBtns.length;
+  stepBtns.forEach((b, i) => { if (i === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  prev.disabled = k <= 0;
+  next.disabled = k >= n - 1;
+  whole.setAttribute('aria-pressed', String(k < 0));
 }
 
 // ── 3D viewer ──
@@ -865,20 +1177,51 @@ function setOpacity(mat, op) {
   if (mat.transparent !== tr) { mat.transparent = tr; mat.depthWrite = !tr; mat.needsUpdate = true; }
   mat.opacity = op;
 }
+function styleMat(mat, base, level) { // pathway looks: 2 brightest, 1 lit but dimmer, 0 very faint
+  mat.color.copy(base);
+  mat.emissive.setRGB(0, 0, 0);
+  if (level >= 2) { setOpacity(mat, 1); mat.emissive.copy(base).multiplyScalar(0.4); }
+  else if (level === 1) { setOpacity(mat, 0.5); mat.emissive.copy(base).multiplyScalar(0.08); }
+  else { mat.color.lerp(greyColor, 0.7); setOpacity(mat, 0.04); }
+}
+function altMats(sid) {
+  let a = altMatByStruct.get(sid);
+  if (!a) { const m = matByStruct.get(sid); a = { mid: m.clone(), faint: m.clone() }; altMatByStruct.set(sid, a); }
+  return a;
+}
+function applyRouteLook() {
+  const L = routeLevels();
+  for (const [sid, mat] of matByStruct) {
+    const base = baseColorByStruct.get(sid), lv = L.get(sid);
+    styleMat(mat, base, lv ? 2 : 0);
+    if (!lv) continue;
+    for (const m of meshesByStruct.get(sid) || []) { // honour a step's side: only that half is lit
+      const k = meshLevel(lv, m.userData.side);
+      if (k >= 2) continue;
+      const a = altMats(sid), alt = k === 1 ? a.mid : a.faint;
+      styleMat(alt, base, k);
+      m.material = alt;
+    }
+  }
+}
 function applyLook() {
   if (!ready3D) return;
-  const sel = selectedIds(), anySel = sel.size > 0;
-  for (const [sid, mat] of matByStruct) {
+  for (const m of pickables) { const mat = matByStruct.get(m.userData.sid); if (m.material !== mat) m.material = mat; }
+  const sel = selectedIds(), anySel = sel.size > 0 || !!route;
+  if (route) applyRouteLook();
+  else for (const [sid, mat] of matByStruct) {
     const s = structsById.get(sid), base = baseColorByStruct.get(sid);
     mat.color.copy(base);
     mat.emissive.setRGB(0, 0, 0);
     if (sel.has(sid)) { setOpacity(mat, 1); mat.emissive.copy(base).multiplyScalar(0.35); }
-    else if (s.division !== activeDiv) { mat.color.lerp(greyColor, 0.7); setOpacity(mat, anySel ? 0.06 : 0.14); }
+    else if (s.division !== activeDiv && activeDiv !== 'paths') { mat.color.lerp(greyColor, 0.7); setOpacity(mat, anySel ? 0.06 : 0.14); }
     else if (anySel) setOpacity(mat, 0.09); // faint enough that a deep part shows through
     else setOpacity(mat, 1);
   }
-  for (const m of pickables) m.visible = sideFilter === 'both' || m.userData.side === 'midline' || m.userData.side === sideFilter;
-  if (skeletonMesh) { skeletonMesh.visible = showSkeleton; skeletonMesh.material.opacity = anySel ? 0.05 : 0.13; }
+  // a route keeps its own parts in view whatever the Body side choice, or a step could light nothing
+  const keep = route ? new Set(route.p.steps.flatMap(st => st.parts.flatMap(partMeshes))) : null;
+  for (const m of pickables) m.visible = sideFilter === 'both' || m.userData.side === 'midline' || m.userData.side === sideFilter || (!!keep && keep.has(m));
+  if (skeletonMesh) { skeletonMesh.visible = showSkeleton; skeletonMesh.material.opacity = route ? 0.03 : anySel ? 0.05 : 0.13; }
   requestRender();
 }
 
@@ -1043,7 +1386,10 @@ async function load3D() {
   // first view: the whole body from the front, then the selection if one came with the link
   const b = bodyBox();
   frameBox(b, new THREE.Vector3(0, 0, 1), false);
-  if (selection) frameSelection(false);
+  if (route) { // a pathway chosen before the model was ready: draw it now
+    if (route.step >= 0) frameRoute(route.step, false);
+    else { playRoute(); frameRoute(-1, false); }
+  } else if (selection) frameSelection(false);
 }
 function resize() {
   if (!renderer) return;
@@ -1084,13 +1430,19 @@ function pickAt(x, y) {
   let hit = hits[0];
   if (hit.object.material.transparent) {
     const solid = hits.find(h => !h.object.material.transparent);
-    hit = hits.find(h => structsById.get(h.object.userData.sid).division === activeDiv && (!solid || h.distance <= solid.distance)) || solid || hit;
+    const L = route ? routeLevels() : null; // with a pathway open, its lit parts are preferred
+    const pref = h => L ? meshLevel(L.get(h.object.userData.sid), h.object.userData.side) > 0 : structsById.get(h.object.userData.sid).division === activeDiv;
+    hit = hits.find(h => pref(h) && (!solid || h.distance <= solid.distance)) || solid || hit;
   }
   // the thin coverings poke through the simplified brain surface: a tap on one picks the part just behind it
   const grp = h => structsById.get(h.object.userData.sid).group;
   if (grp(hit) === 'meninges') {
     const behind = hits.find(h => grp(h) !== 'meninges' && h.distance - hit.distance < 0.02 && h.object.material.transparent === hit.object.material.transparent);
     if (behind) hit = behind;
+  }
+  if (route) { // a part of the open pathway goes to its step; any other part is selected as usual
+    const k = stepForPick(hit.object.userData.sid, hit.object.userData.side);
+    if (k >= 0) { goStep(k, '3d'); return; }
   }
   selectStructure(hit.object.userData.sid, '3d');
 }
@@ -1126,11 +1478,15 @@ async function init() {
   indexManifest();
   buildSources();
   for (const div of DIVS) buildList(div);
+  indexPathways();
+  buildRouteList();
   const h = location.hash.slice(1);
-  let sParam = null;   // read before setTab(), which rewrites the address
-  try { sParam = new URLSearchParams(location.search).get('s'); } catch (e) { sParam = null; }
-  setTab(DIVS.includes(h) ? h : 'cns');
-  if (sParam && structsById.has(sParam)) selectStructure(sParam, 'link');
+  const q = readQuery();   // read before setTab(), which rewrites the address
+  if (q.p && pathwaysById.has(q.p)) openRoute(q.p, { step: q.step });
+  else {
+    setTab(TABS.includes(h) ? h : 'cns');
+    if (h !== 'paths' && q.s && structsById.has(q.s)) selectStructure(q.s, 'link');
+  }
   load3D();
 }
 init();
