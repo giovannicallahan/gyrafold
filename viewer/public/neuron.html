@@ -238,6 +238,10 @@ ul.points li::before{content:"";position:absolute;left:3px;top:8px;width:6px;hei
   .brand{font-size:1rem}
   .brand svg{width:24px;height:24px}
   .modes a{padding:6px 9px;font-size:.8rem;min-height:44px}
+  /* five links do not fit beside the logo: the row slides sideways, fading at the edge where more waits */
+  .modes{min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);padding-right:18px}
+  .modes::-webkit-scrollbar{display:none}
+  .modes a{flex:none;white-space:nowrap}
   #stage{right:0;bottom:auto;height:calc(100dvh - var(--head-h) - var(--sheet-h));transition:height .25s ease}
   #panel{top:auto;left:0;width:100%;height:var(--sheet-h);border-left:none;border-top:1px solid var(--border);border-radius:14px 14px 0 0;background:rgba(11,17,32,.97);
     overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transition:height .25s ease}
@@ -330,6 +334,7 @@ ul.points li::before{content:"";position:absolute;left:3px;top:8px;width:6px;hei
     <a href="./atlas-viewer.html">Whole brain</a>
     <a href="./neuron.html" aria-current="page">Neuron</a>
     <a href="./imaging.html">Imaging</a>
+    <a href="./nervous.html">Nervous system</a>
   </nav>
 </header>
 
