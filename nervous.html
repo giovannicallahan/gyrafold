@@ -777,13 +777,20 @@ function frame(now) {
     // swing around the target at a steady distance, so the camera never passes through the body
     const q = new THREE.Quaternion().slerp(tween.q, e);
     camera.position.copy(tween.d0).applyQuaternion(q).multiplyScalar(tween.l0 + (tween.l1 - tween.l0) * e).add(controls.target);
-    if (k >= 1) tween = null; else requestRender();
+    if (k >= 1) { tween = null; setTimeout(requestRender, 60); } // one more frame, so a slow screen never rests on a mid-move picture
+    else requestRender();
   }
   controls.update(); // with damping, this fires 'change' (and asks for another frame) while still moving
   renderer.render(scene, camera);
 }
+// A drag leaves some spin still to play out (damping). Finish it at once before a set move, or it would keep turning the camera afterwards.
+function flushSpin() {
+  if (!controls) return;
+  controls.enableDamping = false; controls.update(); controls.enableDamping = true;
+}
 function moveCamera(pos, target, animate) {
   if (!ready3D) return;
+  flushSpin();
   if (!animate || reducedMQ.matches) {
     tween = null;
     camera.position.copy(pos); controls.target.copy(target);
@@ -800,6 +807,7 @@ function moveCamera(pos, target, animate) {
   requestRender();
 }
 function viewDir() {
+  flushSpin();
   const d = camera.position.clone().sub(controls.target);
   return d.lengthSq() > 1e-9 ? d.normalize() : new THREE.Vector3(0, 0, 1);
 }
@@ -840,11 +848,12 @@ function frameSelection(animate) {
 const VIEW_DIRS = { front: [0, 0, 1], back: [0, 0, -1], left: [1, 0, 0], right: [-1, 0, 0] }; // +X is the subject's left, +Z the front
 function setView(v) {
   if (!ready3D) return;
-  if (v === 'body') { frameBox(bodyBox(), viewDir(), true); return; }
+  const FRONT = new THREE.Vector3(0, 0, 1); // these two always come back to an upright front view
+  if (v === 'body') { frameBox(bodyBox(), FRONT, true); return; }
   if (v === 'head') {
     const b = bodyBox(), h = b.max.y - b.min.y;
     const box = new THREE.Box3(new THREE.Vector3(Math.max(b.min.x, -0.13), b.max.y - 0.2 * h, b.min.z), new THREE.Vector3(Math.min(b.max.x, 0.13), b.max.y, b.max.z));
-    frameBox(box, viewDir(), true); return;
+    frameBox(box, FRONT, true); return;
   }
   const d = VIEW_DIRS[v];
   if (!d) return;
@@ -1076,6 +1085,12 @@ function pickAt(x, y) {
   if (hit.object.material.transparent) {
     const solid = hits.find(h => !h.object.material.transparent);
     hit = hits.find(h => structsById.get(h.object.userData.sid).division === activeDiv && (!solid || h.distance <= solid.distance)) || solid || hit;
+  }
+  // the thin coverings poke through the simplified brain surface: a tap on one picks the part just behind it
+  const grp = h => structsById.get(h.object.userData.sid).group;
+  if (grp(hit) === 'meninges') {
+    const behind = hits.find(h => grp(h) !== 'meninges' && h.distance - hit.distance < 0.02 && h.object.material.transparent === hit.object.material.transparent);
+    if (behind) hit = behind;
   }
   selectStructure(hit.object.userData.sid, '3d');
 }
