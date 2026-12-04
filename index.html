@@ -285,6 +285,7 @@ body::after{
 #modes{position:relative;z-index:1;padding:72px clamp(20px,5vw,80px) 8px;max-width:1120px;margin:0 auto}
 .modes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .modes-grid.four{grid-template-columns:repeat(2,1fr)}
+.modes-grid.four > :last-child:nth-child(odd){grid-column:1/-1}
 .mode-card{
   display:flex;flex-direction:column;gap:12px;
   background:var(--surface);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
@@ -699,6 +700,16 @@ body{padding-bottom:96px}
         <h4>Real scans</h4>
         <p>Move through real MRI slices of one healthy volunteer's brain and tap any spot to see which structure it is.</p>
         <span class="mode-go">Look at the scans</span>
+      </a>
+      <a class="mode-card" href="./nervous.html">
+        <div class="icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 22 22" fill="none" stroke="#060912" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="4.2" r="2.4"/><path d="M11 6.6v12.9M11 9.5l-5 2.5-2 5M11 9.5l5 2.5 2 5M11 14l-3 3.2-.8 3.3M11 14l3 3.2.8 3.3"/>
+          </svg>
+        </div>
+        <h4>The whole nervous system</h4>
+        <p>Follow the brain down the spinal cord and out along the nerves. Switch between the central and peripheral divisions in one 3D body.</p>
+        <span class="mode-go">Explore the nerves</span>
       </a>
     </div>
   </div>

@@ -1,0 +1,1490 @@
+{
+ "version": 1,
+ "note": "Every statement is paraphrased from the cited StatPearls chapter and should be checked against it before the topic is marked reviewed. Educational use only; not medical advice.",
+ "sources": {
+  "sp_nbk559056": {"citation": "Khan, Y. S., & Lui, F. (2023). Neuroanatomy, spinal cord. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK559056/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk549789": {"citation": "Bui, T., & Das, J. M. (2023). Neuroanatomy, cerebral hemisphere. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK549789/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk538167": {"citation": "Jimsheleishvili, S., & Dididze, M. (2023). Neuroanatomy, cerebellum. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK538167/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk544297": {"citation": "Basinger, H., & Hogg, J. P. (2023). Neuroanatomy, brainstem. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK544297/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk551509": {"citation": "Caminero, F., & Cascella, M. (2024). Neuroanatomy, mesencephalon midbrain. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK551509/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk560589": {"citation": "Rahman, M., & Tadi, P. (2023). Neuroanatomy, pons. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK560589/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk551589": {"citation": "Iordanova, R., & Reddivari, A. K. R. (2023). Neuroanatomy, medulla oblongata. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK551589/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk535423": {"citation": "Munakomi, S., Reddy, V., & Bordoni, B. (2026). Neuroanatomy, corticospinal cord tract. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK535423/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk507888": {"citation": "Al-Chalabi, M., Reddy, V., & Alsalman, I. (2023). Neuroanatomy, posterior column (dorsal column). In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK507888/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk507824": {"citation": "Al-Chalabi, M., Reddy, V., & Gupta, S. (2023). Neuroanatomy, spinothalamic tract. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK507824/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk553239": {"citation": "Mercadante, A. A., & Tadi, P. (2023). Neuroanatomy, gray matter. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK553239/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk539882": {"citation": "Ghannam, J. Y., & Al Kharazi, K. A. (2023). Neuroanatomy, cranial meninges. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK539882/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk532291": {"citation": "Ahimsadasan, N., Reddy, V., Khan Suheb, M. Z., et al. (2022). Neuroanatomy, dorsal root ganglion. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK532291/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk542218": {"citation": "Kaiser, J. T., & Lugo-Pico, J. G. (2023). Neuroanatomy, spinal nerves. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK542218/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk531473": {"citation": "Polcaro, L., Charlick, M., & Daly, D. T. (2023). Anatomy, head and neck: Brachial plexus. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK531473/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk534840": {"citation": "Glover, N. M., Black, A. C., & Murphy, P. B. (2023). Anatomy, shoulder and upper limb, radial nerve. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK534840/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk534199": {"citation": "Desai, S. S., Arbor, T. C., & Varacallo, M. A. (2023). Anatomy, shoulder and upper limb, musculocutaneous nerve. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK534199/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk538238": {"citation": "Glenesk, N. L., Rahman, S., & Lopez, P. P. (2023). Anatomy, thorax, intercostal nerves. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK538238/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk539895": {"citation": "Tessler, J., Singh, S., & Talati, R. (2026). Axillary nerve injury. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK539895/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk553109": {"citation": "Stretanski, M. F., Dydyk, A. M., & Cascella, M. (2025). Median nerve injury. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK553109/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk555929": {"citation": "Davis, D. D., & Kane, S. M. (2023). Ulnar nerve entrapment. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK555929/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk556051": {"citation": "Helwany, M., & Bordoni, B. (2023). Neuroanatomy, cranial nerve 1 (olfactory). In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK556051/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk507907": {"citation": "Smith, A. M., & Czyz, C. N. (2022). Neuroanatomy, cranial nerve 2 (optic). In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK507907/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk537126": {"citation": "Joyce, C., Le, P. H., & Peterson, D. C. (2023). Neuroanatomy, cranial nerve 3 (oculomotor). In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK537126/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk482283": {"citation": "Huff, T., Weisbrod, L. J., & Daly, D. T. (2024). Neuroanatomy, cranial nerve 5 (trigeminal). In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK482283/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk551641": {"citation": "Ogino, M. H., & Tadi, P. (2023). Neuroanatomy, trigeminal reflexes. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK551641/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk430711": {"citation": "Nguyen, V., Reddy, V., & Varacallo, M. A. (2022). Neuroanatomy, cranial nerve 6 (abducens). In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK430711/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk554569": {"citation": "Seneviratne, S. O., & Patel, B. C. (2023). Facial nerve anatomy and clinical applications. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK554569/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk507722": {"citation": "Bordoni, B., & Varacallo, M. A. (2025). Neuroanatomy, cranial nerve 11 (accessory). In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK507722/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk556013": {"citation": "Koh, M., & Markovich, B. (2023). Neuroanatomy, spinocerebellar dorsal tract. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK556013/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk556065": {"citation": "Refai, N. A., Black, A. C., & Tadi, P. (2023). Anatomy, bony pelvis and lower limb: Thigh femoral nerve. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK556065/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk541045": {"citation": "Mathew, K., & Varacallo, M. A. (2023). Anatomy, bony pelvis and lower limb: Saphenous nerve, artery, and vein. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK541045/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk551640": {"citation": "Koh, M., & Markovich, B. (2023). Anatomy, abdomen and pelvis, obturator nerve. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK551640/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk482431": {"citation": "Giuffre, B. A., Black, A. C., & Jeanmonod, R. (2023). Anatomy, sciatic nerve. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk537028": {"citation": "Desai, S. S., & La Rose, J. (2026). Anatomy, bony pelvis and lower limb: Tibial nerve. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK537028/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk532968": {"citation": "Hardin, J. M., & Devendra, S. (2022). Anatomy, bony pelvis and lower limb: Calf common peroneal nerve (common fibular nerve). In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK532968/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk557715": {"citation": "Piedra Buena, I. T., & Fichman, M. (2023). Sural nerve graft. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK557715/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk554736": {"citation": "Kinter, K. J., & Newton, B. W. (2023). Anatomy, abdomen and pelvis, pudendal nerve. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK554736/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk563206": {"citation": "Kattar, N., & Flowers, T. (2022). Anatomy, head and neck, sympathetic chain. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK563206/", "license": "CC BY-NC-ND 4.0"},
+  "sp_nbk542195": {"citation": "Alshak, M. N., & Das, J. M. (2023). Neuroanatomy, sympathetic nervous system. In StatPearls. StatPearls Publishing.", "url": "https://www.ncbi.nlm.nih.gov/books/NBK542195/", "license": "CC BY-NC-ND 4.0"}
+ },
+ "overview": {
+  "cns": {
+   "summary": "The central nervous system is the brain and spinal cord. On this page it includes the cerebrum, cerebellum, brainstem, spinal cord, and their coverings, the meninges.",
+   "points": [
+    {"text": "The central nervous system consists of the brain and the spinal cord.", "cite": ["sp_nbk553239"]},
+    {"text": "The brain is made of the cerebrum, cerebellum, and brainstem; the brainstem links the cerebrum to the spinal cord.", "cite": ["sp_nbk549789", "sp_nbk544297"]},
+    {"text": "The spinal cord continues down from the medulla oblongata inside the vertebral canal.", "cite": ["sp_nbk559056"]},
+    {"text": "Three meninges cover the brain and cord, with cushioning cerebrospinal fluid in the subarachnoid space.", "cite": ["sp_nbk539882"]},
+    {"text": "Grey matter is mainly nerve cell bodies; white matter is mainly myelinated nerve fibers.", "cite": ["sp_nbk559056"]}
+   ]
+  },
+  "pns": {
+   "summary": "The peripheral nervous system includes the spinal nerves, which carry signals between the central nervous system and the rest of the body.",
+   "points": [
+    {"text": "There are 31 pairs of spinal nerves. Although they branch from the cord, they are classified as part of the peripheral nervous system.", "cite": ["sp_nbk542218"]},
+    {"text": "There are twelve pairs of cranial nerves, ten of which arise from the brainstem.", "cite": ["sp_nbk559056", "sp_nbk544297"]},
+    {"text": "Spinal nerves are mixed nerves: together they carry sensory, motor, and autonomic signals.", "cite": ["sp_nbk542218"]},
+    {"text": "The ventral rami of spinal nerves form all the major plexuses, such as the brachial and lumbosacral plexuses.", "cite": ["sp_nbk542218"]},
+    {"text": "Sympathetic outflow leaves the cord from T1 to L2; parasympathetic outflow travels in cranial nerves III, VII, IX, and X and in sacral nerves S2 to S4.", "cite": ["sp_nbk542218"]}
+   ]
+  }
+ },
+ "topics": [
+  {
+   "id": "brain", "title": "Brain", "division": "cns",
+   "applies_to": {"structures": [], "groups": ["brain"]},
+   "short": "Cerebrum, cerebellum, and brainstem: the parts of the brain on this page",
+   "levels": {
+    "beginner": {"summary": "The brain has three main parts: the large cerebrum, the cerebellum, and the brainstem, which connects the cerebrum to the spinal cord and cerebellum.", "points": [
+     {"text": "The brain is made of the cerebrum, the cerebellum, and the brainstem. The cerebrum takes up most of the space.", "cite": ["sp_nbk549789"]},
+     {"text": "The brainstem has three parts, from top to bottom: midbrain, pons, and medulla oblongata.", "cite": ["sp_nbk544297"]},
+     {"text": "The brainstem supports vital functions such as breathing, heart rate, blood pressure, sleep, and consciousness.", "cite": ["sp_nbk544297"]}
+    ]},
+    "expert": {"summary": "The parts grow from different regions of the embryonic neural tube and are fed by different arteries, which helps clinicians localize lesions.", "points": [
+     {"text": "By 4 weeks of gestation the neural tube forms three swellings: forebrain (prosencephalon), midbrain (mesencephalon), and hindbrain (rhombencephalon).", "cite": ["sp_nbk544297"]},
+     {"text": "The cerebral hemispheres arise from the telencephalon of the forebrain; the hindbrain forms the pons, cerebellum, and medulla.", "cite": ["sp_nbk544297"]},
+     {"text": "The brain is supplied by the two internal carotid arteries and the two vertebral arteries. The vertebrals merge into the basilar artery, which joins the internal carotids at the base of the brain in the circle of Willis.", "cite": ["sp_nbk549789"]},
+     {"text": "Ten of the twelve cranial nerves arise from nuclei in the brainstem.", "cite": ["sp_nbk544297"]},
+     {"text": "Grey matter forms the outer layer (cortex) of the cerebrum and the cerebellum; deeper pockets of grey matter are called nuclei.", "cite": ["sp_nbk553239"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Knowing which artery feeds which brain area helps clinicians work out where a stroke has struck from the symptoms it causes.", "cite": ["sp_nbk549789"]}
+   ],
+   "checks": [
+    {"q": "Which three parts make up the brain on this page?", "options": ["Cerebrum, cerebellum, brainstem", "Frontal, parietal, occipital lobes", "Midbrain, pons, spinal cord"], "answer": 0, "explain": "Lobes are parts of the cerebrum, and the spinal cord lies below the brain.", "cite": ["sp_nbk549789", "sp_nbk544297"]}
+   ]
+  },
+  {
+   "id": "spinal-cord", "title": "Spinal cord", "division": "cns",
+   "applies_to": {"structures": [], "groups": ["spinal-cord"]},
+   "short": "The cable of nerve tissue running down the vertebral canal",
+   "levels": {
+    "beginner": {"summary": "The spinal cord is a long cylinder of nerve tissue inside the vertebral canal. It carries signals between the brain and body and produces reflexes.", "points": [
+     {"text": "It continues down from the medulla oblongata. In adults it runs from the first cervical vertebra to about the first lumbar vertebra.", "cite": ["sp_nbk559056"]},
+     {"text": "It is approximately 42.3 cm long in males and 38.9 cm in females.", "cite": ["sp_nbk559056"]},
+     {"text": "It gives rise to 31 pairs of spinal nerves, which mainly supply the trunk and limbs.", "cite": ["sp_nbk559056"]},
+     {"text": "In cross-section, grey matter sits in the middle in a butterfly shape, surrounded by white matter.", "cite": ["sp_nbk559056"]}
+    ]},
+    "expert": {"summary": "Two enlargements, a tapered end, and a segment-by-segment pattern of roots define its outside anatomy.", "points": [
+     {"text": "The cervical enlargement (C4 to T2 segments) serves the upper limbs through the brachial plexus; the lumbosacral enlargement (L2 to S3 segments) serves the lower limbs.", "cite": ["sp_nbk559056"]},
+     {"text": "The cord tapers into the conus medullaris. A thread of pia mater, the filum terminale, continues down to attach to the coccyx.", "cite": ["sp_nbk559056"]},
+     {"text": "Spinal segments do not lie opposite their matching vertebrae, because the vertebral column outgrows the cord. The cord reaches about the third lumbar vertebra at birth and the first by puberty.", "cite": ["sp_nbk559056"]},
+     {"text": "Blood comes mainly from one anterior and two posterior spinal arteries, reinforced lower down by radicular arteries. The largest feeder, between T9 and T12, is the artery of Adamkiewicz.", "cite": ["sp_nbk559056"]},
+     {"text": "The anterior median fissure in front and the posterior median sulcus behind divide the cord into right and left halves.", "cite": ["sp_nbk559056"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "In Brown-Séquard syndrome (damage to one half of the cord), movement is lost on the same side below the injury, while pain and temperature are lost on the opposite side.", "cite": ["sp_nbk559056"]},
+    {"text": "Trauma causes almost 90% of spinal cord injuries. Lower thoracic lesions cause paraplegia; cervical lesions cause quadriplegia.", "cite": ["sp_nbk559056"]}
+   ],
+   "checks": [
+    {"q": "In an adult, where does the spinal cord usually end?", "options": ["At the first lumbar vertebra", "At the coccyx", "At the second sacral vertebra"], "answer": 0, "explain": "The cord ends near L1. The dural sac goes on to S2, and only the filum terminale reaches the coccyx.", "cite": ["sp_nbk559056"]},
+    {"q": "How many pairs of spinal nerves arise from the cord?", "options": ["12", "31", "33"], "answer": 1, "explain": "There are 31 pairs: 8 cervical, 12 thoracic, 5 lumbar, 5 sacral, and 1 coccygeal. Twelve is the number of cranial nerve pairs.", "cite": ["sp_nbk559056"]}
+   ]
+  },
+  {
+   "id": "spinal-tracts", "title": "White matter tracts of the spinal cord", "division": "cns",
+   "applies_to": {"structures": ["white-matter-of-spinal-cord"], "groups": ["spinal-tracts"]},
+   "short": "Bundles of fibers that carry signals up and down the cord",
+   "levels": {
+    "beginner": {"summary": "The white matter around the cord's grey core is made of nerve fibers grouped into tracts. Ascending tracts carry sensation up; descending tracts carry motor commands down.", "points": [
+     {"text": "White matter looks pale because its nerve fibers are myelinated.", "cite": ["sp_nbk559056"]},
+     {"text": "Descending tracts are mainly motor, and ascending tracts are mainly sensory.", "cite": ["sp_nbk559056"]},
+     {"text": "On each side the white matter is divided into three columns (funiculi): posterior, lateral, and anterior.", "cite": ["sp_nbk559056"]}
+    ]},
+    "expert": {"summary": "Each funiculus carries a typical set of tracts, and the share of white matter changes along the cord.", "points": [
+     {"text": "The posterior funiculus holds the gracile and cuneate fasciculi, which carry fine touch, vibration, and position sense upward.", "cite": ["sp_nbk559056", "sp_nbk507888"]},
+     {"text": "The lateral funiculus holds the anterior and posterior spinocerebellar, lateral spinothalamic, lateral corticospinal, rubrospinal, and lateral reticulospinal tracts, among others.", "cite": ["sp_nbk559056"]},
+     {"text": "The anterior funiculus holds tracts such as the anterior corticospinal, tectospinal, vestibulospinal, reticulospinal, and anterior spinothalamic tracts.", "cite": ["sp_nbk559056"]},
+     {"text": "Going down the cord, the area of white matter shrinks while the area of grey matter grows.", "cite": ["sp_nbk559056"]},
+     {"text": "The rubrospinal tract starts in the red nucleus of the midbrain.", "cite": ["sp_nbk551509"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Subacute combined degeneration, from vitamin B12 deficiency, damages myelin in the lateral and dorsal parts of the cord.", "cite": ["sp_nbk559056"]}
+   ],
+   "checks": [
+    {"q": "Why does white matter look pale?", "options": ["Its fibers are myelinated", "It holds most nerve cell bodies", "It is filled with cerebrospinal fluid"], "answer": 0, "explain": "Myelin gives white matter its color. Nerve cell bodies are concentrated in grey matter.", "cite": ["sp_nbk559056"]}
+   ]
+  },
+  {
+   "id": "spinal-grey", "title": "Grey matter of the spinal cord", "division": "cns",
+   "applies_to": {"structures": [], "groups": ["spinal-grey"]},
+   "short": "The butterfly-shaped core of nerve cell bodies inside the cord",
+   "levels": {
+    "beginner": {"summary": "The grey matter is the H-shaped core of the spinal cord. It holds nerve cell bodies and is divided into horns.", "points": [
+     {"text": "Grey matter is a collection of nerve cell bodies. In a cut cord it looks like an H or a butterfly.", "cite": ["sp_nbk559056"]},
+     {"text": "Each half has a larger anterior (ventral) horn and a slimmer posterior (dorsal) horn. The thoracic and upper lumbar cord also has a small lateral horn.", "cite": ["sp_nbk559056"]},
+     {"text": "The anterior horn serves movement, the posterior horn receives sensory signals, and the lateral horn helps activate the sympathetic nervous system.", "cite": ["sp_nbk553239"]}
+    ]},
+    "expert": {"summary": "For research purposes the grey matter is divided into ten laminae, each with its own connections.", "points": [
+     {"text": "Laminae I to VI lie in the posterior horn, lamina VII in the intermediate zone, laminae VIII and IX in the anterior horn, and lamina X around the central canal.", "cite": ["sp_nbk559056"]},
+     {"text": "The two halves are joined by the grey commissure, which contains the central canal.", "cite": ["sp_nbk559056"]},
+     {"text": "In the embryo, the basal plate forms the anterior and lateral horns (motor) and the alar plate forms the posterior horn (sensory); the sulcus limitans separates them.", "cite": ["sp_nbk559056"]},
+     {"text": "In the brain, grey matter forms the outer layer; in the cord it lies inside, surrounded by white matter.", "cite": ["sp_nbk553239"]}
+    ]}
+   },
+   "clinical": [],
+   "checks": [
+    {"q": "Which horn of the spinal grey matter is mainly sensory?", "options": ["Posterior horn", "Anterior horn", "Lateral horn"], "answer": 0, "explain": "The posterior horn develops from the alar plate and receives sensory input. The anterior horn is motor.", "cite": ["sp_nbk559056", "sp_nbk553239"]}
+   ]
+  },
+  {
+   "id": "meninges", "title": "Meninges", "division": "cns",
+   "applies_to": {"structures": ["falx-cerebri", "tentorium-cerebelli"], "groups": ["meninges"]},
+   "short": "Three protective membranes wrapping the brain and spinal cord",
+   "levels": {
+    "beginner": {"summary": "Three membranes, the meninges, cover the brain and spinal cord. From outside in, they are the dura, arachnoid, and pia mater.", "points": [
+     {"text": "The dura is tough and fibrous, the arachnoid is thin and wispy, and the pia is very thin and clings to the brain and cord.", "cite": ["sp_nbk539882"]},
+     {"text": "Cerebrospinal fluid fills the subarachnoid space between arachnoid and pia. It cushions the brain and cord, supplies nutrients, and removes waste.", "cite": ["sp_nbk539882"]},
+     {"text": "The main job of the meninges is to protect the brain and spinal cord.", "cite": ["sp_nbk539882"]}
+    ]},
+    "expert": {"summary": "Folds of dura divide the skull into compartments, and the spaces between the layers matter when bleeding occurs.", "points": [
+     {"text": "Around the brain the dura has two layers, periosteal and meningeal. They separate to form the venous sinuses and the dural folds.", "cite": ["sp_nbk539882"]},
+     {"text": "The sickle-shaped falx cerebri hangs between the two cerebral hemispheres. The tentorium cerebelli lies between the cerebellum and the occipital lobes.", "cite": ["sp_nbk539882"]},
+     {"text": "The arachnoid bridges over the brain's grooves, while the pia follows every gyrus and sulcus.", "cite": ["sp_nbk539882"]},
+     {"text": "The dura comes from mesoderm. The arachnoid and pia (the leptomeninges) come from ectoderm, through neural crest cells.", "cite": ["sp_nbk539882"]},
+     {"text": "The meninges are innervated mainly by the trigeminal and vagus nerves, with smaller help from upper cervical nerves.", "cite": ["sp_nbk539882"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Bacterial meningitis is inflammation of the meninges when bacteria invade the subarachnoid space. Streptococcus pneumoniae and Neisseria meningitidis are the most common causes.", "cite": ["sp_nbk539882"]},
+    {"text": "An epidural hematoma usually comes from a torn middle meningeal artery after a temporal bone fracture. A subdural hematoma usually comes from torn bridging veins.", "cite": ["sp_nbk539882"]}
+   ],
+   "checks": [
+    {"q": "Which layer of the meninges lies directly on the brain?", "options": ["Pia mater", "Dura mater", "Arachnoid mater"], "answer": 0, "explain": "From outside in the order is dura, arachnoid, pia, so the pia touches the brain.", "cite": ["sp_nbk539882"]},
+    {"q": "Which fold of dura separates the two cerebral hemispheres?", "options": ["Tentorium cerebelli", "Falx cerebri", "Filum terminale"], "answer": 1, "explain": "The tentorium lies between the cerebellum and occipital lobes. The filum terminale is a thread of pia at the lower end of the cord.", "cite": ["sp_nbk539882", "sp_nbk559056"]}
+   ]
+  },
+  {
+   "id": "cerebrum", "title": "Cerebrum", "division": "cns",
+   "applies_to": {"structures": ["cerebrum"], "groups": []},
+   "short": "The largest part of the brain: two hemispheres with four lobes each",
+   "levels": {
+    "beginner": {"summary": "The cerebrum is the biggest part of the brain. It handles movement, body sensation, language, thought, memory, emotion, hearing, and vision.", "points": [
+     {"text": "A deep longitudinal fissure splits it into left and right hemispheres, which stay connected through the corpus callosum.", "cite": ["sp_nbk549789"]},
+     {"text": "Each hemisphere has four lobes: frontal, parietal, occipital, and temporal.", "cite": ["sp_nbk549789"]},
+     {"text": "Its surface, the cortex, is about 2 mm thick and folded into ridges (gyri) and grooves (sulci).", "cite": ["sp_nbk549789"]},
+     {"text": "Each side mainly moves and feels the opposite side of the body.", "cite": ["sp_nbk549789"]}
+    ]},
+    "expert": {"summary": "Key sulci separate the lobes, and specific gyri hold the primary motor, sensory, and language areas.", "points": [
+     {"text": "The central sulcus separates the frontal and parietal lobes. The lateral (Sylvian) fissure separates the temporal lobe from them, and the parieto-occipital sulcus separates parietal from occipital.", "cite": ["sp_nbk549789"]},
+     {"text": "The primary motor cortex lies in the precentral gyrus, just in front of the central sulcus; the primary somatosensory cortex lies in the postcentral gyrus, just behind it.", "cite": ["sp_nbk549789"]},
+     {"text": "Broca's area (speech) is in the inferior frontal gyrus and Wernicke's area (language comprehension) is in the superior temporal gyrus, of the dominant hemisphere, usually the left.", "cite": ["sp_nbk549789"]},
+     {"text": "The left occipital lobe interprets the right visual field from both eyes, and the right lobe the left field.", "cite": ["sp_nbk549789"]},
+     {"text": "The hemispheres develop from the telencephalon of the embryonic forebrain.", "cite": ["sp_nbk549789"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "A blocked anterior cerebral artery causes weakness and sensory loss in the opposite leg. A blocked middle cerebral artery affects the opposite face and arm, and on the left side can disturb speaking and understanding.", "cite": ["sp_nbk549789"]},
+    {"text": "Damage to the dominant parietal lobe can cause Gerstmann syndrome; damage to the nondominant parietal lobe can cause neglect of the opposite side of space.", "cite": ["sp_nbk549789"]}
+   ],
+   "checks": [
+    {"q": "Where is the primary motor cortex?", "options": ["Precentral gyrus", "Postcentral gyrus", "Superior temporal gyrus"], "answer": 0, "explain": "The postcentral gyrus holds the primary somatosensory cortex, and the superior temporal gyrus holds the auditory cortex and Wernicke's area.", "cite": ["sp_nbk549789"]}
+   ]
+  },
+  {
+   "id": "cerebellum", "title": "Cerebellum", "division": "cns",
+   "applies_to": {"structures": ["cerebellum"], "groups": []},
+   "short": "The hindbrain structure that coordinates movement and balance",
+   "levels": {
+    "beginner": {"summary": "The cerebellum sits at the back of the skull, in the posterior cranial fossa, separated from the cerebrum by the tentorium cerebelli. It coordinates movement, posture, and balance, but it cannot start a muscle contraction by itself.", "points": [
+     {"text": "It is the largest part of the hindbrain, lying behind the fourth ventricle, the pons, and the medulla.", "cite": ["sp_nbk538167"]},
+     {"text": "It has two hemispheres joined in the middle by the vermis.", "cite": ["sp_nbk538167"]},
+     {"text": "It is packed with neurons: about 80% of the brain's neurons are here.", "cite": ["sp_nbk538167"]},
+     {"text": "Each cerebellar hemisphere controls the same side of the body.", "cite": ["sp_nbk538167"]}
+    ]},
+    "expert": {"summary": "Three lobes, a three-layer cortex, deep nuclei, and three pairs of peduncles organize its circuits.", "points": [
+     {"text": "Fissures divide it into anterior, posterior, and flocculonodular lobes; the primary fissure separates the anterior and posterior lobes.", "cite": ["sp_nbk538167"]},
+     {"text": "Its cortex has three layers: molecular, Purkinje cell, and granular.", "cite": ["sp_nbk538167"]},
+     {"text": "Climbing fibers (endings of the olivocerebellar tracts) and mossy fibers (endings of all other afferent tracts) are its main inputs. Purkinje cell axons end in the deep cerebellar nuclei.", "cite": ["sp_nbk538167"]},
+     {"text": "From medial to lateral, the deep nuclei are the fastigial, the interposed (globose and emboliform), and the dentate, which is the largest.", "cite": ["sp_nbk538167"]},
+     {"text": "Superior, middle, and inferior cerebellar peduncles attach it to the brainstem.", "cite": ["sp_nbk538167"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Cerebellar damage causes signs on the same side: ataxia, intention tremor, nystagmus, slurred speech (dysarthria), and difficulty with rapid alternating movements (dysdiadochokinesia).", "cite": ["sp_nbk538167"]},
+    {"text": "The most common cause of cerebellar dysfunction is alcohol poisoning; trauma, multiple sclerosis, tumors, and thrombosis of cerebellar arteries also occur.", "cite": ["sp_nbk538167"]}
+   ],
+   "checks": [
+    {"q": "A lesion in the left cerebellar hemisphere mainly affects coordination on which side?", "options": ["Left", "Right", "Both equally"], "answer": 0, "explain": "Each cerebellar hemisphere controls the same side of the body, so signs appear on the side of the lesion.", "cite": ["sp_nbk538167"]},
+    {"q": "Which is the largest deep cerebellar nucleus?", "options": ["Fastigial", "Globose", "Dentate"], "answer": 2, "explain": "From medial to lateral the nuclei are fastigial, interposed (globose and emboliform), and dentate; the dentate is the largest.", "cite": ["sp_nbk538167"]}
+   ]
+  },
+  {
+   "id": "midbrain", "title": "Midbrain", "division": "cns",
+   "applies_to": {"structures": ["midbrain"], "groups": []},
+   "short": "The top part of the brainstem, home to cranial nerves III and IV",
+   "levels": {
+    "beginner": {"summary": "The midbrain is the smallest and highest part of the brainstem, between the pons and the diencephalon. It takes part in eye movements, pupil reflexes, and movement control.", "points": [
+     {"text": "It is about 1.5 cm long.", "cite": ["sp_nbk551509"]},
+     {"text": "The cerebral aqueduct runs through it, carrying cerebrospinal fluid from the third to the fourth ventricle.", "cite": ["sp_nbk551509"]},
+     {"text": "Cranial nerves III (oculomotor) and IV (trochlear) come from the midbrain.", "cite": ["sp_nbk551509", "sp_nbk544297"]},
+     {"text": "On its back are four bumps, the corpora quadrigemina: the superior colliculi (vision) and the inferior colliculi (hearing).", "cite": ["sp_nbk551509", "sp_nbk544297"]}
+    ]},
+    "expert": {"summary": "The aqueduct divides it into a dorsal tectum and a ventral tegmentum, which holds several important nuclei.", "points": [
+     {"text": "The tegmentum holds the periaqueductal gray, red nucleus, substantia nigra, ventral tegmental area, part of the reticular formation, and the nuclei of cranial nerves III and IV.", "cite": ["sp_nbk551509"]},
+     {"text": "The periaqueductal gray is the main control center for descending pain modulation.", "cite": ["sp_nbk551509"]},
+     {"text": "The substantia nigra contains dopaminergic neurons that work with the basal ganglia to regulate movement.", "cite": ["sp_nbk551509", "sp_nbk544297"]},
+     {"text": "The crus cerebri on its front surface carries corticospinal fibers down toward the pons.", "cite": ["sp_nbk551509", "sp_nbk544297"]},
+     {"text": "The trochlear nerve is the only cranial nerve that exits from the back of the brainstem.", "cite": ["sp_nbk544297"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Parkinson disease involves degeneration of neurons in the substantia nigra, especially the ventral pars compacta.", "cite": ["sp_nbk551509"]},
+    {"text": "Weber syndrome, from blocked paramedian branches of the posterior cerebral artery, causes oculomotor palsy on the side of the lesion and weakness on the opposite side.", "cite": ["sp_nbk551509"]}
+   ],
+   "checks": [
+    {"q": "Which fluid channel passes through the midbrain?", "options": ["Cerebral aqueduct", "Central canal", "Lateral ventricle"], "answer": 0, "explain": "The cerebral aqueduct links the third and fourth ventricles. The central canal runs in the spinal cord.", "cite": ["sp_nbk551509", "sp_nbk559056"]}
+   ]
+  },
+  {
+   "id": "pons", "title": "Pons", "division": "cns",
+   "applies_to": {"structures": ["pons"], "groups": []},
+   "short": "The bulging middle of the brainstem, linked to the cerebellum",
+   "levels": {
+    "beginner": {"summary": "The pons sits between the midbrain above and the medulla below. Its front bulges forward, and it connects to the cerebellum on each side.", "points": [
+     {"text": "Its front surface is convex and carries a groove where the basilar artery rests.", "cite": ["sp_nbk544297", "sp_nbk560589"]},
+     {"text": "The middle cerebellar peduncles, the largest of the three pairs, connect it to the cerebellum.", "cite": ["sp_nbk544297"]},
+     {"text": "Cranial nerve V leaves the pons; nerves VI, VII, and VIII leave at the groove where the pons meets the medulla.", "cite": ["sp_nbk544297"]}
+    ]},
+    "expert": {"summary": "In cross-section the pons has a ventral basilar part, with pontine nuclei and fibers crossing to the opposite cerebellum, and a dorsal tegmentum with cranial nerve nuclei and reticular formation.", "points": [
+     {"text": "It measures approximately 27 mm high, 38 mm wide, and 25 mm from front to back.", "cite": ["sp_nbk560589"]},
+     {"text": "The basilar pons holds the pontine nuclei; their fibers cross and enter the opposite cerebellum through the middle cerebellar peduncle.", "cite": ["sp_nbk560589"]},
+     {"text": "Corticospinal fibers pass through the basilar pons as several separate bundles rather than one compact tract.", "cite": ["sp_nbk560589"]},
+     {"text": "The facial colliculus on the floor of the fourth ventricle is formed by facial motor fibers looping around the abducens nucleus.", "cite": ["sp_nbk560589"]},
+     {"text": "The locus coeruleus in the pons makes norepinephrine and projects widely through the central nervous system.", "cite": ["sp_nbk544297"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Pontine strokes come from the posterior circulation; local thrombosis after atherosclerotic plaque rupture is the most common cause.", "cite": ["sp_nbk560589"]},
+    {"text": "A medial inferior pontine stroke can cause double vision from abducens involvement on the same side, with paralysis of the opposite face, arm, and leg.", "cite": ["sp_nbk560589"]}
+   ],
+   "checks": [
+    {"q": "Which cranial nerve leaves the side of the pons itself, not the groove between pons and medulla?", "options": ["Trigeminal (V)", "Abducens (VI)", "Facial (VII)"], "answer": 0, "explain": "V exits the side of the pons; VI, VII, and VIII emerge at the junction of pons and medulla.", "cite": ["sp_nbk544297"]}
+   ]
+  },
+  {
+   "id": "medulla-oblongata", "title": "Medulla oblongata", "division": "cns",
+   "applies_to": {"structures": ["medulla-oblongata"], "groups": []},
+   "short": "The lowest brainstem part: breathing, blood pressure, and nerves IX to XII",
+   "levels": {
+    "beginner": {"summary": "The medulla oblongata is the lowest part of the brainstem. It joins the spinal cord at the foramen magnum and holds centers for breathing and blood pressure.", "points": [
+     {"text": "Areas in its ventral part help keep baseline blood pressure and set the rhythm and pattern of breathing.", "cite": ["sp_nbk551589"]},
+     {"text": "Cranial nerves IX, X, XI, and XII arise here.", "cite": ["sp_nbk551589"]},
+     {"text": "Most motor fibers from the cortex cross to the other side here, at the pyramidal decussation.", "cite": ["sp_nbk551589"]}
+    ]},
+    "expert": {"summary": "Its front holds the pyramids and olives; its back holds the dorsal column nuclei and the lower floor of the fourth ventricle.", "points": [
+     {"text": "The pyramids on its front carry corticospinal fibers; the olives lie just lateral to them.", "cite": ["sp_nbk544297"]},
+     {"text": "The hypoglossal nerve emerges between pyramid and olive; IX, X, and XI emerge from the groove behind the olive.", "cite": ["sp_nbk544297"]},
+     {"text": "The gracile and cuneate nuclei relay touch and position sense; their fibers cross as internal arcuate fibers and form the medial lemniscus.", "cite": ["sp_nbk551589"]},
+     {"text": "The nucleus of the solitary tract collects visceral information, such as signals from baroreceptors and chemoreceptors, and taste.", "cite": ["sp_nbk551589"]},
+     {"text": "The area postrema, at the floor of the fourth ventricle, lacks a blood-brain barrier and is known as the vomiting center.", "cite": ["sp_nbk551589"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Lateral medullary (Wallenberg) syndrome, the most common medullary stroke, causes same-side ataxia, vertigo, Horner syndrome, trouble swallowing, and facial sensory loss, with loss of pain and temperature in the opposite arm and leg.", "cite": ["sp_nbk551589"]},
+    {"text": "Medial medullary (Dejerine) syndrome causes paralysis of the opposite arm and leg and can paralyze the tongue on the same side.", "cite": ["sp_nbk551589"]}
+   ],
+   "checks": [
+    {"q": "Where does the medulla meet the spinal cord?", "options": ["Foramen magnum", "Jugular foramen", "First lumbar vertebra"], "answer": 0, "explain": "The medulla joins the cord at the foramen magnum. The jugular foramen is where nerves IX and XI leave the skull.", "cite": ["sp_nbk544297", "sp_nbk551589"]},
+    {"q": "Lateral medullary syndrome usually does not cause weakness. Why?", "options": ["The corticospinal fibers are not affected", "The pyramids lie on the lateral side", "The cerebellum takes over movement"], "answer": 0, "explain": "The pyramids lie on the front of the medulla, so the corticospinal fibers escape a lateral lesion.", "cite": ["sp_nbk551589", "sp_nbk544297"]}
+   ]
+  },
+  {
+   "id": "corticospinal-tracts", "title": "Corticospinal tracts", "division": "cns",
+   "applies_to": {"structures": ["lateral-corticospinal-tract", "anterior-corticospinal-tract"], "groups": []},
+   "short": "The main pathway for voluntary movement, from cortex to spinal cord",
+   "levels": {
+    "beginner": {"summary": "The corticospinal tract carries commands for voluntary movement from the cerebral cortex to the spinal cord. Most of its fibers cross to the opposite side in the medulla.", "points": [
+     {"text": "It starts mainly in the motor cortex.", "cite": ["sp_nbk535423", "sp_nbk559056"]},
+     {"text": "Most fibers cross at the pyramidal decussation in the lower medulla and run down as the lateral corticospinal tract.", "cite": ["sp_nbk535423"]},
+     {"text": "The fibers that do not cross there run down as the anterior corticospinal tract.", "cite": ["sp_nbk535423"]},
+     {"text": "These cortical neurons are upper motor neurons; neurons in the anterior horn that reach the muscles are lower motor neurons.", "cite": ["sp_nbk559056"]}
+    ]},
+    "expert": {"summary": "The tract descends through the internal capsule and brainstem, then splits into a large crossed part and a small uncrossed part.", "points": [
+     {"text": "Its fibers come mainly from Betz cells in layer V of the primary motor cortex (area 4) and from premotor cortex (area 6), with contributions from somatosensory and parietal areas.", "cite": ["sp_nbk535423"]},
+     {"text": "It descends through the corona radiata, the posterior limb of the internal capsule, the cerebral peduncle, the pons, and the medullary pyramids.", "cite": ["sp_nbk535423", "sp_nbk559056"]},
+     {"text": "The chapters give different figures for the share that crosses at the decussation: about 70 to 80% in one, about 85 to 90% in the other.", "cite": ["sp_nbk559056", "sp_nbk535423"]},
+     {"text": "The lateral tract ends at all cord levels, mostly on interneurons; some fibers synapse directly or nearly directly on motor neurons for fine control of the fingers and hand.", "cite": ["sp_nbk535423"]},
+     {"text": "The anterior tract mainly controls proximal muscles, including the trunk, and reaches only the lower thoracic cord.", "cite": ["sp_nbk535423"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Lesions of this pathway give upper motor neuron signs: weakness, spasticity, hyperreflexia, and a Babinski sign.", "cite": ["sp_nbk535423"]},
+    {"text": "In the brainstem, lesions often cause crossed hemiplegia: a cranial nerve deficit on one side with limb weakness on the other.", "cite": ["sp_nbk535423"]}
+   ],
+   "checks": [
+    {"q": "Where do most corticospinal fibers cross the midline?", "options": ["Pyramidal decussation in the lower medulla", "Internal capsule", "Anterior horn of the cord"], "answer": 0, "explain": "Most fibers cross in the lower medulla to form the lateral tract; the anterior tract fibers do not cross there.", "cite": ["sp_nbk535423"]},
+    {"q": "Which signs point to an upper motor neuron lesion?", "options": ["Loss of fine touch only", "Spasticity, hyperreflexia, and a Babinski sign", "Ataxia and intention tremor"], "answer": 1, "explain": "Ataxia and intention tremor point to the cerebellum, and loss of fine touch points to the dorsal columns.", "cite": ["sp_nbk535423", "sp_nbk538167", "sp_nbk507888"]}
+   ]
+  },
+  {
+   "id": "dorsal-columns", "title": "Dorsal columns (gracile and cuneate fasciculi)", "division": "cns",
+   "applies_to": {"structures": ["gracile-fasciculus", "cuneate-fasciculus"], "groups": []},
+   "short": "The pathway for fine touch, vibration, and position sense",
+   "levels": {
+    "beginner": {"summary": "The dorsal columns carry fine touch, vibration, two-point discrimination, and the sense of where your body parts are (proprioception) up toward the brain.", "points": [
+     {"text": "They run in the back of the spinal cord as two bundles: the gracile fasciculus and the cuneate fasciculus.", "cite": ["sp_nbk507888"]},
+     {"text": "The gracile fasciculus carries signals from the lower limbs and lies nearer the midline.", "cite": ["sp_nbk507888"]},
+     {"text": "The cuneate fasciculus carries signals from the upper limbs and is found at the T6 level and above.", "cite": ["sp_nbk507888"]},
+     {"text": "The pathway crosses to the other side in the medulla, not in the spinal cord.", "cite": ["sp_nbk507888"]}
+    ]},
+    "expert": {"summary": "The dorsal column-medial lemniscus pathway uses a chain of three neurons from the skin and joints to the cortex.", "points": [
+     {"text": "First-order neurons are pseudounipolar cells in the dorsal root ganglia; most of their central axons rise in the dorsal columns without synapsing in the cord.", "cite": ["sp_nbk507888"]},
+     {"text": "Second-order neurons are in the nucleus gracilis and nucleus cuneatus of the caudal medulla; their axons cross as internal arcuate fibers and form the medial lemniscus.", "cite": ["sp_nbk507888"]},
+     {"text": "Third-order neurons in the ventral posterolateral (VPL) nucleus of the thalamus project through the posterior limb of the internal capsule to the postcentral gyrus.", "cite": ["sp_nbk507888"]},
+     {"text": "Receptors feeding the pathway include Meissner and Pacinian corpuscles, muscle spindles, and Golgi tendon organs.", "cite": ["sp_nbk507888"]},
+     {"text": "The posterior spinal artery supplies the pathway in the cord.", "cite": ["sp_nbk507888"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Tabes dorsalis (late syphilis) and vitamin B12 deficiency (subacute combined degeneration) damage the dorsal columns and impair vibration and position sense.", "cite": ["sp_nbk507888"]},
+    {"text": "In Brown-Séquard syndrome, vibration and position sense are lost on the same side as the cord injury.", "cite": ["sp_nbk507888"]}
+   ],
+   "checks": [
+    {"q": "Where does the dorsal column pathway cross the midline?", "options": ["In the medulla", "Where fibers enter the cord", "In the thalamus"], "answer": 0, "explain": "Second-order fibers from the gracile and cuneate nuclei cross as internal arcuate fibers in the medulla.", "cite": ["sp_nbk507888"]},
+    {"q": "A hemisection of the cord on the right causes loss of vibration sense on which side?", "options": ["Left", "Right", "Both sides"], "answer": 1, "explain": "The dorsal column fibers have not crossed yet in the cord, so the loss is on the same side as the injury.", "cite": ["sp_nbk507888"]}
+   ]
+  },
+  {
+   "id": "spinothalamic-tracts", "title": "Spinothalamic tracts", "division": "cns",
+   "applies_to": {"structures": ["lateral-spinothalamic-tract", "anterior-spinothalamic-tract"], "groups": []},
+   "short": "The pathway for pain, temperature, and crude touch",
+   "levels": {
+    "beginner": {"summary": "The spinothalamic tract carries pain, temperature, crude touch, and pressure from the skin to the thalamus. It underlies the quick pull-away from something harmful, like a hot stove.", "points": [
+     {"text": "The lateral tract carries pain and temperature; the anterior tract carries crude touch.", "cite": ["sp_nbk507824"]},
+     {"text": "The two run side by side and can be treated as one pathway.", "cite": ["sp_nbk507824"]},
+     {"text": "Its fibers cross to the opposite side within the spinal cord, about two segments above where they enter.", "cite": ["sp_nbk507824"]}
+    ]},
+    "expert": {"summary": "A three-neuron pathway that crosses in the cord through the anterior white commissure.", "points": [
+     {"text": "First-order neurons in the dorsal root ganglia send axons through Lissauer's tract to synapse in the substantia gelatinosa of the grey matter.", "cite": ["sp_nbk507824"]},
+     {"text": "Second-order axons cross in the anterior white commissure and ascend in the anterolateral cord.", "cite": ["sp_nbk507824"]},
+     {"text": "In the brainstem the anterior and lateral tracts run together as the spinal lemniscus.", "cite": ["sp_nbk560589", "sp_nbk507824"]},
+     {"text": "In the medulla the tract runs between the inferior olivary nucleus and the spinal trigeminal nucleus; it ends in the VPL nucleus of the thalamus.", "cite": ["sp_nbk551589", "sp_nbk507824"]},
+     {"text": "It is part of the anterolateral system, together with the spinoreticulothalamic and spinotectal tracts.", "cite": ["sp_nbk507824"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "A one-sided cord lesion removes pain and temperature on the opposite side, starting about two levels below the lesion.", "cite": ["sp_nbk507824"]},
+    {"text": "In syringomyelia, a cavity can destroy the crossing fibers in the anterior white commissure, causing loss of pain and temperature on both sides in a dermatomal pattern.", "cite": ["sp_nbk507824"]}
+   ],
+   "checks": [
+    {"q": "What does the lateral spinothalamic tract mainly carry?", "options": ["Pain and temperature", "Vibration and position sense", "Commands to skeletal muscle"], "answer": 0, "explain": "Vibration and position sense travel in the dorsal columns, and motor commands travel in descending tracts.", "cite": ["sp_nbk507824", "sp_nbk507888", "sp_nbk559056"]},
+    {"q": "Where do spinothalamic fibers cross the midline?", "options": ["In the medulla", "In the anterior white commissure of the cord", "In the internal capsule"], "answer": 1, "explain": "They cross in the cord, unlike the dorsal column pathway, which crosses in the medulla.", "cite": ["sp_nbk507824", "sp_nbk507888"]}
+   ]
+  },
+  {
+   "id": "spinocerebellar-tracts", "title": "Spinocerebellar tracts", "division": "cns",
+   "applies_to": {"structures": ["posterior-spinocerebellar-tract", "anterior-spinocerebellar-tract"], "groups": []},
+   "short": "Tracts that carry signals up the spinal cord to the cerebellum",
+   "levels": {
+    "beginner": {"summary": "The spinocerebellar tracts carry signals up the cord to the cerebellum. The posterior tract brings unconscious body position sense from the trunk and legs, which the cerebellum uses to coordinate voluntary movement.", "points": [
+     {"text": "The posterior (dorsal) spinocerebellar tract relays unconscious proprioception from the lower limbs and trunk to the cerebellum.", "cite": ["sp_nbk556013"]},
+     {"text": "Its signals start in muscle spindles and Golgi tendon organs, receptors that detect muscle contraction and strain.", "cite": ["sp_nbk556013"]},
+     {"text": "The anterior and posterior spinocerebellar tracts both run in the lateral funiculus of the cord.", "cite": ["sp_nbk559056"]}
+    ]},
+    "expert": {"summary": "The posterior tract stays on one side all the way up; the anterior tract crosses twice and ends on the side where its input began.", "points": [
+     {"text": "Sensory neurons in the dorsal root ganglion pass the signal to Clarke's nucleus in the posterior grey horn, a column of cells spanning C8 to L3.", "cite": ["sp_nbk556013"]},
+     {"text": "The posterior tract ascends on the same side, enters the cerebellum through the inferior cerebellar peduncle, and ends as mossy fibers in the vermis and paravermis of the anterior lobe.", "cite": ["sp_nbk556013"]},
+     {"text": "The anterior (ventral) tract crosses at the level of Clarke's nucleus, enters through the superior cerebellar peduncle, then crosses back inside the cerebellum.", "cite": ["sp_nbk556013"]},
+     {"text": "Muscle spindle primary endings respond to both muscle length and velocity; secondary endings respond only to length.", "cite": ["sp_nbk556013"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Damage to the posterior tract causes ataxia, a loss of coordination, because position sense from the legs no longer reaches the cerebellum.", "cite": ["sp_nbk556013"]},
+    {"text": "Isolated damage is uncommon because the cord's tracts lie close together. Friedreich ataxia and vitamin B12 deficiency (subacute combined degeneration) damage the spinocerebellar tracts along with the dorsal columns and corticospinal tracts.", "cite": ["sp_nbk556013"]}
+   ],
+   "checks": [
+    {"q": "Through which peduncle does the posterior spinocerebellar tract enter the cerebellum?", "options": ["Inferior cerebellar peduncle", "Superior cerebellar peduncle", "Middle cerebellar peduncle"], "answer": 0, "explain": "The anterior spinocerebellar tract is the one that enters through the superior peduncle.", "cite": ["sp_nbk556013"]}
+   ]
+  },
+  {
+   "id": "anterior-horn", "title": "Anterior horn of the spinal cord", "division": "cns",
+   "applies_to": {"structures": ["anterior-horn-of-spinal-cord"], "groups": []},
+   "short": "Grey matter holding the motor neurons that drive skeletal muscle",
+   "levels": {
+    "beginner": {"summary": "The anterior (ventral) horn is the front part of the spinal grey matter. Its motor neurons send axons out to skeletal muscles.", "points": [
+     {"text": "It is the larger, front part of the grey matter on each side; its cells are called anterior horn cells.", "cite": ["sp_nbk559056"]},
+     {"text": "Its motor neurons turn signals arriving from the brain through the pyramidal tract into voluntary movement.", "cite": ["sp_nbk553239"]},
+     {"text": "Their axons leave in the ventral root as motor (efferent) fibers to skeletal muscle.", "cite": ["sp_nbk542218", "sp_nbk559056"]}
+    ]},
+    "expert": {"summary": "It holds lower motor neurons, arranged in laminae VIII and IX, and receives crossed corticospinal input.", "points": [
+     {"text": "Lamina VIII lies in the medial part and lamina IX in the lateral part of the anterior horn.", "cite": ["sp_nbk559056"]},
+     {"text": "Ventral root axons come from alpha and gamma motor neurons, which supply extrafusal and intrafusal muscle fibers respectively.", "cite": ["sp_nbk542218"]},
+     {"text": "Corticospinal fibers connect the cortex of one side with anterior horn cells of the opposite side.", "cite": ["sp_nbk559056"]},
+     {"text": "Neurons starting in the anterior horn are lower motor neurons; their lesions look clinically different from upper motor neuron lesions.", "cite": ["sp_nbk559056"]},
+     {"text": "It develops from the basal plate of the embryonic neural tube.", "cite": ["sp_nbk559056"]}
+    ]}
+   },
+   "clinical": [],
+   "checks": [
+    {"q": "What kind of neurons have their cell bodies in the anterior horn?", "options": ["Motor neurons", "Pseudounipolar sensory neurons", "Third-order thalamic neurons"], "answer": 0, "explain": "Sensory cell bodies are in the dorsal root ganglia, and third-order sensory neurons are in the thalamus.", "cite": ["sp_nbk559056", "sp_nbk542218", "sp_nbk507888"]}
+   ]
+  },
+  {
+   "id": "posterior-horn", "title": "Posterior horn of the spinal cord", "division": "cns",
+   "applies_to": {"structures": ["posterior-horn-of-spinal-cord"], "groups": []},
+   "short": "Grey matter where sensory signals enter the spinal cord",
+   "levels": {
+    "beginner": {"summary": "The posterior (dorsal) horn is the back part of the spinal grey matter. It receives incoming sensory signals from the body.", "points": [
+     {"text": "It is the elongated rear part of the grey matter on each side.", "cite": ["sp_nbk559056"]},
+     {"text": "It receives sensory signals that start in nerves of the skin, bones, and joints.", "cite": ["sp_nbk553239"]},
+     {"text": "Dorsal root fibers synapse here, for example on interneurons that form reflex arcs.", "cite": ["sp_nbk542218"]}
+    ]},
+    "expert": {"summary": "Laminae I to VI form the posterior horn, which develops from the sensory alar plate.", "points": [
+     {"text": "Laminae I to VI occupy the posterior horn.", "cite": ["sp_nbk559056"]},
+     {"text": "It develops from the alar plate, the sensory half of the embryonic neural tube.", "cite": ["sp_nbk559056", "sp_nbk507888"]},
+     {"text": "Pain and temperature fibers synapse in the substantia gelatinosa, while most dorsal column fibers leave the dorsal horn grey matter without synapsing.", "cite": ["sp_nbk507824", "sp_nbk507888"]},
+     {"text": "In the brainstem, the spinal trigeminal nucleus is the counterpart of the cord's dorsal horn.", "cite": ["sp_nbk560589"]}
+    ]}
+   },
+   "clinical": [],
+   "checks": [
+    {"q": "The posterior horn develops from which embryonic plate?", "options": ["Alar plate", "Basal plate", "Neural crest"], "answer": 0, "explain": "The basal plate forms the motor anterior and lateral horns; neural crest cells form the dorsal root ganglia.", "cite": ["sp_nbk559056", "sp_nbk532291"]}
+   ]
+  },
+  {
+   "id": "intermediolateral-nucleus", "title": "Intermediolateral nucleus", "division": "cns",
+   "applies_to": {"structures": ["intermediolateral-nucleus"], "groups": []},
+   "short": "The lateral horn cell column where sympathetic outflow begins",
+   "levels": {
+    "beginner": {"summary": "The intermediolateral nucleus sits in the small lateral horn of the cord's grey matter. Its neurons start the sympathetic part of the autonomic nervous system.", "points": [
+     {"text": "The lateral horn is found in the thoracic and upper lumbar cord.", "cite": ["sp_nbk559056"]},
+     {"text": "Its cell bodies give rise to preganglionic sympathetic fibers.", "cite": ["sp_nbk542218"]},
+     {"text": "This lateral grey column helps regulate the autonomic nervous system by activating the sympathetic system.", "cite": ["sp_nbk553239"]}
+    ]},
+    "expert": {"summary": "Preganglionic sympathetic neurons at T1 to L2 send axons out through the ventral roots to the sympathetic trunk.", "points": [
+     {"text": "From T1 to L2, these neurons send axons out with the somatic motor axons of the ventral root.", "cite": ["sp_nbk542218"]},
+     {"text": "The fibers then pass in white rami communicantes to paravertebral ganglia of the sympathetic trunk.", "cite": ["sp_nbk542218"]},
+     {"text": "Postganglionic fibers continue through gray rami communicantes to smooth muscle, cardiac muscle, and glands.", "cite": ["sp_nbk542218"]},
+     {"text": "Like the anterior horn, the lateral horn develops from the basal plate.", "cite": ["sp_nbk559056"]}
+    ]}
+   },
+   "clinical": [],
+   "checks": [
+    {"q": "At which levels does the intermediolateral nucleus send out sympathetic fibers?", "options": ["T1 to L2", "C1 to C8", "S2 to S4"], "answer": 0, "explain": "S2 to S4 carries sacral parasympathetic outflow, not sympathetic.", "cite": ["sp_nbk542218"]}
+   ]
+  },
+  {
+   "id": "spinal-dura", "title": "Spinal dura mater", "division": "cns",
+   "applies_to": {"structures": ["spinal-dura"], "groups": []},
+   "short": "The tough outer sheath around the spinal cord and its roots",
+   "levels": {
+    "beginner": {"summary": "The spinal dura mater is the tough, fibrous outer layer of the meninges around the spinal cord.", "points": [
+     {"text": "It is the outermost of three layers: dura, arachnoid, and pia.", "cite": ["sp_nbk559056"]},
+     {"text": "It is made of dense connective tissue.", "cite": ["sp_nbk539882"]},
+     {"text": "It extends lower than the cord: to the second sacral vertebra, while the cord ends at L1.", "cite": ["sp_nbk559056"]}
+    ]},
+    "expert": {"summary": "The epidural space outside the spinal dura is used for anesthesia, and the lower dural sac holds the cauda equina.", "points": [
+     {"text": "The epidural space lies between the dura and the wall of the vertebral canal; the subdural space lies between the dura and the arachnoid.", "cite": ["sp_nbk559056"]},
+     {"text": "Between L1 and S2 the subarachnoid space holds no cord; it contains the nerve roots of the cauda equina.", "cite": ["sp_nbk559056"]},
+     {"text": "The dorsal root ganglion lies within the dural sheath.", "cite": ["sp_nbk532291"]},
+     {"text": "The dura develops from mesoderm, unlike the arachnoid and pia.", "cite": ["sp_nbk539882"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Epidural anesthesia places pain medicine in the epidural space, for example for cesarean section. Injections meant for this space sometimes enter the subdural space by mistake and can cause complications.", "cite": ["sp_nbk559056"]}
+   ],
+   "checks": [
+    {"q": "How far down does the spinal dural sac extend?", "options": ["Second sacral vertebra", "First lumbar vertebra", "Coccyx"], "answer": 0, "explain": "The cord ends at L1, the dura and arachnoid reach S2, and only the filum terminale reaches the coccyx.", "cite": ["sp_nbk559056"]}
+   ]
+  },
+  {
+   "id": "central-canal", "title": "Central canal", "division": "cns",
+   "applies_to": {"structures": ["central-canal"], "groups": []},
+   "short": "The narrow fluid-filled channel in the middle of the spinal cord",
+   "levels": {
+    "beginner": {"summary": "The central canal is a thin channel running down the center of the spinal cord. It contains cerebrospinal fluid.", "points": [
+     {"text": "It lies in the grey commissure that joins the left and right grey matter.", "cite": ["sp_nbk559056"]},
+     {"text": "At its upper end it communicates with the fourth ventricle.", "cite": ["sp_nbk559056"]},
+     {"text": "It is lined by ependymal cells.", "cite": ["sp_nbk559056"]}
+    ]},
+    "expert": {"summary": "The canal is what remains of the cavity of the embryonic neural tube.", "points": [
+     {"text": "In the embryo, the cavity of the neural tube narrows to form the central canal.", "cite": ["sp_nbk559056"]},
+     {"text": "The lumen of the neural tube forms both the brain's ventricles and the central canal.", "cite": ["sp_nbk560589"]},
+     {"text": "At its lower end, in the conus medullaris, it widens into the terminal ventricle.", "cite": ["sp_nbk559056"]},
+     {"text": "The grey matter around it is lamina X.", "cite": ["sp_nbk559056"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "In syringomyelocele, a developmental anomaly of the cord, the central canal is distended.", "cite": ["sp_nbk559056"]}
+   ],
+   "checks": [
+    {"q": "What does the central canal communicate with at its upper end?", "options": ["Fourth ventricle", "Third ventricle", "Epidural space"], "answer": 0, "explain": "The canal opens upward into the fourth ventricle and contains cerebrospinal fluid.", "cite": ["sp_nbk559056"]}
+   ]
+  },
+  {
+   "id": "spinal-roots", "title": "Spinal roots and ganglia", "division": "pns",
+   "applies_to": {"structures": ["anterior-roots-of-spinal-nerves", "posterior-roots-of-spinal-nerves"], "groups": ["spinal-roots"]},
+   "short": "The motor and sensory roots that join to form each spinal nerve",
+   "levels": {
+    "beginner": {"summary": "Each spinal nerve starts as two roots attached to the cord: a front (ventral) root that is motor and a back (dorsal) root that is sensory.", "points": [
+     {"text": "The ventral root carries motor (efferent) fibers out to skeletal muscle.", "cite": ["sp_nbk559056"]},
+     {"text": "The dorsal root carries sensory (afferent) fibers in from skin, bones, joints, muscles, and internal organs.", "cite": ["sp_nbk559056"]},
+     {"text": "The dorsal root has a swelling, the spinal (dorsal root) ganglion, that holds the sensory cell bodies.", "cite": ["sp_nbk559056"]},
+     {"text": "The two roots join in the intervertebral foramen to form a mixed spinal nerve.", "cite": ["sp_nbk542218"]}
+    ]},
+    "expert": {"summary": "Root anatomy explains why disc problems affect particular roots.", "points": [
+     {"text": "The motor-sensory split of the roots is known as the Bell-Magendie law, described in the 19th century.", "cite": ["sp_nbk559056"]},
+     {"text": "Each root is a bundle of rootlets (fila radicularia); the part of the cord that gives rise to one pair of roots is a spinal segment.", "cite": ["sp_nbk559056", "sp_nbk542218"]},
+     {"text": "Dorsal roots enter along the posterolateral sulcus; ventral roots leave along the anterolateral sulcus.", "cite": ["sp_nbk559056"]},
+     {"text": "Ventral roots can also carry preganglionic autonomic fibers.", "cite": ["sp_nbk559056"]},
+     {"text": "Cervical nerves exit above their matching vertebrae, C8 exits between C7 and T1, and all remaining spinal nerves exit below their vertebrae.", "cite": ["sp_nbk542218"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "In the neck, a C5-C6 disc herniation affects the C6 root. In the lower back the type matters: at L4-L5, a far lateral herniation affects L4 and a paracentral one affects L5.", "cite": ["sp_nbk542218"]},
+    {"text": "Herpes zoster is reactivated varicella-zoster virus in a dorsal root ganglion; it causes a painful rash in one dermatome.", "cite": ["sp_nbk542218"]}
+   ],
+   "checks": [
+    {"q": "Which root carries sensory information into the spinal cord?", "options": ["Dorsal root", "Ventral root", "Both equally"], "answer": 0, "explain": "The dorsal root is sensory and the ventral root is motor (the Bell-Magendie law).", "cite": ["sp_nbk559056"]}
+   ]
+  },
+  {
+   "id": "cauda-equina", "title": "Cauda equina", "division": "pns",
+   "applies_to": {"structures": ["cauda-equina"], "groups": []},
+   "short": "The bundle of lower nerve roots below the end of the spinal cord",
+   "levels": {
+    "beginner": {"summary": "Below the end of the spinal cord, the lower nerve roots run down inside the spinal canal as a bundle that looks like a horse's tail: the cauda equina.", "points": [
+     {"text": "It is formed by the roots of the lower lumbar, sacral, and coccygeal nerves.", "cite": ["sp_nbk559056"]},
+     {"text": "Its name comes from its resemblance to a horse's tail.", "cite": ["sp_nbk559056"]},
+     {"text": "These roots run downward before leaving the spine, because the cord itself ends around L1 or L2.", "cite": ["sp_nbk542218"]}
+    ]},
+    "expert": {"summary": "It lies in the subarachnoid space between the end of the cord (L1) and S2, where the dura and arachnoid end.", "points": [
+     {"text": "It lies in the subarachnoid space between the lower border of L1, where the cord ends, and S2, where the dura and arachnoid end.", "cite": ["sp_nbk559056"]},
+     {"text": "Roots below the end of the cord travel inferiorly within the vertebral column before leaving at their own foramen.", "cite": ["sp_nbk542218"]},
+     {"text": "The length and slope of the spinal nerve roots increase progressively toward the lower end of the cord.", "cite": ["sp_nbk559056"]},
+     {"text": "In adults, a lumbar puncture needle enters the subarachnoid space between L2 and L3 to draw cerebrospinal fluid.", "cite": ["sp_nbk559056"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Because the lower roots run vertically, a paracentral lumbar disc herniation affects the root passing through that level rather than the one exiting there.", "cite": ["sp_nbk542218"]}
+   ],
+   "checks": [
+    {"q": "What forms the cauda equina?", "options": ["Lower lumbar, sacral, and coccygeal nerve roots", "The lowest part of the spinal cord itself", "The sympathetic trunk"], "answer": 0, "explain": "The cord ends around L1, so below that the canal holds nerve roots rather than the cord itself.", "cite": ["sp_nbk559056", "sp_nbk542218"]}
+   ]
+  },
+  {
+   "id": "spinal-ganglia", "title": "Spinal (dorsal root) ganglia", "division": "pns",
+   "applies_to": {"structures": ["spinal-ganglia"], "groups": []},
+   "short": "Swellings on the dorsal roots that hold sensory nerve cell bodies",
+   "levels": {
+    "beginner": {"summary": "A spinal ganglion, also called a dorsal root ganglion, is a swelling on each dorsal root. It holds the cell bodies of sensory neurons.", "points": [
+     {"text": "There is one on each side at every vertebral level, inside the dural sheath.", "cite": ["sp_nbk532291"]},
+     {"text": "Each is about the size of a tiny peanut.", "cite": ["sp_nbk532291"]},
+     {"text": "Its neurons carry sensory messages, such as pain and temperature, from the body toward the central nervous system.", "cite": ["sp_nbk532291"]}
+    ]},
+    "expert": {"summary": "Its neurons are pseudounipolar, and the ganglion has unusual glia and an unusually leaky blood supply.", "points": [
+     {"text": "Each neuron has a single axon that splits at a T-junction: one branch goes to the periphery, the other into the spinal cord.", "cite": ["sp_nbk532291"]},
+     {"text": "A ganglion at a limb level holds up to 15,000 neurons, each wrapped by satellite glial cells; glia outnumber neurons about eightfold.", "cite": ["sp_nbk532291"]},
+     {"text": "The ganglia develop from neural crest cells at about 4 weeks after conception.", "cite": ["sp_nbk532291"]},
+     {"text": "Unlike most of the peripheral nervous system, its blood-nerve interface is highly permeable, which may leave it open to toxic drugs and metabolites.", "cite": ["sp_nbk532291"]},
+     {"text": "At thoracic and lumbar levels it usually sits under the vertebral pedicle, in the intervertebral foramen.", "cite": ["sp_nbk532291"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "After nerve injury, ganglion neurons can become overexcitable; the ganglia take part in developing and maintaining neuropathic pain.", "cite": ["sp_nbk532291"]},
+    {"text": "Herpes zoster arises from reactivation of varicella-zoster virus within a dorsal root ganglion.", "cite": ["sp_nbk542218"]}
+   ],
+   "checks": [
+    {"q": "Which neurons have their cell bodies in a dorsal root ganglion?", "options": ["Pseudounipolar sensory neurons", "Lower motor neurons", "Preganglionic sympathetic neurons"], "answer": 0, "explain": "Lower motor neurons sit in the anterior horn, and preganglionic sympathetic neurons sit in the lateral horn.", "cite": ["sp_nbk532291", "sp_nbk542218"]}
+   ]
+  },
+  {
+   "id": "cranial-nerves", "title": "Cranial nerves", "division": "pns",
+   "applies_to": {"structures": [], "groups": ["cranial-nerves"]},
+   "short": "Twelve pairs of nerves that leave the brain, mostly from the brainstem",
+   "levels": {
+    "beginner": {"summary": "Cranial nerves are the nerves that begin in the cerebrum or brainstem rather than the spinal cord. There are twelve pairs.", "points": [
+     {"text": "There are twelve pairs of cranial nerves; they begin in the cerebrum or the brainstem.", "cite": ["sp_nbk559056"]},
+     {"text": "Ten of the twelve arise from nuclei in the brainstem.", "cite": ["sp_nbk544297"]},
+     {"text": "Some are purely motor (such as VI), some purely sensory (such as VIII), and some mixed (such as V and VII).", "cite": ["sp_nbk544297"]}
+    ]},
+    "expert": {"summary": "Their exit points follow a top-to-bottom order along the brainstem, which helps localize lesions.", "points": [
+     {"text": "III and IV leave the midbrain; V leaves the pons; VI, VII, and VIII leave at the pons-medulla junction; IX, X, and XII leave the medulla, and XI arises from the medulla and upper cervical cord.", "cite": ["sp_nbk544297"]},
+     {"text": "The trochlear nerve (IV) is the only one that exits from the back of the brainstem.", "cite": ["sp_nbk544297"]},
+     {"text": "Parasympathetic fibers travel in cranial nerves III, VII, IX, and X.", "cite": ["sp_nbk542218"]},
+     {"text": "Cranial nerve nuclei mirror the spinal grey matter: motor nuclei correspond to the anterior horn and sensory nuclei to the posterior horn.", "cite": ["sp_nbk560589"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Brainstem lesions involving the pyramidal tract often cause a cranial nerve deficit on the side of the lesion with limb weakness on the other side.", "cite": ["sp_nbk535423"]}
+   ],
+   "checks": [
+    {"q": "How many cranial nerves arise from nuclei in the brainstem?", "options": ["Ten", "Twelve", "Four"], "answer": 0, "explain": "Ten of the twelve pairs arise from brainstem nuclei.", "cite": ["sp_nbk544297"]}
+   ]
+  },
+  {
+   "id": "olfactory-nerve", "title": "Olfactory nerve (I)", "division": "pns",
+   "applies_to": {"structures": ["olfactory-nerve-i"], "groups": []},
+   "short": "The shortest cranial nerve, carrying smell from the nose to the olfactory bulb",
+   "levels": {
+    "beginner": {"summary": "Cranial nerve I carries the sense of smell. Its fibers run from high up at the back of each nasal cavity to the olfactory bulb, under the frontal lobe.", "points": [
+     {"text": "It is purely sensory and is the shortest cranial nerve.", "cite": ["sp_nbk556051"]},
+     {"text": "Its fibers start in smell-sensing neurons of the olfactory epithelium, high up at the back of each nasal cavity.", "cite": ["sp_nbk556051"]},
+     {"text": "Small bundles of these fibers pass through holes in the cribriform plate of the ethmoid bone to reach the olfactory bulb.", "cite": ["sp_nbk556051"]},
+     {"text": "From the bulb, the olfactory tract carries smell signals to the primary olfactory cortex, which connects with other brain areas so that smell links with memory, emotion, and taste.", "cite": ["sp_nbk556051"]}
+    ]},
+    "expert": {"summary": "Its neurons are renewed throughout life, and the nerve develops as part of the forebrain.", "points": [
+     {"text": "Each nostril holds 6 to 10 million olfactory neurons. They regenerate from stem cells in the epithelium and have a half-life of 30 to 40 days.", "cite": ["sp_nbk556051"]},
+     {"text": "Its fibers are unmyelinated and are wrapped by olfactory ensheathing glia rather than Schwann cells. About 15 to 20 bundles (fila olfactoria) cross the cribriform plate on each side.", "cite": ["sp_nbk556051"]},
+     {"text": "In the bulb, the fibers synapse with mitral and tufted cells in round clusters called glomeruli.", "cite": ["sp_nbk556051"]},
+     {"text": "The olfactory tract ends at the olfactory trigone and splits into medial and lateral striae. The lateral stria carries most smell signals, to the primary olfactory cortex near the uncus of the temporal lobe.", "cite": ["sp_nbk556051"]},
+     {"text": "With the optic nerve, it is one of only two cranial nerves that do not join the brainstem. It is a derivative of the forebrain, so it is considered part of the central nervous system, although it is listed here with the cranial nerves.", "cite": ["sp_nbk556051"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Head trauma is a common cause of lost smell. One way it does this is by shearing olfactory fibers where they cross the cribriform plate.", "cite": ["sp_nbk556051"]},
+    {"text": "Each primary olfactory cortex receives input from both olfactory bulbs, so a stroke confined to one side of that cortex does not cause a marked loss of smell.", "cite": ["sp_nbk556051"]}
+   ],
+   "checks": [
+    {"q": "Which bony plate do olfactory nerve fibers pass through to reach the olfactory bulb?", "options": ["Cribriform plate of the ethmoid", "Optic canal", "Jugular foramen"], "answer": 0, "explain": "The optic canal carries the optic nerve (II), and the jugular foramen carries nerves such as IX and XI.", "cite": ["sp_nbk556051", "sp_nbk507907", "sp_nbk551589", "sp_nbk507722"]}
+   ]
+  },
+  {
+   "id": "optic-nerve", "title": "Optic nerve (II)", "division": "pns",
+   "applies_to": {"structures": ["optic-nerve-ii"], "groups": []},
+   "short": "Carries vision from the retina to the brain; some fibers cross at the chiasm",
+   "levels": {
+    "beginner": {"summary": "Cranial nerve II carries visual information from the eye to the brain. The two optic nerves meet at the optic chiasm.", "points": [
+     {"text": "It is purely sensory. It is formed by the axons of about 1.2 million retinal ganglion cells, which gather at the optic disc.", "cite": ["sp_nbk507907"]},
+     {"text": "The optic disc has no photoreceptors, so it makes a blind spot in each eye's field of view.", "cite": ["sp_nbk507907"]},
+     {"text": "It leaves the orbit through the optic canal, together with the ophthalmic artery, and reaches the optic chiasm in the middle cranial fossa.", "cite": ["sp_nbk507907"]},
+     {"text": "It is the sensory (afferent) limb of the pupillary light reflex and the accommodation reflex.", "cite": ["sp_nbk507907"]}
+    ]},
+    "expert": {"summary": "At the chiasm, fibers from the nasal half of each retina cross, so each optic tract carries the opposite half of the visual field.", "points": [
+     {"text": "Nasal retinal fibers cross at the chiasm, while temporal fibers stay on the same side. So the right optic tract carries the left visual field.", "cite": ["sp_nbk507907"]},
+     {"text": "Most optic tract fibers end in the lateral geniculate nucleus of the thalamus. Small groups go to the pretectal nucleus, for the light reflex, and to the superior colliculus, for eye movements.", "cite": ["sp_nbk507907"]},
+     {"text": "Some fibers reach the suprachiasmatic nucleus of the hypothalamus, which influences the circadian rhythm.", "cite": ["sp_nbk507907"]},
+     {"text": "The optic radiations run from the lateral geniculate nucleus to the primary visual cortex around the calcarine sulcus. Their lower division, the Meyer loop, carries the upper visual field.", "cite": ["sp_nbk507907"]},
+     {"text": "It arises from the diencephalon, so it is a CNS structure, although it is listed here with the cranial nerves: oligodendrocytes myelinate it and all three meninges sheathe it.", "cite": ["sp_nbk507907"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Damage in front of the chiasm causes vision loss in one eye. Pressure on the chiasm, for example from a pituitary adenoma, removes both temporal visual fields (bitemporal hemianopia).", "cite": ["sp_nbk507907"]},
+    {"text": "Its meningeal sheath is continuous with the brain's, so raised intracranial pressure can spread along it and produce a swollen optic disc (papilledema).", "cite": ["sp_nbk507907"]}
+   ],
+   "checks": [
+    {"q": "Which fibers cross at the optic chiasm?", "options": ["Fibers from the nasal half of each retina", "Fibers from the temporal half of each retina", "All fibers from both eyes"], "answer": 0, "explain": "Temporal retinal fibers stay on the same side, so each optic tract carries the opposite visual field.", "cite": ["sp_nbk507907"]},
+    {"q": "A lesion of the right optic tract causes loss of what?", "options": ["The left visual field of both eyes", "All vision in the right eye", "Both temporal visual fields"], "answer": 0, "explain": "Loss of one eye's vision comes from damage in front of the chiasm, and loss of both temporal fields from damage at the chiasm.", "cite": ["sp_nbk507907"]}
+   ]
+  },
+  {
+   "id": "oculomotor-nerve", "title": "Oculomotor nerve (III)", "division": "pns",
+   "applies_to": {"structures": ["oculomotor-nerve-iii"], "groups": []},
+   "short": "Moves most eye muscles, lifts the eyelid, and narrows the pupil",
+   "levels": {
+    "beginner": {"summary": "Cranial nerve III comes from the midbrain and controls most eye movements.", "points": [
+     {"text": "It moves the eye up and inward, raises the eyelid, and constricts the pupil.", "cite": ["sp_nbk551509"]},
+     {"text": "It supplies all the extraocular muscles except the superior oblique and the lateral rectus.", "cite": ["sp_nbk544297"]},
+     {"text": "Its four eye muscles are the superior rectus (raises the eye), medial rectus (turns it toward the nose), inferior rectus (lowers it), and inferior oblique.", "cite": ["sp_nbk537126"]}
+    ]},
+    "expert": {"summary": "It has a somatic motor nucleus and a parasympathetic nucleus (Edinger-Westphal).", "points": [
+     {"text": "It exits from the oculomotor sulcus on the medial side of the crus cerebri.", "cite": ["sp_nbk544297"]},
+     {"text": "The oculomotor nucleus lies in front of the periaqueductal grey at the level of the superior colliculus.", "cite": ["sp_nbk544297"]},
+     {"text": "Edinger-Westphal fibers pass through the ciliary ganglion to the pupil constrictor and the ciliary muscle, which handles accommodation.", "cite": ["sp_nbk544297", "sp_nbk551509"]},
+     {"text": "It leaves the base of the midbrain near the midline, just caudal to the mammillary bodies, and passes through the cavernous sinus on its way to the orbit.", "cite": ["sp_nbk537126"]},
+     {"text": "Its somatic fibers lie deep inside the nerve and its parasympathetic fibers wrap around the outside. The inner fibers are fed by the nerve's own small vessels, the outer ones by vessels of the pia mater.", "cite": ["sp_nbk537126"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "An oculomotor palsy leaves the eye pointing down and out, with a dilated pupil, a drooping eyelid, double vision, and no accommodation.", "cite": ["sp_nbk551509"]}
+   ],
+   "checks": [
+    {"q": "Which eye muscle is NOT supplied by the oculomotor nerve?", "options": ["Lateral rectus", "Pupil constrictor", "Ciliary muscle"], "answer": 0, "explain": "The lateral rectus is supplied by VI. III's parasympathetic fibers reach the pupil constrictor and the ciliary muscle.", "cite": ["sp_nbk544297"]}
+   ]
+  },
+  {
+   "id": "trochlear-nerve", "title": "Trochlear nerve (IV)", "division": "pns",
+   "applies_to": {"structures": ["trochlear-nerve-iv"], "groups": []},
+   "short": "Supplies the superior oblique; the only nerve leaving the back of the brainstem",
+   "levels": {
+    "beginner": {"summary": "Cranial nerve IV is a motor nerve from the midbrain that supplies one eye muscle.", "points": [
+     {"text": "It supplies the superior oblique muscle, which moves the eye downward and outward.", "cite": ["sp_nbk544297"]},
+     {"text": "It is the only cranial nerve that exits from the back of the brainstem.", "cite": ["sp_nbk544297"]}
+    ]},
+    "expert": {"summary": "Its fibers cross after leaving the brainstem, so the site of a lesion decides which side is affected.", "points": [
+     {"text": "Its nucleus lies in front of the periaqueductal grey, below the oculomotor nucleus.", "cite": ["sp_nbk544297"]},
+     {"text": "It crosses at the superior medullary velum, the only cranial nerve to decussate outside the brainstem.", "cite": ["sp_nbk544297"]},
+     {"text": "A lesion of the nucleus weakens the opposite superior oblique; a lesion of the nerve after the crossing weakens the same side.", "cite": ["sp_nbk544297"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "A trochlear palsy causes double vision, blurry vision, upward deviation of the eye, and a head tilt toward the unaffected side.", "cite": ["sp_nbk551509"]}
+   ],
+   "checks": [
+    {"q": "Which eye muscle does the trochlear nerve supply?", "options": ["Superior oblique", "Lateral rectus", "Ciliary muscle"], "answer": 0, "explain": "The lateral rectus is supplied by VI, and the ciliary muscle by III's parasympathetic fibers.", "cite": ["sp_nbk544297"]}
+   ]
+  },
+  {
+   "id": "trigeminal-nerve", "title": "Trigeminal nerve (V)", "division": "pns",
+   "applies_to": {"structures": ["trigeminal-nerve-v"], "groups": ["trigeminal-nerve-v-branches"]},
+   "short": "The largest cranial nerve: sensation of the face and the chewing muscles",
+   "levels": {
+    "beginner": {"summary": "Cranial nerve V is the largest cranial nerve. It carries sensation from the face and head and moves the chewing muscles.", "points": [
+     {"text": "It leaves the side of the pons as a large sensory root and a smaller motor root.", "cite": ["sp_nbk544297"]},
+     {"text": "Its motor fibers supply the muscles of mastication, plus mylohyoid, the anterior belly of digastric, tensor tympani, and tensor veli palatini.", "cite": ["sp_nbk544297"]},
+     {"text": "Its three branches are the ophthalmic (V1), maxillary (V2), and mandibular (V3) nerves, which meet at the trigeminal ganglion.", "cite": ["sp_nbk482283"]},
+     {"text": "Only the mandibular branch carries motor fibers; the ophthalmic and maxillary branches are mainly sensory.", "cite": ["sp_nbk482283"]},
+     {"text": "In the infratemporal fossa, the mandibular branch divides into four terminal branches: the alveolar, auriculotemporal, buccal, and lingual nerves.", "cite": ["sp_nbk551641"]}
+    ]},
+    "expert": {"summary": "Three sensory nuclei handle different kinds of sensation from the face.", "points": [
+     {"text": "The principal sensory nucleus handles touch and pressure.", "cite": ["sp_nbk544297"]},
+     {"text": "The mesencephalic nucleus handles proprioception from the teeth, jaw joint, and chewing muscles and mediates the jaw jerk reflex.", "cite": ["sp_nbk544297", "sp_nbk560589"]},
+     {"text": "The spinal trigeminal nucleus, which reaches down into the upper cervical cord, handles pain and temperature from the face.", "cite": ["sp_nbk544297", "sp_nbk560589"]},
+     {"text": "Branches of its ophthalmic and maxillary divisions supply much of the dura inside the skull.", "cite": ["sp_nbk539882"]},
+     {"text": "The trigeminal ganglion sits in the Meckel cave, a CSF-filled pocket of dura over the petrous temporal bone. Its neurons are pseudounipolar.", "cite": ["sp_nbk482283"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "A lateral mid-pontine lesion can paralyze the chewing muscles and reduce sensation over the face on the same side.", "cite": ["sp_nbk560589"]}
+   ],
+   "checks": [
+    {"q": "Which trigeminal nucleus receives pain and temperature from the face?", "options": ["Spinal trigeminal nucleus", "Mesencephalic nucleus", "Principal sensory nucleus"], "answer": 0, "explain": "The mesencephalic nucleus handles proprioception and the principal sensory nucleus handles touch and pressure.", "cite": ["sp_nbk544297"]}
+   ]
+  },
+  {
+   "id": "abducens-nerve", "title": "Abducens nerve (VI)", "division": "pns",
+   "applies_to": {"structures": ["abducens-nerve-vi"], "groups": []},
+   "short": "Turns the eye outward through the lateral rectus",
+   "levels": {
+    "beginner": {"summary": "Cranial nerve VI is a motor nerve that turns the eye outward.", "points": [
+     {"text": "It supplies the lateral rectus, the muscle that abducts the eye.", "cite": ["sp_nbk544297"]},
+     {"text": "It emerges from the front of the junction between the pons and medulla.", "cite": ["sp_nbk544297"]},
+     {"text": "It is purely motor, with no sensory function.", "cite": ["sp_nbk430711"]},
+     {"text": "It has the second longest course inside the skull of all the cranial nerves.", "cite": ["sp_nbk430711"]}
+    ]},
+    "expert": {"summary": "Its nucleus sits under the facial colliculus in the pontine floor of the fourth ventricle.", "points": [
+     {"text": "The abducens nucleus lies in the midline of the lower pontine tegmentum, just in front of the floor of the fourth ventricle.", "cite": ["sp_nbk544297"]},
+     {"text": "Facial nerve motor fibers loop around this nucleus to form the facial colliculus.", "cite": ["sp_nbk560589"]},
+     {"text": "A lesion of the nucleus paralyzes abduction of the eye on the same side.", "cite": ["sp_nbk560589"]},
+     {"text": "About 40% of axons from the abducens nucleus cross through the medial longitudinal fasciculus to the opposite medial rectus subnucleus, so both eyes turn sideways together.", "cite": ["sp_nbk430711"]},
+     {"text": "It is anchored in Dorello's canal near the clivus, so raised intracranial pressure can stretch it. It then passes through the cavernous sinus and the superior orbital fissure to the lateral rectus.", "cite": ["sp_nbk430711"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "In the medial inferior pontine syndrome, abducens involvement causes double vision along with weakness of the opposite side of the body.", "cite": ["sp_nbk560589"]}
+   ],
+   "checks": [
+    {"q": "Which muscle does the abducens nerve supply?", "options": ["Superior oblique", "Lateral rectus", "Muscles of mastication"], "answer": 1, "explain": "The superior oblique is supplied by IV and the chewing muscles by V.", "cite": ["sp_nbk544297"]}
+   ]
+  },
+  {
+   "id": "facial-nerve", "title": "Facial nerve (VII)", "division": "pns",
+   "applies_to": {"structures": ["facial-nerve-vii"], "groups": ["facial-nerve-vii-branches"]},
+   "short": "Moves the face and carries taste from the front of the tongue",
+   "levels": {
+    "beginner": {"summary": "Cranial nerve VII moves the muscles of facial expression and carries taste from the front two-thirds of the tongue.", "points": [
+     {"text": "It supplies the muscles of facial expression.", "cite": ["sp_nbk544297"]},
+     {"text": "It carries taste from the anterior two-thirds of the tongue.", "cite": ["sp_nbk544297"]},
+     {"text": "It drives the lacrimal gland and the submandibular and sublingual salivary glands.", "cite": ["sp_nbk554569"]},
+     {"text": "It also carries skin sensation from the outer ear and the external ear canal.", "cite": ["sp_nbk554569"]}
+    ]},
+    "expert": {"summary": "It has motor, sensory, and parasympathetic parts, each with its own nucleus.", "points": [
+     {"text": "It leaves the pons-medulla junction at the cerebellopontine angle as a motor root and a sensory root, the intermediate nerve.", "cite": ["sp_nbk544297", "sp_nbk560589"]},
+     {"text": "Taste fibers end in the solitary nucleus; parasympathetic fibers start in the superior salivatory nucleus and supply salivary glands, including the submandibular gland.", "cite": ["sp_nbk544297", "sp_nbk560589"]},
+     {"text": "The upper face receives cortical input from both hemispheres, while the lower face receives it only from the opposite hemisphere.", "cite": ["sp_nbk544297"]},
+     {"text": "The chorda tympani leaves the nerve in its mastoid segment. It carries taste from the anterior two-thirds of the tongue and parasympathetic fibers to the submandibular and sublingual glands.", "cite": ["sp_nbk554569"]},
+     {"text": "It leaves the skull through the stylomastoid foramen and enters the parotid gland, where it gives five branches to the facial muscles: temporal, zygomatic, buccal, mandibular, and cervical.", "cite": ["sp_nbk554569"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Injury to the facial motor nucleus causes a lower motor neuron type of facial paralysis.", "cite": ["sp_nbk560589"]}
+   ],
+   "checks": [
+    {"q": "From which part of the tongue does the facial nerve carry taste?", "options": ["Anterior two-thirds", "Posterior one-third", "Only the tip"], "answer": 0, "explain": "Taste from the posterior one-third travels in the glossopharyngeal nerve (IX).", "cite": ["sp_nbk544297", "sp_nbk551589"]}
+   ]
+  },
+  {
+   "id": "vestibulocochlear-nerve", "title": "Vestibulocochlear nerve (VIII)", "division": "pns",
+   "applies_to": {"structures": ["vestibulocochlear-nerve-viii", "cochlear-nerve", "vestibular-nerve"], "groups": ["vestibulocochlear-nerve-viii-branches"]},
+   "short": "The purely sensory nerve for hearing and balance",
+   "levels": {
+    "beginner": {"summary": "Cranial nerve VIII carries hearing and balance signals to nuclei in the brainstem.", "points": [
+     {"text": "It has a vestibular part for balance and a cochlear part for hearing.", "cite": ["sp_nbk544297"]},
+     {"text": "It is purely sensory.", "cite": ["sp_nbk544297"]}
+    ]},
+    "expert": {"summary": "Its two parts end in separate groups of nuclei in the lower pons.", "points": [
+     {"text": "It enters the brainstem just lateral to the sensory root of the facial nerve.", "cite": ["sp_nbk544297"]},
+     {"text": "The four vestibular nuclei project to the cerebellum, to the spinal cord through the vestibulospinal tract, and to the nuclei of III, IV, and VI through the medial longitudinal fasciculus.", "cite": ["sp_nbk544297"]},
+     {"text": "The posterior (dorsal) cochlear nucleus processes high-frequency sound and the anterior (ventral) nucleus low-frequency sound; their output reaches the lateral lemniscus.", "cite": ["sp_nbk544297"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Damage to the vestibular nuclei causes postural instability, vertigo, and nystagmus.", "cite": ["sp_nbk560589"]}
+   ],
+   "checks": [
+    {"q": "Which part of nerve VIII serves balance?", "options": ["Vestibular part", "Cochlear part", "Its motor root"], "answer": 0, "explain": "The cochlear part serves hearing, and VIII has no motor root because it is purely sensory.", "cite": ["sp_nbk544297"]}
+   ]
+  },
+  {
+   "id": "glossopharyngeal-nerve", "title": "Glossopharyngeal nerve (IX)", "division": "pns",
+   "applies_to": {"structures": ["glossopharyngeal-nerve-ix"], "groups": []},
+   "short": "Taste and sensation from the back of the tongue; one throat muscle",
+   "levels": {
+    "beginner": {"summary": "Cranial nerve IX is a mixed nerve from the medulla with motor, sensory, and parasympathetic fibers.", "points": [
+     {"text": "It carries taste, touch, and pain from the posterior one-third of the tongue.", "cite": ["sp_nbk551589"]},
+     {"text": "Its only muscle is the stylopharyngeus, which helps raise the pharynx in speaking and swallowing.", "cite": ["sp_nbk551589"]}
+    ]},
+    "expert": {"summary": "It shares several brainstem nuclei with the vagus nerve.", "points": [
+     {"text": "It emerges from the groove behind the olive and leaves the skull through the jugular foramen.", "cite": ["sp_nbk544297", "sp_nbk551589"]},
+     {"text": "Its motor fibers come from the nucleus ambiguus, and its sensory fibers go to the solitary nucleus.", "cite": ["sp_nbk544297", "sp_nbk551589"]},
+     {"text": "Its parasympathetic fibers start in the inferior salivatory nucleus and relay in the otic ganglion to the parotid gland.", "cite": ["sp_nbk551589"]},
+     {"text": "It carries signals from the chemoreceptors and baroreceptors of the carotid body.", "cite": ["sp_nbk551589"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "In lateral medullary syndrome, involvement of IX and X fibers causes trouble swallowing (dysphagia) and voice problems (dysphonia).", "cite": ["sp_nbk551589"]}
+   ],
+   "checks": [
+    {"q": "Which salivary gland do glossopharyngeal parasympathetic fibers supply?", "options": ["Parotid", "Submandibular", "None"], "answer": 0, "explain": "The submandibular gland is supplied through the facial nerve (VII).", "cite": ["sp_nbk551589", "sp_nbk544297"]}
+   ]
+  },
+  {
+   "id": "vagus-nerve", "title": "Vagus nerve (X)", "division": "pns",
+   "applies_to": {"structures": ["vagus-nerve-x"], "groups": []},
+   "short": "The far-reaching nerve to the throat and the organs of chest and abdomen",
+   "levels": {
+    "beginner": {"summary": "Cranial nerve X is a mixed nerve from the medulla that reaches the throat, chest, and abdomen.", "points": [
+     {"text": "It supplies muscles of the palate, pharynx, larynx, and upper esophagus, which control speech and swallowing.", "cite": ["sp_nbk551589"]},
+     {"text": "It carries parasympathetic signals to the heart, bronchi, esophagus, stomach, pancreas, and upper intestines.", "cite": ["sp_nbk551589"]}
+    ]},
+    "expert": {"summary": "Several medullary nuclei serve its motor, parasympathetic, and sensory parts.", "points": [
+     {"text": "Its dorsal motor nucleus, near the floor of the fourth ventricle, is its largest nucleus and sends its parasympathetic output.", "cite": ["sp_nbk551589"]},
+     {"text": "Its fibers to the throat muscles come from the nucleus ambiguus.", "cite": ["sp_nbk551589"]},
+     {"text": "Sensory fibers from the pharynx, larynx, aortic arch receptors, and digestive tract reach the solitary nucleus; the gag, cough, and carotid sinus reflexes rely on it.", "cite": ["sp_nbk551589"]},
+     {"text": "It is one of the main nerves supplying the meninges.", "cite": ["sp_nbk539882"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "In lateral medullary syndrome, involvement of IX and X fibers causes trouble swallowing (dysphagia) and voice problems (dysphonia).", "cite": ["sp_nbk551589"]}
+   ],
+   "checks": [
+    {"q": "Which nucleus holds the vagus nerve's main parasympathetic neurons?", "options": ["Dorsal motor nucleus", "Edinger-Westphal nucleus", "Superior salivatory nucleus"], "answer": 0, "explain": "Edinger-Westphal belongs to III and the superior salivatory nucleus to VII.", "cite": ["sp_nbk551589", "sp_nbk544297"]}
+   ]
+  },
+  {
+   "id": "accessory-nerve", "title": "Accessory nerve (XI)", "division": "pns",
+   "applies_to": {"structures": ["accessory-nerve-xi"], "groups": []},
+   "short": "Moves the sternocleidomastoid and trapezius muscles",
+   "levels": {
+    "beginner": {"summary": "Cranial nerve XI is a motor nerve for two muscles: the sternocleidomastoid and the trapezius.", "points": [
+     {"text": "It supplies the sternocleidomastoid and trapezius muscles.", "cite": ["sp_nbk544297"]},
+     {"text": "It is formed from both cranial and spinal roots.", "cite": ["sp_nbk544297"]},
+     {"text": "Shrugging the shoulders against resistance tests the trapezius; turning the head against resistance tests the sternocleidomastoid.", "cite": ["sp_nbk507722"]}
+    ]},
+    "expert": {"summary": "Its roots come from the medulla and the upper cervical spinal cord.", "points": [
+     {"text": "Cranial rootlets leave the medulla between the olive and the inferior cerebellar peduncle; spinal rootlets come from the cervical cord down to C5.", "cite": ["sp_nbk544297"]},
+     {"text": "The spinal rootlets leave the side of the cord between the dorsal and ventral roots and climb up through the foramen magnum.", "cite": ["sp_nbk551589"]},
+     {"text": "It leaves the skull through the jugular foramen.", "cite": ["sp_nbk551589"]},
+     {"text": "After the jugular foramen it splits: an internal branch joins the vagus nerve to help supply the larynx and pharynx, and an external branch descends to the trapezius and sternocleidomastoid.", "cite": ["sp_nbk507722"]},
+     {"text": "Its course across the posterior triangle of the neck is superficial, which leaves it exposed to injury there.", "cite": ["sp_nbk507722"]}
+    ]}
+   },
+   "clinical": [],
+   "checks": [
+    {"q": "Which muscles does the accessory nerve supply?", "options": ["Sternocleidomastoid and trapezius", "Muscles of mastication", "Tongue muscles"], "answer": 0, "explain": "The chewing muscles are supplied by V and the tongue muscles by XII.", "cite": ["sp_nbk544297"]}
+   ]
+  },
+  {
+   "id": "hypoglossal-nerve", "title": "Hypoglossal nerve (XII)", "division": "pns",
+   "applies_to": {"structures": ["hypoglossal-nerve-xii"], "groups": []},
+   "short": "The motor nerve of the tongue",
+   "levels": {
+    "beginner": {"summary": "Cranial nerve XII is a motor nerve for the tongue.", "points": [
+     {"text": "It supplies the muscles of the tongue, including the styloglossus.", "cite": ["sp_nbk551589", "sp_nbk544297"]},
+     {"text": "It emerges from the front of the medulla, between the pyramid and the olive.", "cite": ["sp_nbk544297"]}
+    ]},
+    "expert": {"summary": "Its nucleus lies near the midline under the floor of the fourth ventricle.", "points": [
+     {"text": "Its nucleus makes a bulge, the hypoglossal trigone, in the floor of the fourth ventricle.", "cite": ["sp_nbk551589"]},
+     {"text": "It receives cortical input from both hemispheres, but the genioglossus is controlled only by the opposite side.", "cite": ["sp_nbk544297"]},
+     {"text": "A lesion of the nucleus weakens the tongue on that side, so the tongue deviates toward the weak side.", "cite": ["sp_nbk551589"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Medial medullary syndrome can paralyze the tongue on the same side as the lesion.", "cite": ["sp_nbk551589"]}
+   ],
+   "checks": [
+    {"q": "With a right hypoglossal nucleus lesion, which way does the tongue deviate?", "options": ["To the left", "To the right", "It stays straight"], "answer": 1, "explain": "The tongue deviates toward the weak side, which is the side of the lesion.", "cite": ["sp_nbk551589"]}
+   ]
+  },
+  {
+   "id": "brachial-plexus", "title": "Brachial plexus", "division": "pns",
+   "applies_to": {"structures": [], "groups": ["brachial-plexus"]},
+   "short": "The network from C5 to T1 that supplies the upper limb",
+   "levels": {
+    "beginner": {"summary": "The brachial plexus is a network of nerves that passes from the neck into the axilla and supplies the upper limb.", "points": [
+     {"text": "It is formed by the anterior (ventral) rami of C5 through T1.", "cite": ["sp_nbk531473"]},
+     {"text": "Its fibers mix as they pass through roots, trunks, divisions, cords, and branches.", "cite": ["sp_nbk531473"]},
+     {"text": "It ends in five terminal branches: the musculocutaneous, median, ulnar, axillary, and radial nerves.", "cite": ["sp_nbk531473"]}
+    ]},
+    "expert": {"summary": "Mixing at each stage means that each cord and branch carries a particular set of spinal levels.", "points": [
+     {"text": "C5 and C6 form the superior trunk, C7 the middle trunk, and C8 and T1 the inferior trunk.", "cite": ["sp_nbk531473"]},
+     {"text": "Each trunk splits into anterior and posterior divisions. The three posterior divisions form the posterior cord, the upper two anterior divisions the lateral cord, and the lower anterior division the medial cord.", "cite": ["sp_nbk531473"]},
+     {"text": "The cords are named for their position around the axillary artery.", "cite": ["sp_nbk531473"]},
+     {"text": "The trunks lie in the posterior triangle of the neck, between the anterior and middle scalene muscles.", "cite": ["sp_nbk531473"]},
+     {"text": "One of the most common variants adds contributions from C4 and T2.", "cite": ["sp_nbk531473"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Erb palsy, a birth injury to C5 and C6, makes up 40 to 50% of obstetric brachial plexus palsies; the arm is held medially rotated, with the forearm pronated and the wrist flexed.", "cite": ["sp_nbk531473"]},
+    {"text": "Thoracic outlet syndrome is compression of the plexus in the thoracic outlet; it causes neck, trapezius, shoulder, arm, or chest pain.", "cite": ["sp_nbk531473"]}
+   ],
+   "checks": [
+    {"q": "Which spinal nerves form the brachial plexus?", "options": ["C5 to T1", "C1 to C4", "T1 to T12"], "answer": 0, "explain": "The anterior rami of C5 through T1 form the plexus.", "cite": ["sp_nbk531473"]},
+    {"q": "Which cord continues as the radial nerve?", "options": ["Lateral cord", "Medial cord", "Posterior cord"], "answer": 2, "explain": "The radial nerve is the continuation of the posterior cord, which also gives the axillary nerve.", "cite": ["sp_nbk531473"]}
+   ]
+  },
+  {
+   "id": "median-nerve", "title": "Median nerve", "division": "pns",
+   "applies_to": {"structures": ["median-nerve"], "groups": []},
+   "short": "Forearm flexors, thumb muscles, and sensation of the thumb side of the palm",
+   "levels": {
+    "beginner": {"summary": "The median nerve runs down the arm beside the brachial artery and into the hand. It powers most forearm flexors and the thenar (thumb) muscles and gives sensation to the thumb side of the palm.", "points": [
+     {"text": "It forms from the lateral and medial cords of the brachial plexus.", "cite": ["sp_nbk531473", "sp_nbk553109"]},
+     {"text": "It gives sensation to the palm side of the thumb, index finger, middle finger, and half of the ring finger.", "cite": ["sp_nbk553109"]},
+     {"text": "It enters the hand under the flexor retinaculum, through the carpal tunnel.", "cite": ["sp_nbk553109"]}
+    ]},
+    "expert": {"summary": "It supplies no muscle in the arm; its muscle branches begin near the elbow.", "points": [
+     {"text": "It does not supply any muscle in the arm itself.", "cite": ["sp_nbk553109"]},
+     {"text": "In the forearm it supplies pronator teres, flexor carpi radialis, palmaris longus, and flexor digitorum superficialis; its anterior interosseous branch supplies flexor pollicis longus, pronator quadratus, and the lateral half of flexor digitorum profundus.", "cite": ["sp_nbk531473", "sp_nbk553109"]},
+     {"text": "In the hand it supplies thenar muscles, including abductor pollicis brevis and opponens pollicis.", "cite": ["sp_nbk553109"]},
+     {"text": "Its palmar cutaneous branch leaves before the carpal tunnel, so sensation over the thenar eminence is usually spared in lesions at the wrist.", "cite": ["sp_nbk553109"]},
+     {"text": "The chapters list its root levels slightly differently, from C5 or C6 through T1.", "cite": ["sp_nbk531473", "sp_nbk553109", "sp_nbk542218"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Carpal tunnel syndrome, compression at the wrist, is the most common entrapment of the median nerve. It causes numbness and tingling first and thenar weakness later.", "cite": ["sp_nbk553109"]},
+    {"text": "The anterior interosseous branch has no skin branch, so its injury causes weakness without numbness, such as being unable to make an OK sign.", "cite": ["sp_nbk553109"]}
+   ],
+   "checks": [
+    {"q": "Through which passage does the median nerve enter the hand?", "options": ["Carpal tunnel", "Guyon's canal", "Quadrangular space"], "answer": 0, "explain": "Guyon's canal carries the ulnar nerve, and the quadrangular space carries the axillary nerve at the shoulder.", "cite": ["sp_nbk553109", "sp_nbk555929", "sp_nbk539895"]}
+   ]
+  },
+  {
+   "id": "ulnar-nerve", "title": "Ulnar nerve", "division": "pns",
+   "applies_to": {"structures": ["ulnar-nerve"], "groups": []},
+   "short": "Most small hand muscles and sensation of the little-finger side",
+   "levels": {
+    "beginner": {"summary": "The ulnar nerve runs down the inner side of the arm, behind the elbow, and into the hand. It powers most small hand muscles and gives sensation on the little-finger side.", "points": [
+     {"text": "It comes from the medial cord of the brachial plexus (C8 and T1).", "cite": ["sp_nbk531473"]},
+     {"text": "It passes behind the medial epicondyle and through the cubital tunnel at the elbow.", "cite": ["sp_nbk555929"]},
+     {"text": "It gives sensation to the little finger, the ulnar half of the ring finger, and the hypothenar area.", "cite": ["sp_nbk555929"]}
+    ]},
+    "expert": {"summary": "At the wrist it passes through Guyon's canal and divides into a superficial and a deep motor branch.", "points": [
+     {"text": "In the forearm it supplies flexor carpi ulnaris and the medial half of flexor digitorum profundus.", "cite": ["sp_nbk531473"]},
+     {"text": "In the hand it supplies the interossei, the third and fourth lumbricals, the hypothenar muscles, adductor pollicis, and the deep head of flexor pollicis brevis.", "cite": ["sp_nbk555929"]},
+     {"text": "Guyon's canal has three zones: compression in zone 1 gives motor and sensory loss, zone 2 motor loss only, and zone 3 sensory loss only.", "cite": ["sp_nbk555929"]},
+     {"text": "It does not supply the skin of the medial forearm; the medial antebrachial cutaneous nerve does.", "cite": ["sp_nbk555929"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Ulnar nerve entrapment occurs most often at the cubital tunnel or Guyon's canal. It usually starts with numbness of the little and ring fingers and can progress to hand weakness.", "cite": ["sp_nbk555929"]},
+    {"text": "Froment's sign (the thumb bends to grip paper) and Wartenberg's sign (the little finger drifts outward) suggest ulnar motor weakness.", "cite": ["sp_nbk555929"]}
+   ],
+   "checks": [
+    {"q": "Where does the ulnar nerve pass at the elbow?", "options": ["Cubital tunnel, behind the medial epicondyle", "Carpal tunnel", "Radial groove of the humerus"], "answer": 0, "explain": "The carpal tunnel is at the wrist for the median nerve, and the radial groove carries the radial nerve.", "cite": ["sp_nbk555929", "sp_nbk553109", "sp_nbk534840"]}
+   ]
+  },
+  {
+   "id": "radial-nerve", "title": "Radial nerve", "division": "pns",
+   "applies_to": {"structures": ["radial-nerve"], "groups": []},
+   "short": "Straightens the elbow, wrist, and fingers; sensation of the back of the hand",
+   "levels": {
+    "beginner": {"summary": "The radial nerve is the largest terminal branch of the brachial plexus. It powers the muscles that straighten the elbow, wrist, and fingers.", "points": [
+     {"text": "It continues from the posterior cord of the brachial plexus, with fibers from C5 to T1.", "cite": ["sp_nbk534840"]},
+     {"text": "It supplies all the muscles in the back of the arm and forearm, such as the triceps.", "cite": ["sp_nbk531473"]},
+     {"text": "Its superficial branch gives sensation to the back of the hand on the thumb side.", "cite": ["sp_nbk534840"]}
+    ]},
+    "expert": {"summary": "It winds around the humerus and splits near the elbow into a deep motor branch and a superficial sensory branch.", "points": [
+     {"text": "It runs in the radial groove of the humerus together with the deep brachial artery.", "cite": ["sp_nbk534840"]},
+     {"text": "In front of the lateral epicondyle it divides into a deep branch and a superficial branch.", "cite": ["sp_nbk534840"]},
+     {"text": "The deep branch pierces the supinator, supplies the posterior forearm muscles, and continues as the posterior interosseous nerve.", "cite": ["sp_nbk534840"]},
+     {"text": "The superficial branch is purely sensory.", "cite": ["sp_nbk534840"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Wrist drop, the inability to extend the hand, is the most common sign of radial nerve palsy; humeral shaft fractures can injure the nerve in the radial groove.", "cite": ["sp_nbk534840"]},
+    {"text": "Prolonged pressure near the armpit can cause radial palsy, also called crutch palsy or Saturday night palsy.", "cite": ["sp_nbk534840"]}
+   ],
+   "checks": [
+    {"q": "What is the classic sign of radial nerve palsy?", "options": ["Wrist drop", "Numbness of the little finger", "Weak chewing"], "answer": 0, "explain": "Little-finger numbness points to the ulnar nerve, and weak chewing to the trigeminal nerve.", "cite": ["sp_nbk534840", "sp_nbk555929", "sp_nbk544297"]}
+   ]
+  },
+  {
+   "id": "axillary-nerve", "title": "Axillary nerve", "division": "pns",
+   "applies_to": {"structures": ["axillary-nerve"], "groups": []},
+   "short": "Supplies the deltoid and teres minor and the skin over the outer shoulder",
+   "levels": {
+    "beginner": {"summary": "The axillary nerve wraps around the upper humerus to supply the deltoid and teres minor muscles and the skin over the outer shoulder.", "points": [
+     {"text": "It comes from the posterior cord of the brachial plexus (C5 and C6).", "cite": ["sp_nbk539895"]},
+     {"text": "It supplies the deltoid and teres minor muscles.", "cite": ["sp_nbk539895"]},
+     {"text": "It gives sensation to the 'regimental badge' area on the outer upper arm.", "cite": ["sp_nbk539895"]}
+    ]},
+    "expert": {"summary": "Its course below the shoulder joint and around the humeral neck makes it easy to injure.", "points": [
+     {"text": "It passes below the shoulder joint capsule and through the quadrangular space with the posterior circumflex humeral artery.", "cite": ["sp_nbk539895"]},
+     {"text": "It runs around the surgical neck of the humerus, roughly 5 to 7 cm below the lateral acromion, though this distance varies between people.", "cite": ["sp_nbk539895"]},
+     {"text": "Its anterior branch supplies the anterior and middle deltoid; its posterior branch supplies the posterior deltoid and teres minor, then becomes the superior lateral cutaneous nerve of the arm.", "cite": ["sp_nbk539895"]},
+     {"text": "The deltoid is the main abductor of the shoulder from about 15° to 90°.", "cite": ["sp_nbk539895"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Axillary nerve injury is the most common nerve injury with anterior shoulder dislocation. It weakens abduction and external rotation and numbs the regimental badge area.", "cite": ["sp_nbk539895"]},
+    {"text": "Most of these injuries are neurapraxia and recover over months; complete disruption of the nerve occurs in less than 3% of dislocation-related cases.", "cite": ["sp_nbk539895"]}
+   ],
+   "checks": [
+    {"q": "Which muscle does the axillary nerve supply?", "options": ["Deltoid", "Biceps brachii", "Serratus anterior"], "answer": 0, "explain": "Biceps is supplied by the musculocutaneous nerve and serratus anterior by the long thoracic nerve.", "cite": ["sp_nbk539895", "sp_nbk534199", "sp_nbk531473"]}
+   ]
+  },
+  {
+   "id": "musculocutaneous-nerve", "title": "Musculocutaneous nerve", "division": "pns",
+   "applies_to": {"structures": ["musculocutaneous-nerve", "lateral-antebrachial-cutaneous-nerve"], "groups": []},
+   "short": "Supplies the front arm muscles and the skin of the outer forearm",
+   "levels": {
+    "beginner": {"summary": "The musculocutaneous nerve supplies the three muscles at the front of the arm, then becomes a skin nerve for the outer forearm.", "points": [
+     {"text": "It is a terminal branch of the lateral cord, carrying fibers from C5 to C7.", "cite": ["sp_nbk534199"]},
+     {"text": "It supplies coracobrachialis, biceps brachii, and brachialis.", "cite": ["sp_nbk534199"]},
+     {"text": "Its continuation, the lateral antebrachial cutaneous nerve, supplies the skin of the lateral forearm.", "cite": ["sp_nbk534199"]}
+    ]},
+    "expert": {"summary": "It pierces coracobrachialis and then runs between biceps and brachialis.", "points": [
+     {"text": "It enters coracobrachialis on average 5.6 cm from the muscle's origin on the coracoid process.", "cite": ["sp_nbk534199"]},
+     {"text": "It then runs deep to biceps brachii and superficial to brachialis, giving branches to both.", "cite": ["sp_nbk534199"]},
+     {"text": "A few centimeters above the elbow it emerges lateral to the biceps tendon and becomes the lateral cutaneous nerve of the forearm.", "cite": ["sp_nbk534199"]},
+     {"text": "Brachialis, not biceps, is considered the primary flexor of the elbow.", "cite": ["sp_nbk534199"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Entrapment within coracobrachialis can weaken biceps and brachialis and numb the lateral forearm, while coracobrachialis itself is spared.", "cite": ["sp_nbk534199"]}
+   ],
+   "checks": [
+    {"q": "Which muscle supplied by this nerve is considered the primary elbow flexor?", "options": ["Brachialis", "Triceps brachii", "Deltoid"], "answer": 0, "explain": "Triceps is supplied by the radial nerve and deltoid by the axillary nerve.", "cite": ["sp_nbk534199", "sp_nbk531473", "sp_nbk539895"]}
+   ]
+  },
+  {
+   "id": "long-thoracic-nerve", "title": "Long thoracic nerve", "division": "pns",
+   "applies_to": {"structures": ["long-thoracic-nerve"], "groups": []},
+   "short": "Supplies serratus anterior and arises straight from the plexus roots",
+   "levels": {
+    "beginner": {"summary": "The long thoracic nerve comes straight from the roots of the brachial plexus and supplies the serratus anterior muscle.", "points": [
+     {"text": "It arises from the rami of C5, C6, and C7.", "cite": ["sp_nbk531473"]},
+     {"text": "It supplies the serratus anterior muscle.", "cite": ["sp_nbk531473"]}
+    ]},
+    "expert": {"summary": "It is one of only two nerves that come entirely from the roots of the plexus.", "points": [
+     {"text": "Only two nerves arise entirely from the roots: the long thoracic nerve and the dorsal scapular nerve.", "cite": ["sp_nbk531473"]},
+     {"text": "It is often seen piercing the middle scalene muscle.", "cite": ["sp_nbk531473"]},
+     {"text": "It travels with the lateral thoracic artery.", "cite": ["sp_nbk531473"]},
+     {"text": "A focused shoulder exam for suspected axillary nerve injury also checks the long thoracic nerve.", "cite": ["sp_nbk539895"]}
+    ]}
+   },
+   "clinical": [],
+   "checks": [
+    {"q": "Which muscle does the long thoracic nerve supply?", "options": ["Serratus anterior", "Latissimus dorsi", "Deltoid"], "answer": 0, "explain": "Latissimus dorsi is supplied by the thoracodorsal nerve and deltoid by the axillary nerve.", "cite": ["sp_nbk531473", "sp_nbk539895"]}
+   ]
+  },
+  {
+   "id": "thoracic-nerves", "title": "Thoracic nerves", "division": "pns",
+   "applies_to": {"structures": [], "groups": ["thoracic-nerves"]},
+   "short": "The 12 pairs of thoracic spinal nerves serving the chest and trunk",
+   "levels": {
+    "beginner": {"summary": "There are 12 pairs of thoracic spinal nerves, one for each thoracic segment. They supply the chest wall, back, and abdominal wall.", "points": [
+     {"text": "There are 12 pairs, T1 to T12.", "cite": ["sp_nbk542218"]},
+     {"text": "They supply skin, muscles, and organs of the trunk, including the thorax, the deep back, and the abdominal wall.", "cite": ["sp_nbk542218"]},
+     {"text": "The anterior rami of T1 to T11 form the intercostal nerves, which run between the ribs; T12's is the subcostal nerve.", "cite": ["sp_nbk538238"]}
+    ]},
+    "expert": {"summary": "Thoracic nerves carry sympathetic fibers, and their dorsal ramus branches follow a level-dependent pattern.", "points": [
+     {"text": "Sympathetic pre- and postganglionic fibers travel with the thoracic nerves, because much of the sympathetic trunk arises from this region.", "cite": ["sp_nbk542218"]},
+     {"text": "In thoracic dorsal rami above T6, the medial branch gives muscle and skin supply and the lateral branch muscle supply; below T6 this is reversed.", "cite": ["sp_nbk542218"]},
+     {"text": "The first thoracic nerve also contributes to the brachial plexus.", "cite": ["sp_nbk531473", "sp_nbk538238"]}
+    ]}
+   },
+   "clinical": [],
+   "checks": [
+    {"q": "How many pairs of thoracic spinal nerves are there?", "options": ["12", "8", "5"], "answer": 0, "explain": "There are 8 cervical, 12 thoracic, and 5 lumbar pairs.", "cite": ["sp_nbk542218"]}
+   ]
+  },
+  {
+   "id": "intercostal-nerves", "title": "Intercostal nerves", "division": "pns",
+   "applies_to": {"structures": ["intercostal-nerves"], "groups": []},
+   "short": "Nerves running between the ribs to the chest wall muscles and skin",
+   "levels": {
+    "beginner": {"summary": "The intercostal nerves run in the spaces between the ribs. They move the intercostal muscles and carry sensation from the chest wall.", "points": [
+     {"text": "They are the anterior rami of the thoracic spinal nerves T1 to T11.", "cite": ["sp_nbk538238"]},
+     {"text": "The anterior ramus of T12 runs below the last rib and is called the subcostal nerve.", "cite": ["sp_nbk538238"]},
+     {"text": "In the groove under its rib, the nerve lies below the intercostal artery and vein along most of its course.", "cite": ["sp_nbk538238"]}
+    ]},
+    "expert": {"summary": "Typical intercostal nerves stay in their own space; atypical ones also reach other regions.", "points": [
+     {"text": "The typical intercostal nerves, the third to sixth, stay within their own spaces; the atypical ones go beyond the chest wall.", "cite": ["sp_nbk538238"]},
+     {"text": "Their branches include rami communicantes, muscular branches, a collateral branch, a lateral cutaneous branch, and an anterior cutaneous branch.", "cite": ["sp_nbk538238"]},
+     {"text": "The seventh to eleventh continue into the abdominal wall as thoracoabdominal nerves.", "cite": ["sp_nbk538238"]},
+     {"text": "The first contributes to the brachial plexus, and the second gives the intercostobrachial nerve to the skin of the armpit and upper arm.", "cite": ["sp_nbk538238"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Intercostal neuralgia is shooting, burning, or sharp pain along a nerve's territory, from entrapment, trauma, irritation, or herpes zoster; deep breathing can reproduce it.", "cite": ["sp_nbk538238"]}
+   ],
+   "checks": [
+    {"q": "What is the anterior ramus of T12 called?", "options": ["Subcostal nerve", "Intercostobrachial nerve", "Phrenic nerve"], "answer": 0, "explain": "It runs below the twelfth rib, not between ribs, so it is the subcostal nerve.", "cite": ["sp_nbk538238"]}
+   ]
+  },
+  {
+   "id": "lumbar-plexus", "title": "Lumbar plexus", "division": "pns",
+   "applies_to": {"structures": [], "groups": ["lumbar-plexus"]},
+   "short": "Nerves from L1 to L4 for part of the abdominal wall and the thigh",
+   "levels": {
+    "beginner": {"summary": "The lumbar plexus is a nerve network from the upper lumbar spinal nerves. It supplies muscles and skin of the abdominal wall and much of the thigh.", "points": [
+     {"text": "It arises from branches of the anterior roots of spinal nerves L1 to L4.", "cite": ["sp_nbk542218"]},
+     {"text": "It lies above the pelvic rim and passes through the psoas muscle.", "cite": ["sp_nbk542218"]},
+     {"text": "Its L3 and L4 nerves flex and adduct the thigh and extend the leg, and supply skin of the thigh and medial leg.", "cite": ["sp_nbk542218"]}
+    ]},
+    "expert": {"summary": "It joins the sacral plexus through the lumbosacral trunk; together they supply the whole lower limb.", "points": [
+     {"text": "L1 and L2 give the iliohypogastric, ilioinguinal, and genitofemoral nerves, which supply transversus abdominis and internal oblique and the skin of that region and the genitals.", "cite": ["sp_nbk542218"]},
+     {"text": "The lateral femoral cutaneous nerve takes fibers from L2 and L3; the femoral and obturator nerves both branch from L3 and L4.", "cite": ["sp_nbk542218"]},
+     {"text": "The combined lumbosacral plexus holds roughly 200,000 axons and provides all sensory and motor supply to the lower limb.", "cite": ["sp_nbk542218"]},
+     {"text": "Preganglionic sympathetic neurons are also present at the L1 and L2 levels.", "cite": ["sp_nbk542218"]}
+    ]}
+   },
+   "clinical": [],
+   "checks": [
+    {"q": "Which muscle does the lumbar plexus pass through?", "options": ["Psoas", "Serratus anterior", "Coracobrachialis"], "answer": 0, "explain": "The plexus lies above the pelvic rim within the psoas muscle.", "cite": ["sp_nbk542218"]}
+   ]
+  },
+  {
+   "id": "femoral-nerve", "title": "Femoral nerve", "division": "pns",
+   "applies_to": {"structures": ["femoral-nerve", "anterior-cutaneous-branches-of-femoral-nerve"], "groups": []},
+   "short": "The largest lumbar plexus nerve: hip flexion, knee extension, front of the thigh",
+   "levels": {
+    "beginner": {"summary": "The femoral nerve is the largest nerve of the lumbar plexus. It runs into the front of the thigh, where it supplies the muscles that straighten the knee.", "points": [
+     {"text": "It forms from L2 to L4 and passes through psoas major, then runs between psoas major and iliacus.", "cite": ["sp_nbk556065"]},
+     {"text": "It enters the thigh under the inguinal ligament, in the femoral triangle, where it lies lateral to the femoral artery and vein.", "cite": ["sp_nbk556065"]},
+     {"text": "It supplies the quadriceps femoris, the main extensor of the knee, and muscles that flex the thigh at the hip.", "cite": ["sp_nbk556065"]},
+     {"text": "It carries sensation from the front and inner thigh and, through the saphenous nerve, from the inner leg.", "cite": ["sp_nbk556065"]}
+    ]},
+    "expert": {"summary": "About 4 cm below the inguinal ligament it splits into anterior and posterior divisions.", "points": [
+     {"text": "It forms from the dorsal divisions of the L2 to L4 ventral rami.", "cite": ["sp_nbk556065"]},
+     {"text": "The anterior division gives the nerves to sartorius and pectineus and the medial and intermediate cutaneous nerves of the thigh.", "cite": ["sp_nbk556065"]},
+     {"text": "The posterior division gives the nerves to rectus femoris and the three vasti, the saphenous nerve, and articular branches to the hip and knee.", "cite": ["sp_nbk556065"]},
+     {"text": "The patellar reflex runs through the femoral nerve and L2 to L4: tapping the patellar tendon stimulates quadriceps muscle spindles, and the reflex arc makes the muscle contract.", "cite": ["sp_nbk556065"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Femoral nerve damage causes quadriceps wasting and loss of knee extension, some hip flexion weakness, and numbness of the front and inner thigh and the inner leg.", "cite": ["sp_nbk556065"]},
+    {"text": "A disc herniation affecting the L4 root can abolish the patellar reflex.", "cite": ["sp_nbk556065"]}
+   ],
+   "checks": [
+    {"q": "Which muscle does the femoral nerve supply to straighten the knee?", "options": ["Quadriceps femoris", "Hamstrings", "Adductor longus"], "answer": 0, "explain": "The hamstrings are supplied by the sciatic nerve and adductor longus by the obturator nerve.", "cite": ["sp_nbk556065", "sp_nbk482431", "sp_nbk551640"]},
+    {"q": "In the femoral triangle, what is the order from lateral to medial?", "options": ["Nerve, artery, vein", "Vein, artery, nerve", "Artery, nerve, vein"], "answer": 0, "explain": "The memory aid NAVEL lists nerve, artery, vein, then the empty space with lymphatics, from lateral to medial.", "cite": ["sp_nbk556065"]}
+   ]
+  },
+  {
+   "id": "saphenous-nerve", "title": "Saphenous nerve", "division": "pns",
+   "applies_to": {"structures": ["saphenous-nerve", "infrapatellar-branch-of-saphenous-nerve", "medial-crural-cutaneous-branches-of-saphenous-nerve"], "groups": []},
+   "short": "A purely sensory branch of the femoral nerve for the inner knee, leg, and ankle",
+   "levels": {
+    "beginner": {"summary": "The saphenous nerve is the largest skin branch of the femoral nerve. It carries sensation from the inner side of the knee, leg, and ankle.", "points": [
+     {"text": "It is strictly sensory and has no motor function.", "cite": ["sp_nbk541045"]},
+     {"text": "Its fibers come from L3 and L4, through the femoral nerve.", "cite": ["sp_nbk541045"]},
+     {"text": "It supplies skin on the inner side of the limb, from the lower thigh down to the medial malleolus at the ankle.", "cite": ["sp_nbk541045"]}
+    ]},
+    "expert": {"summary": "It runs through the adductor canal and splits in two near the knee.", "points": [
+     {"text": "It starts in the upper thigh from the posterior division of the femoral nerve, lateral to the femoral artery. In the adductor canal it lies medial to the artery.", "cite": ["sp_nbk541045", "sp_nbk556065"]},
+     {"text": "Leaving the adductor canal at the level of the medial femoral condyle, it divides into an infrapatellar branch, for the front and inner knee, and a sartorial branch, for the medial leg and ankle.", "cite": ["sp_nbk541045"]},
+     {"text": "In the lower third of the leg, the nerve and the saphenous vein are bound together by a common fascia.", "cite": ["sp_nbk541045"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Because the nerve and vein lie so close, removing the saphenous vein for bypass surgery often affects the nerve, leaving numbness or oversensitivity along the inner leg.", "cite": ["sp_nbk541045", "sp_nbk556065"]}
+   ],
+   "checks": [
+    {"q": "What kind of fibers does the saphenous nerve carry?", "options": ["Only sensory fibers", "Only motor fibers", "Both motor and sensory fibers"], "answer": 0, "explain": "It is strictly sensory. The femoral nerve's motor fibers go to muscles such as the quadriceps.", "cite": ["sp_nbk541045", "sp_nbk556065"]}
+   ]
+  },
+  {
+   "id": "obturator-nerve", "title": "Obturator nerve", "division": "pns",
+   "applies_to": {"structures": ["obturator-nerve", "anterior-branch-of-obturator-nerve", "posterior-branch-of-obturator-nerve"], "groups": []},
+   "short": "Supplies the adductor muscles that pull the thigh inward",
+   "levels": {
+    "beginner": {"summary": "The obturator nerve comes from the lumbar plexus and runs through the pelvis to the inner thigh. It powers the muscles that pull the thigh inward (adduction).", "points": [
+     {"text": "It arises from the L2 to L4 roots of the lumbar plexus.", "cite": ["sp_nbk551640"]},
+     {"text": "It leaves the pelvis through the obturator canal to reach the medial thigh.", "cite": ["sp_nbk551640"]},
+     {"text": "It supplies the adductor muscles of the medial compartment of the thigh and carries sensation from skin of the upper inner thigh.", "cite": ["sp_nbk551640"]}
+    ]},
+    "expert": {"summary": "It splits into anterior and posterior branches that run on either side of adductor brevis.", "points": [
+     {"text": "It descends through psoas major, emerges from its medial border near the pelvic brim, and runs behind the common iliac arteries toward the obturator canal.", "cite": ["sp_nbk551640"]},
+     {"text": "The anterior branch runs between adductor longus and adductor brevis, supplies adductor brevis, adductor longus, and gracilis, and ends as a cutaneous branch.", "cite": ["sp_nbk551640"]},
+     {"text": "The posterior branch runs between adductor brevis and adductor magnus and supplies adductor magnus and adductor brevis.", "cite": ["sp_nbk551640"]},
+     {"text": "Where it divides varies: within the obturator canal in about 52% of people, in the thigh in 25%, and inside the pelvis in about 23%.", "cite": ["sp_nbk551640"]},
+     {"text": "It also sends articular branches to the hip and knee joints.", "cite": ["sp_nbk551640"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "In an obturator hernia, the hernia sac follows the obturator canal and can compress the nerve, causing pain in the upper inner thigh.", "cite": ["sp_nbk551640"]},
+    {"text": "Entrapment of the nerve by fascia near the exit of the obturator canal can cause exercise-induced medial thigh pain, typically in athletes.", "cite": ["sp_nbk551640"]}
+   ],
+   "checks": [
+    {"q": "Which movement depends mainly on the obturator nerve?", "options": ["Adduction of the thigh", "Extension of the knee", "Dorsiflexion of the foot"], "answer": 0, "explain": "Knee extension depends on the femoral nerve, and dorsiflexion on the common fibular nerve.", "cite": ["sp_nbk551640", "sp_nbk556065", "sp_nbk532968"]}
+   ]
+  },
+  {
+   "id": "sacral-plexus", "title": "Sacral plexus", "division": "pns",
+   "applies_to": {"structures": [], "groups": ["sacral-plexus"]},
+   "short": "Nerves from L4 to S3 for the buttock, back of the thigh, leg, and foot",
+   "levels": {
+    "beginner": {"summary": "The sacral plexus lies in the pelvis. It gives rise to the sciatic nerve and to the nerves of the buttock and back of the thigh.", "points": [
+     {"text": "Its main branches start below the pelvic rim, inside the pelvic girdle.", "cite": ["sp_nbk542218"]},
+     {"text": "Its branches include the superior and inferior gluteal nerves, the posterior femoral cutaneous nerve, and the sciatic nerve (L4 to S3).", "cite": ["sp_nbk542218"]},
+     {"text": "Through the tibial and common fibular (peroneal) nerves it supplies all the muscles of the leg, ankle, foot, and toes.", "cite": ["sp_nbk542218"]}
+    ]},
+    "expert": {"summary": "The sciatic nerve can be mapped into two separate nerves bound together.", "points": [
+     {"text": "The sciatic nerve can be mapped into a tibial part (L4 to S2) and a common fibular part (L4 to S1).", "cite": ["sp_nbk542218"]},
+     {"text": "The gluteal and sciatic nerves supply the gluteal region and back of the thigh, allowing hip movement and knee flexion.", "cite": ["sp_nbk542218"]},
+     {"text": "The posterior femoral cutaneous nerve (S1 to S3) is solely responsible for skin sensation of the buttock and perineum.", "cite": ["sp_nbk542218"]},
+     {"text": "The pudendal nerve may also branch from the sciatic nerve, and sacral parasympathetic fibers come from S2 to S4.", "cite": ["sp_nbk542218"]}
+    ]}
+   },
+   "clinical": [],
+   "checks": [
+    {"q": "Which two nerves make up the sciatic nerve?", "options": ["Tibial and common fibular", "Femoral and obturator", "Iliohypogastric and ilioinguinal"], "answer": 0, "explain": "Femoral, obturator, iliohypogastric, and ilioinguinal nerves come from the lumbar plexus.", "cite": ["sp_nbk542218"]}
+   ]
+  },
+  {
+   "id": "sciatic-nerve", "title": "Sciatic nerve", "division": "pns",
+   "applies_to": {"structures": ["sciatic-nerve"], "groups": []},
+   "short": "The largest nerve in the body, running down the back of the thigh",
+   "levels": {
+    "beginner": {"summary": "The sciatic nerve is the largest nerve in humans. It runs from the lower back down the back of the thigh and supplies much of the leg and foot.", "points": [
+     {"text": "It forms from the ventral rami of L4 to S3.", "cite": ["sp_nbk482431"]},
+     {"text": "It leaves the pelvis through the greater sciatic foramen, usually below the piriformis muscle.", "cite": ["sp_nbk482431"]},
+     {"text": "It supplies the hamstring muscles at the back of the thigh, which flex the knee.", "cite": ["sp_nbk482431"]},
+     {"text": "Just before the popliteal fossa behind the knee, it divides into the tibial nerve and the common fibular nerve.", "cite": ["sp_nbk482431"]}
+    ]},
+    "expert": {"summary": "It has two divisions, a tibial division and a common fibular division, separated by a septum.", "points": [
+     {"text": "The tibial division supplies semitendinosus, semimembranosus, the long head of biceps femoris, and the posterior part of adductor magnus. The common fibular division supplies the short head of biceps femoris.", "cite": ["sp_nbk482431"]},
+     {"text": "In the thigh it runs deep to the long head of biceps femoris and superficial to adductor magnus.", "cite": ["sp_nbk482431"]},
+     {"text": "Through its branches it gives sensation to the foot and lower leg, except the medial leg, which the saphenous nerve supplies.", "cite": ["sp_nbk482431"]},
+     {"text": "Its relation to piriformis varies. Most often it exits below the muscle undivided; in about 10% of people it passes through or above the muscle.", "cite": ["sp_nbk482431"]},
+     {"text": "The tibial part of the nerve has a richer blood supply than the fibular part.", "cite": ["sp_nbk482431"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Sciatica is irritation or compression of the sciatic nerve, with buttock pain spreading down the leg. Most cases have a spinal cause, such as a disc pressing on the L5 or S1 root.", "cite": ["sp_nbk482431"]},
+    {"text": "Injections into the lower inner part of the buttock put the sciatic nerve at risk.", "cite": ["sp_nbk482431"]}
+   ],
+   "checks": [
+    {"q": "Where does the sciatic nerve usually leave the pelvis?", "options": ["Greater sciatic foramen, below piriformis", "Obturator canal", "Under the inguinal ligament"], "answer": 0, "explain": "The obturator nerve uses the obturator canal, and the femoral nerve passes under the inguinal ligament.", "cite": ["sp_nbk482431", "sp_nbk551640", "sp_nbk556065"]}
+   ]
+  },
+  {
+   "id": "tibial-nerve", "title": "Tibial nerve", "division": "pns",
+   "applies_to": {"structures": ["tibial-nerve", "medial-plantar-nerve", "lateral-plantar-nerve", "common-plantar-digital-branches-of-medial-plantar-nerve", "proper-plantar-digital-branches-of-medial-plantar-nerve", "common-plantar-digital-branches-of-lateral-plantar-nerve", "proper-plantar-digital-branches-of-lateral-plantar-nerve"], "groups": []},
+   "short": "Branch of the sciatic nerve for the calf muscles and the sole of the foot",
+   "levels": {
+    "beginner": {"summary": "The tibial nerve is one of the two end branches of the sciatic nerve. It runs down the back of the leg and supplies the calf muscles and the sole of the foot.", "points": [
+     {"text": "It carries fibers from L4 to S3 and supplies most of the back of the leg and the foot.", "cite": ["sp_nbk537028"]},
+     {"text": "It passes straight down the middle of the popliteal fossa behind the knee, where it is the most superficial structure.", "cite": ["sp_nbk537028"]},
+     {"text": "Its calf muscles, such as gastrocnemius and soleus, point the foot down (plantarflexion), and two deep muscles, flexor digitorum longus and flexor hallucis longus, flex the toes.", "cite": ["sp_nbk537028"]},
+     {"text": "Just past the tarsal tunnel, behind the medial malleolus, it ends as the medial and lateral plantar nerves for the sole of the foot.", "cite": ["sp_nbk537028"]}
+    ]},
+    "expert": {"summary": "Its branches cover the calf, heel, and sole, and its path through the tarsal tunnel matters clinically.", "points": [
+     {"text": "It supplies the superficial calf muscles (gastrocnemius, soleus, plantaris) and the deep ones (popliteus, tibialis posterior, flexor digitorum longus, flexor hallucis longus).", "cite": ["sp_nbk537028"]},
+     {"text": "Its first sensory branch, the medial sural cutaneous nerve, joins the sural communicating branch of the common fibular nerve to form the sural nerve.", "cite": ["sp_nbk537028"]},
+     {"text": "In the tarsal tunnel, from front to back, lie the tibialis posterior tendon, flexor digitorum longus tendon, posterior tibial artery and veins, tibial nerve, and flexor hallucis longus tendon.", "cite": ["sp_nbk537028"]},
+     {"text": "The medial calcaneal nerve branches off just before the tarsal tunnel and supplies the inner heel.", "cite": ["sp_nbk537028"]},
+     {"text": "The medial plantar nerve supplies muscles such as abductor hallucis and flexor digitorum brevis; the lateral plantar nerve supplies muscles including the interossei and adductor hallucis.", "cite": ["sp_nbk537028"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Tarsal tunnel syndrome is compression of the tibial nerve in the tarsal tunnel. It commonly causes burning pain, tingling, or numbness of the sole and toes.", "cite": ["sp_nbk537028"]},
+    {"text": "Deep posterior compartment syndrome can deprive the nerve of blood, causing numbness of the sole and weak toe flexion and plantarflexion.", "cite": ["sp_nbk537028"]}
+   ],
+   "checks": [
+    {"q": "Which nerves are the end branches of the tibial nerve?", "options": ["Medial and lateral plantar nerves", "Superficial and deep fibular nerves", "Sural and saphenous nerves"], "answer": 0, "explain": "The superficial and deep fibular nerves come from the common fibular nerve, and the saphenous nerve comes from the femoral nerve.", "cite": ["sp_nbk537028", "sp_nbk532968", "sp_nbk541045"]}
+   ]
+  },
+  {
+   "id": "common-fibular-nerve", "title": "Common fibular (peroneal) nerve", "division": "pns",
+   "applies_to": {"structures": ["common-fibular-nerve", "superficial-fibular-nerve", "deep-fibular-nerve"], "groups": []},
+   "short": "Wraps around the fibular neck; lifts the foot and turns it outward",
+   "levels": {
+    "beginner": {"summary": "The common fibular (peroneal) nerve is the other end branch of the sciatic nerve. It winds around the outside of the knee and supplies the muscles that lift the foot and turn it outward.", "points": [
+     {"text": "It carries fibers from L4 to S2.", "cite": ["sp_nbk532968"]},
+     {"text": "It passes behind the head of the fibula and divides at the fibular neck into the superficial and deep fibular nerves.", "cite": ["sp_nbk532968"]},
+     {"text": "The deep fibular nerve supplies the anterior leg muscles, which lift the foot (dorsiflexion); the superficial fibular nerve supplies the lateral muscles, which turn it outward (eversion).", "cite": ["sp_nbk532968", "sp_nbk482431"]}
+    ]},
+    "expert": {"summary": "Its sensory branches cover the outer leg and the top of the foot.", "points": [
+     {"text": "The superficial fibular nerve carries sensation from the anterolateral leg, from midway down, and most of the top of the foot and toes.", "cite": ["sp_nbk532968"]},
+     {"text": "In the foot, the deep fibular nerve carries sensation only from the skin between the first and second toes.", "cite": ["sp_nbk532968", "sp_nbk482431"]},
+     {"text": "A small branch, the lateral sural cutaneous nerve, gives sensation just below and outside the knee.", "cite": ["sp_nbk532968"]},
+     {"text": "The deep fibular nerve runs with the anterior tibial artery between the anterior leg muscles and divides in front of the ankle into medial and lateral branches.", "cite": ["sp_nbk532968"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "At the fibular neck it is covered only by skin, fat, and fascia, so blows to the outside of the knee, fibular neck fractures, and tight casts often injure it.", "cite": ["sp_nbk532968"]},
+    {"text": "Injury typically causes foot drop: the foot cannot be lifted, so the toes drag during walking. Eversion and sensation over the outer leg and top of the foot are usually lost too.", "cite": ["sp_nbk532968"]}
+   ],
+   "checks": [
+    {"q": "Damage to the common fibular nerve at the fibular neck typically causes which sign?", "options": ["Foot drop", "Loss of the patellar reflex", "Numbness of the sole"], "answer": 0, "explain": "The patellar reflex runs through the femoral nerve, and the sole is supplied by the tibial nerve's plantar branches.", "cite": ["sp_nbk532968", "sp_nbk556065", "sp_nbk537028"]}
+   ]
+  },
+  {
+   "id": "sural-nerve", "title": "Sural nerve", "division": "pns",
+   "applies_to": {"structures": ["sural-nerve", "medial-sural-cutaneous-nerve", "sural-communicating-branch-of-common-fibular-nerve"], "groups": []},
+   "short": "A purely sensory nerve for the outer side of the heel and foot",
+   "levels": {
+    "beginner": {"summary": "The sural nerve is a sensory nerve at the back of the leg. It carries sensation from the outer side of the heel and foot.", "points": [
+     {"text": "It is purely sensory and carries fibers from L4 to S1.", "cite": ["sp_nbk557715"]},
+     {"text": "It is classically formed by the medial sural cutaneous nerve, from the tibial nerve, joining the lateral sural cutaneous nerve, from the common fibular nerve.", "cite": ["sp_nbk557715"]},
+     {"text": "It runs down behind the lateral malleolus and supplies the outer heel and the lateral border of the foot.", "cite": ["sp_nbk557715", "sp_nbk537028"]}
+    ]},
+    "expert": {"summary": "How it forms varies from person to person.", "points": [
+     {"text": "In roughly 41 to 52% of cases it forms from the medial sural cutaneous nerve joining the fibular (peroneal) communicating nerve; other patterns are less common.", "cite": ["sp_nbk557715"]},
+     {"text": "The medial sural cutaneous nerve descends between the two heads of gastrocnemius; the union usually happens in the middle or lower third of the leg.", "cite": ["sp_nbk557715"]},
+     {"text": "About 6 cm above the lateral malleolus it gives a lateral calcaneal branch. Below the malleolus, one end branch joins the superficial fibular nerve and the other reaches the lateral border of the foot.", "cite": ["sp_nbk557715"]},
+     {"text": "The lesser saphenous vein and the superficial sural artery run with it, usually just behind it.", "cite": ["sp_nbk557715"]}
+    ]}
+   },
+   "clinical": [],
+   "checks": [
+    {"q": "Which two nerves classically join to form the sural nerve?", "options": ["Medial and lateral sural cutaneous nerves", "Saphenous and obturator nerves", "Superficial and deep fibular nerves"], "answer": 0, "explain": "The medial sural cutaneous nerve comes from the tibial nerve and the lateral one from the common fibular nerve.", "cite": ["sp_nbk557715"]}
+   ]
+  },
+  {
+   "id": "pudendal-nerve", "title": "Pudendal nerve", "division": "pns",
+   "applies_to": {"structures": ["pudendal-nerve"], "groups": []},
+   "short": "Supplies the perineum, the external anal and urethral sphincters, and genital skin",
+   "levels": {
+    "beginner": {"summary": "The pudendal nerve supplies the perineum. It controls the voluntary sphincters of the anus and urethra and carries sensation from the genitals.", "points": [
+     {"text": "It forms from the ventral rami of S2 to S4.", "cite": ["sp_nbk554736"]},
+     {"text": "It supplies the external anal sphincter and the external urethral sphincter, allowing voluntary control of defecation and urination.", "cite": ["sp_nbk554736"]},
+     {"text": "It carries sensation from the external genitalia and the skin around the anus.", "cite": ["sp_nbk554736"]}
+    ]},
+    "expert": {"summary": "It loops out of the pelvis and back into the perineum, then gives three branches.", "points": [
+     {"text": "It leaves the pelvis through the greater sciatic foramen below piriformis, curves around the sacrospinous ligament near the ischial spine, and enters the perineum through the lesser sciatic foramen.", "cite": ["sp_nbk554736"]},
+     {"text": "It then runs in the pudendal (Alcock's) canal on the obturator internus muscle, alongside branches of the internal pudendal vessels.", "cite": ["sp_nbk554736"]},
+     {"text": "Its branches are the inferior rectal nerve, the perineal nerve, and the dorsal nerve of the penis or clitoris.", "cite": ["sp_nbk554736"]},
+     {"text": "The inferior rectal nerve carries sharp, somatic sensation from the anal canal below the pectinate line; above that line, sensation is dull and visceral and travels with autonomic nerves.", "cite": ["sp_nbk554736"]},
+     {"text": "The dorsal nerve of the penis or clitoris is purely sensory, supplying the shaft and glans.", "cite": ["sp_nbk554736"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Stretching during childbirth can injure the nerve and cause fecal or urinary incontinence. Function is usually regained without intervention.", "cite": ["sp_nbk554736"]},
+    {"text": "Chronic pressure near the ischial spine, as from a bicycle seat, can cause pudendal neuralgia: perineal pain that is worse when sitting.", "cite": ["sp_nbk554736"]}
+   ],
+   "checks": [
+    {"q": "Which spinal nerves form the pudendal nerve?", "options": ["S2 to S4", "L2 to L4", "C5 to T1"], "answer": 0, "explain": "L2 to L4 form nerves such as the femoral and obturator, and C5 to T1 form the brachial plexus.", "cite": ["sp_nbk554736", "sp_nbk556065", "sp_nbk551640", "sp_nbk531473"]}
+   ]
+  },
+  {
+   "id": "sympathetic-trunk", "title": "Sympathetic trunk", "division": "pns",
+   "applies_to": {"structures": [], "groups": ["sympathetic-trunk"]},
+   "short": "A chain of ganglia beside the spine that relays sympathetic signals",
+   "levels": {
+    "beginner": {"summary": "The sympathetic trunk is a chain of ganglia beside the vertebral column. It relays sympathetic signals that adjust smooth muscle, the heart, and glands without conscious control.", "points": [
+     {"text": "Preganglionic sympathetic fibers start in the lateral horn of the cord from T1 to L2.", "cite": ["sp_nbk542218"]},
+     {"text": "They reach the paravertebral ganglia of the sympathetic trunk through white rami communicantes.", "cite": ["sp_nbk542218"]},
+     {"text": "From the ganglia, postganglionic fibers travel through gray rami communicantes to smooth muscle, cardiac muscle, and glands.", "cite": ["sp_nbk542218"]}
+    ]},
+    "expert": {"summary": "The trunk is linked to the spinal nerves and ganglia along its length.", "points": [
+     {"text": "Neural crest cells help form the sympathetic ganglia, as they do the dorsal root ganglia.", "cite": ["sp_nbk559056"]},
+     {"text": "Dorsal root ganglia connect with the sympathetic chain through rami communicantes; the white ramus also carries pain signals from the intervertebral discs.", "cite": ["sp_nbk532291"]},
+     {"text": "Each typical intercostal nerve runs laterally behind the sympathetic trunk and exchanges visceral signals with its thoracic ganglion through gray and white rami.", "cite": ["sp_nbk538238"]},
+     {"text": "Brachial plexus fibers carry autonomic fibers, especially from T1, for vasomotor control of the upper limb.", "cite": ["sp_nbk542218"]}
+    ]}
+   },
+   "clinical": [],
+   "checks": [
+    {"q": "What connects the spinal nerves with the sympathetic trunk?", "options": ["Rami communicantes", "Dorsal rami", "Fila radicularia"], "answer": 0, "explain": "White rami carry preganglionic fibers in, and gray rami carry postganglionic fibers back out.", "cite": ["sp_nbk542218"]}
+   ]
+  },
+  {
+   "id": "sympathetic-chain", "title": "Sympathetic chain and its ganglia", "division": "pns",
+   "applies_to": {"structures": ["sympathetic-trunk", "ganglia-of-sympathetic-trunk"], "groups": []},
+   "short": "Paired chains of ganglia beside the spine, from the skull base to the coccyx",
+   "levels": {
+    "beginner": {"summary": "Each sympathetic chain is a string of ganglia running beside the vertebral column from the base of the skull to the coccyx. Fibers from the spinal cord relay here on their way to the organs.", "points": [
+     {"text": "There is a left and a right chain, each running beside the vertebral column from the skull base to the coccyx.", "cite": ["sp_nbk563206"]},
+     {"text": "Its ganglia are grouped as cervical, thoracic, lumbar, and sacral.", "cite": ["sp_nbk563206"]},
+     {"text": "Preganglionic neurons start in the spinal cord from T1 to L2 and synapse on neurons in the ganglia, which send postganglionic fibers on to their targets.", "cite": ["sp_nbk542195", "sp_nbk563206"]},
+     {"text": "The sympathetic system drives the fight-or-flight response, for example widening the pupil and raising the heart rate.", "cite": ["sp_nbk542195"]}
+    ]},
+    "expert": {"summary": "In the neck the chain has three ganglia, and the top one carries the sympathetic supply to the eye.", "points": [
+     {"text": "The cervical chain has superior, middle, and inferior ganglia. In about 80% of people the inferior one fuses with the first thoracic ganglion to form the stellate ganglion.", "cite": ["sp_nbk563206"]},
+     {"text": "The superior cervical ganglion is the largest and usually lies in front of the C2 to C3 transverse processes; the middle cervical ganglion is the smallest and is often absent.", "cite": ["sp_nbk563206"]},
+     {"text": "White rami communicantes, which bring preganglionic fibers into the chain, exist only from T1 to L2. Gray rami send postganglionic fibers out to spinal nerves; the superior cervical ganglion sends them to C1 to C4.", "cite": ["sp_nbk563206"]},
+     {"text": "The pupil's sympathetic pathway runs from the hypothalamus to the cord at C8 to T2, up the chain without synapsing to the superior cervical ganglion, then along the carotid arteries.", "cite": ["sp_nbk563206"]},
+     {"text": "Preganglionic neurons release acetylcholine in the ganglia. Most postganglionic neurons release norepinephrine or epinephrine, but those to sweat glands use acetylcholine.", "cite": ["sp_nbk542195"]}
+    ]}
+   },
+   "clinical": [
+    {"text": "Damage along the eye's sympathetic pathway, including the cervical chain, causes Horner syndrome: a drooping eyelid (ptosis), a small pupil (miosis), and loss of sweating (anhidrosis).", "cite": ["sp_nbk563206", "sp_nbk542195"]},
+    {"text": "The cervical chain lies on the longus colli muscle just behind the carotid sheath, so it is at risk during surgery in that part of the neck.", "cite": ["sp_nbk563206"]}
+   ],
+   "checks": [
+    {"q": "Which ganglion forms when the inferior cervical ganglion fuses with the first thoracic ganglion?", "options": ["Stellate ganglion", "Superior cervical ganglion", "Dorsal root ganglion"], "answer": 0, "explain": "The superior cervical ganglion is the largest cervical ganglion, and dorsal root ganglia hold the cell bodies of sensory neurons.", "cite": ["sp_nbk563206", "sp_nbk532291"]}
+   ]
+  }
+ ],
+ "glossary": [
+  {"term": "Central nervous system (CNS)", "definition": "The brain and the spinal cord.", "cite": ["sp_nbk553239"]},
+  {"term": "Peripheral nervous system (PNS)", "definition": "The nerves that link the CNS with the rest of the body. Spinal nerves belong to it, though they branch directly from the spinal cord.", "cite": ["sp_nbk542218"]},
+  {"term": "Grey matter", "definition": "Nervous tissue rich in nerve cell bodies. It forms the cortex of the brain and the H-shaped core of the spinal cord.", "cite": ["sp_nbk559056", "sp_nbk553239"]},
+  {"term": "White matter", "definition": "Nervous tissue made mostly of myelinated nerve fibers, which give it a pale look.", "cite": ["sp_nbk559056"]},
+  {"term": "Tract", "definition": "A bundle of nerve fibers running together inside the brain or spinal cord. Ascending tracts are mainly sensory, descending tracts mainly motor.", "cite": ["sp_nbk559056", "sp_nbk544297"]},
+  {"term": "Funiculus", "definition": "One of the three columns of white matter on each side of the spinal cord: posterior, lateral, or anterior.", "cite": ["sp_nbk559056"]},
+  {"term": "Nucleus (in the CNS)", "definition": "A cluster of nerve cell bodies deep in the brain or brainstem, such as a cranial nerve nucleus.", "cite": ["sp_nbk553239", "sp_nbk544297"]},
+  {"term": "Ganglion", "definition": "The dorsal root ganglion, a swelling on the dorsal root, holds sensory cell bodies; preganglionic sympathetic fibers run to the paravertebral ganglia of the sympathetic trunk.", "cite": ["sp_nbk559056", "sp_nbk542218"]},
+  {"term": "Mixed nerve", "definition": "A nerve that carries both sensory and motor fibers. All spinal nerves are mixed.", "cite": ["sp_nbk542218"]},
+  {"term": "Dorsal and ventral roots", "definition": "The two roots of each spinal nerve. The dorsal (posterior) root is sensory; the ventral (anterior) root is motor.", "cite": ["sp_nbk559056"]},
+  {"term": "Ramus", "definition": "A main branch of a spinal nerve. After leaving the spine, each spinal nerve divides into a dorsal and a ventral ramus.", "cite": ["sp_nbk542218"]},
+  {"term": "Rami communicantes", "definition": "Small white and gray branches that link spinal nerves with the ganglia of the sympathetic trunk.", "cite": ["sp_nbk542218"]},
+  {"term": "Plexus", "definition": "A network where fibers from several spinal nerves join, mix, and regroup into new nerves, as in the brachial plexus.", "cite": ["sp_nbk542218", "sp_nbk531473"]},
+  {"term": "Dermatome", "definition": "The area of skin supplied by the nerve fibers of a single spinal root.", "cite": ["sp_nbk542218"]},
+  {"term": "Myotome", "definition": "The group of skeletal muscles supplied by a single spinal nerve.", "cite": ["sp_nbk542218"]},
+  {"term": "Afferent", "definition": "Carrying signals toward the CNS; sensory fibers are afferent.", "cite": ["sp_nbk559056", "sp_nbk544297"]},
+  {"term": "Efferent", "definition": "Carrying signals away from the CNS; motor fibers are efferent.", "cite": ["sp_nbk559056", "sp_nbk544297"]},
+  {"term": "Somatic", "definition": "Somatic motor fibers drive skeletal muscle, and somatic sensory fibers return sensation from the skin.", "cite": ["sp_nbk542218", "sp_nbk538238"]},
+  {"term": "Autonomic nervous system", "definition": "The part of the nervous system that controls the organs, heart, and glands without conscious effort. It has sympathetic and parasympathetic divisions.", "cite": ["sp_nbk542218"]},
+  {"term": "Decussation", "definition": "A place where nerve fibers cross the midline to the opposite side, such as the pyramidal decussation in the medulla.", "cite": ["sp_nbk559056", "sp_nbk551589"]},
+  {"term": "Upper and lower motor neurons", "definition": "Upper motor neurons run from the cortex down to the cord; lower motor neurons run from the anterior horn out to the muscles.", "cite": ["sp_nbk559056"]},
+  {"term": "Pseudounipolar neuron", "definition": "A sensory neuron with a single axon that splits in two, one branch to the body and one into the spinal cord. Dorsal root ganglion cells are this type.", "cite": ["sp_nbk532291"]},
+  {"term": "Meninges", "definition": "The three membranes covering the brain and spinal cord: dura, arachnoid, and pia mater.", "cite": ["sp_nbk539882"]},
+  {"term": "Cerebrospinal fluid (CSF)", "definition": "The fluid in the subarachnoid space and central canal that cushions the brain and spinal cord.", "cite": ["sp_nbk539882", "sp_nbk559056"]}
+ ]
+}

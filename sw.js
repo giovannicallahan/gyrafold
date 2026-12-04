@@ -10,7 +10,7 @@
  *
  * Same-origin GET requests only. Nothing here talks to any other host.
  */
-const VERSION = "2026-12-02.3";
+const VERSION = "2026-12-04.1";
 const SHELL_CACHE = "gyrafold-shell-" + VERSION;
 const RUNTIME_CACHE = "gyrafold-runtime-" + VERSION;
 const MODELS_CACHE = "gyrafold-models-v1"; // also named in atlas-viewer.html
@@ -23,6 +23,7 @@ const SHELL = [
   "./artificial.html",
   "./imaging.html",
   "./scans.html",
+  "./nervous.html",
   "./privacy.html",
   "./manifest.webmanifest",
   "./assets/favicon.svg",
@@ -43,6 +44,8 @@ const SHELL = [
   "./content/ann.json",
   "./content/imaging.json",
   "./content/atlas-depth.json",
+  "./content/nervous.json",
+  "./content/nervous-manifest.json",   // the nervous-system model pack is saved the first time the page is opened
   "./scans/scans.json",   // the scan images themselves are saved the first time the page is opened
   "./atlas-manifest.json",
   "./models/packs.json"   // lists the two model packs; needed to find them offline
