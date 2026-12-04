@@ -1189,29 +1189,65 @@ function altMats(sid) {
   if (!a) { const m = matByStruct.get(sid); a = { mid: m.clone(), faint: m.clone() }; altMatByStruct.set(sid, a); }
   return a;
 }
+// Parts of the route that enclose other parts of it (the whole cerebrum around the thalamus): drawn see-through, or they would hide the path.
+function routeShells(r) {
+  if (r.shells) return r.shells;
+  const boxes = new Map();
+  for (const st of r.p.steps) for (const part of st.parts) {
+    let b = boxes.get(part.id);
+    if (!b) boxes.set(part.id, b = new THREE.Box3());
+    for (const m of partMeshes(part)) b.union(m.geometry.boundingBox);
+  }
+  // only a bulky central part counts as a shell (the cerebrum, the cerebellum), never a nerve, a tract or a small paired nucleus
+  const shells = new Set(), inner = new Set(), c = new THREE.Vector3(), sz = new THREE.Vector3();
+  const vol = bx => { bx.getSize(sz); return sz.x * sz.y * sz.z; };
+  for (const [a, ba] of boxes) {
+    if (ba.isEmpty() || structsById.get(a).division !== 'cns') continue;
+    ba.getSize(sz);
+    if (Math.min(sz.x, sz.y, sz.z) < 0.05) continue;
+    const va = vol(ba);
+    for (const [b, bb] of boxes) {
+      if (a === b || bb.isEmpty()) continue;
+      if (ba.containsPoint(bb.getCenter(c)) && va > 20 * vol(bb)) { shells.add(a); inner.add(b); }
+    }
+  }
+  for (const a of shells) inner.delete(a);
+  return (r.shells = { shells, inner });
+}
 function applyRouteLook() {
-  const L = routeLevels();
+  const L = routeLevels(), { shells, inner } = routeShells(route);
+  // a part inside a see-through shell is drawn after it and over it, so the shell's many folds cannot haze it
+  const over = (mat, on) => { mat.depthTest = !on; if (on && !mat.transparent) { mat.transparent = true; mat.needsUpdate = true; } };
   for (const [sid, mat] of matByStruct) {
     const base = baseColorByStruct.get(sid), lv = L.get(sid);
     styleMat(mat, base, lv ? 2 : 0);
+    mat.depthTest = true;
     if (!lv) continue;
+    const shell = shells.has(sid), deep = inner.has(sid);
+    if (shell) setOpacity(mat, route.step >= 0 ? 0.3 : 0.1); // a chosen step shows it more solid
+    if (deep) over(mat, true);
     for (const m of meshesByStruct.get(sid) || []) { // honour a step's side: only that half is lit
       const k = meshLevel(lv, m.userData.side);
+      if (deep && k >= 1) m.renderOrder = 5;
       if (k >= 2) continue;
       const a = altMats(sid), alt = k === 1 ? a.mid : a.faint;
       styleMat(alt, base, k);
+      alt.depthTest = true;
+      if (shell && k === 1) setOpacity(alt, 0.07);
+      if (deep && k === 1) over(alt, true);
       m.material = alt;
     }
   }
 }
 function applyLook() {
   if (!ready3D) return;
-  for (const m of pickables) { const mat = matByStruct.get(m.userData.sid); if (m.material !== mat) m.material = mat; }
+  for (const m of pickables) { const mat = matByStruct.get(m.userData.sid); if (m.material !== mat) m.material = mat; m.renderOrder = 0; }
   const sel = selectedIds(), anySel = sel.size > 0 || !!route;
   if (route) applyRouteLook();
   else for (const [sid, mat] of matByStruct) {
     const s = structsById.get(sid), base = baseColorByStruct.get(sid);
     mat.color.copy(base);
+    mat.depthTest = true;
     mat.emissive.setRGB(0, 0, 0);
     if (sel.has(sid)) { setOpacity(mat, 1); mat.emissive.copy(base).multiplyScalar(0.35); }
     else if (s.division !== activeDiv && activeDiv !== 'paths') { mat.color.lerp(greyColor, 0.7); setOpacity(mat, anySel ? 0.06 : 0.14); }
