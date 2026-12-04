@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Explore a 3D model of the whole nervous system: the central and peripheral divisions, with short cited lessons for each part.">
+<link rel="icon" href="./assets/favicon.svg">
+<link rel="canonical" href="https://gyrafold.com/nervous.html">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0b1120">
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon-180.png">
+<title>Nervous system: Gyrafold</title>
+<style>
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("./vendor/fonts/atkinson-hyperlegible-next-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("./vendor/fonts/bricolage-grotesque-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  --bg-0:#060912; --bg-1:#0b1120; --bg-2:#111a2e;
+  --surface:rgba(16,24,42,.72); --surface-solid:#121b30; --border:rgba(148,163,209,.16);
+  --text:#e8ecf6; --muted:#9aa5bd; --faint:#6b7590;
+  --violet:#8b6cff; --cyan:#22d3ee; --pink:#f472b6; --green:#34d399; --amber:#fbbf24; --red:#f87171;
+  --grad:linear-gradient(135deg,#8b6cff 0%,#22d3ee 100%);
+  --radius:14px; --radius-sm:10px; --shadow:0 10px 40px rgba(0,0,0,.45);
+  --link:#a5b4fc;
+}
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--bg-0);color:var(--text);font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;font-size:16px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;z-index:0}
+body::after{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 60vw 60vw at 0% 0%,rgba(139,108,255,.18) 0%,transparent 65%),radial-gradient(ellipse 55vw 55vw at 100% 100%,rgba(34,211,238,.16) 0%,transparent 65%);filter:blur(120px);pointer-events:none;z-index:0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+a{color:var(--link)}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque",sans-serif;line-height:1.2;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header (same as scans.html and imaging.html) */
+#topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:8px clamp(14px,4vw,48px);min-height:60px;background:rgba(10,15,28,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:1.1rem;color:var(--text);min-height:44px}
+.modes{display:flex;gap:4px;flex-wrap:wrap}
+.modes a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:.88rem;border:1px solid transparent}
+.modes a:hover{color:var(--text)}
+.modes a[aria-current="page"]{color:var(--text);border-color:rgba(139,108,255,.55);background:rgba(139,108,255,.14)}
+
+main{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 clamp(14px,4vw,40px) 30px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+#opening{padding:20px 0 12px}
+#opening h1{font-size:clamp(1.5rem,4vw,2.2rem);margin-bottom:4px}
+#opening h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);max-width:68ch}
+.note-small{color:var(--muted);font-size:.85rem}
+
+/* buttons */
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:3px;background:var(--surface-solid)}
+.seg button{min-height:40px;min-width:44px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:.9rem;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--grad);color:#060912;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--border);background:var(--surface-solid);color:var(--text);font-weight:600;text-decoration:none;font-size:.9rem}
+.btn[hidden]{display:none}
+#lesson{scroll-margin-top:76px}
+.btn:hover:not(:disabled){border-color:rgba(139,108,255,.55)}
+.btn.small{padding:0 12px;font-size:.86rem;font-weight:500}
+.btn[aria-pressed="true"]{border-color:rgba(34,211,238,.6);background:rgba(34,211,238,.14)}
+
+/* layout: viewer left, panel right; one column on phones */
+#layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,430px);gap:22px;align-items:start}
+#viewer-col{position:sticky;top:76px;min-width:0}
+#stage{position:relative;height:calc(100vh - 290px);min-height:380px;background:radial-gradient(ellipse at 50% 40%,#111a2e 0%,#060912 75%);border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;touch-action:none}
+#c{display:block;width:100%;height:100%;cursor:grab}
+#c:active{cursor:grabbing}
+#status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--muted);background:rgba(6,9,18,.82)}
+#status[hidden]{display:none}
+#sel-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:8px;min-height:44px;font-size:.92rem}
+#sel-bar .txt{flex:1 1 180px;min-width:0;color:var(--muted);overflow-wrap:anywhere}
+#sel-bar .txt strong{color:var(--text)}
+.ctl-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.ctl-row .lbl{color:var(--muted);font-size:.86rem;margin-right:2px}
+
+#panel{min-width:0}
+#tabs{display:flex;width:100%;border:1px solid var(--border);border-radius:999px;padding:3px;background:var(--surface-solid)}
+#tabs button{flex:1 1 0;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-weight:500}
+#tabs button[aria-selected="true"]{background:var(--grad);color:#060912;font-weight:600}
+.tabpanel{margin-top:12px}
+.tabpanel[hidden]{display:none}
+.search{display:block;width:100%;min-height:44px;padding:0 14px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface-solid);color:var(--text);font:inherit}
+.search::placeholder{color:var(--muted)}
+.list{margin-top:8px;max-height:46vh;overflow:auto;border:1px solid var(--border);border-radius:var(--radius-sm);background:rgba(10,15,28,.55);padding:4px}
+.grp{border-radius:8px}
+.grp-row{display:flex;align-items:stretch;gap:4px}
+.grp-toggle{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 8px;border:0;border-radius:8px;background:transparent;text-align:left;font-weight:600}
+.grp-toggle:hover,.item:hover{background:rgba(148,163,209,.08)}
+.chev{flex:none;width:14px;color:var(--muted);transition:transform .15s}
+.grp-toggle[aria-expanded="true"] .chev{transform:rotate(90deg)}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+.gname{min-width:0;overflow-wrap:anywhere}
+.count{flex:none;margin-left:auto;color:var(--muted);font-weight:500;font-size:.82rem;background:rgba(148,163,209,.1);border-radius:999px;padding:0 8px}
+.grp-show{flex:none;min-height:44px;min-width:56px;padding:0 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface-solid);font-size:.84rem;color:var(--muted)}
+.grp-show[aria-pressed="true"]{color:var(--text);border-color:rgba(34,211,238,.6);background:rgba(34,211,238,.14)}
+.grp-body{padding-left:14px;border-left:1px solid var(--border);margin-left:14px}
+.grp-body[hidden]{display:none}
+.grp-body ul{list-style:none}
+.item{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:4px 8px;border:0;border-radius:8px;background:transparent;text-align:left;font-size:.93rem}
+.item[aria-pressed="true"]{background:rgba(34,211,238,.16);color:#fff;font-weight:600}
+.item span:last-child{min-width:0;overflow-wrap:anywhere}
+.sw{flex:none;width:12px;height:12px;border-radius:3px;border:1px solid rgba(255,255,255,.3)}
+.empty{color:var(--muted);padding:10px;font-size:.9rem}
+
+#lesson{margin-top:14px}
+#lesson h2{font-size:1.3rem;margin-bottom:4px;overflow-wrap:anywhere}
+#lesson h3{font-size:1.05rem;margin:12px 0 4px}
+#lesson h4{font-size:.98rem;margin:16px 0 6px}
+#lesson p{margin:6px 0}
+#lesson ul.pts{padding-left:20px}
+#lesson ul.pts li{margin:6px 0}
+#lesson .meta{color:var(--muted);font-size:.88rem}
+#lesson .inherit{color:var(--amber);font-size:.88rem}
+#lesson .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+.q{margin:12px 0;padding:12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:rgba(10,15,28,.5)}
+.q .opts{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.q .opt{min-height:44px;padding:6px 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface-solid);text-align:left}
+.q .opt.right{border-color:var(--green);background:rgba(52,211,153,.16)}
+.q .opt.wrong{border-color:var(--red);background:rgba(248,113,113,.14)}
+.q .fb{min-height:1.2em;font-size:.92rem}
+.q .fb strong.ok{color:var(--green)}
+.q .fb strong.no{color:var(--red)}
+
+/* cite markers (same as scans.html) */
+.cite{position:relative;display:inline-block;margin:0 1px 0 3px;padding:1px 6px;min-width:22px;border:0;border-radius:5px;background:rgba(88,166,255,.14);color:#9ccbff;font-size:.72rem;line-height:1.5;vertical-align:super;font-weight:600}
+.cite::after{content:"";position:absolute;left:0;right:0;top:50%;height:40px;transform:translateY(-50%)}
+.cite:hover{background:rgba(88,166,255,.28)}
+@media (max-width:760px){
+  .cite{margin:0 3px 0 4px;padding:2px 8px;min-width:26px;vertical-align:super}
+  .cite::after{left:-4px;right:-4px;height:44px}
+}
+#cite-pop{position:absolute;z-index:80;max-width:min(420px,calc(100vw - 24px));padding:14px 16px;background:#16213b;border:1px solid rgba(148,163,209,.35);border-radius:var(--radius-sm);box-shadow:var(--shadow);font-size:.88rem;color:var(--text)}
+#cite-pop[hidden]{display:none}
+#cite-pop p{margin-bottom:6px;padding-right:30px}
+#cite-pop a{word-break:break-all}
+#cite-pop .close{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:1.2rem}
+ol.srcs{padding-left:28px}
+ol.srcs li{margin:8px 0;color:var(--text);font-size:.9rem}
+ol.srcs a{word-break:break-all}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18px clamp(14px,4vw,40px);color:var(--muted);font-size:.88rem;max-width:1280px;margin:0 auto}
+footer .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-top:10px}
+footer p{margin:4px 0;max-width:90ch}
+#foot-sources{max-width:1280px;margin:0 auto;padding:0 clamp(14px,4vw,40px) 30px;position:relative;z-index:1}
+
+/* phones and narrow windows: viewer on top, panel below */
+@media (max-width:860px){
+  #layout{grid-template-columns:1fr;gap:14px}
+  #viewer-col{position:static}
+  #stage{height:45vh;height:45svh;min-height:260px}
+  .list{max-height:50vh}
+}
+@media (max-width:760px){
+  #topbar{position:relative}
+  .modes a{padding:0 10px;font-size:.84rem}
+  #opening{padding:14px 0 8px}
+  .card{padding:14px}
+}
+@media (max-width:400px){
+  .brand{font-size:1rem}
+  .modes a{padding:0 8px}
+  .btn.small{padding:0 10px}
+  .seg button{padding:0 10px}
+}
+</style>
+</head>
+<body>
+
+<header id="topbar">
+  <a href="./index.html" class="brand" aria-label="Gyrafold home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ng" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#8b6cff"/>
+          <stop offset="100%" stop-color="#22d3ee"/>
+        </linearGradient>
+      </defs>
+      <circle cx="15" cy="15" r="4.5" stroke="url(#ng)" stroke-width="1.8" fill="none"/>
+      <path d="M15 10.5 C14 6, 10 4, 8 2" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M15 10.5 C16.5 7, 20 5.5, 22 3.5" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M18.9 13 C22 12, 25.5 10, 28 9" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M18.9 17 C22 19, 26 20.5, 28 22" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M15 19.5 C14 23, 11 26, 9 28" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M11.1 17 C8 18.5, 5 20, 2 21" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    </svg>
+    Gyrafold
+  </a>
+  <nav class="modes" aria-label="Modes">
+    <a href="./index.html">Site home</a>
+    <a href="./atlas-viewer.html">Whole brain</a>
+    <a href="./neuron.html">Neuron</a>
+    <a href="./imaging.html">Imaging</a>
+    <a href="./scans.html">Real scans</a>
+    <a href="./nervous.html" aria-current="page">Nervous system</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section id="opening" aria-labelledby="h-open">
+    <h1 id="h-open">Nervous <span>system</span></h1>
+    <p class="lede">Choose Central or Peripheral, then tap a part in the 3D view or in the list to read about it.</p>
+  </section>
+
+  <div id="layout">
+    <div id="viewer-col">
+      <div id="stage">
+        <canvas id="c" role="img" aria-label="3D model of the nervous system inside a faint skeleton. Drag to turn it, pinch or scroll to zoom, tap a part to pick it. Everything here can also be done from the list."></canvas>
+        <div id="status" role="status">Loading the 3D model…</div>
+      </div>
+      <div id="sel-bar" aria-live="polite">
+        <span class="txt" id="sel-txt">Tap a part in the 3D view, or pick one from the list.</span>
+        <button type="button" class="btn small" id="sel-read" hidden>Read about it</button>
+        <button type="button" class="btn small" id="sel-clear" hidden>Clear</button>
+      </div>
+      <div class="ctl-row" role="group" aria-label="Camera views">
+        <button type="button" class="btn small view-btn" data-view="body" disabled>Whole body</button>
+        <button type="button" class="btn small view-btn" data-view="head" disabled>Head and neck</button>
+        <button type="button" class="btn small view-btn" data-view="front" disabled>Front</button>
+        <button type="button" class="btn small view-btn" data-view="back" disabled>Back</button>
+        <button type="button" class="btn small view-btn" data-view="left" disabled>Left side</button>
+        <button type="button" class="btn small view-btn" data-view="right" disabled>Right side</button>
+      </div>
+      <div class="ctl-row">
+        <button type="button" class="btn small" id="skel-btn" aria-pressed="true" disabled>Skeleton</button>
+        <span class="lbl" id="side-lbl">Body side:</span>
+        <div class="seg" id="sides" role="group" aria-labelledby="side-lbl">
+          <button type="button" data-side="left" aria-pressed="false" disabled>Left</button>
+          <button type="button" data-side="right" aria-pressed="false" disabled>Right</button>
+          <button type="button" data-side="both" aria-pressed="true" disabled>Both</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="panel">
+      <div id="tabs" role="tablist" aria-label="Division of the nervous system">
+        <button type="button" role="tab" id="tab-cns" data-div="cns" aria-controls="tabpanel-cns" aria-selected="true" tabindex="0">Central (CNS)</button>
+        <button type="button" role="tab" id="tab-pns" data-div="pns" aria-controls="tabpanel-pns" aria-selected="false" tabindex="-1">Peripheral (PNS)</button>
+      </div>
+      <div class="tabpanel" id="tabpanel-cns" role="tabpanel" aria-labelledby="tab-cns" tabindex="0">
+        <label class="sr-only" for="search-cns">Find a part of the central nervous system</label>
+        <input type="search" class="search" id="search-cns" data-div="cns" placeholder="Find a part by name" autocomplete="off">
+        <div class="list" id="list-cns"></div>
+        <p class="sr-only" id="found-cns" aria-live="polite"></p>
+      </div>
+      <div class="tabpanel" id="tabpanel-pns" role="tabpanel" aria-labelledby="tab-pns" tabindex="0" hidden>
+        <label class="sr-only" for="search-pns">Find a part of the peripheral nervous system</label>
+        <input type="search" class="search" id="search-pns" data-div="pns" placeholder="Find a part by name" autocomplete="off">
+        <div class="list" id="list-pns"></div>
+        <p class="sr-only" id="found-pns" aria-live="polite"></p>
+      </div>
+      <section id="lesson" class="card" aria-label="Lesson"></section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p id="credit">3D models: <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener noreferrer">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>), based on BodyParts3D. Changes: nerves drawn as tubes, brain and skeleton simplified.</p>
+  <p>Shapes are a teaching model of one body, not a measurement of yours.</p>
+  <div class="row">
+    <span>Educational use only; not medical advice.</span>
+    <a href="./index.html">Site home</a>
+    <button type="button" class="btn" id="foot-src-btn" aria-expanded="false" aria-controls="foot-sources" hidden>Sources</button>
+  </div>
+</footer>
+<div id="foot-sources" hidden><ol class="srcs" id="foot-src-list"></ol></div>
+
+<div id="cite-pop" role="dialog" aria-label="Source" hidden></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+// ── state ──
+const $ = id => document.getElementById(id);
+const reducedMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+const STORE_KEY = 'neuroapp.nervous.v1';
+const DIVS = ['cns', 'pns'];
+const DIV_LABEL = { cns: 'Central (CNS)', pns: 'Peripheral (PNS)' };
+const COLOR_RE = /^#[0-9a-fA-F]{6}$/;
+
+let man = null;          // nervous-manifest.json
+let lessons = null;      // nervous.json (may be missing)
+const groupsById = new Map(), structsById = new Map();
+const childGroups = new Map(), groupStructs = new Map();
+let activeDiv = 'cns';
+let selection = null;    // { kind: 'structure' | 'group', id }
+let level = 'beginner';
+const srcNum = new Map(); // source id -> number shown
+const listState = { cns: new Map(), pns: new Map() }; // group id -> list nodes
+const itemButtons = new Map(); // structure id -> list button
+
+// 3D
+let THREE = null, renderer = null, scene = null, camera = null, controls = null, raycaster = null;
+const meshesByStruct = new Map();
+const matByStruct = new Map();
+const baseColorByStruct = new Map();
+const pickables = [];
+let skeletonMesh = null, greyColor = null;
+let showSkeleton = true, sideFilter = 'both';
+let needsRender = false, tween = null, ready3D = false;
+const canvas = $('c');
+
+try {
+  const p = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+  if (p && (p.level === 'beginner' || p.level === 'expert')) level = p.level;
+} catch (e) { /* storage unavailable */ }
+function savePrefs() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ level })); } catch (e) { /* ignore */ } }
+
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null) n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return n;
+}
+function safeUrl(u) {
+  if (typeof u !== 'string' || !u.trim()) return null;
+  try { const url = new URL(u.trim());
+    return (url.protocol === 'https:' || url.protocol === 'http:') ? url.href : null; } catch (e) { return null; }
+}
+const safeColor = c => COLOR_RE.test(String(c || '')) ? String(c) : '#9aa5bd';
+const arr = a => Array.isArray(a) ? a : [];
+const str = s => (typeof s === 'string' ? s : '');
+async function getJSON(path) {
+  const res = await fetch(path, { cache: 'no-cache' });
+  if (!res.ok) throw new Error(path + ': ' + res.status);
+  return res.json();
+}
+
+// ── manifest index ──
+function indexManifest() {
+  const ok = o => o && typeof o === 'object' && typeof o.id === 'string';
+  if (!man || typeof man !== 'object') man = {};
+  man.groups = arr(man.groups).filter(ok);
+  man.structures = arr(man.structures).filter(ok);
+  for (const s of man.structures) s.meshes = arr(s.meshes).filter(ok);
+  for (const g of arr(man.groups)) { groupsById.set(g.id, g); childGroups.set(g.id, []); groupStructs.set(g.id, []); }
+  for (const g of arr(man.groups)) if (g.parent && childGroups.has(g.parent)) childGroups.get(g.parent).push(g.id);
+  for (const s of arr(man.structures)) {
+    structsById.set(s.id, s);
+    if (groupStructs.has(s.group)) groupStructs.get(s.group).push(s);
+  }
+  for (const list of groupStructs.values()) list.sort((a, b) => str(a.name).localeCompare(str(b.name)));
+}
+function descendantGroups(gid) {
+  const out = [gid], seen = new Set(out);
+  for (let i = 0; i < out.length; i++) for (const c of childGroups.get(out[i]) || []) if (!seen.has(c)) { seen.add(c); out.push(c); }
+  return out;
+}
+function structsInGroup(gid) { return descendantGroups(gid).flatMap(g => groupStructs.get(g) || []); }
+function ancestorsOf(gid) { // gid first, then its parents
+  const out = [], seen = new Set();
+  let g = gid;
+  while (g && groupsById.has(g) && !seen.has(g)) { seen.add(g); out.push(g); g = groupsById.get(g).parent; }
+  return out;
+}
+function groupColor(gid) { const g = groupsById.get(gid); return safeColor(g && g.color); }
+
+// ── structure list ──
+function buildList(div) {
+  const root = $('list-' + div);
+  root.replaceChildren();
+  const tops = arr(man.groups).filter(g => g.division === div && !(g.parent && groupsById.has(g.parent)));
+  for (const g of tops) root.append(buildGroup(div, g));
+  root.append(el('p', { class: 'empty', id: 'none-' + div, text: 'No parts match that name.', hidden: true }));
+}
+function buildGroup(div, g) {
+  const total = structsInGroup(g.id).length;
+  const bodyId = 'grp-' + div + '-' + g.id;
+  const sw = el('span', { class: 'sw', 'aria-hidden': 'true' }); sw.style.background = safeColor(g.color);
+  const count = el('span', { class: 'count' }, el('span', { text: String(total) }), el('span', { class: 'sr-only', text: total === 1 ? ' part' : ' parts' }));
+  const toggle = el('button', { type: 'button', class: 'grp-toggle', 'aria-expanded': 'false', 'aria-controls': bodyId },
+    el('span', { class: 'chev', 'aria-hidden': 'true', text: '▸' }), sw, el('span', { class: 'gname', text: str(g.name) }), count);
+  const show = el('button', { type: 'button', class: 'grp-show', 'aria-pressed': 'false', 'aria-label': 'Show all of ' + str(g.name), text: 'Show' });
+  const body = el('div', { class: 'grp-body', id: bodyId, hidden: true });
+  const ul = el('ul');
+  const items = [];
+  for (const s of groupStructs.get(g.id) || []) {
+    const isw = el('span', { class: 'sw', 'aria-hidden': 'true' }); isw.style.background = safeColor(g.color);
+    const btn = el('button', { type: 'button', class: 'item', 'aria-pressed': 'false' }, isw, el('span', { text: str(s.name) }));
+    btn.addEventListener('click', () => selectStructure(s.id, 'list'));
+    const li = el('li', null, btn);
+    ul.append(li);
+    items.push({ s, li });
+    itemButtons.set(s.id, btn);
+  }
+  body.append(ul);
+  for (const cid of childGroups.get(g.id) || []) {
+    const cg = groupsById.get(cid);
+    if (cg && cg.division === div) body.append(buildGroup(div, cg));
+  }
+  const sec = el('div', { class: 'grp' }, el('div', { class: 'grp-row' }, toggle, show), body);
+  const st = { g, sec, toggle, body, show, count, total, items, open: false };
+  listState[div].set(g.id, st);
+  toggle.addEventListener('click', () => { st.open = !isOpen(st); setOpen(st, st.open); });
+  show.addEventListener('click', () => selectGroup(g.id));
+  return sec;
+}
+function isOpen(st) { return st.toggle.getAttribute('aria-expanded') === 'true'; }
+function setOpen(st, open) { st.toggle.setAttribute('aria-expanded', String(open)); st.body.hidden = !open; }
+
+// search: filters across collapsed groups; matching groups open while a search is typed
+function filterList(div) {
+  const q = $('search-' + div).value.trim().toLowerCase();
+  const states = listState[div];
+  let anyShown = false, matches = 0;
+  const visit = (gid, parentHit) => { // returns true if the group shows anything
+    const st = states.get(gid);
+    if (!st) return false;
+    const nameHit = !!q && (parentHit || str(st.g.name).toLowerCase().includes(q));
+    let shown = 0;
+    for (const it of st.items) {
+      const hit = !q || nameHit || str(it.s.name).toLowerCase().includes(q);
+      it.li.hidden = !hit;
+      if (hit) shown++;
+    }
+    if (q) matches += shown;
+    let childShown = false;
+    for (const cid of childGroups.get(gid) || []) if (visit(cid, nameHit)) childShown = true;
+    const vis = !q || nameHit || shown > 0 || childShown;
+    st.sec.hidden = !vis;
+    if (q) setOpen(st, vis); else setOpen(st, st.open);
+    st.count.firstChild.textContent = q && vis && !nameHit ? countIn(div, st) + ' of ' + st.total : String(st.total);
+    return vis;
+  };
+  for (const [gid, st] of states) {
+    const parent = st.g.parent;
+    if (parent && states.has(parent)) continue;
+    if (visit(gid)) anyShown = true;
+  }
+  $('none-' + div).hidden = anyShown;
+  $('found-' + div).textContent = q ? (matches ? matches + (matches === 1 ? ' part found' : ' parts found') : 'No parts match that name.') : '';
+}
+function countIn(div, st) {
+  let n = 0;
+  for (const g of descendantGroups(st.g.id)) { const s2 = listState[div].get(g); if (s2) for (const it of s2.items) if (!it.li.hidden) n++; }
+  return n;
+}
+function openPathTo(gid) {
+  for (const g of ancestorsOf(gid)) {
+    for (const div of DIVS) { const st = listState[div].get(g); if (st) { st.open = true; if (!$('search-' + div).value.trim()) setOpen(st, true); } }
+  }
+}
+function markList() {
+  const sel = selection;
+  for (const [sid, btn] of itemButtons) btn.setAttribute('aria-pressed', String(!!sel && sel.kind === 'structure' && sel.id === sid));
+  for (const div of DIVS) for (const [gid, st] of listState[div])
+    st.show.setAttribute('aria-pressed', String(!!sel && sel.kind === 'group' && sel.id === gid));
+}
+
+// ── tabs ──
+const tabs = [...document.querySelectorAll('#tabs [role="tab"]')];
+function setTab(div, opts) {
+  const o = opts || {};
+  if (!DIVS.includes(div)) div = 'cns';
+  activeDiv = div;
+  for (const t of tabs) {
+    const on = t.dataset.div === div;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+    $('tabpanel-' + t.dataset.div).hidden = !on;
+    if (on && o.focus) t.focus();
+  }
+  if (!o.keepSelection) { selection = null; markList(); renderLesson(); updateSelBar(); applyLook(); setUrl(); }
+}
+$('tabs').addEventListener('click', e => {
+  const t = e.target.closest('[role="tab"]');
+  if (t && t.dataset.div !== activeDiv) setTab(t.dataset.div);
+});
+$('tabs').addEventListener('keydown', e => {
+  const i = tabs.findIndex(t => t.dataset.div === activeDiv);
+  let j = -1;
+  if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+  else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+  else if (e.key === 'Home') j = 0;
+  else if (e.key === 'End') j = tabs.length - 1;
+  if (j < 0) return;
+  e.preventDefault();
+  setTab(tabs[j].dataset.div, { focus: true });
+});
+for (const div of DIVS) $('search-' + div).addEventListener('input', () => filterList(div));
+
+// ── selection ──
+function selectedIds() {
+  if (!selection) return new Set();
+  if (selection.kind === 'structure') return new Set([selection.id]);
+  return new Set(structsInGroup(selection.id).map(s => s.id));
+}
+function selectStructure(id, from) {
+  const s = structsById.get(id);
+  if (!s) return;
+  if (s.division !== activeDiv) setTab(s.division, { keepSelection: true });
+  selection = { kind: 'structure', id };
+  openPathTo(s.group);
+  afterSelect(from);
+  if (from === '3d') { const b = itemButtons.get(id); const box = b && !b.closest('[hidden]') && b.closest('.list');
+    if (box) { // scroll the list only, so the page stays on the 3D view
+      const br = b.getBoundingClientRect(), lr = box.getBoundingClientRect();
+      if (br.top < lr.top) box.scrollTop -= lr.top - br.top; else if (br.bottom > lr.bottom) box.scrollTop += br.bottom - lr.bottom;
+    } }
+}
+function selectGroup(gid) {
+  const g = groupsById.get(gid);
+  if (!g) return;
+  if (g.division !== activeDiv) setTab(g.division, { keepSelection: true });
+  selection = { kind: 'group', id: gid };
+  afterSelect('list');
+}
+function afterSelect() {
+  markList(); renderLesson(); updateSelBar(); applyLook(); frameSelection(true); setUrl();
+}
+function clearSelection(e) {
+  selection = null;
+  markList(); renderLesson(); updateSelBar(); applyLook(); setUrl();
+  if (e && e.type === 'click') {
+    if (e.currentTarget && e.currentTarget.id === 'sel-clear') { const t = tabs.find(x => x.dataset.div === activeDiv); if (t) t.focus({ preventScroll: true }); }
+    else { const h = $('lesson').querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+  }
+}
+function selName() {
+  if (!selection) return '';
+  const o = selection.kind === 'structure' ? structsById.get(selection.id) : groupsById.get(selection.id);
+  return o ? str(o.name) : '';
+}
+function updateSelBar() {
+  const t = $('sel-txt');
+  if (!selection) {
+    t.replaceChildren('Tap a part in the 3D view, or pick one from the list.');
+  } else {
+    const n = selection.kind === 'group' ? structsInGroup(selection.id).length : 0;
+    t.replaceChildren(selection.kind === 'group' ? 'Showing: ' : 'Selected: ', el('strong', { text: selName() }),
+      selection.kind === 'group' ? ' (' + n + (n === 1 ? ' part)' : ' parts)') : '');
+  }
+  $('sel-read').hidden = $('sel-clear').hidden = !selection;
+}
+$('sel-clear').addEventListener('click', clearSelection);
+$('sel-read').addEventListener('click', () => {
+  const box = $('lesson');
+  box.scrollIntoView({ block: 'start', behavior: reducedMQ.matches ? 'auto' : 'smooth' });
+  const h = box.querySelector('h2'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+});
+function setUrl() {
+  try {
+    const q = selection && selection.kind === 'structure' ? '?s=' + encodeURIComponent(selection.id) : '';
+    history.replaceState(null, '', location.pathname + q + '#' + activeDiv);
+  } catch (e) { /* ignore */ }
+}
+window.addEventListener('hashchange', () => {
+  const h = location.hash.slice(1);
+  if (!DIVS.includes(h) || h === activeDiv) return;
+  let s = null;
+  try { s = new URLSearchParams(location.search).get('s'); } catch (e) { s = null; }
+  setTab(h);
+  if (s && structsById.has(s) && structsById.get(s).division === h) selectStructure(s, 'link');
+});
+
+// ── citations ──
+function citeButtons(ids) {
+  if (!lessons || !lessons.sources) return [];
+  return arr(ids).filter(id => srcNum.has(id)).map(id => {
+    const n = srcNum.get(id);
+    return el('button', { type: 'button', class: 'cite', 'data-src': id, 'aria-label': 'Source ' + n + ': ' + str(lessons.sources[id].citation), 'aria-expanded': 'false', text: String(n) });
+  });
+}
+const pop = $('cite-pop');
+let popOwner = null;
+function closePop(returnFocus) {
+  if (pop.hidden) return;
+  pop.hidden = true;
+  if (popOwner) { popOwner.setAttribute('aria-expanded', 'false'); if (returnFocus) popOwner.focus(); }
+  popOwner = null;
+}
+function openPop(btn) {
+  const id = btn.dataset.src, s = lessons && lessons.sources && lessons.sources[id];
+  if (!s) return;
+  if (popOwner === btn) { closePop(true); return; }
+  closePop(false);
+  pop.replaceChildren();
+  pop.append(el('button', { type: 'button', class: 'close', 'aria-label': 'Close', text: '×', onclick: () => closePop(true) }));
+  pop.append(el('p', { text: '[' + srcNum.get(id) + '] ' + str(s.citation) }));
+  const href = safeUrl(s.url);
+  if (href) pop.append(el('p', null, el('a', { href, target: '_blank', rel: 'noopener noreferrer', text: href })));
+  if (s.license) pop.append(el('p', { class: 'note-small', text: 'Licence: ' + str(s.license) }));
+  pop.style.left = '0px'; pop.style.top = '0px';
+  pop.hidden = false;
+  const r = btn.getBoundingClientRect();
+  const pw = pop.offsetWidth, ph = pop.offsetHeight;
+  let left = r.left + window.scrollX - 20;
+  left = Math.max(window.scrollX + 12, Math.min(left, window.scrollX + document.documentElement.clientWidth - pw - 12));
+  let top = r.bottom + window.scrollY + 8;
+  if (r.bottom + ph + 16 > window.innerHeight && r.top > ph + 16) top = r.top + window.scrollY - ph - 8;
+  pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  popOwner = btn; btn.setAttribute('aria-expanded', 'true');
+  const a = pop.querySelector('a'); (a || pop.querySelector('.close')).focus();
+}
+window.addEventListener('resize', () => { if (!pop.hidden) closePop(false); });
+pop.addEventListener('keydown', e => { // keep Tab inside the open source note
+  if (e.key !== 'Tab') return;
+  const f = [...pop.querySelectorAll('a[href], button')];
+  if (!f.length) return;
+  const i = f.indexOf(document.activeElement);
+  e.preventDefault();
+  f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.cite');
+  if (b) { e.preventDefault(); openPop(b); return; }
+  if (!pop.hidden && !pop.contains(e.target)) closePop(false);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(true); });
+const fBtn = $('foot-src-btn');
+fBtn.addEventListener('click', () => {
+  const box = $('foot-sources');
+  box.hidden = !box.hidden; fBtn.setAttribute('aria-expanded', String(!box.hidden));
+  if (!box.hidden) box.scrollIntoView({ block: 'nearest', behavior: reducedMQ.matches ? 'auto' : 'smooth' });
+});
+function buildSources() {
+  srcNum.clear();
+  if (!lessons || !lessons.sources || typeof lessons.sources !== 'object') return;
+  const items = [];
+  for (const [id, s] of Object.entries(lessons.sources)) {
+    if (!s || typeof s !== 'object') continue;
+    const n = srcNum.size + 1;
+    srcNum.set(id, n);
+    const href = safeUrl(s.url);
+    items.push(el('li', { value: String(n), id: 'src-' + n }, str(s.citation), ' ',
+      href ? el('a', { href, target: '_blank', rel: 'noopener noreferrer', text: href }) : null));
+  }
+  $('foot-src-list').replaceChildren(...items);
+  fBtn.hidden = !items.length;
+}
+
+// ── lessons ──
+function topicsList() { return lessons ? arr(lessons.topics) : []; }
+function lessonForStructure(s) {
+  const ts = topicsList();
+  const t = ts.find(t => t && t.applies_to && arr(t.applies_to.structures).includes(s.id));
+  if (t) return { topic: t, about: null };
+  for (const g of ancestorsOf(s.group)) {
+    const tg = ts.find(t => t && t.applies_to && arr(t.applies_to.groups).includes(g));
+    if (tg) return { topic: tg, about: groupsById.get(g) };
+  }
+  return null;
+}
+function lessonForGroup(gid) {
+  const ts = topicsList();
+  for (const g of ancestorsOf(gid)) {
+    const tg = ts.find(t => t && t.applies_to && arr(t.applies_to.groups).includes(g));
+    if (tg) return { topic: tg, about: g === gid ? null : groupsById.get(g) };
+  }
+  return null;
+}
+function pointsList(points) {
+  const ul = el('ul', { class: 'pts' });
+  for (const p of arr(points)) {
+    if (!p || !str(p.text)) continue;
+    ul.append(el('li', null, str(p.text), ' ', ...citeButtons(p.cite)));
+  }
+  return ul.childElementCount ? ul : null;
+}
+function renderLesson() {
+  const box = $('lesson');
+  closePop(false);
+  box.replaceChildren();
+  if (!selection) {
+    box.append(el('h2', { text: 'Overview: ' + DIV_LABEL[activeDiv] }));
+    const ov = lessons && lessons.overview && lessons.overview[activeDiv];
+    if (ov && (str(ov.summary) || arr(ov.points).length)) {
+      if (str(ov.summary)) box.append(el('p', { text: str(ov.summary) }));
+      const ul = pointsList(ov.points); if (ul) box.append(ul);
+    } else box.append(el('p', { class: 'meta', text: 'No lesson yet.' }));
+    box.append(el('p', { class: 'note-small', text: 'Pick a part from the list, or tap one in the 3D view.' }));
+    return;
+  }
+  const isGroup = selection.kind === 'group';
+  const obj = isGroup ? groupsById.get(selection.id) : structsById.get(selection.id);
+  if (!obj) return;
+  box.append(el('h2', { text: str(obj.name) }));
+  if (!isGroup) {
+    const g = groupsById.get(obj.group);
+    if (g) box.append(el('p', { class: 'meta', text: 'Group: ' + str(g.name) }));
+  } else {
+    const n = structsInGroup(obj.id).length;
+    box.append(el('p', { class: 'meta', text: 'Group of ' + n + (n === 1 ? ' part, all shown in the 3D view.' : ' parts, all shown in the 3D view.') }));
+  }
+  const L = isGroup ? lessonForGroup(obj.id) : lessonForStructure(obj);
+  const acts = el('div', { class: 'acts' });
+  if (!L) {
+    box.append(el('p', { text: 'No lesson yet.' }));
+  } else {
+    const t = L.topic;
+    if (str(t.title)) box.append(el('h3', { text: str(t.title) }));
+    if (L.about) box.append(el('p', { class: 'inherit', text: 'This lesson is about the whole group: ' + str(L.about.name) + '.' }));
+    const lv = t.levels && typeof t.levels === 'object' ? t.levels : {};
+    const has = { beginner: !!lv.beginner, expert: !!lv.expert };
+    if (has.beginner && has.expert) {
+      const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Lesson level' });
+      for (const k of ['beginner', 'expert']) {
+        seg.append(el('button', { type: 'button', 'data-level': k, 'aria-pressed': String(level === k), text: k === 'beginner' ? 'Beginner' : 'Expert',
+          onclick: () => { if (level === k) return; level = k; savePrefs(); renderLesson();
+            const nb = $('lesson').querySelector('[data-level="' + k + '"]'); if (nb) nb.focus(); } }));
+      }
+      acts.append(seg);
+    }
+    const use = lv[level] ? lv[level] : (lv.beginner || lv.expert || null);
+    if (use && str(use.summary)) box.append(el('p', { text: str(use.summary) }));
+    else if (str(t.short)) box.append(el('p', { text: str(t.short) }));
+    if (use) { const ul = pointsList(use.points); if (ul) box.append(ul); }
+    // level switch sits after the title block
+    const h3 = box.querySelector('h3') || box.querySelector('.meta');
+    if (acts.childElementCount && h3) h3.after(acts);
+    const clin = arr(t.clinical).filter(c => c && str(c.text));
+    if (clin.length) {
+      box.append(el('h4', { text: 'Clinical notes' }));
+      box.append(el('p', { class: 'note-small', text: 'Educational use only, not medical advice.' }));
+      const ul = el('ul', { class: 'pts' });
+      for (const c of clin) ul.append(el('li', null, str(c.text), ' ', ...citeButtons(c.cite)));
+      box.append(ul);
+    }
+    const checks = arr(t.checks).filter(c => c && str(c.q) && arr(c.options).length);
+    if (checks.length) {
+      box.append(el('h4', { text: 'Check yourself' }));
+      checks.forEach((c, qi) => box.append(buildCheck(c, qi)));
+    }
+  }
+  box.append(el('div', { class: 'acts' }, el('button', { type: 'button', class: 'btn small', text: 'Back to overview', onclick: clearSelection })));
+}
+function buildCheck(c, qi) {
+  const qid = 'q-' + qi;
+  const fb = el('p', { class: 'fb', 'aria-live': 'polite' });
+  const opts = el('div', { class: 'opts', role: 'group', 'aria-labelledby': qid });
+  const options = arr(c.options);
+  const btns = options.map((o, i) => el('button', { type: 'button', class: 'opt', text: str(String(o)) }));
+  btns.forEach((b, i) => {
+    b.addEventListener('click', () => {
+      const right = i === c.answer;
+      btns.forEach(x => x.classList.remove('right', 'wrong'));
+      b.classList.add(right ? 'right' : 'wrong');
+      if (!right && btns[c.answer]) btns[c.answer].classList.add('right');
+      fb.replaceChildren(el('strong', { class: right ? 'ok' : 'no', text: right ? 'Right. ' : 'Not quite. ' }),
+        !right && options[c.answer] != null ? 'The answer is: ' + String(options[c.answer]) + '. ' : '',
+        str(c.explain), ' ', ...citeButtons(c.cite));
+    });
+    opts.append(b);
+  });
+  return el('div', { class: 'q' }, el('p', { id: qid, text: str(c.q) }), opts, fb);
+}
+
+// ── 3D viewer ──
+function requestRender() {
+  if (!renderer || needsRender) return;
+  needsRender = true;
+  requestAnimationFrame(frame);
+}
+function frame(now) {
+  needsRender = false;
+  if (tween) {
+    const k = Math.min(1, (now - tween.t0) / tween.dur);
+    const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    controls.target.lerpVectors(tween.c0, tween.c1, e);
+    // swing around the target at a steady distance, so the camera never passes through the body
+    const q = new THREE.Quaternion().slerp(tween.q, e);
+    camera.position.copy(tween.d0).applyQuaternion(q).multiplyScalar(tween.l0 + (tween.l1 - tween.l0) * e).add(controls.target);
+    if (k >= 1) tween = null; else requestRender();
+  }
+  controls.update(); // with damping, this fires 'change' (and asks for another frame) while still moving
+  renderer.render(scene, camera);
+}
+function moveCamera(pos, target, animate) {
+  if (!ready3D) return;
+  if (!animate || reducedMQ.matches) {
+    tween = null;
+    camera.position.copy(pos); controls.target.copy(target);
+    controls.update(); requestRender();
+    return;
+  }
+  const o0 = camera.position.clone().sub(controls.target), o1 = pos.clone().sub(target);
+  const l0 = Math.max(o0.length(), 1e-6), l1 = Math.max(o1.length(), 1e-6);
+  const d0 = o0.divideScalar(l0), d1 = o1.divideScalar(l1);
+  const q = new THREE.Quaternion();
+  if (d0.dot(d1) < -0.999 && Math.abs(d0.y) < 0.99) q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI); // opposite views: turn around the body's long axis
+  else q.setFromUnitVectors(d0, d1);
+  tween = { d0, q, l0, l1, c0: controls.target.clone(), c1: target.clone(), t0: performance.now(), dur: 700 };
+  requestRender();
+}
+function viewDir() {
+  const d = camera.position.clone().sub(controls.target);
+  return d.lengthSq() > 1e-9 ? d.normalize() : new THREE.Vector3(0, 0, 1);
+}
+function frameBox(box, dir, animate) {
+  // fit the box's width and height as seen from dir, so a tall body fills the view
+  const c = box.getCenter(new THREE.Vector3()), half = box.getSize(new THREE.Vector3()).multiplyScalar(0.5);
+  const d = dir.clone().normalize();
+  let right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), d);
+  if (right.lengthSq() < 1e-6) right.set(1, 0, 0);
+  right.normalize();
+  const up = new THREE.Vector3().crossVectors(d, right).normalize();
+  const ext = v => Math.abs(v.x) * half.x + Math.abs(v.y) * half.y + Math.abs(v.z) * half.z;
+  const t = Math.tan(camera.fov * Math.PI / 360);
+  const w = Math.max(ext(right), 0.03), h = Math.max(ext(up), 0.03);
+  const dist = Math.max(h / t, w / (t * camera.aspect)) * 1.18 + ext(d);
+  moveCamera(c.clone().addScaledVector(d, dist), c, animate);
+}
+function bodyBox() {
+  const b = man.bounds || {};
+  const mn = arr(b.min).length === 3 ? b.min : [-0.35, 0, -0.12], mx = arr(b.max).length === 3 ? b.max : [0.35, 1.7, 0.14];
+  return new THREE.Box3(new THREE.Vector3(...mn), new THREE.Vector3(...mx));
+}
+function boxOf(ids, visibleOnly) {
+  const box = new THREE.Box3();
+  let any = false;
+  for (const sid of ids) for (const m of meshesByStruct.get(sid) || []) {
+    if (visibleOnly && !m.visible) continue;
+    box.union(m.geometry.boundingBox); any = true;
+  }
+  return any ? box : null;
+}
+function frameSelection(animate) {
+  if (!ready3D || !selection) return;
+  const ids = selectedIds();
+  const box = boxOf(ids, true) || boxOf(ids, false);
+  if (box) frameBox(box, viewDir(), animate);
+}
+const VIEW_DIRS = { front: [0, 0, 1], back: [0, 0, -1], left: [1, 0, 0], right: [-1, 0, 0] }; // +X is the subject's left, +Z the front
+function setView(v) {
+  if (!ready3D) return;
+  if (v === 'body') { frameBox(bodyBox(), viewDir(), true); return; }
+  if (v === 'head') {
+    const b = bodyBox(), h = b.max.y - b.min.y;
+    const box = new THREE.Box3(new THREE.Vector3(Math.max(b.min.x, -0.13), b.max.y - 0.2 * h, b.min.z), new THREE.Vector3(Math.min(b.max.x, 0.13), b.max.y, b.max.z));
+    frameBox(box, viewDir(), true); return;
+  }
+  const d = VIEW_DIRS[v];
+  if (!d) return;
+  const dist = camera.position.distanceTo(controls.target);
+  moveCamera(controls.target.clone().addScaledVector(new THREE.Vector3(...d), dist), controls.target.clone(), true);
+}
+function setOpacity(mat, op) {
+  const tr = op < 1;
+  if (mat.transparent !== tr) { mat.transparent = tr; mat.depthWrite = !tr; mat.needsUpdate = true; }
+  mat.opacity = op;
+}
+function applyLook() {
+  if (!ready3D) return;
+  const sel = selectedIds(), anySel = sel.size > 0;
+  for (const [sid, mat] of matByStruct) {
+    const s = structsById.get(sid), base = baseColorByStruct.get(sid);
+    mat.color.copy(base);
+    mat.emissive.setRGB(0, 0, 0);
+    if (sel.has(sid)) { setOpacity(mat, 1); mat.emissive.copy(base).multiplyScalar(0.35); }
+    else if (s.division !== activeDiv) { mat.color.lerp(greyColor, 0.7); setOpacity(mat, anySel ? 0.06 : 0.14); }
+    else if (anySel) setOpacity(mat, 0.09); // faint enough that a deep part shows through
+    else setOpacity(mat, 1);
+  }
+  for (const m of pickables) m.visible = sideFilter === 'both' || m.userData.side === 'midline' || m.userData.side === sideFilter;
+  if (skeletonMesh) { skeletonMesh.visible = showSkeleton; skeletonMesh.material.opacity = anySel ? 0.05 : 0.13; }
+  requestRender();
+}
+
+// pack loading (same format and approach as atlas-viewer.html)
+async function fetchPack(url, onBytes) {
+  const res = await fetch(url);
+  if (!res.ok || !res.body) throw new Error('pack ' + res.status);
+  try { // keep a copy for offline use, also on a first visit before the service worker is in control
+    if ('caches' in window && 'serviceWorker' in navigator && res.status === 200 && res.type === 'basic') {
+      const copy = res.clone();
+      caches.open('gyrafold-models-v1').then(async c => { if (await c.match(url)) { copy.body && copy.body.cancel(); } else await c.put(url, copy);
+        const keep = new URL(url, location.href).href; // drop older copies of this page's model
+        for (const r of await c.keys()) if (r.url !== keep && /\/models_nervous\/[^/]+\.gfpk$/.test(new URL(r.url).pathname)) await c.delete(r);
+      }).catch(() => {});
+    }
+  } catch (e) { /* offline copy is optional */ }
+  const reader = res.body.getReader();
+  const chunks = [];
+  let got = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(value);
+    got += value.byteLength;
+    onBytes(got);
+  }
+  const blob = new Blob(chunks);
+  chunks.length = 0;
+  const head = new Uint8Array(await blob.slice(0, 2).arrayBuffer());
+  if (head[0] === 0x1f && head[1] === 0x8b) {
+    return new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  }
+  return blob.arrayBuffer();
+}
+function parsePack(buf) {
+  const dv = new DataView(buf);
+  const magic = String.fromCharCode(dv.getUint8(0), dv.getUint8(1), dv.getUint8(2), dv.getUint8(3));
+  if (magic !== 'GFPK' || dv.getUint32(4, true) !== 1) throw new Error('not a model pack');
+  const jsonLen = dv.getUint32(8, true);
+  const header = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 12, jsonLen)));
+  const bytes = new Uint8Array(buf);
+  let off = 12 + jsonLen;
+  const out = [];
+  for (const m of header.models) {
+    const v = m.v, n = 3 * v;
+    const lo = off, hi = off + n;
+    const pos = new Float32Array(n);
+    for (let c = 0; c < 3; c++) {
+      const mn = m.mn[c], sc = m.sc[c];
+      let q = 0;
+      for (let k = 0; k < v; k++) {
+        const p = c * v + k;
+        const z = bytes[lo + p] | (bytes[hi + p] << 8);
+        q = (q + ((z >>> 1) ^ -(z & 1))) & 0xffff;
+        pos[3 * k + c] = mn + q * sc;
+      }
+    }
+    off += 2 * n;
+    const cnt = m.i;
+    const idx = v < 65536 ? new Uint16Array(cnt) : new Uint32Array(cnt);
+    const b0 = off, b1 = off + cnt, b2 = off + 2 * cnt, b3 = off + 3 * cnt;
+    let prev = 0;
+    for (let k = 0; k < cnt; k++) {
+      const z = (bytes[b0 + k] | (bytes[b1 + k] << 8) | (bytes[b2 + k] << 16) | (bytes[b3 + k] << 24)) >>> 0;
+      prev += (z >>> 1) ^ -(z & 1);
+      idx[k] = prev;
+    }
+    off += 4 * cnt;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setIndex(new THREE.BufferAttribute(idx, 1));
+    out.push({ id: m.id, geometry: geo });
+  }
+  if (off !== buf.byteLength) throw new Error('pack size mismatch');
+  return out;
+}
+
+async function load3D() {
+  const st = $('status');
+  const fail = msg => { st.textContent = msg; st.hidden = false; };
+  const pack = man.pack || {};
+  const url = str(pack.url);
+  if (!url.startsWith('./models_nervous/')) { fail('The 3D model could not be loaded. The list and lessons still work.'); return; }
+  if (typeof DecompressionStream === 'undefined') { fail('This browser cannot open the 3D model. The list and lessons still work.'); return; }
+  let OrbitControls;
+  try {
+    THREE = await import('three');
+    ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js'));
+  } catch (e) { fail('The 3D viewer could not start here. The list and lessons still work.'); return; }
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  } catch (e) { renderer = null; fail('3D graphics are not available in this browser. The list and lessons still work.'); return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setClearColor(0x000000, 0);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(40, 1, 0.005, 50);
+  controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.08;
+  controls.minDistance = 0.05;
+  controls.maxDistance = 6;
+  controls.addEventListener('change', requestRender);
+  controls.addEventListener('start', () => { tween = null; });
+  scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+  const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(0.6, 1.5, 1.2); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.45); fill.position.set(-0.8, 0.4, -1.2); scene.add(fill);
+  raycaster = new THREE.Raycaster();
+  greyColor = new THREE.Color('#3b4458');
+  resize();
+  new ResizeObserver(resize).observe($('stage'));
+
+  const total = Number(pack.bytes) || 0;
+  let buf;
+  try {
+    buf = await fetchPack(url, got => { // say progress in steps of 25 so a screen reader is not flooded
+      if (!total) return;
+      const t = 'Loading the 3D model… ' + Math.min(75, Math.floor(got / total * 4) * 25) + '%';
+      if (st.textContent !== t) st.textContent = t;
+    });
+    st.textContent = 'Preparing the 3D model…';
+  } catch (e) { fail('The 3D model could not be loaded. The list and lessons still work.'); return; }
+  let parts;
+  try { parts = parsePack(buf); } catch (e) { fail('The 3D model could not be read. The list and lessons still work.'); return; }
+  buf = null;
+
+  const meshInfo = new Map();
+  for (const s of structsById.values()) for (const m of arr(s.meshes)) meshInfo.set(m.id, { s, side: m.side });
+  const ctx = arr(man.context).find(c => c && c.id === 'skeleton');
+  for (const { id, geometry } of parts) {
+    geometry.computeVertexNormals();
+    geometry.computeBoundingBox();
+    geometry.computeBoundingSphere();
+    if (id === 'skeleton') {
+      const mat = new THREE.MeshStandardMaterial({ color: safeColor(ctx && ctx.color), roughness: 0.85, metalness: 0, transparent: true, opacity: 0.13, depthWrite: false });
+      skeletonMesh = new THREE.Mesh(geometry, mat);
+      skeletonMesh.renderOrder = 2;
+      scene.add(skeletonMesh);
+      continue;
+    }
+    const info = meshInfo.get(id);
+    if (!info) { geometry.dispose(); continue; }
+    const sid = info.s.id;
+    let mat = matByStruct.get(sid);
+    if (!mat) {
+      const c = new THREE.Color(groupColor(info.s.group));
+      baseColorByStruct.set(sid, c);
+      mat = new THREE.MeshStandardMaterial({ color: c.clone(), roughness: 0.55, metalness: 0.05 });
+      matByStruct.set(sid, mat);
+      meshesByStruct.set(sid, []);
+    }
+    const mesh = new THREE.Mesh(geometry, mat);
+    mesh.userData = { sid, side: info.side };
+    scene.add(mesh);
+    pickables.push(mesh);
+    meshesByStruct.get(sid).push(mesh);
+  }
+  ready3D = true;
+  st.hidden = true;
+  document.querySelectorAll('.view-btn, #skel-btn, #sides button').forEach(b => { b.disabled = false; });
+  applyLook();
+  // first view: the whole body from the front, then the selection if one came with the link
+  const b = bodyBox();
+  frameBox(b, new THREE.Vector3(0, 0, 1), false);
+  if (selection) frameSelection(false);
+}
+function resize() {
+  if (!renderer) return;
+  const r = $('stage').getBoundingClientRect();
+  const w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  requestRender();
+}
+
+// tap to pick (a drag turns the model instead)
+let downAt = null;
+const livePointers = new Set();
+const dropPointer = e => { livePointers.delete(e.pointerId); };
+window.addEventListener('pointerup', dropPointer);
+window.addEventListener('pointercancel', dropPointer);
+window.addEventListener('blur', () => { livePointers.clear(); downAt = null; });
+canvas.addEventListener('pointerdown', e => {
+  livePointers.add(e.pointerId);
+  downAt = livePointers.size === 1 && e.isPrimary && !(e.pointerType === 'mouse' && e.button !== 0) ? { x: e.clientX, y: e.clientY, t: performance.now() } : null;
+});
+canvas.addEventListener('pointerup', e => {
+  const d = downAt; downAt = null;
+  if (!d || !ready3D) return;
+  if (Math.hypot(e.clientX - d.x, e.clientY - d.y) > 6 || performance.now() - d.t > 700) return;
+  pickAt(e.clientX, e.clientY);
+});
+canvas.addEventListener('pointercancel', () => { downAt = null; });
+function pickAt(x, y) {
+  const r = canvas.getBoundingClientRect();
+  if (!r.width || !r.height) return;
+  const ndc = new THREE.Vector2((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  const hits = raycaster.intersectObjects(pickables.filter(m => m.visible), false);
+  if (!hits.length) return;
+  // a solid part in front wins; the active division is preferred only through faded parts
+  let hit = hits[0];
+  if (hit.object.material.transparent) {
+    const solid = hits.find(h => !h.object.material.transparent);
+    hit = hits.find(h => structsById.get(h.object.userData.sid).division === activeDiv && (!solid || h.distance <= solid.distance)) || solid || hit;
+  }
+  selectStructure(hit.object.userData.sid, '3d');
+}
+
+// controls
+document.querySelectorAll('.view-btn').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+$('skel-btn').addEventListener('click', () => {
+  showSkeleton = !showSkeleton;
+  const b = $('skel-btn');
+  b.setAttribute('aria-pressed', String(showSkeleton));
+  applyLook();
+});
+$('sides').addEventListener('click', e => {
+  const b = e.target.closest('button[data-side]');
+  if (!b || b.disabled) return;
+  sideFilter = b.dataset.side;
+  document.querySelectorAll('#sides button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.side === sideFilter)));
+  applyLook();
+});
+reducedMQ.addEventListener && reducedMQ.addEventListener('change', () => { tween = null; requestRender(); });
+
+// ── start ──
+async function init() {
+  try {
+    man = await getJSON('./content/nervous-manifest.json');
+  } catch (e) {
+    $('status').textContent = 'The nervous system data could not be loaded. Please reload the page.';
+    $('lesson').replaceChildren(el('p', { text: 'The list could not be loaded. Please reload the page.' }));
+    return;
+  }
+  try { lessons = await getJSON('./content/nervous.json'); } catch (e) { lessons = null; }
+  if (!lessons || typeof lessons !== 'object') lessons = null;
+  indexManifest();
+  buildSources();
+  for (const div of DIVS) buildList(div);
+  const h = location.hash.slice(1);
+  let sParam = null;   // read before setTab(), which rewrites the address
+  try { sParam = new URLSearchParams(location.search).get('s'); } catch (e) { sParam = null; }
+  setTab(DIVS.includes(h) ? h : 'cns');
+  if (sParam && structsById.has(sParam)) selectStructure(sParam, 'link');
+  load3D();
+}
+init();
+</script>
+<script>
+/* Offline support: register the service worker (https or localhost only). */
+(function () {
+  try {
+    var h = location.hostname, local = h === "localhost" || h === "127.0.0.1" || h === "[::1]";
+    if (!("serviceWorker" in navigator) || !(location.protocol === "https:" || local)) return;
+    window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); });
+  } catch (e) { /* no offline support here */ }
+})();
+</script>
+</body>
+</html>

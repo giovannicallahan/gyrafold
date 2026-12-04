@@ -38,6 +38,47 @@ The atlas was developed with support from the National Institutes of Health unde
 
 Original download: https://www.openanatomy.org/atlases/nac/brain-2017-01.zip (not included in this repository).
 
+## Z-Anatomy (3D models of the spinal cord, nerves, brain outline and skeleton)
+
+`viewer/public/models_nervous/*.gfpk` (the Nervous system page) is **adapted from** Z-Anatomy,
+"The libre 3D atlas of anatomy" by Gauthier Kervyn and Marcin Zielinski, file `Startup.blend` dated
+2023-05-02, from https://github.com/Z-Anatomy/Models-of-human-anatomy.
+
+**These model files are licensed under the Creative Commons Attribution-ShareAlike 4.0
+International License** (https://creativecommons.org/licenses/by-sa/4.0/), not under this project's
+MIT License. Anyone who redistributes or adapts them must keep this credit and the same license.
+See `viewer/public/models_nervous/LICENSE.txt`.
+
+Credits required by Z-Anatomy:
+
+- "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0"
+- "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan" (the model Z-Anatomy is
+  built on; https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html)
+- Z-Anatomy states that it also used as reference, or included and adapted, "Brainder" and "White
+  matter" from the University of Washington and "Cranial Nerves and Foramina - by University of
+  Dundee, CAHID - CC-BY 4.0".
+
+Not used: the parts of Z-Anatomy that it lists under non-commercial licenses (the inner ear and
+the kidney), the eyes and ears, text labels, and every system other than the nervous system and
+the skeleton.
+
+Changes made by this project (`scripts/export_zanatomy.py`, `scripts/pack_nervous.py`):
+
+- Nerves are curves in the source. They were turned into tubes at twice the source radius.
+- The brain (cerebrum, cerebellum, midbrain, pons, medulla oblongata) and the skeleton are shown
+  for orientation only: their parts were merged and simplified by vertex clustering.
+- Axes were changed from +Z up to +Y up; units stay metres. Positions were stored at 16-bit precision.
+- Left and right objects of one structure share one list entry. Nerves are listed by plexus or
+  nerve family following the source's collection tree, with these corrections: the sural nerves,
+  the pudendal nerve, the nerve to quadratus femoris and the posterior femoral cutaneous nerve are
+  listed under the sacral plexus. The source's "Automatic division" label is not used.
+
+`viewer/public/content/nervous-manifest.json` lists the structure names from the same file.
+No endorsement by Z-Anatomy, BodyParts3D or their authors is implied. The models are a teaching
+aid and are not for clinical use.
+
+Original download: `Z-Anatomy.zip` in the repository above (not included in this repository).
+
 ## three.js
 
 `viewer/public/vendor/three/` contains unmodified files from three.js r160 (npm `three@0.160.1`,

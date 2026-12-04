@@ -57,6 +57,8 @@ the first load downloads about 15 MB of 3D models, which are then kept for offli
   network and how it trains, with a quiz. A Biological/Artificial switch links the two pages.
 - **Real scans** (`scans.html`): the atlas's own T1 and T2 MRI volumes, slice by slice in
   three planes. Tap a spot to name the structure there, or show all labels.
+- **Nervous system** (`nervous.html`): the brain, spinal cord and nerves in one 3D body, with a
+  Central (CNS) and a Peripheral (PNS) tab, cited lessons at two levels and check questions.
 - **Brain-imaging guide** (`imaging.html`): what MRI, DTI, CT, fMRI, PET, EEG and MEG
   measure, a time-against-space trade-off chart, an EEG electrode and rhythm explorer, and
   a "which tool would you use?" quiz.
@@ -136,6 +138,8 @@ scripts/add_cerebellar_lobes.py  readable lobule names and cerebellar lobe group
 scripts/pack_models.py           builds the two compressed model packs
 scripts/pack_scans.py            builds the Real scans images from the MRI volumes
 scripts/pack_depth.py            depth and approach-route measurements
+scripts/export_zanatomy.py       Blender script: exports the Z-Anatomy nervous system
+scripts/pack_nervous.py          builds the nervous-system model pack and its manifest
 scripts/check_atlas_samples.py   3-mesh sanity check (shared reader/writer)
 scripts/tests/                   content validators and browser tests
 viewer/public/index.html         the welcome page
@@ -144,6 +148,7 @@ viewer/public/neuron.html        neuron mode (content/neuron.json)
 viewer/public/artificial.html    artificial neuron mode (content/ann.json)
 viewer/public/imaging.html       brain-imaging guide (content/imaging.json)
 viewer/public/scans.html         real MRI scans (scans/)
+viewer/public/nervous.html       nervous system: CNS and PNS (content/nervous.json, models_nervous/)
 viewer/public/atlas-manifest.json  structure names, hierarchy, colors, RadLex IDs
 viewer/public/models/            328 binary glTF meshes and two compressed packs
 viewer/public/content/learning.json  cited lessons, glossary, tours, questions
@@ -206,6 +211,9 @@ three.js is MIT, and cited works remain under their publishers' terms. See
   Surgical Planning Laboratory, Brigham and Women's Hospital, under the 3D Slicer license.
   See [NOTICE.md](NOTICE.md).
 - MRI scans on the Real scans page: the same atlas release.
+- Spinal cord, nerves, brain outline and skeleton on the Nervous system page: adapted from
+  Z-Anatomy (Gauthier Kervyn and Marcin Zielinski), built on BodyParts3D, under CC BY-SA 4.0.
+  These model files keep that license. See [NOTICE.md](NOTICE.md).
 - Rendering: [three.js](https://threejs.org) (MIT).
 - Fonts: Atkinson Hyperlegible Next and Bricolage Grotesque (SIL Open Font License 1.1).
 - Lesson sources: StatPearls and other NCBI Bookshelf chapters, open-access journal articles and OpenStax (CC BY 4.0), and for the artificial side *Dive into Deep Learning* (Zhang, Lipton, Li and Smola; CC BY-SA 4.0).

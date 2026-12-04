@@ -19,3 +19,6 @@ __pycache__/
 
 # Local export scratch
 _to_delete/
+
+# Raw Z-Anatomy download (large; see NOTICE.md)
+z-anatomy-src/

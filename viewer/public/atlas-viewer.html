@@ -6532,7 +6532,7 @@ window.__atlas = {
       if (usedPacks) {
         // Packs in use: keep them, and drop single .glb copies and older packs to free space.
         const pu = await packUrls();
-        await Promise.all(reqs.filter(r => !pu.includes(r.url) && /\.(glb|gfpk)$/.test(new URL(r.url).pathname)).map(r => c.delete(r)));
+        await Promise.all(reqs.filter(r => !pu.includes(r.url) && /\/models\/[^/]+\.(glb|gfpk)$/.test(new URL(r.url).pathname)).map(r => c.delete(r)));
         missing = pu.filter(u => !have.has(u));
         if (!missing.length) return;
       } else {
