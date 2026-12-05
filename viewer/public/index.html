@@ -233,6 +233,20 @@ body::after{
 @media(prefers-reduced-motion:reduce){
   .hero-brain-img{animation:none}
 }
+/* Network brain: shown in place of the picture on the cognition path */
+.hero-net{display:none;position:relative;z-index:1;max-width:100%;width:480px;height:auto;overflow:visible;
+  filter:drop-shadow(0 0 40px rgba(var(--violet-rgb),.28))}
+html[data-path="cognition"] .hero-brain-img{display:none}
+html[data-path="cognition"] .hero-net{display:block}
+.hero-net .hn-e{fill:none;stroke:rgba(var(--violet-rgb),.55);stroke-width:1.6;stroke-linecap:round}
+.hero-net .hn-n{fill:var(--c-c4b5fd)}
+.hero-net .hn-h{fill:var(--cyan)}
+.hero-net .hn-s{fill:none;stroke:var(--cyan);stroke-width:5;stroke-linecap:round;stroke-dasharray:9 200;stroke-dashoffset:9;opacity:0}
+@keyframes hnRun{0%{stroke-dashoffset:9;opacity:0}8%{opacity:1}70%{opacity:1}80%,100%{stroke-dashoffset:-100;opacity:0}}
+@keyframes hnBlink{0%,100%{opacity:.55}50%{opacity:1}}
+.motion .hero-net{animation:float 6s ease-in-out infinite}
+.motion .hero-net .hn-s{animation:hnRun 4.2s linear infinite;animation-delay:var(--d)}
+.motion .hero-net .hn-n{animation:hnBlink 3.6s ease-in-out infinite;animation-delay:var(--d)}
 
 /* ── Stats strip ── */
 #stats-strip{
@@ -426,7 +440,7 @@ footer a:hover{color:var(--text)}
     text-align:center;
   }
   .hero-image-wrap{order:1} /* the question comes first on phones; the brain picture follows the buttons */
-  .hero-brain-img{width:52%;max-width:220px}
+  .hero-brain-img,.hero-net{width:52%;max-width:220px}
   #hero{min-height:auto;padding-top:28px}
   #neural-bg{opacity:.45}
   .hero-subtitle{max-width:100%}
@@ -686,6 +700,117 @@ body{padding-bottom:96px}
         width="460" height="402"
         loading="eager"
       >
+      <!-- Cognition path: the same brain outline as a network (theme and path set by <html data-path>).
+           Generated from the outline of brain-lateral.webp; decorative, hidden from assistive tech with its wrap. -->
+      <svg class="hero-net" viewBox="0 0 920 804" width="460" height="402" aria-hidden="true" focusable="false">
+      <path class="hn-e" d="M435 594L479 510M435 594L410 518M435 594L499 573M788 670L742 713M788 670L735 627M232 58L269 154M232 58L173 169M232 58L323 116M688 752L742 713M688 752L628 776M688 752L666 646M688 752L605 675M311 612L333 517M707 106L658 62M707 106L760 131M707 106L716 186M707 106L641 138M336 43L404 38M336 43L323 116M336 43L393 114M85 384L25 315M85 384L101 283M85 384L163 352M58 173L139 110M58 173L40 238M58 173L144 231M58 173L173 169M511 26L586 49M511 26L404 38M511 26L552 106M511 26L464 73M876 572L893 466M876 572L826 617M876 572L806 547M181 485L206 540M181 485L229 433M181 485L263 501M792 180L760 131M792 180L716 186M792 180L736 279M139 110L173 169M570 779L628 776M570 779L549 715M824 239L736 279M25 315L40 238M25 315L101 283M893 466L820 459M893 466L806 547M475 662L508 768M475 662L557 615M475 662L549 715M475 662L499 573M508 768L549 715M248 581L206 540M248 581L333 517M248 581L263 501M586 49L552 106M586 49L641 138M373 579L333 517M373 579L410 518M860 298L874 360M860 298L750 345M860 298L736 279M860 298L805 389M404 38L393 114M404 38L464 73M874 360L820 459M874 360L805 389M156 421L163 352M156 421L229 433M658 62L641 138M40 238L144 231M40 238L101 283M742 713L666 646M742 713L735 627M826 617L806 547M826 617L735 627M628 776L605 675M628 776L549 715M760 131L716 186M206 540L263 501M480 378L587 320M480 378L425 453M480 378L514 438M480 378L462 307M480 378L582 395M480 378L411 352M587 320L647 377M587 320L548 245M587 320L657 291M587 320L605 205M587 320L462 307M587 320L582 395M552 106L641 138M552 106L463 140M552 106L605 205M552 106L525 178M552 106L464 73M638 582L735 559M638 582L666 646M638 582L605 675M638 582L557 615M638 582L735 627M638 582L635 516M638 582L574 550M144 231L101 283M144 231L173 169M144 231L163 352M144 231L214 251M425 453L514 438M425 453L479 510M425 453L333 517M425 453L364 407M425 453L411 352M425 453L410 518M269 154L280 237M269 154L387 190M269 154L173 169M269 154L323 116M269 154L214 251M647 377L676 464M647 377L750 345M647 377L657 291M647 377L712 406M647 377L582 395M716 186L641 138M716 186L657 291M716 186L605 205M716 186L736 279M735 559L676 464M735 559L751 472M735 559L806 547M735 559L735 627M735 559L635 516M676 464L751 472M676 464L568 483M676 464L712 406M676 464L582 395M676 464L635 516M280 237L387 190M280 237L381 273M280 237L214 251M280 237L287 303M750 345L657 291M750 345L712 406M750 345L736 279M750 345L805 389M666 646L605 675M666 646L735 627M514 438L479 510M514 438L568 483M514 438L582 395M479 510L568 483M479 510L574 550M479 510L410 518M479 510L499 573M387 190L381 273M387 190L463 140M387 190L323 116M387 190L393 114M387 190L449 235M381 273L345 335M381 273L462 307M381 273L449 235M381 273L411 352M381 273L287 303M751 472L820 459M751 472L712 406M751 472L806 547M751 472L805 389M605 675L557 615M605 675L549 715M548 245L605 205M548 245L462 307M548 245L449 235M548 245L525 178M101 283L163 352M224 325L290 407M224 325L163 352M224 325L229 433M224 325L214 251M224 325L287 303M290 407L333 517M290 407L345 335M290 407L364 407M290 407L229 433M290 407L263 501M290 407L287 303M568 483L582 395M568 483L635 516M568 483L574 550M641 138L605 205M333 517L364 407M333 517L263 501M333 517L410 518M463 140L393 114M463 140L449 235M463 140L525 178M463 140L464 73M557 615L549 715M557 615L574 550M557 615L499 573M820 459L806 547M820 459L805 389M345 335L364 407M345 335L411 352M345 335L287 303M364 407L411 352M657 291L605 205M657 291L736 279M173 169L214 251M163 352L229 433M163 352L214 251M323 116L393 114M605 205L525 178M393 114L464 73M462 307L449 235M462 307L411 352M712 406L805 389M229 433L263 501M806 547L735 627M449 235L525 178M635 516L574 550M214 251L287 303M574 550L499 573"/>
+      <path class="hn-s" pathLength="100" style="--d:0.0s" d="M181 485L229 433L156 421L163 352L214 251"/>
+      <path class="hn-s" pathLength="100" style="--d:0.6s" d="M628 776L688 752L605 675L666 646L742 713L788 670"/>
+      <path class="hn-s" pathLength="100" style="--d:1.1s" d="M373 579L333 517L248 581L206 540L263 501L181 485"/>
+      <path class="hn-s" pathLength="100" style="--d:1.7s" d="M463 140L387 190L449 235L381 273L287 303"/>
+      <path class="hn-s" pathLength="100" style="--d:2.2s" d="M638 582L735 559L751 472L676 464L635 516L568 483"/>
+      <path class="hn-s" pathLength="100" style="--d:2.8s" d="M876 572L893 466L820 459L806 547L735 559L638 582"/>
+      <path class="hn-s" pathLength="100" style="--d:3.3s" d="M638 582L635 516L676 464L751 472L735 559L806 547L735 627"/>
+      <path class="hn-s" pathLength="100" style="--d:3.9s" d="M232 58L269 154L323 116L393 114L464 73L463 140L449 235"/>
+      <path class="hn-s" pathLength="100" style="--d:4.4s" d="M805 389L751 472L820 459L874 360L860 298L750 345L657 291"/>
+      <path class="hn-s" pathLength="100" style="--d:5.0s" d="M323 116L269 154L214 251L173 169L139 110L58 173L144 231"/>
+      <path class="hn-s" pathLength="100" style="--d:5.5s" d="M574 550L638 582L735 627L735 559L751 472"/>
+      <path class="hn-s" pathLength="100" style="--d:6.1s" d="M229 433L290 407L364 407L425 453L410 518"/>
+      <path class="hn-s" pathLength="100" style="--d:6.6s" d="M173 169L269 154L387 190L463 140L449 235L525 178L605 205"/>
+      <path class="hn-s" pathLength="100" style="--d:7.2s" d="M750 345L860 298L736 279L657 291L587 320"/>
+      <circle class="hn-n" style="--d:0.0s" cx="435" cy="594" r="5"/>
+      <circle class="hn-n hn-h" style="--d:3.7s" cx="788" cy="670" r="9"/>
+      <circle class="hn-n hn-h" style="--d:2.4s" cx="232" cy="58" r="9"/>
+      <circle class="hn-n" style="--d:1.1s" cx="688" cy="752" r="5"/>
+      <circle class="hn-n" style="--d:4.8s" cx="311" cy="612" r="5"/>
+      <circle class="hn-n" style="--d:3.5s" cx="707" cy="106" r="5"/>
+      <circle class="hn-n" style="--d:2.2s" cx="336" cy="43" r="5"/>
+      <circle class="hn-n" style="--d:0.9s" cx="85" cy="384" r="5"/>
+      <circle class="hn-n" style="--d:4.6s" cx="58" cy="173" r="5"/>
+      <circle class="hn-n" style="--d:3.3s" cx="511" cy="26" r="5"/>
+      <circle class="hn-n hn-h" style="--d:2.0s" cx="876" cy="572" r="9"/>
+      <circle class="hn-n hn-h" style="--d:0.7s" cx="181" cy="485" r="9"/>
+      <circle class="hn-n" style="--d:4.4s" cx="792" cy="180" r="5"/>
+      <circle class="hn-n" style="--d:3.1s" cx="139" cy="110" r="5"/>
+      <circle class="hn-n" style="--d:1.8s" cx="570" cy="779" r="5"/>
+      <circle class="hn-n" style="--d:0.5s" cx="824" cy="239" r="5"/>
+      <circle class="hn-n" style="--d:4.2s" cx="25" cy="315" r="5"/>
+      <circle class="hn-n" style="--d:2.9s" cx="893" cy="466" r="5"/>
+      <circle class="hn-n" style="--d:1.6s" cx="475" cy="662" r="5"/>
+      <circle class="hn-n" style="--d:0.3s" cx="508" cy="768" r="5"/>
+      <circle class="hn-n" style="--d:4.0s" cx="248" cy="581" r="5"/>
+      <circle class="hn-n" style="--d:2.7s" cx="586" cy="49" r="5"/>
+      <circle class="hn-n hn-h" style="--d:1.4s" cx="373" cy="579" r="9"/>
+      <circle class="hn-n" style="--d:0.1s" cx="860" cy="298" r="5"/>
+      <circle class="hn-n" style="--d:3.8s" cx="404" cy="38" r="5"/>
+      <circle class="hn-n" style="--d:2.5s" cx="874" cy="360" r="5"/>
+      <circle class="hn-n" style="--d:1.2s" cx="156" cy="421" r="5"/>
+      <circle class="hn-n" style="--d:4.9s" cx="658" cy="62" r="5"/>
+      <circle class="hn-n" style="--d:3.6s" cx="40" cy="238" r="5"/>
+      <circle class="hn-n" style="--d:2.3s" cx="742" cy="713" r="5"/>
+      <circle class="hn-n" style="--d:1.0s" cx="826" cy="617" r="5"/>
+      <circle class="hn-n hn-h" style="--d:4.7s" cx="628" cy="776" r="9"/>
+      <circle class="hn-n" style="--d:3.4s" cx="760" cy="131" r="5"/>
+      <circle class="hn-n" style="--d:2.1s" cx="206" cy="540" r="5"/>
+      <circle class="hn-n" style="--d:0.8s" cx="480" cy="378" r="6"/>
+      <circle class="hn-n hn-h" style="--d:4.5s" cx="587" cy="320" r="9"/>
+      <circle class="hn-n" style="--d:3.2s" cx="552" cy="106" r="6"/>
+      <circle class="hn-n hn-h" style="--d:1.9s" cx="638" cy="582" r="9"/>
+      <circle class="hn-n hn-h" style="--d:0.6s" cx="144" cy="231" r="9"/>
+      <circle class="hn-n" style="--d:4.3s" cx="425" cy="453" r="6"/>
+      <circle class="hn-n" style="--d:3.0s" cx="269" cy="154" r="6"/>
+      <circle class="hn-n" style="--d:1.7s" cx="647" cy="377" r="6"/>
+      <circle class="hn-n" style="--d:0.4s" cx="716" cy="186" r="6"/>
+      <circle class="hn-n" style="--d:4.1s" cx="735" cy="559" r="6"/>
+      <circle class="hn-n" style="--d:2.8s" cx="676" cy="464" r="6"/>
+      <circle class="hn-n" style="--d:1.5s" cx="280" cy="237" r="6"/>
+      <circle class="hn-n hn-h" style="--d:0.2s" cx="750" cy="345" r="9"/>
+      <circle class="hn-n" style="--d:3.9s" cx="666" cy="646" r="6"/>
+      <circle class="hn-n" style="--d:2.6s" cx="514" cy="438" r="6"/>
+      <circle class="hn-n" style="--d:1.3s" cx="479" cy="510" r="6"/>
+      <circle class="hn-n" style="--d:0.0s" cx="387" cy="190" r="6"/>
+      <circle class="hn-n" style="--d:3.7s" cx="381" cy="273" r="6"/>
+      <circle class="hn-n hn-h" style="--d:2.4s" cx="751" cy="472" r="9"/>
+      <circle class="hn-n" style="--d:1.1s" cx="605" cy="675" r="6"/>
+      <circle class="hn-n" style="--d:4.8s" cx="548" cy="245" r="6"/>
+      <circle class="hn-n" style="--d:3.5s" cx="101" cy="283" r="6"/>
+      <circle class="hn-n" style="--d:2.2s" cx="224" cy="325" r="6"/>
+      <circle class="hn-n" style="--d:0.9s" cx="290" cy="407" r="6"/>
+      <circle class="hn-n hn-h" style="--d:4.6s" cx="568" cy="483" r="9"/>
+      <circle class="hn-n" style="--d:3.3s" cx="641" cy="138" r="6"/>
+      <circle class="hn-n" style="--d:2.0s" cx="333" cy="517" r="6"/>
+      <circle class="hn-n hn-h" style="--d:0.7s" cx="463" cy="140" r="9"/>
+      <circle class="hn-n" style="--d:4.4s" cx="557" cy="615" r="6"/>
+      <circle class="hn-n" style="--d:3.1s" cx="820" cy="459" r="6"/>
+      <circle class="hn-n" style="--d:1.8s" cx="345" cy="335" r="6"/>
+      <circle class="hn-n" style="--d:0.5s" cx="364" cy="407" r="6"/>
+      <circle class="hn-n hn-h" style="--d:4.2s" cx="657" cy="291" r="9"/>
+      <circle class="hn-n hn-h" style="--d:2.9s" cx="173" cy="169" r="9"/>
+      <circle class="hn-n" style="--d:1.6s" cx="163" cy="352" r="6"/>
+      <circle class="hn-n hn-h" style="--d:0.3s" cx="323" cy="116" r="9"/>
+      <circle class="hn-n hn-h" style="--d:4.0s" cx="605" cy="205" r="9"/>
+      <circle class="hn-n" style="--d:2.7s" cx="393" cy="114" r="6"/>
+      <circle class="hn-n" style="--d:1.4s" cx="462" cy="307" r="6"/>
+      <circle class="hn-n" style="--d:0.1s" cx="712" cy="406" r="6"/>
+      <circle class="hn-n hn-h" style="--d:3.8s" cx="229" cy="433" r="9"/>
+      <circle class="hn-n" style="--d:2.5s" cx="736" cy="279" r="6"/>
+      <circle class="hn-n" style="--d:1.2s" cx="263" cy="501" r="6"/>
+      <circle class="hn-n" style="--d:4.9s" cx="806" cy="547" r="6"/>
+      <circle class="hn-n hn-h" style="--d:3.6s" cx="449" cy="235" r="9"/>
+      <circle class="hn-n" style="--d:2.3s" cx="582" cy="395" r="6"/>
+      <circle class="hn-n hn-h" style="--d:1.0s" cx="805" cy="389" r="9"/>
+      <circle class="hn-n hn-h" style="--d:4.7s" cx="735" cy="627" r="9"/>
+      <circle class="hn-n" style="--d:3.4s" cx="411" cy="352" r="6"/>
+      <circle class="hn-n" style="--d:2.1s" cx="549" cy="715" r="6"/>
+      <circle class="hn-n" style="--d:0.8s" cx="635" cy="516" r="6"/>
+      <circle class="hn-n hn-h" style="--d:4.5s" cx="214" cy="251" r="9"/>
+      <circle class="hn-n hn-h" style="--d:3.2s" cx="574" cy="550" r="9"/>
+      <circle class="hn-n hn-h" style="--d:1.9s" cx="410" cy="518" r="9"/>
+      <circle class="hn-n" style="--d:0.6s" cx="525" cy="178" r="6"/>
+      <circle class="hn-n" style="--d:4.3s" cx="464" cy="73" r="6"/>
+      <circle class="hn-n" style="--d:3.0s" cx="499" cy="573" r="6"/>
+      <circle class="hn-n hn-h" style="--d:1.7s" cx="287" cy="303" r="9"/>
+      </svg>
     </div>
   </div>
 </section>
@@ -1575,6 +1700,7 @@ body{padding-bottom:96px}
     var bioSide = document.querySelector("#modes .side-bio");
     var artSide = document.querySelector("#modes .side-art");
     var bioGrid = bioSide && bioSide.querySelector(".modes-grid");
+    var chipEls = document.querySelectorAll(".hero-image-wrap .chip");   // labels around the hero picture
     var base = {
       h1: h1 ? (h1.getAttribute("aria-label") || h1.textContent).trim() : "",
       sub: sub ? sub.textContent.replace(/\s+/g, " ").trim() : "",
@@ -1582,7 +1708,8 @@ body{padding-bottom:96px}
       thirdHref: third ? third.getAttribute("href") : "",
       modes: modesH ? modesH.textContent : "",
       hint: hint ? hint.textContent : "",
-      order: bioGrid ? Array.prototype.map.call(bioGrid.children, function (c) { return c.getAttribute("href"); }) : []
+      order: bioGrid ? Array.prototype.map.call(bioGrid.children, function (c) { return c.getAttribute("href"); }) : [],
+      chips: Array.prototype.map.call(chipEls, function (c) { return c.textContent; })
     };
     var WELCOME = {
       anatomy: {
@@ -1601,7 +1728,8 @@ body{padding-bottom:96px}
         modes: "Start with computation",
         hint: "This page now leads with cognition and computation. Everything else is still here.",
         order: ["./atlas-viewer.html", "./imaging.html", "./neuron.html?from=atlas", "./scans.html", "./nervous.html", "./brainstem.html", "./print.html"],
-        artFirst: true
+        artFirst: true,
+        chips: ["Inputs", "Connections", "Signals", "Output"]   // plain labels for the network brain
       }
     };
     var welcomeShown;
@@ -1616,6 +1744,8 @@ body{padding-bottom:96px}
       if (sub) sub.textContent = t.sub;
       if (modesH) modesH.textContent = t.modes;
       if (hint) hint.textContent = t.hint;
+      var chips = t.chips || base.chips;
+      for (var q = 0; q < chipEls.length; q++) if (chips[q]) chipEls[q].textContent = chips[q];
       if (third) {
         third.textContent = t.third;
         // keep the level picked above on the link, as the level picker does
