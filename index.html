@@ -238,6 +238,14 @@ body::after{
 html[data-path="cognition"] .hero-brain-img{display:none}
 html[data-path="cognition"] .hero-net{display:block}
 .motion .hero-net{animation:float 6s ease-in-out infinite}
+/* Solid turning brain (WebGL): replaces the picture on the anatomy path once its mesh has loaded (.solid-on).
+   The lobe labels point at fixed spots on the flat picture, so they are hidden while the brain turns. */
+.hero-solid{display:none;position:relative;z-index:1;max-width:100%;width:480px;height:auto;aspect-ratio:920/804}
+html[data-path="anatomy"] .solid-on .hero-solid{display:block}
+html[data-path="anatomy"] .solid-on .hero-brain-img,
+html[data-path="anatomy"] .solid-on .chip,
+html[data-path="anatomy"] .solid-on .links{display:none}
+.motion .hero-solid{animation:float 6s ease-in-out infinite}
 
 /* ── Stats strip ── */
 #stats-strip{
@@ -432,7 +440,7 @@ footer a:hover{color:var(--text)}
   }
   .hero-image-wrap{order:1} /* the question comes first on phones; the brain picture follows the buttons */
   .hero-brain-img{width:52%;max-width:220px}
-  .hero-net{width:82%;max-width:330px}
+  .hero-net,.hero-solid{width:82%;max-width:330px}
   #hero{min-height:auto;padding-top:28px}
   #neural-bg{opacity:.45}
   .hero-subtitle{max-width:100%}
@@ -693,6 +701,7 @@ body{padding-bottom:96px}
         loading="eager"
       >
       <canvas id="hero-net3d" class="hero-net" width="920" height="804"></canvas>
+      <canvas id="hero-solid" class="hero-solid" width="920" height="804"></canvas>
     </div>
   </div>
 </section>
@@ -1845,6 +1854,126 @@ body{padding-bottom:96px}
   window.addEventListener("resize", start);
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (en) { seenOn = en[0].isIntersecting; start(); }).observe(cv.parentNode);
+  }
+  start();
+})();
+</script>
+<!-- Anatomy path: a solid brain that turns slowly, in place of the flat picture. The mesh
+     (assets/brain-hero.bin, made by scripts/export_hero_brain.py from the printable solids) is fetched only
+     when this path is chosen. Plain WebGL, no library. If WebGL or the file is missing, the picture stays. -->
+<script>
+(function () {
+  "use strict";
+  var cv = document.getElementById("hero-solid");
+  if (!cv || !window.Float32Array || !window.fetch) return;
+  var root = document.documentElement, wrap = cv.parentNode;
+  var gl = null, prog = null, count = 0, state = "idle";   // idle | loading | ready | failed
+  var uR, uS, uBase, uRim;
+  var VS = "attribute vec3 p;attribute vec3 n;attribute float s;uniform mat3 R;uniform vec2 S;varying vec3 vn;varying float vs;" +
+    "void main(){vec3 q=R*p;vn=R*n;vs=s;float w=(2.6-q.z)/2.6;gl_Position=vec4(q.x*S.x,q.y*S.y,-q.z*0.5*w,w);}";
+  var FS = "precision mediump float;varying vec3 vn;varying float vs;uniform vec3 base;uniform vec3 rimc;" +
+    "void main(){vec3 n=normalize(vn);float d=max(dot(n,normalize(vec3(-0.45,0.6,0.66))),0.0);" +
+    "float f=max(dot(n,vec3(0.0,0.0,1.0)),0.0);float rim=pow(1.0-f,3.0);" +
+    "vec3 c=base*(0.16+0.62*d+0.22*f)*(0.30+0.70*vs)+rimc*rim*0.30;gl_FragColor=vec4(c,1.0);}";
+  function build(buf) {
+    var dv = new DataView(buf);
+    if (dv.getUint32(0, true) !== 0x42484647) throw new Error("bad file");   // "GFHB"
+    var nv = dv.getUint32(4, true), ni = dv.getUint32(8, true), o = 12;
+    var q = new Int16Array(buf.slice(o, o + nv * 6)); o += nv * 6;
+    var sh = new Uint8Array(buf, o, nv); o += nv + ((4 - nv % 4) % 4);
+    var idx = new Uint16Array(buf.slice(o, o + ni * 2));
+    // file axes: x left-right, y back-front, z up. Scene: X = -y (front to the left), Y = z, Z = -x (left side near).
+    var P = new Float32Array(nv * 3), N = new Float32Array(nv * 3), Sv = new Float32Array(nv), i;
+    for (i = 0; i < nv; i++) {
+      P[i*3] = -q[i*3+1] / 32767; P[i*3+1] = q[i*3+2] / 32767; P[i*3+2] = -q[i*3] / 32767; Sv[i] = sh[i] / 255;
+    }
+    for (i = 0; i < ni; i += 3) {
+      var a = idx[i]*3, b = idx[i+1]*3, c = idx[i+2]*3;
+      var ux = P[b]-P[a], uy = P[b+1]-P[a+1], uz = P[b+2]-P[a+2], vx = P[c]-P[a], vy = P[c+1]-P[a+1], vz = P[c+2]-P[a+2];
+      var nx = uy*vz - uz*vy, ny = uz*vx - ux*vz, nz = ux*vy - uy*vx;
+      N[a] += nx; N[a+1] += ny; N[a+2] += nz; N[b] += nx; N[b+1] += ny; N[b+2] += nz; N[c] += nx; N[c+1] += ny; N[c+2] += nz;
+    }
+    gl = cv.getContext("webgl", { alpha: true, antialias: true }) || cv.getContext("experimental-webgl", { alpha: true, antialias: true });
+    if (!gl) throw new Error("no webgl");
+    function sh_(type, src) {
+      var x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x);
+      if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error("shader");
+      return x;
+    }
+    prog = gl.createProgram();
+    gl.attachShader(prog, sh_(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh_(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error("link");
+    gl.useProgram(prog);
+    function attr(name, data, size) {
+      var loc = gl.getAttribLocation(prog, name), bf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+    }
+    attr("p", P, 3); attr("n", N, 3); attr("s", Sv, 1);
+    var ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+    count = ni;
+    uR = gl.getUniformLocation(prog, "R"); uS = gl.getUniformLocation(prog, "S");
+    uBase = gl.getUniformLocation(prog, "base"); uRim = gl.getUniformLocation(prog, "rimc");
+    gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
+  }
+  var w = 0, h = 0;
+  function size() {
+    var r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (!r.width) return false;
+    w = r.width; h = r.height;
+    var cw = Math.round(w * dpr), ch = Math.round(h * dpr);
+    if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+    gl.viewport(0, 0, cv.width, cv.height);
+    return true;
+  }
+  function draw(time) {
+    var ang = time * 0.00028, tilt = 0.20;
+    var ca = Math.cos(ang), sa = Math.sin(ang), ct = Math.cos(tilt), st = Math.sin(tilt);
+    // R = tilt about X, after a turn about Y (column-major for WebGL)
+    gl.uniformMatrix3fv(uR, false, [ca, sa * st, -sa * ct, 0, ct, st, sa, -ca * st, ca * ct]);
+    var Rpx = Math.min(w, h * 1.12) * 0.47;
+    gl.uniform2f(uS, Rpx / (w / 2), Rpx / (h / 2));
+    gl.uniform3f(uBase, 0.90, 0.90, 0.87);          // bone grey: this picture belongs to the clinical look
+    gl.uniform3f(uRim, 0.94, 0.62, 0.15);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0);
+  }
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var raf = 0, last = 0, clock = 0, seenOn = true;
+  function wanted() { return root.getAttribute("data-path") === "anatomy"; }
+  function frame(now) {
+    raf = 0;
+    if (state !== "ready" || !wanted() || !seenOn || document.hidden) return;
+    var dt = last ? Math.min(60, now - last) : 16; last = now; clock += dt;
+    draw(clock);
+    raf = requestAnimationFrame(frame);
+  }
+  function fail() { state = "failed"; wrap.classList.remove("solid-on"); }
+  function start() {
+    if (!wanted() || state === "failed" || state === "loading") return;
+    if (state === "idle") {
+      state = "loading";
+      fetch("./assets/brain-hero.bin").then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.arrayBuffer();
+      }).then(function (buf) {
+        build(buf); state = "ready"; wrap.classList.add("solid-on"); start();
+      }).catch(fail);
+      return;
+    }
+    if (!size()) return;
+    if (still) { draw(0); return; }          // reduced motion: one still frame, seen from the left
+    last = 0;
+    if (!raf) raf = requestAnimationFrame(frame);
+  }
+  cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); fail(); });
+  window.addEventListener("gyrafold:path", function () { setTimeout(start, 0); });
+  window.addEventListener("storage", function () { setTimeout(start, 50); });
+  document.addEventListener("visibilitychange", start);
+  window.addEventListener("resize", start);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) { seenOn = en[0].isIntersecting; start(); }).observe(wrap);
   }
   start();
 })();
