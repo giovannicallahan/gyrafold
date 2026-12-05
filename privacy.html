@@ -97,7 +97,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
 <main id="main">
   <section id="policy" aria-labelledby="h-priv">
     <h1 id="h-priv">Privacy</h1>
-    <p class="eff">Effective 13 November 2026</p>
+    <p class="eff">Effective 4 December 2026</p>
 
     <p>Gyrafold is a free app for learning the human brain. It is built to work without knowing who you are.</p>
 
@@ -123,6 +123,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
     <p>The site is hosted on GitHub Pages, and its domain name is looked up through Cloudflare DNS. Like any web host, GitHub may log technical data such as IP addresses when your browser downloads the site, and Cloudflare may log the domain lookups. Gyrafold has no access to those logs. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">GitHub privacy statement</a> and the <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">Cloudflare privacy policy</a>.</p>
     <p>Links to other sites, such as the source code on GitHub, take you to those sites, which have their own policies.</p>
 
+    <p data-feedback hidden>The Send feedback link opens a Google Form. The form is run by Google, not by Gyrafold: what you type there is sent to Google and to the site owner, and Google's own privacy policy applies. Nothing is sent unless you open the form and submit it.</p>
+
     <h2>Children</h2>
     <p>Gyrafold collects no personal information from anyone, including children.</p>
 
@@ -137,8 +139,10 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
 <footer>
   <span>Educational use only; not medical advice.</span>
   <a href="./index.html">Back to Gyrafold</a>
+  <a href="./privacy.html" data-feedback hidden>Send feedback</a>
 </footer>
 
+<script src="./feedback.js"></script>
 <script>
 /* Offline support: register the service worker (https or localhost only). */
 (function () {
