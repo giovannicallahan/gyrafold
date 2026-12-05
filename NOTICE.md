@@ -38,6 +38,8 @@ Modifications: structures were grouped into parts using the group hierarchy in `
 
 The fourth zip, `gyrafold-brain-solid.zip`, is also a **modified version**, and a stronger change. Its parts (the hemispheres, cerebellum, brainstem, thalamus and each side's basal nuclei) were rebuilt as one closed solid each: the simplified atlas surfaces were voxelised on a 0.8 mm grid, the inside was filled, the largest connected piece was kept, the volume was blurred slightly (Gaussian, 1 voxel) and a new surface was drawn with marching cubes. This fills the inside and any gap between neighbouring gyri narrower than about 1.6 mm and rounds off fine folds, so these are outer-shape models, not segmented ones. Cortex, white matter, nuclei and ventricles are no longer separate parts, and surfaces can differ from the atlas by around a millimetre. The same README, licence and citation are in that zip.
 
+`viewer/public/assets/brain-hero.bin` (the turning brain on the home page) is a **modified version** of the same atlas models: the four outer solids from `gyrafold-brain-solid.zip` joined and reduced to about 26,000 triangles by `scripts/export_hero_brain.py`, with a per-vertex shade value. Same licence and conditions as above.
+
 `viewer/public/print/print-manifest.json` holds the measured triangle counts, sizes and watertight results shown on that page.
 
 Citation: Halle, M., Talos, I.-F., Jakab, M., Makris, N., Meier, D., Wald, L. L., Fischl, B., & Kikinis, R. (2017). *Multi-modality MRI-based atlas of the brain* [Data set]. Surgical Planning Laboratory, Brigham and Women's Hospital. http://www.spl.harvard.edu/publications/item/view/1265

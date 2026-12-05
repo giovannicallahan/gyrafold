@@ -10,7 +10,7 @@
  *
  * Same-origin GET requests only. Nothing here talks to any other host.
  */
-const VERSION = "2026-12-05.5";
+const VERSION = "2026-12-05.6";
 const SHELL_CACHE = "gyrafold-shell-" + VERSION;
 const RUNTIME_CACHE = "gyrafold-runtime-" + VERSION;
 const MODELS_CACHE = "gyrafold-models-v1"; // also named in atlas-viewer.html
@@ -34,6 +34,7 @@ const SHELL = [
   "./manifest.webmanifest",
   "./assets/favicon.svg",
   "./assets/brain-lateral.webp",
+  "./assets/brain-hero.bin",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png",
   "./assets/icons/maskable-192.png",
