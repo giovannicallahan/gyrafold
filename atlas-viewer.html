@@ -234,6 +234,18 @@ button.sr-item{display:block;width:100%;text-align:left;font-family:inherit;back
 .cog-sub{font-size:12px;font-weight:600;color:#8b949e;margin:8px 0 4px}
 .cog-model a{color:#58a6ff}
 .cog-note{font-size:12px;color:#8b949e;margin-top:4px}
+/* Lesion cases (content/lesions.json) */
+.les-case{margin:8px 0 12px;padding:10px 12px;border:1px solid #30363d;border-radius:10px}
+.les-title{font-size:13px;font-weight:600;color:#e6edf3;margin:0 0 4px}
+.les-lead{font-size:12px;line-height:1.5;color:#c9d1d9;margin:0 0 4px}
+.les-lesson{font-size:12px;line-height:1.5;color:#c9d1d9;margin:4px 0 0}
+#notes-mount{margin-top:12px}
+#notes-mount:empty{display:none}
+.tool-links{margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #21262d}
+.tool-links h2{font-family:"Bricolage Grotesque",sans-serif;font-size:12px;font-weight:600;color:var(--muted);text-transform:none;letter-spacing:0;margin-bottom:5px}
+.tool-link{display:flex;align-items:center;min-height:44px;font-size:13px;color:#58a6ff;text-decoration:none}
+.tool-link:hover{text-decoration:underline}
+.tool-link:focus-visible{outline:2px solid #58a6ff;outline-offset:2px;border-radius:4px}
 .learn-connections{margin-bottom:8px}
 .learn-connections-title{font-size:12px;color:#8b949e;margin-bottom:4px;font-weight:600}
 .conn-chip{display:inline-block;margin:2px;padding:2px 7px;background:#1a2433;border:1px solid #388bfd;border-radius:10px;font-size:12px;color:#58a6ff;cursor:pointer}
@@ -767,6 +779,9 @@ body.quizzing #nav-back,body.quizzing #nav-reset,body.touring #nav-back,body.tou
   #panel-top{display:none}
   #path-switch-mount button{min-height:44px;padding:0 14px;font-size:13px}
   .cog-section>summary{min-height:44px}
+  /* 44 px hit area for citation chips and source links; the text and layout stay as they are */
+  .cog-section .cite-sup,.cog-section .learn-source-item a{position:relative}
+  .cog-section .cite-sup::after,.cog-section .learn-source-item a::after{content:'';position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
   .panel-pane,.pane-scroll,#focus-subpane,#info{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .panel-pane{flex:none;overflow:visible}
   .pane-scroll{flex:none;overflow:visible;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
@@ -1062,6 +1077,8 @@ button.tour-list-item:focus-visible{outline:2px solid #58a6ff;outline-offset:1px
         <div id="stab-connections" style="display:none"></div>
         <div id="stab-clinical" style="display:none"></div>
         <div id="stab-practice" style="display:none"></div>
+        <!-- notes.js fills this for the selected structure (gyrafold:structure event) -->
+        <div id="notes-mount"></div>
       </div>
     </div>
 
@@ -1297,6 +1314,11 @@ button.tour-list-item:focus-visible{outline:2px solid #58a6ff;outline-offset:1px
       <div id="group-section">
         <h2>Filter by Group</h2>
         <select id="group-filter"><option value="">— All structures —</option></select>
+      </div>
+      <div class="tool-links">
+        <h2>More tools</h2>
+        <a class="tool-link" href="./print.html">Print a 3D model</a>
+        <a class="tool-link" href="./brainstem.html">Brainstem cross-sections</a>
       </div>
       <!-- Home link for mobile (panel-top is hidden on phones) -->
       <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">
@@ -1731,6 +1753,18 @@ fetch('./content/cognition.json')
     if (!cogData) return;
     buildAboutSources();
     refreshCognitionSlots();
+  })
+  .catch(() => { /* optional content: stay silent */ });
+
+// ── Lesion cases load (optional file; missing or malformed = show nothing, silently) ──
+let   lesData  = null;   // { sources, topics: Map<id, cases[]> } once valid
+const lesSlots = [];     // live lesson views that can hold a lesion section
+fetch('./content/lesions.json')
+  .then(r => (r.ok ? r.json() : null))
+  .then(d => {
+    lesData = validateLesions(d);
+    if (!lesData) return;
+    refreshLesionSlots();
   })
   .catch(() => { /* optional content: stay silent */ });
 
@@ -3174,6 +3208,9 @@ document.addEventListener('keydown', e => {
     return;
   }
   if (resultsEl.contains(document.activeElement)) return;   // a search result button: its own keys
+  // Typing in the notes box (or any field): the atlas shortcuts stay out of the way
+  const tg = e.target;
+  if (tg && tg.nodeType === 1 && (/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName) || tg.isContentEditable)) return;
   // During an active quiz, let the quiz handler handle all keys
   if (quizCurrentQ) return;
   switch (e.key) {
@@ -5409,6 +5446,21 @@ const focusSubpanes    = {
   practice:    document.getElementById('stab-practice'),
 };
 let activeSubtab = 'overview';
+let shownTopicId = null;   // learning.json topic id of the lesson on screen (null = none)
+
+// ── Structure hook (notes.js and others listen) ──────────────────────────────
+// gyrafold:structure fires after the lesson for a structure or group is built, and when the
+// selection is cleared. detail = { id, title, topicId }:
+//   structure -> id = atlas_id (the URL-hash id), title = model name
+//   group     -> id = 'group:' + group id, title = group name
+//   nothing   -> { id: null, title: null, topicId: null }
+let structureState = { id: null, title: null, topicId: null };
+window.GyrafoldAtlas = { current: () => ({ id: structureState.id, title: structureState.title, topicId: structureState.topicId }) };
+function announceStructure(id, title, topicId) {
+  structureState = { id: id || null, title: id ? (title || null) : null, topicId: id ? (topicId || null) : null };
+  try { window.dispatchEvent(new CustomEvent('gyrafold:structure', { detail: window.GyrafoldAtlas.current() })); }
+  catch (e) { /* no listener may break the atlas */ }
+}
 
 function activateSubtab(name) {
   activeSubtab = name;
@@ -5436,6 +5488,8 @@ document.getElementById('foc-show-all').addEventListener('click', () => {
 });
 document.getElementById('foc-deselect').addEventListener('click', () => {
   hideFocusPage();
+  shownTopicId = null;
+  if (structureState.id !== null) announceStructure(null);
   document.getElementById('btn-deselect').click();
 });
 focusBackBtn.addEventListener('click', () => {
@@ -5468,6 +5522,7 @@ function renderFocusModel(mod) {
   const s0      = (mod.structures || [])[0] || {};
   const topic   = getOwnTopicForModel(mod);
   const level   = learnerProfile.level;
+  shownTopicId  = topic ? topic.id : null;
 
   // Fix 2: clear every sub-pane before rendering to avoid stale content
   Object.values(focusSubpanes).forEach(el => { el.innerHTML = ''; });
@@ -5543,7 +5598,9 @@ function renderFocusModel(mod) {
       overviewEl.appendChild(anatHdr);
       _renderPointsList(overviewEl, anatPts, sources);
     }
-    mountCognition(topic.id, cogTop, cognitionAnchor(overviewEl));
+    const cogBottom = cognitionAnchor(overviewEl);
+    mountCognition(topic.id, cogTop, cogBottom);
+    mountLesions(topic.id, cogBottom);
   }
 
   // Meta fields
@@ -5791,6 +5848,7 @@ function renderFocusGroup(g, groupId) {
   countLine.style.cssText = 'font-size:12px;color:#c9d1d9;margin-bottom:6px';
   countLine.textContent = g.name + ' — ' + memberIds.size + ' structures';
   overviewEl.appendChild(countLine);
+  shownTopicId = groupTopic ? groupTopic.id : null;
   // Cognition notes only for the group's own topic, never an inherited one
   const cogTop = (groupTopic && !groupTopicLabel) ? cognitionAnchor(overviewEl) : null;
 
@@ -5819,7 +5877,11 @@ function renderFocusGroup(g, groupId) {
       overviewEl.appendChild(anatHdr);
       _renderPointsList(overviewEl, anatPts, sources);
     }
-    if (cogTop) mountCognition(groupTopic.id, cogTop, cognitionAnchor(overviewEl));
+    if (cogTop) {
+      const cogBottom = cognitionAnchor(overviewEl);
+      mountCognition(groupTopic.id, cogTop, cogBottom);
+      mountLesions(groupTopic.id, cogBottom);
+    }
   }
 
   // ── Functions ─────────────────────────────────────────────────────────────
@@ -6271,6 +6333,167 @@ function buildCognitionSection(t, open) {
   return root;
 }
 
+// ── Lesion cases (content/lesions.json, everything round) ────────────────────
+// Strict: any fault anywhere and the whole file is ignored (returns null).
+function validateLesions(d) {
+  try {
+    const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+    const isStr = v => typeof v === 'string' && v.trim() !== '';
+    if (!isObj(d) || d.version !== 1 || !isStr(d.note) || !isObj(d.sources) || !Array.isArray(d.topics)) return null;
+    const sources = Object.create(null);
+    for (const k of Object.keys(d.sources)) {
+      const s = d.sources[k];
+      if (!isObj(s) || !isStr(s.citation)) return null;
+      const out = { citation: s.citation };
+      if (!isStr(s.license)) return null;
+      if (!isStr(s.url)) return null;
+      try { if (new URL(s.url).protocol !== 'https:') return null; } catch (e) { return null; }   // absolute https only
+      out.url = s.url; out.license = s.license;
+      sources[k] = out;
+    }
+    // a claim: { text, cite: [known source id, ...] } with at least one cite
+    const claim = c => {
+      if (!isObj(c) || !isStr(c.text) || !Array.isArray(c.cite) || !c.cite.length) return null;
+      if (!c.cite.every(id => typeof id === 'string' && id in sources)) return null;
+      return { text: c.text, cite: c.cite.slice() };
+    };
+    const topics = new Map();
+    for (const t of d.topics) {
+      if (!isObj(t) || !isStr(t.id) || topics.has(t.id)) return null;
+      if (!Array.isArray(t.cases) || t.cases.length < 1 || t.cases.length > 3) return null;
+      const cases = [];
+      for (const c of t.cases) {
+        if (!isObj(c) || !isStr(c.title)) return null;
+        const damage = claim(c.damage), lesson = claim(c.lesson);
+        if (!damage || !lesson) return null;
+        if (!Array.isArray(c.findings) || c.findings.length < 2 || c.findings.length > 4) return null;
+        const findings = c.findings.map(claim);
+        if (findings.some(f => !f)) return null;
+        cases.push({ title: c.title, damage, findings, lesson });
+      }
+      topics.set(t.id, cases);
+    }
+    return topics.size ? { sources, topics } : null;
+  } catch (e) { return null; }
+}
+
+// Register a lesson view's spot. `anchor` is the comment that follows the cognition section
+// (the cognition section is inserted before it), so the lesion section goes right after it.
+function mountLesions(topicId, anchor) {
+  if (!anchor) return;
+  for (let i = lesSlots.length - 1; i >= 0; i--) if (!lesSlots[i].anchor.isConnected) lesSlots.splice(i, 1);
+  const slot = { topicId, anchor, el: null };
+  lesSlots.push(slot);
+  placeLesions(slot);
+}
+
+function placeLesions(slot) {
+  if (slot.el) { slot.el.remove(); slot.el = null; }
+  const cases = lesData && lesData.topics.get(slot.topicId);
+  if (!cases || !slot.anchor.isConnected) return;
+  slot.el = buildLesionSection(cases);
+  slot.anchor.parentNode.insertBefore(slot.el, slot.anchor.nextSibling);
+}
+
+function refreshLesionSlots() {
+  for (let i = lesSlots.length - 1; i >= 0; i--) {
+    if (!lesSlots[i].anchor.isConnected) lesSlots.splice(i, 1);
+    else placeLesions(lesSlots[i]);
+  }
+}
+
+function buildLesionSection(cases) {
+  const sources = lesData.sources;
+  const used = new Set();
+  const root = document.createElement('details');   // collapsed by default
+  root.className = 'cog-section les-section';
+  const sum = document.createElement('summary');
+  sum.textContent = 'When this area is damaged';
+  root.appendChild(sum);
+  const body = document.createElement('div');
+  root.appendChild(body);
+
+  const chips = (parent, ids) => ids.forEach(c => {
+    used.add(c);
+    const sup = document.createElement('sup');
+    sup.className = 'cite-sup';
+    sup.tabIndex = 0; sup.setAttribute('role', 'button');
+    sup.textContent = '[src]';
+    sup.title = sources[c].citation;
+    parent.appendChild(sup);
+  });
+  const para = (cls, label, c) => {
+    const p = document.createElement('p');
+    p.className = cls;
+    if (label) {
+      const b = document.createElement('strong');
+      b.textContent = label + ' ';
+      p.appendChild(b);
+    }
+    p.appendChild(document.createTextNode(c.text));
+    chips(p, c.cite);
+    return p;
+  };
+
+  cases.forEach(c => {
+    const wrap = document.createElement('div');
+    wrap.className = 'les-case';
+    const h = document.createElement('div');
+    h.className = 'les-title';
+    h.textContent = c.title;
+    wrap.appendChild(h);
+    wrap.appendChild(para('les-lead', 'Where the damage was:', c.damage));
+    const ul = document.createElement('ul');
+    ul.className = 'learn-points';
+    c.findings.forEach(f => {
+      const li = document.createElement('li');
+      li.className = 'learn-point';
+      const bullet = document.createElement('span');
+      bullet.className = 'learn-point-bullet';
+      bullet.textContent = '•';
+      bullet.setAttribute('aria-hidden', 'true');
+      const text = document.createElement('span');
+      text.appendChild(document.createTextNode(f.text));
+      chips(text, f.cite);
+      li.appendChild(bullet);
+      li.appendChild(text);
+      ul.appendChild(li);
+    });
+    wrap.appendChild(ul);
+    wrap.appendChild(para('les-lesson', 'What it taught:', c.lesson));
+    body.appendChild(wrap);
+  });
+
+  if (used.size) {
+    const srcDiv = document.createElement('div');
+    srcDiv.className = 'learn-sources';
+    const srcTitle = document.createElement('div');
+    srcTitle.className = 'learn-sources-title';
+    srcTitle.textContent = 'Sources';
+    srcDiv.appendChild(srcTitle);
+    used.forEach(cid => {
+      const src = sources[cid];
+      const item = document.createElement('div');
+      item.className = 'learn-source-item';
+      const citeEl = document.createElement('span');
+      citeEl.textContent = src.citation;
+      item.appendChild(citeEl);
+      const href = src.url ? safeUrl(src.url) : null;
+      if (href) {
+        const a = document.createElement('a');
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = ' [link]';
+        item.appendChild(a);
+      }
+      srcDiv.appendChild(item);
+    });
+    body.appendChild(srcDiv);
+  }
+  return root;
+}
+
 // Re-place every live section when the path changes (this tab or another tab)
 function onLearnerPathChange(e) {
   // Same-tab event: its detail.path is the new choice (null or missing = no choice).
@@ -6378,6 +6601,8 @@ selectModel = function(modelId) {
   focusCurrentId   = modelId;
   renderFocusModel(entry.modelDef);
   showFocusPage();
+  const s0m = (entry.modelDef.structures || [])[0];
+  announceStructure(s0m && s0m.atlas_id ? s0m.atlas_id : entry.modelDef.name, entry.modelDef.name, shownTopicId);
   // Update quiz card
   refreshQuizCards();
 };
@@ -6396,6 +6621,7 @@ function selectGroupFocus(groupId) {
   focusCurrentId   = groupId;
   renderFocusGroup(g, groupId);
   showFocusPage();
+  announceStructure('group:' + groupId, g.name, shownTopicId);
   refreshQuizCards();
 }
 // Patch selectGroup global so tour/breadcrumbs drive focus page too
@@ -6408,6 +6634,8 @@ clearSelection = function() {
   hideFocusPage();
   focusCurrentType = null;
   focusCurrentId   = null;
+  shownTopicId = null;
+  if (structureState.id !== null) announceStructure(null);
   refreshQuizCards();
 };
 
@@ -8655,6 +8883,7 @@ if (typeof ResizeObserver === 'function') {
 })();
 </script>
 <script src="./path.js"></script>
+<script src="./notes.js"></script>
 <script src="./feedback.js"></script>
 <script>
 /* Offline support: register the service worker (https or localhost only). */

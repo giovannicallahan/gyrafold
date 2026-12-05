@@ -1,0 +1,1078 @@
+{
+  "version": 1,
+  "note": "Schematic brainstem cross-sections. Every statement is paraphrased from the cited open-access sources. Shapes are teaching drawings placed to match the sources' wording; where a source gives no position, the part is marked as a schematic placement. Educational use only; not medical advice.",
+  "viewBox": [
+    400,
+    350
+  ],
+  "sources": {
+    "agostinelli2023": {
+      "citation": "Agostinelli, L. J., Seaman, S. C., Saper, C. B., Fykstra, D. P., Hefti, M. M., Koscik, T. R., Dlouhy, B. J., & Bassuk, A. G. (2023). Human brainstem and cerebellum atlas: Chemoarchitecture and cytoarchitecture paired to MRI. The Journal of Neuroscience, 43(2), 221-239.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9838717/",
+      "license": "CC BY 4.0",
+      "read": "Abstract, the Results text for atlas levels A to J, and the Methods statement on the specimen (one 68-year-old male donor). The last part of the page (end matter) was not read."
+    },
+    "ruchalski2012": {
+      "citation": "Ruchalski, K., & Hathout, G. M. (2012). A medley of midbrain maladies: A brief review of midbrain anatomy and syndromology for radiologists. Radiology Research and Practice, 2012, 258524.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3366251/",
+      "license": "CC BY 3.0",
+      "read": "Abstract, the anatomy sections 2.1 to 2.4, and the syndrome sections 4.1 to 4.4."
+    },
+    "nguyen2021": {
+      "citation": "Nguyen, T. H., Vaussy, A., Le Gaudu, V., Aboab, J., Espinoza, S., Curajos, I., Heron, E., & Habas, C. (2021). The brainstem in multiple sclerosis: MR identification of tracts and nuclei damage. Insights into Imaging, 12, 151.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8531176/",
+      "license": "CC BY 4.0",
+      "read": "Abstract and the healthy-volunteer anatomy results (MRI of 10 volunteers). The medulla is described only briefly."
+    },
+    "benghanem2020": {
+      "citation": "Benghanem, S., Mazeraud, A., Azabou, E., Chhor, V., Shinotsuka, C. R., Claassen, J., Rohaut, B., & Sharshar, T. (2020). Brainstem dysfunction in critically ill patients. Critical Care, 24, 5.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6945639/",
+      "license": "CC BY 4.0",
+      "read": "Abstract and the anatomy tables for the midbrain, pons, medulla and the tracts. About the last quarter of the page (references) was not read."
+    },
+    "ford2013": {
+      "citation": "Ford, A. A., Colon-Perez, L., Triplett, W. T., Gullett, J. M., Mareci, T. H., & Fitzgerald, D. B. (2013). Imaging white matter in human brainstem. Frontiers in Human Neuroscience, 7, 400.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3721683/",
+      "license": "CC BY 3.0",
+      "read": "Abstract and the Results on the corticopontine, cerebellar peduncle and medial lemniscus pathways. It says nothing about the medulla."
+    },
+    "abebe2025": {
+      "citation": "Abebe, A. T., Tantawi, M., Palivela, N., Aein, A., Heymann, J., & Jadiry, H. A. (2025). Bilateral medial medullary infarction: A report of two cases with a review of unique MRI signs. Radiology Case Reports, 20(11), 5617-5622.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12395974/",
+      "license": "CC BY-NC-ND 4.0",
+      "read": "Abstract and the Discussion paragraphs on the anatomy and blood supply of the anteromedial medulla."
+    },
+    "thapliyal2022": {
+      "citation": "Thapliyal, K., Garg, A., & Singh, V. P. (2022). Lateral medullary syndrome: Case report and review of literature. Journal of Family Medicine and Primary Care, 11(11), 7438-7441.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10041230/",
+      "license": "CC BY-NC-SA 4.0",
+      "read": "Abstract and the Introduction and Discussion on which structures cause which signs."
+    },
+    "mansour2024": {
+      "citation": "Mansour, M., Alwaw, R., Almaalouli, B., Qasem, Y., Hassan, K., Charaf, O., Chama, M. B., Mansour, N. A., Allabwani, A. A., & Hammad, Y. (2024). Opalski syndrome: A rare variant of Wallenberg syndrome: A case report and literature review. Annals of Medicine and Surgery, 86(8), 4825-4831.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11305769/",
+      "license": "CC BY-NC-ND 4.0",
+      "read": "Abstract, Background and Discussion."
+    }
+  },
+  "levels": [
+    {
+      "id": "midbrain",
+      "title": "Rostral midbrain (superior colliculus level)",
+      "short": "Midbrain",
+      "intro": {
+        "text": "A cut across the upper midbrain, at the level of the superior colliculi. The oculomotor nucleus, red nucleus, substantia nigra and cerebral peduncle all appear here.",
+        "cite": [
+          "ruchalski2012",
+          "nguyen2021"
+        ]
+      },
+      "outline": "M200 50 C250 50 300 70 320 120 C340 170 330 240 300 270 C280 290 235 290 215 275 C208 270 204 262 200 258 C196 262 192 270 185 275 C165 290 120 290 100 270 C70 240 60 170 80 120 C100 70 150 50 200 50 Z",
+      "parts": [
+        {
+          "id": "mb-sc",
+          "name": "Superior colliculus (tectum)",
+          "kind": "nucleus",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "ellipse",
+              "cx": 158,
+              "cy": 86,
+              "rx": 40,
+              "ry": 22
+            }
+          ],
+          "badge": [
+            158,
+            86
+          ],
+          "where": {
+            "text": "The tectum is the most dorsal part of the midbrain, dorsal to the cerebral aqueduct.",
+            "cite": [
+              "ruchalski2012"
+            ]
+          },
+          "what": {
+            "text": "The superior colliculus sits in the tectum. It helps govern eye movements and visual reflexes.",
+            "cite": [
+              "ruchalski2012"
+            ]
+          },
+          "damage": {
+            "text": "Compression of the rostral midbrain near the superior colliculus, usually from a nearby pineal tumor, causes Parinaud syndrome. It affects vertical gaze, and upward gaze is more vulnerable.",
+            "cite": [
+              "ruchalski2012"
+            ]
+          }
+        },
+        {
+          "id": "mb-pag",
+          "name": "Periaqueductal gray",
+          "kind": "nucleus",
+          "mirror": false,
+          "shape": [
+            {
+              "type": "ellipse",
+              "cx": 200,
+              "cy": 140,
+              "rx": 38,
+              "ry": 34
+            }
+          ],
+          "badge": [
+            176,
+            162
+          ],
+          "where": {
+            "text": "A ring of gray matter around the aqueduct.",
+            "cite": [
+              "nguyen2021"
+            ]
+          },
+          "what": {
+            "text": "A band of gray matter that surrounds the cerebral aqueduct. It shows as a bright ring on the MRI sequence used in the study.",
+            "cite": [
+              "nguyen2021"
+            ]
+          },
+          "damage": null
+        },
+        {
+          "id": "mb-aq",
+          "name": "Cerebral aqueduct",
+          "kind": "space",
+          "mirror": false,
+          "shape": [
+            {
+              "type": "ellipse",
+              "cx": 200,
+              "cy": 138,
+              "rx": 8,
+              "ry": 11
+            }
+          ],
+          "badge": [
+            200,
+            113
+          ],
+          "where": {
+            "text": "The tectum lies dorsal to the aqueduct.",
+            "cite": [
+              "ruchalski2012"
+            ]
+          },
+          "what": {
+            "text": "The cerebral aqueduct runs through the midbrain, with the periaqueductal gray around it.",
+            "cite": [
+              "nguyen2021"
+            ]
+          },
+          "damage": null
+        },
+        {
+          "id": "mb-iii",
+          "name": "Oculomotor nucleus",
+          "kind": "nucleus",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "ellipse",
+              "cx": 190,
+              "cy": 190,
+              "rx": 10,
+              "ry": 13
+            }
+          ],
+          "badge": [
+            190,
+            190
+          ],
+          "where": {
+            "text": "Ventral to the periaqueductal gray, in the medial tegmentum.",
+            "cite": [
+              "ruchalski2012"
+            ]
+          },
+          "what": {
+            "text": "The nucleus of the oculomotor nerve (cranial nerve III). It controls eye movement and pupil constriction. Its fibers leave the brain on the ventral side.",
+            "cite": [
+              "benghanem2020",
+              "agostinelli2023"
+            ]
+          },
+          "damage": {
+            "text": "Damage to the nucleus or its fibers causes an oculomotor nerve palsy on the same side. This is part of Weber and Claude syndromes.",
+            "cite": [
+              "ruchalski2012"
+            ]
+          }
+        },
+        {
+          "id": "mb-rn",
+          "name": "Red nucleus",
+          "kind": "nucleus",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "circle",
+              "cx": 152,
+              "cy": 208,
+              "r": 22
+            }
+          ],
+          "badge": [
+            152,
+            208
+          ],
+          "where": {
+            "text": "Medially within the rostral tegmentum.",
+            "cite": [
+              "ruchalski2012"
+            ]
+          },
+          "what": {
+            "text": "The red nucleus is linked to postural tone. Ruchalski and Hathout note that little is known about its function.",
+            "cite": [
+              "benghanem2020",
+              "ruchalski2012"
+            ]
+          },
+          "damage": {
+            "text": "Damage to the red nucleus or to superior cerebellar peduncle fibers is linked to incoordination and ataxia. In Claude syndrome the ataxia is on the opposite side.",
+            "cite": [
+              "ruchalski2012"
+            ]
+          }
+        },
+        {
+          "id": "mb-sn",
+          "name": "Substantia nigra",
+          "kind": "nucleus",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "path",
+              "d": "M106 236 C130 224 160 230 186 244 L184 258 C160 246 132 244 110 254 Z"
+            }
+          ],
+          "badge": [
+            134,
+            241
+          ],
+          "where": {
+            "text": "A pigmented band of tissue just dorsal to the cerebral peduncle.",
+            "cite": [
+              "ruchalski2012"
+            ]
+          },
+          "what": {
+            "text": "The substantia nigra is a pigmented band of tissue. It plays a role in motor control.",
+            "cite": [
+              "ruchalski2012",
+              "benghanem2020"
+            ]
+          },
+          "damage": {
+            "text": "When the substantia nigra is involved in Weber syndrome, the person can also have parkinsonian rigidity on the opposite side.",
+            "cite": [
+              "ruchalski2012"
+            ]
+          }
+        },
+        {
+          "id": "mb-cp",
+          "name": "Cerebral peduncle (crus cerebri)",
+          "kind": "tract",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "path",
+              "d": "M108 266 C132 258 165 262 184 270 C182 278 174 282 160 282 C132 283 114 278 108 266 Z"
+            }
+          ],
+          "badge": [
+            146,
+            274
+          ],
+          "where": {
+            "text": "Along the ventral edge of the midbrain, just above the pons.",
+            "cite": [
+              "ruchalski2012"
+            ]
+          },
+          "what": {
+            "text": "The corticospinal tract takes up roughly the middle three fifths of the cerebral peduncle.",
+            "cite": [
+              "ruchalski2012"
+            ]
+          },
+          "damage": {
+            "text": "Infarction of the ventromedial midbrain (Weber syndrome) involves the oculomotor fibers and the crus cerebri. The crus cerebri damage causes weakness of the opposite body side and lower face.",
+            "cite": [
+              "ruchalski2012"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pons",
+      "title": "Mid pons",
+      "short": "Mid pons",
+      "intro": {
+        "text": "A cut through the middle of the pons. The atlas calls this the mid-pontine level. The superior cerebellar peduncle looks like a crescent, and the trigeminal nerve runs laterally through the middle cerebellar peduncle.",
+        "cite": [
+          "agostinelli2023"
+        ]
+      },
+      "outline": "M110 70 C150 52 250 52 290 70 C340 90 370 140 365 190 C360 245 310 295 200 300 C90 295 40 245 35 190 C30 140 60 90 110 70 Z",
+      "parts": [
+        {
+          "id": "po-bp",
+          "name": "Basis pontis (pontine nuclei and transverse fibers)",
+          "kind": "region",
+          "mirror": false,
+          "shape": [
+            {
+              "type": "path",
+              "d": "M80 205 C110 178 290 178 320 205 C345 240 300 288 200 292 C100 288 55 240 80 205 Z"
+            }
+          ],
+          "badge": [
+            200,
+            266
+          ],
+          "where": {
+            "text": "The front part of the pons. The medial lemniscus separates the tegmentum from the basis pontis, and transverse pontine fibers cross it.",
+            "cite": [
+              "nguyen2021"
+            ]
+          },
+          "what": {
+            "text": "Pathways pass from the cerebral peduncle to pontine nuclei at the front of the pons. The middle cerebellar peduncle then links to the cerebellum.",
+            "cite": [
+              "ford2013",
+              "nguyen2021"
+            ]
+          },
+          "damage": {
+            "text": "In an MRI study of people with multiple sclerosis, the transverse fibers of the pons were among the most often damaged tracts. The study does not list symptoms for them.",
+            "cite": [
+              "nguyen2021"
+            ]
+          }
+        },
+        {
+          "id": "po-cst",
+          "name": "Corticospinal fibers",
+          "kind": "tract",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "ellipse",
+              "cx": 158,
+              "cy": 244,
+              "rx": 24,
+              "ry": 16
+            }
+          ],
+          "badge": [
+            158,
+            244
+          ],
+          "where": {
+            "text": "Corticospinal fibers cross the basis pontis.",
+            "cite": [
+              "nguyen2021"
+            ]
+          },
+          "positionIsSchematic": true,
+          "what": {
+            "text": "The corticospinal and corticobulbar (pyramidal) tracts carry voluntary motor commands.",
+            "cite": [
+              "benghanem2020"
+            ]
+          },
+          "damage": {
+            "text": "Upper motor neuron damage can cause locked-in syndrome. The source says it usually follows lesions of the pontine white matter on both sides.",
+            "cite": [
+              "benghanem2020"
+            ]
+          }
+        },
+        {
+          "id": "po-mcp",
+          "name": "Middle cerebellar peduncle",
+          "kind": "tract",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "ellipse",
+              "cx": 70,
+              "cy": 192,
+              "rx": 24,
+              "ry": 50
+            }
+          ],
+          "badge": [
+            70,
+            192
+          ],
+          "where": {
+            "text": "The cerebellar peduncles give the lateral borders at each level of the brainstem. The middle peduncle lies mostly in the front of the pons.",
+            "cite": [
+              "nguyen2021",
+              "ford2013"
+            ]
+          },
+          "what": {
+            "text": "The middle cerebellar peduncle connects the transverse fibers of the pons to the cerebellum.",
+            "cite": [
+              "nguyen2021"
+            ]
+          },
+          "damage": null
+        },
+        {
+          "id": "po-scp",
+          "name": "Superior cerebellar peduncle",
+          "kind": "tract",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "path",
+              "d": "M128 100 C112 112 108 140 118 162 L134 156 C128 138 130 118 144 106 Z"
+            }
+          ],
+          "badge": [
+            122,
+            132
+          ],
+          "where": {
+            "text": "Crescent-shaped at the mid-pontine level. The medial parabrachial nucleus lies medial to it.",
+            "cite": [
+              "agostinelli2023"
+            ]
+          },
+          "positionIsSchematic": true,
+          "what": {
+            "text": "The superior cerebellar peduncle carries cerebellar output fibers. Its fibers cross to the opposite side at a decussation higher in the brainstem.",
+            "cite": [
+              "ford2013",
+              "nguyen2021"
+            ]
+          },
+          "damage": {
+            "text": "In the midbrain, damage to fibers of this peduncle is linked to incoordination and ataxia on one side (Claude syndrome). In the pons, it was the tract most often damaged in the multiple sclerosis study, which lists no symptoms.",
+            "cite": [
+              "ruchalski2012",
+              "nguyen2021"
+            ]
+          }
+        },
+        {
+          "id": "po-ml",
+          "name": "Medial lemniscus",
+          "kind": "tract",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "ellipse",
+              "cx": 172,
+              "cy": 158,
+              "rx": 30,
+              "ry": 9
+            }
+          ],
+          "badge": [
+            172,
+            158
+          ],
+          "where": {
+            "text": "In the posterior part of the pons, close to the midline. It marks the border between the tegmentum and the basis pontis.",
+            "cite": [
+              "ford2013",
+              "nguyen2021"
+            ]
+          },
+          "positionIsSchematic": true,
+          "what": {
+            "text": "Part of the posterior column and medial lemniscus pathway. It carries fine touch, vibration and proprioception.",
+            "cite": [
+              "benghanem2020"
+            ]
+          },
+          "damage": null
+        },
+        {
+          "id": "po-mlf",
+          "name": "Medial longitudinal fasciculus",
+          "kind": "tract",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "circle",
+              "cx": 186,
+              "cy": 116,
+              "r": 8
+            }
+          ],
+          "badge": [
+            186,
+            116
+          ],
+          "where": {
+            "text": "A small tract at the midline next to the ventricle, in the posterior and medial part of the pons.",
+            "cite": [
+              "nguyen2021",
+              "ford2013"
+            ]
+          },
+          "what": {
+            "text": "The medial longitudinal fasciculus connects the abducens and oculomotor nuclei.",
+            "cite": [
+              "benghanem2020"
+            ]
+          },
+          "damage": {
+            "text": "A lesion here causes internuclear ophthalmoplegia, a problem in coordinating the eyes.",
+            "cite": [
+              "benghanem2020"
+            ]
+          }
+        },
+        {
+          "id": "po-4v",
+          "name": "Fourth ventricle",
+          "kind": "space",
+          "mirror": false,
+          "shape": [
+            {
+              "type": "ellipse",
+              "cx": 200,
+              "cy": 92,
+              "rx": 36,
+              "ry": 14
+            }
+          ],
+          "badge": [
+            200,
+            92
+          ],
+          "where": null,
+          "positionIsSchematic": true,
+          "what": {
+            "text": "The fourth ventricle. The source mentions the superior vestibular nucleus bulging at its lateral wall, at the pons and medulla junction.",
+            "cite": [
+              "nguyen2021"
+            ]
+          },
+          "damage": null
+        }
+      ]
+    },
+    {
+      "id": "rostral-medulla",
+      "title": "Rostral medulla (olive level)",
+      "short": "Rostral medulla",
+      "intro": {
+        "text": "A cut through the upper medulla. The atlas calls this the rostral medulla level. The inferior olive lies at the side, and the pyramid and medial lemniscus lie near the midline.",
+        "cite": [
+          "agostinelli2023"
+        ]
+      },
+      "outline": "M100 85 C140 62 260 62 300 85 C340 110 350 170 330 220 C310 270 260 300 200 302 C140 300 90 270 70 220 C50 170 60 110 100 85 Z",
+      "parts": [
+        {
+          "id": "rm-py",
+          "name": "Pyramid (corticospinal tract)",
+          "kind": "tract",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "ellipse",
+              "cx": 176,
+              "cy": 262,
+              "rx": 22,
+              "ry": 28
+            }
+          ],
+          "badge": [
+            172,
+            262
+          ],
+          "where": {
+            "text": "Ventral and medial. The medial lemniscus and pyramid lie medially, with the inferior olive lateral to them.",
+            "cite": [
+              "agostinelli2023",
+              "abebe2025"
+            ]
+          },
+          "what": {
+            "text": "The corticospinal and corticobulbar (pyramidal) tracts carry voluntary motor commands.",
+            "cite": [
+              "benghanem2020"
+            ]
+          },
+          "damage": {
+            "text": "Infarction of the pyramids causes motor deficits.",
+            "cite": [
+              "abebe2025"
+            ]
+          }
+        },
+        {
+          "id": "rm-ml",
+          "name": "Medial lemniscus",
+          "kind": "tract",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "ellipse",
+              "cx": 184,
+              "cy": 205,
+              "rx": 10,
+              "ry": 30
+            }
+          ],
+          "badge": [
+            184,
+            205
+          ],
+          "where": {
+            "text": "In the middle part of the anteromedial medulla, between the pyramid in front and the dorsal structures behind.",
+            "cite": [
+              "abebe2025"
+            ]
+          },
+          "what": {
+            "text": "Part of the posterior column and medial lemniscus pathway. It carries fine touch, vibration and proprioception.",
+            "cite": [
+              "benghanem2020"
+            ]
+          },
+          "damage": {
+            "text": "When an infarct extends into the medial lemniscus it causes sensory disturbances.",
+            "cite": [
+              "abebe2025"
+            ]
+          }
+        },
+        {
+          "id": "rm-io",
+          "name": "Inferior olive",
+          "kind": "nucleus",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "ellipse",
+              "cx": 120,
+              "cy": 238,
+              "rx": 32,
+              "ry": 28
+            }
+          ],
+          "badge": [
+            118,
+            240
+          ],
+          "where": {
+            "text": "In the ventral brainstem, lateral to the pyramid and medial lemniscus.",
+            "cite": [
+              "agostinelli2023"
+            ]
+          },
+          "what": {
+            "text": "The inferior olive. In the multiple sclerosis study, the central tegmental tract comes from the olivary complex. The sources used here do not describe its function.",
+            "cite": [
+              "agostinelli2023",
+              "nguyen2021"
+            ]
+          },
+          "damage": null
+        },
+        {
+          "id": "rm-xii",
+          "name": "Hypoglossal nucleus",
+          "kind": "nucleus",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "circle",
+              "cx": 184,
+              "cy": 122,
+              "r": 11
+            }
+          ],
+          "badge": [
+            184,
+            122
+          ],
+          "where": {
+            "text": "In the dorsal part of the anteromedial medulla. The atlas describes this motor nucleus at its next level down, and the nerve leaves ventromedially at this level.",
+            "cite": [
+              "abebe2025",
+              "agostinelli2023"
+            ]
+          },
+          "what": {
+            "text": "The motor nucleus of the hypoglossal nerve (cranial nerve XII), which serves the tongue.",
+            "cite": [
+              "benghanem2020",
+              "agostinelli2023"
+            ]
+          },
+          "damage": {
+            "text": "Involvement of the hypoglossal nucleus leads to tongue weakness (lingual palsy).",
+            "cite": [
+              "abebe2025"
+            ]
+          },
+          "positionIsSchematic": true
+        },
+        {
+          "id": "rm-mlf",
+          "name": "Medial longitudinal fasciculus",
+          "kind": "tract",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "circle",
+              "cx": 194,
+              "cy": 152,
+              "r": 6
+            }
+          ],
+          "badge": [
+            194,
+            152
+          ],
+          "where": {
+            "text": "In the dorsal part of the anteromedial medulla, with the hypoglossal nucleus.",
+            "cite": [
+              "abebe2025"
+            ]
+          },
+          "positionIsSchematic": true,
+          "what": {
+            "text": "The medial longitudinal fasciculus connects the abducens and oculomotor nuclei.",
+            "cite": [
+              "benghanem2020"
+            ]
+          },
+          "damage": {
+            "text": "Involvement of this tract in the medial medulla results in nystagmus.",
+            "cite": [
+              "abebe2025"
+            ]
+          }
+        },
+        {
+          "id": "rm-nts",
+          "name": "Solitary nucleus and tract",
+          "kind": "nucleus",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "ellipse",
+              "cx": 146,
+              "cy": 118,
+              "rx": 14,
+              "ry": 12
+            }
+          ],
+          "badge": [
+            146,
+            118
+          ],
+          "where": {
+            "text": "The atlas puts the rostral solitary nucleus and solitary tract at this level.",
+            "cite": [
+              "agostinelli2023"
+            ]
+          },
+          "positionIsSchematic": true,
+          "what": {
+            "text": "The nucleus tractus solitarius is listed as a brainstem center for the cough reflex. Vagal nerve stimulation probably modulates its activity.",
+            "cite": [
+              "benghanem2020"
+            ]
+          },
+          "damage": {
+            "text": "In the multiple sclerosis study, the solitary tract was one of the most often affected structures. The study does not list symptoms.",
+            "cite": [
+              "nguyen2021"
+            ]
+          }
+        },
+        {
+          "id": "rm-amb",
+          "name": "Nucleus ambiguus",
+          "kind": "nucleus",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "circle",
+              "cx": 138,
+              "cy": 190,
+              "r": 10
+            }
+          ],
+          "badge": [
+            138,
+            190
+          ],
+          "where": {
+            "text": "Within the intermediate reticular zone at this level.",
+            "cite": [
+              "agostinelli2023"
+            ]
+          },
+          "positionIsSchematic": true,
+          "what": {
+            "text": "The nucleus ambiguus sits in the intermediate reticular zone of the medulla. The sources used here describe it only by its position and by the signs of damage.",
+            "cite": [
+              "agostinelli2023",
+              "thapliyal2022"
+            ]
+          },
+          "damage": {
+            "text": "Difficulty swallowing and speaking (dysphagia and dysarthria) suggest involvement of the nucleus ambiguus.",
+            "cite": [
+              "thapliyal2022"
+            ]
+          }
+        },
+        {
+          "id": "rm-sp5",
+          "name": "Spinal trigeminal nucleus and tract",
+          "kind": "nucleus",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "ellipse",
+              "cx": 92,
+              "cy": 160,
+              "rx": 16,
+              "ry": 28
+            }
+          ],
+          "badge": [
+            92,
+            160
+          ],
+          "where": {
+            "text": "Dorsolateral in the medulla. The atlas describes it this way at the next level down.",
+            "cite": [
+              "agostinelli2023"
+            ]
+          },
+          "positionIsSchematic": true,
+          "what": {
+            "text": "The spinal trigeminal nucleus and tract. Its involvement is linked to loss of the corneal reflex on the same side.",
+            "cite": [
+              "thapliyal2022"
+            ]
+          },
+          "damage": {
+            "text": "Loss of pain and temperature sensation on the same side of the face is a hallmark of lateral medullary syndrome. The source links an absent corneal reflex to this nucleus.",
+            "cite": [
+              "thapliyal2022"
+            ]
+          }
+        },
+        {
+          "id": "rm-icp",
+          "name": "Inferior cerebellar peduncle",
+          "kind": "tract",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "ellipse",
+              "cx": 108,
+              "cy": 108,
+              "rx": 20,
+              "ry": 16
+            }
+          ],
+          "badge": [
+            108,
+            108
+          ],
+          "where": {
+            "text": "The lateral border of the medulla at the level of the vagus nerve.",
+            "cite": [
+              "nguyen2021"
+            ]
+          },
+          "what": {
+            "text": "The inferior cerebellar peduncle. It is one of three cerebellar peduncles that form the lateral borders of the brainstem levels.",
+            "cite": [
+              "nguyen2021"
+            ]
+          },
+          "damage": {
+            "text": "In lateral medullary syndrome, the source links ataxia to damage of the cerebellum or the inferior cerebellar peduncle.",
+            "cite": [
+              "thapliyal2022"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "caudal-medulla",
+      "title": "Caudal medulla",
+      "short": "Caudal medulla",
+      "intro": {
+        "text": "A cut through the lower medulla. The atlas calls this the caudal medulla, where the pyramids cross.",
+        "cite": [
+          "agostinelli2023"
+        ]
+      },
+      "outline": "M130 90 C160 78 240 78 270 90 C305 110 320 160 310 205 C295 255 255 285 200 288 C145 285 105 255 90 205 C80 160 95 110 130 90 Z",
+      "parts": [
+        {
+          "id": "cm-dec",
+          "name": "Decussation of the pyramids",
+          "kind": "tract",
+          "mirror": false,
+          "shape": [
+            {
+              "type": "path",
+              "d": "M164 206 L176 196 L236 264 L224 274 Z M236 206 L224 196 L164 264 L176 274 Z"
+            }
+          ],
+          "badge": [
+            200,
+            235
+          ],
+          "where": {
+            "text": "The caudal medulla contains the decussation of the pyramids.",
+            "cite": [
+              "agostinelli2023"
+            ]
+          },
+          "positionIsSchematic": true,
+          "what": {
+            "text": "The place where the pyramidal (corticospinal) fibers cross the midline.",
+            "cite": [
+              "agostinelli2023"
+            ]
+          },
+          "damage": {
+            "text": "In Opalski syndrome, a lateral medullary infarct extends caudally to the corticospinal fibers after the crossing. It causes weakness on the same side as the lesion.",
+            "cite": [
+              "mansour2024"
+            ]
+          }
+        },
+        {
+          "id": "cm-dcn",
+          "name": "Dorsal column nuclei (gracile and cuneate)",
+          "kind": "nucleus",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "ellipse",
+              "cx": 172,
+              "cy": 112,
+              "rx": 22,
+              "ry": 20
+            }
+          ],
+          "badge": [
+            172,
+            112
+          ],
+          "where": {
+            "text": "The atlas lists the dorsal column nuclei at this level. The gracile and cuneate fasciculi gather in internal arcuate fibers that cross the midline.",
+            "cite": [
+              "agostinelli2023",
+              "nguyen2021"
+            ]
+          },
+          "positionIsSchematic": true,
+          "what": {
+            "text": "The posterior column and medial lemniscus pathway carries fine touch, vibration and proprioception. The pathway runs from these nuclei to the thalamus.",
+            "cite": [
+              "benghanem2020",
+              "ford2013"
+            ]
+          },
+          "damage": null
+        },
+        {
+          "id": "cm-sp5",
+          "name": "Spinal trigeminal nucleus and tract",
+          "kind": "nucleus",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "ellipse",
+              "cx": 122,
+              "cy": 138,
+              "rx": 14,
+              "ry": 26
+            }
+          ],
+          "badge": [
+            122,
+            138
+          ],
+          "where": {
+            "text": "Laterally at this level, where the atlas finds a denser spinal trigeminal nucleus.",
+            "cite": [
+              "agostinelli2023"
+            ]
+          },
+          "what": {
+            "text": "The spinal trigeminal nucleus and tract. Its involvement is linked to loss of the corneal reflex on the same side.",
+            "cite": [
+              "thapliyal2022"
+            ]
+          },
+          "damage": {
+            "text": "Loss of pain and temperature sensation on the same side of the face is a hallmark of lateral medullary syndrome. The source links an absent corneal reflex to this nucleus.",
+            "cite": [
+              "thapliyal2022"
+            ]
+          }
+        },
+        {
+          "id": "cm-sct",
+          "name": "Spinocerebellar tract",
+          "kind": "tract",
+          "mirror": true,
+          "shape": [
+            {
+              "type": "ellipse",
+              "cx": 98,
+              "cy": 188,
+              "rx": 9,
+              "ry": 26
+            }
+          ],
+          "badge": [
+            98,
+            188
+          ],
+          "where": {
+            "text": "Bordering the trigeminal tract laterally, near the junction with the spinal cord.",
+            "cite": [
+              "nguyen2021"
+            ]
+          },
+          "what": {
+            "text": "The spinocerebellar tracts are linked to posture. In the medulla, the source lists cerebellar ataxia as the sign of their damage.",
+            "cite": [
+              "benghanem2020"
+            ]
+          },
+          "damage": null
+        }
+      ]
+    }
+  ]
+}

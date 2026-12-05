@@ -1,0 +1,1566 @@
+{
+ "generated": "2026-12-04",
+ "sets": [
+  {
+   "slug": "gyrafold-brain-solid",
+   "kind": "solid",
+   "title": "Solid outer shapes",
+   "blurb": "Each part is one closed solid made by voxel remeshing. An outer-shape model: inside detail and narrow gaps between gyri are filled in.",
+   "zip": "./print/gyrafold-brain-solid.zip",
+   "zip_bytes": 14909357,
+   "grid_mm": 0.8,
+   "size_mm": [
+    129.9,
+    180.0,
+    153.2
+   ],
+   "skipped": [],
+   "parts": [
+    {
+     "file": "left-cerebral-hemisphere.stl",
+     "slug": "left-cerebral-hemisphere",
+     "label": "Left cerebral hemisphere as one solid",
+     "members": 56,
+     "member_names": [
+      "left insula",
+      "left limen insulae",
+      "left fornix of forebrain",
+      "left putamen",
+      "left globus pallidus pars externa",
+      "left globus pallidus pars interna",
+      "left nucleus accumbens",
+      "left caudate nucleus",
+      "white matter of left cerebral hemisphere",
+      "left superior parietal lobule",
+      "left postcentral sulcus",
+      "left intraparietal sulcus",
+      "left precuneus",
+      "left postcentral gyrus",
+      "left supramarginal gyrus",
+      "left inferior parietal lobule",
+      "left superior temporal gyrus (banks of left superior temporal sulcus)",
+      "left middle temporal gyrus",
+      "left collateral sulcus",
+      "left claustrum",
+      "left superior temporal gyrus",
+      "left transverse temporal gyrus",
+      "left fusiform gyrus",
+      "left inferior temporal gyrus",
+      "left temporal pole",
+      "left ambiens gyrus",
+      "triangular part of left inferior frontal gyrus",
+      "opercular part of left inferior frontal gyrus",
+      "orbital part of left inferior frontal gyrus",
+      "left precentral gyrus",
+      "left straight gyrus",
+      "anterior part of left middle frontal gyrus",
+      "posterior part of left middle frontal gyrus",
+      "left inferior frontal sulcus",
+      "left lateral orbital gyrus",
+      "left superior temporal sulcus",
+      "left precentral sulcus",
+      "left paracentral lobule",
+      "left superior frontal gyrus",
+      "left central sulcus",
+      "left frontal pole",
+      "left superior frontal sulcus",
+      "caudal part of left anterior cingulate gyrus",
+      "rostral part of left anterior cingulate gyrus",
+      "isthmus of left cingulate gyrus",
+      "left posterior cingulate gyrus",
+      "left hippocampus",
+      "left amygdala",
+      "left parahippocampal gyrus",
+      "left cingulate sulcus",
+      "left cuneus",
+      "left calcarine sulcus",
+      "left visual cortex",
+      "left lingual gyrus",
+      "left parieto-occipital sulcus",
+      "left lateral occipital gyrus"
+     ],
+     "stats": {
+      "triangles": 258908,
+      "size_mm": [
+       70.1,
+       178.0,
+       112.4
+      ],
+      "bounds_mm": [
+       [
+        -62.8,
+        -97.7,
+        -46.3
+       ],
+       [
+        7.3,
+        80.2,
+        66.1
+       ]
+      ],
+      "watertight": true,
+      "shells": 1,
+      "closed_shells": 1,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_consistent": true,
+      "volume_cm3": 570.8,
+      "source_volume_cm3_closed_members_summed": 443.1,
+      "source_members_closed": 38,
+      "source_members": 56,
+      "grid_mm": 0.8
+     }
+    },
+    {
+     "file": "right-cerebral-hemisphere.stl",
+     "slug": "right-cerebral-hemisphere",
+     "label": "Right cerebral hemisphere as one solid",
+     "members": 56,
+     "member_names": [
+      "right postcentral gyrus",
+      "right intraparietal sulcus",
+      "right postcentral sulcus",
+      "right superior parietal lobule",
+      "right precuneus",
+      "right supramarginal gyrus",
+      "right inferior parietal lobule",
+      "right fornix of forebrain",
+      "right putamen",
+      "right globus pallidus pars externa",
+      "right globus pallidus pars interna",
+      "white matter of right cerebral hemisphere",
+      "right nucleus accumbens",
+      "right caudate nucleus",
+      "right claustrum",
+      "right superior temporal gyrus (banks of right superior temporal sulcus)",
+      "right middle temporal gyrus",
+      "right temporal pole",
+      "right superior temporal gyrus",
+      "right fusiform gyrus",
+      "right superior temporal sulcus",
+      "right collateral sulcus",
+      "right ambiens gyrus",
+      "right transverse temporal gyrus",
+      "right inferior temporal gyrus",
+      "right hippocampus",
+      "caudal part of right anterior cingulate gyrus",
+      "rostral part of right anterior cingulate gyrus",
+      "right posterior cingulate gyrus",
+      "isthmus of right cingulate gyrus",
+      "right cingulate sulcus",
+      "right parahippocampal gyrus",
+      "right amygdala",
+      "right insula",
+      "right limen insulae",
+      "right precentral gyrus",
+      "anterior part of right middle frontal gyrus",
+      "posterior part of right middle frontal gyrus",
+      "right inferior frontal sulcus",
+      "right straight gyrus",
+      "right paracentral lobule",
+      "right frontal pole",
+      "right precentral sulcus",
+      "triangular part of right inferior frontal gyrus",
+      "orbital part of right inferior frontal gyrus",
+      "opercular part of right inferior frontal gyrus",
+      "right central sulcus",
+      "right lateral orbital gyrus",
+      "right superior frontal gyrus",
+      "right superior frontal sulcus",
+      "right lingual gyrus",
+      "right lateral occipital gyrus",
+      "right calcarine sulcus",
+      "right parieto-occipital sulcus",
+      "right cuneus",
+      "right visual cortex"
+     ],
+     "stats": {
+      "triangles": 254340,
+      "size_mm": [
+       71.2,
+       176.0,
+       115.0
+      ],
+      "bounds_mm": [
+       [
+        -4.2,
+        -93.8,
+        -51.9
+       ],
+       [
+        67.0,
+        82.2,
+        63.1
+       ]
+      ],
+      "watertight": true,
+      "shells": 1,
+      "closed_shells": 1,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_consistent": true,
+      "volume_cm3": 583.8,
+      "source_volume_cm3_closed_members_summed": 417.0,
+      "source_members_closed": 36,
+      "source_members": 56,
+      "grid_mm": 0.8
+     }
+    },
+    {
+     "file": "cerebellum.stl",
+     "slug": "cerebellum",
+     "label": "Cerebellum as one solid",
+     "members": 64,
+     "member_names": [
+      "left-VIIA crusII-l2",
+      "left-VIIA crusI-l2",
+      "white matter of left hemisphere of cerebellum",
+      "left-Dentate-nucleus",
+      "left-VIIA crusI-m",
+      "left-IX-m",
+      "left-III-m",
+      "left-V-m",
+      "left-VIIA crusII-m",
+      "left-VI-m",
+      "left-IV-m",
+      "left-VIIIB-m",
+      "left-VIIB-m",
+      "left-VIIIA-m",
+      "left-VI-l",
+      "left-V-l",
+      "left-VIIA crusII-l1",
+      "left-VIIIB-l",
+      "left-VIIB-l",
+      "left-VIIA crusI-l1",
+      "left-VIIIA-l",
+      "left-FaGE nuclei",
+      "left-VIIIA-v",
+      "left-X-v",
+      "left-VIIIB-v",
+      "left-IV-v",
+      "left-VIIB-v",
+      "left-V-v",
+      "left-VI-v",
+      "left-IX-v",
+      "left-I II-v",
+      "left-III-v",
+      "right-VIIA crusII-l2",
+      "right-VIIA crusI-l2",
+      "white matter of right hemisphere of cerebellum",
+      "right-FaGE nuclei",
+      "right-Dentate-nucleus",
+      "right-IX-m",
+      "right-V-m",
+      "right-VIIA crusII-m",
+      "right-IV-m",
+      "right-VIIIB-m",
+      "right-VI-m",
+      "right-VIIB-m",
+      "right-VIIIA-m",
+      "right-III-m",
+      "right-VIIA crusI-m",
+      "right-VIIA crusI-l1",
+      "right-VI-l",
+      "right-V-l",
+      "right-VIIA crusII-l1",
+      "right-VIIB-l",
+      "right-VIIIA-l",
+      "right-VIIIB-l",
+      "right-VIIIB-v",
+      "right-III-v",
+      "right-X-v",
+      "right-VI-v",
+      "right-VIIIA-v",
+      "right-VIIB-v",
+      "right-IX-v",
+      "right-I II-v",
+      "right-IV-v",
+      "right-V-v"
+     ],
+     "stats": {
+      "triangles": 92400,
+      "size_mm": [
+       106.7,
+       63.9,
+       57.6
+      ],
+      "bounds_mm": [
+       [
+        -55.9,
+        -79.1,
+        -78.0
+       ],
+       [
+        50.8,
+        -15.2,
+        -20.4
+       ]
+      ],
+      "watertight": true,
+      "shells": 1,
+      "closed_shells": 1,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_consistent": true,
+      "volume_cm3": 148.7,
+      "source_volume_cm3_closed_members_summed": 128.6,
+      "source_members_closed": 62,
+      "source_members": 64,
+      "grid_mm": 0.8
+     }
+    },
+    {
+     "file": "brainstem.stl",
+     "slug": "brainstem",
+     "label": "Brainstem (midbrain, pons, medulla) as one solid",
+     "members": 15,
+     "member_names": [
+      "part of midbrain",
+      "right substantia nigra",
+      "brachia of right inferior colliculus",
+      "right red nucleus",
+      "brachia of right superior colliculus",
+      "right inferior colliculus",
+      "right superior colliculus",
+      "left inferior colliculus",
+      "left superior colliculus",
+      "left red nucleus",
+      "left substantia nigra",
+      "brachia of left inferior colliculus",
+      "brachia of left superior colliculus",
+      "pons",
+      "medulla oblongata"
+     ],
+     "stats": {
+      "triangles": 37316,
+      "size_mm": [
+       44.4,
+       41.6,
+       78.3
+      ],
+      "bounds_mm": [
+       [
+        -22.1,
+        -33.1,
+        -87.1
+       ],
+       [
+        22.3,
+        8.5,
+        -8.8
+       ]
+      ],
+      "watertight": true,
+      "shells": 1,
+      "closed_shells": 1,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_consistent": true,
+      "volume_cm3": 41.3,
+      "source_volume_cm3_closed_members_summed": 37.4,
+      "source_members_closed": 15,
+      "source_members": 15,
+      "grid_mm": 0.8
+     }
+    },
+    {
+     "file": "thalamus.stl",
+     "slug": "thalamus",
+     "label": "Thalamus, both sides, as one solid",
+     "members": 26,
+     "member_names": [
+      "left centromedian thalamic nucleus",
+      "left dorsomedial thalamic nucleus",
+      "left internal medullary lamina",
+      "left lateral posterior thalamic nucleus",
+      "left pulvinar",
+      "left lateral dorsal thalamic nucleus",
+      "left ventral posteromedial thalamic nucleus",
+      "left ventral posterolateral thalamic nucleus",
+      "left ventral lateral thalamic nucleus",
+      "left ventral anterior thalamic nucleus",
+      "left anterior thalamic nucleus",
+      "right dorsomedial thalamic nucleus",
+      "right centromedian thalamic nucleus",
+      "right anterior thalamic nucleus",
+      "right internal medullary lamina",
+      "right lateral posterior thalamic nucleus",
+      "right pulvinar",
+      "right lateral dorsal thalamic nucleus",
+      "right ventral posteromedial thalamic nucleus",
+      "right ventral anterior thalamic nucleus",
+      "right ventral lateral thalamic nucleus",
+      "right ventral posterolateral thalamic nucleus",
+      "left medial geniculate body",
+      "left lateral geniculate body",
+      "right medial geniculate body",
+      "right lateral geniculate body"
+     ],
+     "stats": {
+      "triangles": 21492,
+      "size_mm": [
+       45.4,
+       38.3,
+       30.2
+      ],
+      "bounds_mm": [
+       [
+        -22.3,
+        -28.5,
+        -17.0
+       ],
+       [
+        23.1,
+        9.9,
+        13.2
+       ]
+      ],
+      "watertight": true,
+      "shells": 1,
+      "closed_shells": 1,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_consistent": true,
+      "volume_cm3": 17.9,
+      "source_volume_cm3_closed_members_summed": 15.1,
+      "source_members_closed": 26,
+      "source_members": 26,
+      "grid_mm": 0.8
+     }
+    },
+    {
+     "file": "left-basal-nuclei.stl",
+     "slug": "left-basal-nuclei",
+     "label": "Left basal nuclei as one solid",
+     "members": 5,
+     "member_names": [
+      "left nucleus accumbens",
+      "left caudate nucleus",
+      "left putamen",
+      "left globus pallidus pars externa",
+      "left globus pallidus pars interna"
+     ],
+     "stats": {
+      "triangles": 23960,
+      "size_mm": [
+       28.0,
+       63.9,
+       37.1
+      ],
+      "bounds_mm": [
+       [
+        -32.1,
+        -28.0,
+        -14.9
+       ],
+       [
+        -4.1,
+        35.9,
+        22.3
+       ]
+      ],
+      "watertight": true,
+      "shells": 1,
+      "closed_shells": 1,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_consistent": true,
+      "volume_cm3": 16.2,
+      "source_volume_cm3_closed_members_summed": 13.3,
+      "source_members_closed": 5,
+      "source_members": 5,
+      "grid_mm": 0.8
+     }
+    },
+    {
+     "file": "right-basal-nuclei.stl",
+     "slug": "right-basal-nuclei",
+     "label": "Right basal nuclei as one solid",
+     "members": 5,
+     "member_names": [
+      "right nucleus accumbens",
+      "right caudate nucleus",
+      "right putamen",
+      "right globus pallidus pars externa",
+      "right globus pallidus pars interna"
+     ],
+     "stats": {
+      "triangles": 24116,
+      "size_mm": [
+       29.9,
+       59.8,
+       37.3
+      ],
+      "bounds_mm": [
+       [
+        1.1,
+        -21.7,
+        -16.7
+       ],
+       [
+        31.1,
+        38.1,
+        20.7
+       ]
+      ],
+      "watertight": true,
+      "shells": 1,
+      "closed_shells": 1,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_consistent": true,
+      "volume_cm3": 16.1,
+      "source_volume_cm3_closed_members_summed": 13.0,
+      "source_members_closed": 5,
+      "source_members": 5,
+      "grid_mm": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "slug": "gyrafold-brain-whole",
+   "title": "Whole brain",
+   "blurb": "Left and right cerebral hemispheres, midline and diencephalon, cerebellum and brainstem.",
+   "zip": "./print/gyrafold-brain-whole.zip",
+   "zip_bytes": 8725236,
+   "source_triangles": 1927316,
+   "size_mm": [
+    130.0,
+    179.7,
+    152.8
+   ],
+   "parts": [
+    {
+     "file": "left-cerebral-hemisphere.stl",
+     "slug": "left-cerebral-hemisphere",
+     "label": "Left cerebral hemisphere (cortex, white matter, deep nuclei; no ventricles)",
+     "members": 56,
+     "member_names": [
+      "left insula",
+      "left limen insulae",
+      "left fornix of forebrain",
+      "left putamen",
+      "left globus pallidus pars externa",
+      "left globus pallidus pars interna",
+      "left nucleus accumbens",
+      "left caudate nucleus",
+      "white matter of left cerebral hemisphere",
+      "left superior parietal lobule",
+      "left postcentral sulcus",
+      "left intraparietal sulcus",
+      "left precuneus",
+      "left postcentral gyrus",
+      "left supramarginal gyrus",
+      "left inferior parietal lobule",
+      "left superior temporal gyrus (banks of left superior temporal sulcus)",
+      "left middle temporal gyrus",
+      "left collateral sulcus",
+      "left claustrum",
+      "left superior temporal gyrus",
+      "left transverse temporal gyrus",
+      "left fusiform gyrus",
+      "left inferior temporal gyrus",
+      "left temporal pole",
+      "left ambiens gyrus",
+      "triangular part of left inferior frontal gyrus",
+      "opercular part of left inferior frontal gyrus",
+      "orbital part of left inferior frontal gyrus",
+      "left precentral gyrus",
+      "left straight gyrus",
+      "anterior part of left middle frontal gyrus",
+      "posterior part of left middle frontal gyrus",
+      "left inferior frontal sulcus",
+      "left lateral orbital gyrus",
+      "left superior temporal sulcus",
+      "left precentral sulcus",
+      "left paracentral lobule",
+      "left superior frontal gyrus",
+      "left central sulcus",
+      "left frontal pole",
+      "left superior frontal sulcus",
+      "caudal part of left anterior cingulate gyrus",
+      "rostral part of left anterior cingulate gyrus",
+      "isthmus of left cingulate gyrus",
+      "left posterior cingulate gyrus",
+      "left hippocampus",
+      "left amygdala",
+      "left parahippocampal gyrus",
+      "left cingulate sulcus",
+      "left cuneus",
+      "left calcarine sulcus",
+      "left visual cortex",
+      "left lingual gyrus",
+      "left parieto-occipital sulcus",
+      "left lateral occipital gyrus"
+     ],
+     "stats": {
+      "triangles": 140542,
+      "size_mm": [
+       70.9,
+       177.9,
+       112.1
+      ],
+      "bounds_mm": [
+       [
+        -62.6,
+        -97.5,
+        -46.0
+       ],
+       [
+        8.2,
+        80.4,
+        66.1
+       ]
+      ],
+      "watertight": false,
+      "shells": 82,
+      "closed_shells": 41,
+      "open_edges": 540,
+      "nonmanifold_edges": 60,
+      "winding_consistent": false,
+      "volume_cm3": null,
+      "source_triangles": 819906,
+      "specks_removed_triangles": 4452,
+      "members_watertight_alone": 39
+     }
+    },
+    {
+     "file": "right-cerebral-hemisphere.stl",
+     "slug": "right-cerebral-hemisphere",
+     "label": "Right cerebral hemisphere (cortex, white matter, deep nuclei; no ventricles)",
+     "members": 56,
+     "member_names": [
+      "right postcentral gyrus",
+      "right intraparietal sulcus",
+      "right postcentral sulcus",
+      "right superior parietal lobule",
+      "right precuneus",
+      "right supramarginal gyrus",
+      "right inferior parietal lobule",
+      "right fornix of forebrain",
+      "right putamen",
+      "right globus pallidus pars externa",
+      "right globus pallidus pars interna",
+      "white matter of right cerebral hemisphere",
+      "right nucleus accumbens",
+      "right caudate nucleus",
+      "right claustrum",
+      "right superior temporal gyrus (banks of right superior temporal sulcus)",
+      "right middle temporal gyrus",
+      "right temporal pole",
+      "right superior temporal gyrus",
+      "right fusiform gyrus",
+      "right superior temporal sulcus",
+      "right collateral sulcus",
+      "right ambiens gyrus",
+      "right transverse temporal gyrus",
+      "right inferior temporal gyrus",
+      "right hippocampus",
+      "caudal part of right anterior cingulate gyrus",
+      "rostral part of right anterior cingulate gyrus",
+      "right posterior cingulate gyrus",
+      "isthmus of right cingulate gyrus",
+      "right cingulate sulcus",
+      "right parahippocampal gyrus",
+      "right amygdala",
+      "right insula",
+      "right limen insulae",
+      "right precentral gyrus",
+      "anterior part of right middle frontal gyrus",
+      "posterior part of right middle frontal gyrus",
+      "right inferior frontal sulcus",
+      "right straight gyrus",
+      "right paracentral lobule",
+      "right frontal pole",
+      "right precentral sulcus",
+      "triangular part of right inferior frontal gyrus",
+      "orbital part of right inferior frontal gyrus",
+      "opercular part of right inferior frontal gyrus",
+      "right central sulcus",
+      "right lateral orbital gyrus",
+      "right superior frontal gyrus",
+      "right superior frontal sulcus",
+      "right lingual gyrus",
+      "right lateral occipital gyrus",
+      "right calcarine sulcus",
+      "right parieto-occipital sulcus",
+      "right cuneus",
+      "right visual cortex"
+     ],
+     "stats": {
+      "triangles": 139884,
+      "size_mm": [
+       71.1,
+       175.6,
+       114.5
+      ],
+      "bounds_mm": [
+       [
+        -3.8,
+        -93.4,
+        -51.5
+       ],
+       [
+        67.4,
+        82.2,
+        63.0
+       ]
+      ],
+      "watertight": false,
+      "shells": 263,
+      "closed_shells": 36,
+      "open_edges": 420,
+      "nonmanifold_edges": 256,
+      "winding_consistent": false,
+      "volume_cm3": null,
+      "source_triangles": 816072,
+      "specks_removed_triangles": 4942,
+      "members_watertight_alone": 36
+     }
+    },
+    {
+     "file": "midline-and-diencephalon.stl",
+     "slug": "midline-and-diencephalon",
+     "label": "Corpus callosum, anterior commissure, septum, thalamus, hypothalamus and related parts",
+     "members": 54,
+     "member_names": [
+      "right optic tract",
+      "right mammillothalamic tract",
+      "left mammillothalamic tract",
+      "pineal body",
+      "right mammillary body",
+      "optic chiasm",
+      "infundibulum of neurohypophysis",
+      "neurohypophysis",
+      "adenohypophysis",
+      "left posterior superior hypothalamus",
+      "left subthalamic nucleus",
+      "left anterior superior hypothalamus",
+      "left anterior inferior hypothalamus",
+      "left inferior tuberal hypothalamus",
+      "left superior tuberal hypothalamus",
+      "left mammillary body",
+      "right superior tuberal hypothalamus",
+      "right subthalamic nucleus",
+      "right anterior superior hypothalamus",
+      "right inferior tuberal hypothalamus",
+      "right posterior superior hypothalamus",
+      "right anterior inferior hypothalamus",
+      "left optic nerve",
+      "right optic nerve",
+      "left optic tract",
+      "left centromedian thalamic nucleus",
+      "left dorsomedial thalamic nucleus",
+      "left internal medullary lamina",
+      "left lateral posterior thalamic nucleus",
+      "left pulvinar",
+      "left lateral dorsal thalamic nucleus",
+      "left ventral posteromedial thalamic nucleus",
+      "left ventral posterolateral thalamic nucleus",
+      "left ventral lateral thalamic nucleus",
+      "left ventral anterior thalamic nucleus",
+      "left anterior thalamic nucleus",
+      "right dorsomedial thalamic nucleus",
+      "right centromedian thalamic nucleus",
+      "right anterior thalamic nucleus",
+      "right internal medullary lamina",
+      "right lateral posterior thalamic nucleus",
+      "right pulvinar",
+      "right lateral dorsal thalamic nucleus",
+      "right ventral posteromedial thalamic nucleus",
+      "right ventral anterior thalamic nucleus",
+      "right ventral lateral thalamic nucleus",
+      "right ventral posterolateral thalamic nucleus",
+      "left medial geniculate body",
+      "left lateral geniculate body",
+      "right medial geniculate body",
+      "right lateral geniculate body",
+      "corpus callosum",
+      "anterior commissure",
+      "pellucid septum"
+     ],
+     "stats": {
+      "triangles": 18190,
+      "size_mm": [
+       59.8,
+       108.8,
+       59.3
+      ],
+      "bounds_mm": [
+       [
+        -32.2,
+        -48.4,
+        -30.8
+       ],
+       [
+        27.5,
+        60.4,
+        28.6
+       ]
+      ],
+      "watertight": false,
+      "shells": 116,
+      "closed_shells": 48,
+      "open_edges": 0,
+      "nonmanifold_edges": 149,
+      "winding_consistent": true,
+      "volume_cm3": null,
+      "source_triangles": 64614,
+      "specks_removed_triangles": 280,
+      "members_watertight_alone": 54
+     }
+    },
+    {
+     "file": "cerebellum.stl",
+     "slug": "cerebellum",
+     "label": "Cerebellum (lobules, white matter, nuclei)",
+     "members": 64,
+     "member_names": [
+      "left-VIIA crusII-l2",
+      "left-VIIA crusI-l2",
+      "white matter of left hemisphere of cerebellum",
+      "left-Dentate-nucleus",
+      "left-VIIA crusI-m",
+      "left-IX-m",
+      "left-III-m",
+      "left-V-m",
+      "left-VIIA crusII-m",
+      "left-VI-m",
+      "left-IV-m",
+      "left-VIIIB-m",
+      "left-VIIB-m",
+      "left-VIIIA-m",
+      "left-VI-l",
+      "left-V-l",
+      "left-VIIA crusII-l1",
+      "left-VIIIB-l",
+      "left-VIIB-l",
+      "left-VIIA crusI-l1",
+      "left-VIIIA-l",
+      "left-FaGE nuclei",
+      "left-VIIIA-v",
+      "left-X-v",
+      "left-VIIIB-v",
+      "left-IV-v",
+      "left-VIIB-v",
+      "left-V-v",
+      "left-VI-v",
+      "left-IX-v",
+      "left-I II-v",
+      "left-III-v",
+      "right-VIIA crusII-l2",
+      "right-VIIA crusI-l2",
+      "white matter of right hemisphere of cerebellum",
+      "right-FaGE nuclei",
+      "right-Dentate-nucleus",
+      "right-IX-m",
+      "right-V-m",
+      "right-VIIA crusII-m",
+      "right-IV-m",
+      "right-VIIIB-m",
+      "right-VI-m",
+      "right-VIIB-m",
+      "right-VIIIA-m",
+      "right-III-m",
+      "right-VIIA crusI-m",
+      "right-VIIA crusI-l1",
+      "right-VI-l",
+      "right-V-l",
+      "right-VIIA crusII-l1",
+      "right-VIIB-l",
+      "right-VIIIA-l",
+      "right-VIIIB-l",
+      "right-VIIIB-v",
+      "right-III-v",
+      "right-X-v",
+      "right-VI-v",
+      "right-VIIIA-v",
+      "right-VIIB-v",
+      "right-IX-v",
+      "right-I II-v",
+      "right-IV-v",
+      "right-V-v"
+     ],
+     "stats": {
+      "triangles": 37044,
+      "size_mm": [
+       106.4,
+       63.9,
+       57.5
+      ],
+      "bounds_mm": [
+       [
+        -55.5,
+        -78.7,
+        -77.6
+       ],
+       [
+        50.9,
+        -14.8,
+        -20.0
+       ]
+      ],
+      "watertight": false,
+      "shells": 139,
+      "closed_shells": 59,
+      "open_edges": 0,
+      "nonmanifold_edges": 198,
+      "winding_consistent": false,
+      "volume_cm3": null,
+      "source_triangles": 195170,
+      "specks_removed_triangles": 820,
+      "members_watertight_alone": 63
+     }
+    },
+    {
+     "file": "brainstem.stl",
+     "slug": "brainstem",
+     "label": "Brainstem (midbrain, pons, medulla oblongata)",
+     "members": 15,
+     "member_names": [
+      "part of midbrain",
+      "right substantia nigra",
+      "brachia of right inferior colliculus",
+      "right red nucleus",
+      "brachia of right superior colliculus",
+      "right inferior colliculus",
+      "right superior colliculus",
+      "left inferior colliculus",
+      "left superior colliculus",
+      "left red nucleus",
+      "left substantia nigra",
+      "brachia of left inferior colliculus",
+      "brachia of left superior colliculus",
+      "pons",
+      "medulla oblongata"
+     ],
+     "stats": {
+      "triangles": 7704,
+      "size_mm": [
+       44.0,
+       41.7,
+       78.2
+      ],
+      "bounds_mm": [
+       [
+        -21.6,
+        -32.7,
+        -86.7
+       ],
+       [
+        22.4,
+        9.0,
+        -8.5
+       ]
+      ],
+      "watertight": false,
+      "shells": 15,
+      "closed_shells": 15,
+      "open_edges": 0,
+      "nonmanifold_edges": 9,
+      "winding_consistent": true,
+      "volume_cm3": null,
+      "source_triangles": 31554,
+      "specks_removed_triangles": 54,
+      "members_watertight_alone": 15
+     }
+    }
+   ],
+   "kind": "surface"
+  },
+  {
+   "slug": "gyrafold-brain-left-lobes",
+   "title": "Lobes of the left hemisphere",
+   "blurb": "The left hemisphere split into frontal, parietal, temporal, occipital and limbic lobes, the insula, and the white matter with the basal nuclei.",
+   "zip": "./print/gyrafold-brain-left-lobes.zip",
+   "zip_bytes": 7881070,
+   "source_triangles": 819906,
+   "size_mm": [
+    71.0,
+    177.9,
+    112.3
+   ],
+   "parts": [
+    {
+     "file": "frontal-lobe.stl",
+     "slug": "frontal-lobe",
+     "label": "Left frontal lobe (gray-matter parcels)",
+     "members": 15,
+     "member_names": [
+      "triangular part of left inferior frontal gyrus",
+      "opercular part of left inferior frontal gyrus",
+      "orbital part of left inferior frontal gyrus",
+      "left precentral gyrus",
+      "left straight gyrus",
+      "anterior part of left middle frontal gyrus",
+      "posterior part of left middle frontal gyrus",
+      "left inferior frontal sulcus",
+      "left lateral orbital gyrus",
+      "left precentral sulcus",
+      "left paracentral lobule",
+      "left superior frontal gyrus",
+      "left central sulcus",
+      "left frontal pole",
+      "left superior frontal sulcus"
+     ],
+     "stats": {
+      "triangles": 70080,
+      "size_mm": [
+       63.5,
+       140.2,
+       85.6
+      ],
+      "bounds_mm": [
+       [
+        -58.3,
+        -59.8,
+        -19.4
+       ],
+       [
+        5.2,
+        80.4,
+        66.2
+       ]
+      ],
+      "watertight": false,
+      "shells": 62,
+      "closed_shells": 4,
+      "open_edges": 200,
+      "nonmanifold_edges": 221,
+      "winding_consistent": false,
+      "volume_cm3": null,
+      "source_triangles": 191552,
+      "specks_removed_triangles": 650,
+      "members_watertight_alone": 8
+     }
+    },
+    {
+     "file": "parietal-lobe.stl",
+     "slug": "parietal-lobe",
+     "label": "Left parietal lobe (gray-matter parcels)",
+     "members": 7,
+     "member_names": [
+      "left superior parietal lobule",
+      "left postcentral sulcus",
+      "left intraparietal sulcus",
+      "left precuneus",
+      "left postcentral gyrus",
+      "left supramarginal gyrus",
+      "left inferior parietal lobule"
+     ],
+     "stats": {
+      "triangles": 53250,
+      "size_mm": [
+       67.4,
+       96.5,
+       81.5
+      ],
+      "bounds_mm": [
+       [
+        -60.0,
+        -93.4,
+        -24.1
+       ],
+       [
+        7.4,
+        3.1,
+        57.4
+       ]
+      ],
+      "watertight": false,
+      "shells": 32,
+      "closed_shells": 4,
+      "open_edges": 140,
+      "nonmanifold_edges": 120,
+      "winding_consistent": false,
+      "volume_cm3": null,
+      "source_triangles": 145538,
+      "specks_removed_triangles": 1014,
+      "members_watertight_alone": 3
+     }
+    },
+    {
+     "file": "temporal-lobe.stl",
+     "slug": "temporal-lobe",
+     "label": "Left temporal lobe (gray-matter parcels; the atlas lists the claustrum here)",
+     "members": 11,
+     "member_names": [
+      "left superior temporal gyrus (banks of left superior temporal sulcus)",
+      "left middle temporal gyrus",
+      "left collateral sulcus",
+      "left claustrum",
+      "left superior temporal gyrus",
+      "left transverse temporal gyrus",
+      "left fusiform gyrus",
+      "left inferior temporal gyrus",
+      "left temporal pole",
+      "left ambiens gyrus",
+      "left superior temporal sulcus"
+     ],
+     "stats": {
+      "triangles": 42442,
+      "size_mm": [
+       49.4,
+       112.3,
+       58.8
+      ],
+      "bounds_mm": [
+       [
+        -62.6,
+        -74.8,
+        -46.0
+       ],
+       [
+        -13.2,
+        37.4,
+        12.7
+       ]
+      ],
+      "watertight": false,
+      "shells": 50,
+      "closed_shells": 9,
+      "open_edges": 100,
+      "nonmanifold_edges": 129,
+      "winding_consistent": true,
+      "volume_cm3": null,
+      "source_triangles": 116006,
+      "specks_removed_triangles": 1264,
+      "members_watertight_alone": 9
+     }
+    },
+    {
+     "file": "occipital-lobe.stl",
+     "slug": "occipital-lobe",
+     "label": "Left occipital lobe (gray-matter parcels)",
+     "members": 6,
+     "member_names": [
+      "left cuneus",
+      "left calcarine sulcus",
+      "left visual cortex",
+      "left lingual gyrus",
+      "left parieto-occipital sulcus",
+      "left lateral occipital gyrus"
+     ],
+     "stats": {
+      "triangles": 23966,
+      "size_mm": [
+       57.9,
+       68.6,
+       58.3
+      ],
+      "bounds_mm": [
+       [
+        -49.5,
+        -97.5,
+        -44.7
+       ],
+       [
+        8.4,
+        -29.0,
+        13.6
+       ]
+      ],
+      "watertight": false,
+      "shells": 6,
+      "closed_shells": 3,
+      "open_edges": 60,
+      "nonmanifold_edges": 3,
+      "winding_consistent": false,
+      "volume_cm3": null,
+      "source_triangles": 65510,
+      "specks_removed_triangles": 540,
+      "members_watertight_alone": 3
+     }
+    },
+    {
+     "file": "limbic-lobe.stl",
+     "slug": "limbic-lobe",
+     "label": "Left limbic lobe (cingulate, parahippocampal gyrus, hippocampus, amygdala)",
+     "members": 8,
+     "member_names": [
+      "caudal part of left anterior cingulate gyrus",
+      "rostral part of left anterior cingulate gyrus",
+      "isthmus of left cingulate gyrus",
+      "left posterior cingulate gyrus",
+      "left hippocampus",
+      "left amygdala",
+      "left parahippocampal gyrus",
+      "left cingulate sulcus"
+     ],
+     "stats": {
+      "triangles": 14508,
+      "size_mm": [
+       38.5,
+       119.6,
+       78.9
+      ],
+      "bounds_mm": [
+       [
+        -33.5,
+        -59.3,
+        -35.8
+       ],
+       [
+        4.9,
+        60.2,
+        43.1
+       ]
+      ],
+      "watertight": false,
+      "shells": 8,
+      "closed_shells": 7,
+      "open_edges": 40,
+      "nonmanifold_edges": 15,
+      "winding_consistent": true,
+      "volume_cm3": null,
+      "source_triangles": 39662,
+      "specks_removed_triangles": 448,
+      "members_watertight_alone": 7
+     }
+    },
+    {
+     "file": "insula.stl",
+     "slug": "insula",
+     "label": "Left insula and limen insulae",
+     "members": 2,
+     "member_names": [
+      "left insula",
+      "left limen insulae"
+     ],
+     "stats": {
+      "triangles": 4668,
+      "size_mm": [
+       22.5,
+       65.1,
+       42.7
+      ],
+      "bounds_mm": [
+       [
+        -42.2,
+        -33.3,
+        -23.5
+       ],
+       [
+        -19.7,
+        31.9,
+        19.1
+       ]
+      ],
+      "watertight": false,
+      "shells": 2,
+      "closed_shells": 2,
+      "open_edges": 0,
+      "nonmanifold_edges": 5,
+      "winding_consistent": true,
+      "volume_cm3": null,
+      "source_triangles": 12760,
+      "specks_removed_triangles": 112,
+      "members_watertight_alone": 2
+     }
+    },
+    {
+     "file": "white-matter-and-basal-nuclei.stl",
+     "slug": "white-matter-and-basal-nuclei",
+     "label": "Left subcortex: white matter, fornix, caudate, putamen, globus pallidus, accumbens",
+     "members": 7,
+     "member_names": [
+      "left fornix of forebrain",
+      "left putamen",
+      "left globus pallidus pars externa",
+      "left globus pallidus pars interna",
+      "left nucleus accumbens",
+      "left caudate nucleus",
+      "white matter of left cerebral hemisphere"
+     ],
+     "stats": {
+      "triangles": 91060,
+      "size_mm": [
+       65.0,
+       172.5,
+       105.7
+      ],
+      "bounds_mm": [
+       [
+        -59.1,
+        -95.5,
+        -43.2
+       ],
+       [
+        5.9,
+        77.1,
+        62.6
+       ]
+      ],
+      "watertight": false,
+      "shells": 46,
+      "closed_shells": 4,
+      "open_edges": 0,
+      "nonmanifold_edges": 81,
+      "winding_consistent": true,
+      "volume_cm3": null,
+      "source_triangles": 248878,
+      "specks_removed_triangles": 424,
+      "members_watertight_alone": 7
+     }
+    }
+   ],
+   "kind": "surface"
+  },
+  {
+   "slug": "gyrafold-brain-deep-structures",
+   "title": "Deep structures",
+   "blurb": "Thalamus, basal nuclei, hippocampus, amygdala and the ventricles, each as its own part.",
+   "zip": "./print/gyrafold-brain-deep-structures.zip",
+   "zip_bytes": 2632696,
+   "source_triangles": 111968,
+   "size_mm": [
+    70.3,
+    106.0,
+    96.2
+   ],
+   "parts": [
+    {
+     "file": "thalamus.stl",
+     "slug": "thalamus",
+     "label": "Thalamus, both sides, with its nuclei and the geniculate bodies",
+     "members": 26,
+     "member_names": [
+      "left centromedian thalamic nucleus",
+      "left dorsomedial thalamic nucleus",
+      "left internal medullary lamina",
+      "left lateral posterior thalamic nucleus",
+      "left pulvinar",
+      "left lateral dorsal thalamic nucleus",
+      "left ventral posteromedial thalamic nucleus",
+      "left ventral posterolateral thalamic nucleus",
+      "left ventral lateral thalamic nucleus",
+      "left ventral anterior thalamic nucleus",
+      "left anterior thalamic nucleus",
+      "right dorsomedial thalamic nucleus",
+      "right centromedian thalamic nucleus",
+      "right anterior thalamic nucleus",
+      "right internal medullary lamina",
+      "right lateral posterior thalamic nucleus",
+      "right pulvinar",
+      "right lateral dorsal thalamic nucleus",
+      "right ventral posteromedial thalamic nucleus",
+      "right ventral anterior thalamic nucleus",
+      "right ventral lateral thalamic nucleus",
+      "right ventral posterolateral thalamic nucleus",
+      "left medial geniculate body",
+      "left lateral geniculate body",
+      "right medial geniculate body",
+      "right lateral geniculate body"
+     ],
+     "stats": {
+      "triangles": 27812,
+      "size_mm": [
+       45.5,
+       37.9,
+       29.9
+      ],
+      "bounds_mm": [
+       [
+        -21.8,
+        -28.0,
+        -16.5
+       ],
+       [
+        23.7,
+        9.9,
+        13.4
+       ]
+      ],
+      "watertight": false,
+      "shells": 5614,
+      "closed_shells": 23,
+      "open_edges": 0,
+      "nonmanifold_edges": 5988,
+      "winding_consistent": true,
+      "volume_cm3": null,
+      "source_triangles": 27860,
+      "specks_removed_triangles": 48,
+      "members_watertight_alone": 26
+     }
+    },
+    {
+     "file": "basal-nuclei.stl",
+     "slug": "basal-nuclei",
+     "label": "Caudate, putamen, globus pallidus (both parts) and nucleus accumbens, both sides",
+     "members": 10,
+     "member_names": [
+      "left nucleus accumbens",
+      "left caudate nucleus",
+      "right nucleus accumbens",
+      "right caudate nucleus",
+      "left putamen",
+      "left globus pallidus pars externa",
+      "left globus pallidus pars interna",
+      "right putamen",
+      "right globus pallidus pars externa",
+      "right globus pallidus pars interna"
+     ],
+     "stats": {
+      "triangles": 33652,
+      "size_mm": [
+       62.5,
+       66.4,
+       39.0
+      ],
+      "bounds_mm": [
+       [
+        -31.7,
+        -28.0,
+        -16.5
+       ],
+       [
+        30.8,
+        38.4,
+        22.5
+       ]
+      ],
+      "watertight": false,
+      "shells": 3788,
+      "closed_shells": 9,
+      "open_edges": 0,
+      "nonmanifold_edges": 3396,
+      "winding_consistent": true,
+      "volume_cm3": null,
+      "source_triangles": 33660,
+      "specks_removed_triangles": 8,
+      "members_watertight_alone": 10
+     }
+    },
+    {
+     "file": "hippocampus.stl",
+     "slug": "hippocampus",
+     "label": "Hippocampus, both sides",
+     "members": 2,
+     "member_names": [
+      "left hippocampus",
+      "right hippocampus"
+     ],
+     "stats": {
+      "triangles": 10414,
+      "size_mm": [
+       66.0,
+       47.9,
+       24.4
+      ],
+      "bounds_mm": [
+       [
+        -33.5,
+        -37.4,
+        -31.5
+       ],
+       [
+        32.4,
+        10.4,
+        -7.1
+       ]
+      ],
+      "watertight": true,
+      "shells": 2,
+      "closed_shells": 2,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_consistent": true,
+      "volume_cm3": 8.6,
+      "source_triangles": 10514,
+      "specks_removed_triangles": 100,
+      "members_watertight_alone": 2
+     }
+    },
+    {
+     "file": "amygdala.stl",
+     "slug": "amygdala",
+     "label": "Amygdala, both sides",
+     "members": 2,
+     "member_names": [
+      "left amygdala",
+      "right amygdala"
+     ],
+     "stats": {
+      "triangles": 4376,
+      "size_mm": [
+       60.1,
+       18.9,
+       20.5
+      ],
+      "bounds_mm": [
+       [
+        -31.5,
+        -2.5,
+        -30.4
+       ],
+       [
+        28.6,
+        16.4,
+        -9.9
+       ]
+      ],
+      "watertight": true,
+      "shells": 2,
+      "closed_shells": 2,
+      "open_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_consistent": true,
+      "volume_cm3": 3.5,
+      "source_triangles": 4376,
+      "specks_removed_triangles": 0,
+      "members_watertight_alone": 2
+     }
+    },
+    {
+     "file": "ventricles.stl",
+     "slug": "ventricles",
+     "label": "Lateral ventricles with temporal horns, third ventricle, cerebral aqueduct, fourth ventricle",
+     "members": 7,
+     "member_names": [
+      "temporal horn of left lateral ventricle",
+      "left lateral ventricle",
+      "temporal horn of right lateral ventricle",
+      "right lateral ventricle",
+      "third ventricle",
+      "fourth ventricle",
+      "aqueduct"
+     ],
+     "stats": {
+      "triangles": 35548,
+      "size_mm": [
+       70.3,
+       106.0,
+       96.2
+      ],
+      "bounds_mm": [
+       [
+        -35.6,
+        -65.5,
+        -73.7
+       ],
+       [
+        34.7,
+        40.5,
+        22.5
+       ]
+      ],
+      "watertight": false,
+      "shells": 9,
+      "closed_shells": 7,
+      "open_edges": 0,
+      "nonmanifold_edges": 7,
+      "winding_consistent": true,
+      "volume_cm3": null,
+      "source_triangles": 35558,
+      "specks_removed_triangles": 10,
+      "members_watertight_alone": 7
+     }
+    }
+   ],
+   "kind": "surface"
+  }
+ ],
+ "units": "millimetres",
+ "coordinate_space": "atlas RAS, +X right, +Y front, +Z up"
+}

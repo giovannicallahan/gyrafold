@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Four schematic brainstem cross-sections with cited notes on each tract and nucleus, and what damage there causes.">
+<link rel="icon" href="./assets/favicon.svg">
+<link rel="canonical" href="https://gyrafold.com/brainstem.html">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0b1120">
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon-180.png">
+<title>Brainstem cross-sections: Gyrafold</title>
+<style>
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("./vendor/fonts/atkinson-hyperlegible-next-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("./vendor/fonts/bricolage-grotesque-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  --bg-0:#060912; --bg-1:#0b1120; --bg-2:#111a2e;
+  --surface:rgba(16,24,42,.72); --surface-solid:#121b30; --border:rgba(148,163,209,.16);
+  --text:#e8ecf6; --muted:#9aa5bd; --faint:#6b7590;
+  --violet:#8b6cff; --cyan:#22d3ee; --pink:#f472b6; --green:#34d399; --amber:#fbbf24; --red:#f87171;
+  --grad:linear-gradient(135deg,#8b6cff 0%,#22d3ee 100%);
+  --radius:14px; --radius-sm:10px; --shadow:0 10px 40px rgba(0,0,0,.45);
+  --link:#a5b4fc;
+}
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--bg-0);color:var(--text);font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;font-size:16px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;z-index:0}
+body::after{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 60vw 60vw at 0% 0%,rgba(139,108,255,.18) 0%,transparent 65%),radial-gradient(ellipse 55vw 55vw at 100% 100%,rgba(34,211,238,.16) 0%,transparent 65%);filter:blur(120px);pointer-events:none;z-index:0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+a{color:var(--link)}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.2;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header (same as imaging.html) */
+#topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:8px clamp(14px,4vw,48px);min-height:60px;background:rgba(10,15,28,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:1.1rem;color:var(--text);min-height:44px}
+.modes{display:flex;gap:4px;flex-wrap:wrap}
+.modes a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:.88rem;border:1px solid transparent}
+.modes a:hover{color:var(--text)}
+.modes a[aria-current="page"]{color:var(--text);border-color:rgba(139,108,255,.55);background:rgba(139,108,255,.14)}
+
+main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 clamp(14px,4vw,40px) 40px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+#opening{padding:26px 0 14px}
+#opening h1{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:8px}
+#opening h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);max-width:68ch}
+.lede strong{color:var(--text);font-weight:600}
+
+/* controls */
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:3px;background:var(--surface-solid)}
+.seg button{min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:.9rem;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--grad);color:#060912;font-weight:600}
+#plane-box{width:100%;max-width:520px;margin-bottom:10px}
+#planes{display:flex;width:100%}
+#planes button{flex:1 1 0;padding:0 8px}
+.plane-hint{color:var(--muted);font-size:.88rem;margin:6px 2px 0;min-height:1.4em}
+.row{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:12px}
+.row .lbl{color:var(--muted);font-size:.88rem}
+.check{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:.9rem;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--violet)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface-solid);color:var(--text);font-weight:600;text-decoration:none}
+.btn.primary{background:var(--grad);color:#060912;border:0}
+.btn:hover{border-color:rgba(139,108,255,.55)}
+.btn.small{min-height:44px;padding:0 14px;font-size:.88rem}
+
+/* viewer layout */
+#viewer{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:22px;align-items:start}
+#stage-col{display:flex;flex-direction:column;align-items:center;min-width:0}
+#stage{position:relative;width:min(100%, max(240px, calc((100vh - 150px) * var(--ar,0.73))));background:#000;border-radius:var(--radius-sm);border:1px solid var(--border);overflow:hidden;touch-action:manipulation}
+#scan{display:block;width:100%;height:auto;cursor:crosshair;image-rendering:auto}
+#scan:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;border-radius:0}
+.mk{position:absolute;pointer-events:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:.82rem;color:#fff;background:rgba(6,9,18,.72);border-radius:6px;padding:1px 7px;line-height:1.5}
+.mk.l{left:6px;top:50%;transform:translateY(-50%)}
+.mk.r{right:6px;top:50%;transform:translateY(-50%)}
+.mk.t{top:6px;left:50%;transform:translateX(-50%)}
+.mk.b{bottom:6px;left:50%;transform:translateX(-50%)}
+.xh{position:absolute;pointer-events:none;background:rgba(34,211,238,.55)}
+.xh.v{top:0;bottom:0;width:1px}
+.xh.h{left:0;right:0;height:1px}
+.xh[hidden]{display:none}
+#status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--muted);background:rgba(6,9,18,.8)}
+#status[hidden]{display:none}
+#orient{color:var(--muted);font-size:.86rem;margin-top:8px;text-align:center}
+
+.slicer{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px}
+.slicer input[type=range]{flex:1;min-width:0;height:44px;accent-color:var(--cyan)}
+.step{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface-solid);font-size:1.2rem;line-height:1}
+#pos{font-size:.95rem;text-align:center;margin-top:2px}
+#pos small{color:var(--muted);font-size:.82rem}
+
+#result{margin-top:12px;min-height:5.2em;padding:14px 16px;border-radius:var(--radius-sm);background:var(--surface-solid);border:1px solid var(--border)}
+#result .name{font-family:"Bricolage Grotesque",sans-serif;font-size:1.2rem;font-weight:600;display:flex;align-items:center;gap:10px}
+#result .sw{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid rgba(255,255,255,.35)}
+#result p{color:var(--muted);font-size:.9rem;margin-top:4px}
+#result .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#hover{color:var(--muted);font-size:.86rem;min-height:1.4em;margin-top:8px}
+.pad{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px}
+.pad .step{font-size:1rem}
+.seg button:disabled{opacity:.5;cursor:default}
+#type-msg{min-height:1.2em;margin-top:6px}
+
+#about{margin-top:30px}
+#about h2{font-size:1.25rem;margin-bottom:10px}
+#about p{margin:8px 0;max-width:72ch}
+.note-small{color:var(--muted);font-size:.85rem}
+
+/* cite markers (same as imaging.html) */
+.cite{position:relative;display:inline-block;margin:0 1px 0 3px;padding:1px 6px;min-width:22px;border:0;border-radius:5px;background:rgba(88,166,255,.14);color:#9ccbff;font-size:.72rem;line-height:1.5;vertical-align:super;font-weight:600}
+.cite::after{content:"";position:absolute;left:0;right:0;top:50%;height:40px;transform:translateY(-50%)}
+.cite:hover{background:rgba(88,166,255,.28)}
+@media (max-width:760px){
+  .cite{margin:0 3px 0 4px;padding:2px 8px;min-width:26px;vertical-align:super}
+  .cite::after{left:-4px;right:-4px;height:44px}
+}
+#cite-pop{position:absolute;z-index:80;max-width:min(420px,calc(100vw - 24px));padding:14px 16px;background:#16213b;border:1px solid rgba(148,163,209,.35);border-radius:var(--radius-sm);box-shadow:var(--shadow);font-size:.88rem;color:var(--text)}
+#cite-pop[hidden]{display:none}
+#cite-pop p{margin-bottom:6px;padding-right:30px}
+#cite-pop a{word-break:break-all}
+#cite-pop .close{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:1.2rem}
+ol.srcs{padding-left:28px}
+ol.srcs li{margin:8px 0;color:var(--text);font-size:.9rem}
+ol.srcs a{word-break:break-all}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18px clamp(14px,4vw,40px);color:var(--muted);font-size:.88rem;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;max-width:1180px;margin:0 auto}
+#foot-sources{max-width:1180px;margin:0 auto;padding:0 clamp(14px,4vw,40px) 30px;position:relative;z-index:1}
+
+/* phones and narrow windows: one column, the scan as large as the screen allows */
+@media (max-width:860px){
+  #viewer{grid-template-columns:1fr;gap:14px}
+  #stage{width:min(100%, max(240px, calc((100svh - 330px) * var(--ar,0.73))))}
+}
+@media (max-width:760px){
+  #topbar{position:relative}
+  .modes a{padding:0 10px;font-size:.84rem}
+  #opening{padding:18px 0 10px}
+  .card{padding:14px}
+}
+@media (max-width:400px){
+  .brand{font-size:1rem}
+  .modes a{padding:0 8px}
+  .seg button{padding:0 10px}
+}
+
+/* brainstem page */
+#levels{display:flex;flex-wrap:wrap;border-radius:var(--radius-sm)}
+#levels button{flex:1 1 auto}
+#viewer{margin-top:14px;grid-template-columns:minmax(0,1fr) minmax(300px,420px)}
+#fig-col{min-width:0}
+#fig{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
+#fig .outline{fill:rgba(148,163,209,.08);stroke:var(--faint);stroke-width:1.5}
+#fig .part{cursor:pointer;outline:none}
+#fig .hit{fill:transparent;stroke:transparent;stroke-width:14;pointer-events:all}
+#fig .pad{fill:transparent;stroke:none;pointer-events:all;cursor:pointer}
+#fig .shp{stroke-width:1.5;fill-opacity:.38}
+#fig .kind-nucleus .shp{fill:var(--violet);stroke:var(--violet)}
+#fig .kind-tract .shp{fill:var(--cyan);stroke:var(--cyan)}
+#fig .kind-region .shp{fill:var(--pink);stroke:var(--pink);fill-opacity:.2}
+#fig .kind-space .shp{fill:var(--bg-0);fill-opacity:.9;stroke:var(--muted);stroke-dasharray:4 3}
+#fig .part:hover .shp{fill-opacity:.6}
+#fig .part:focus-visible .shp{stroke:#fff;stroke-width:3}
+#fig .part.sel .shp{stroke:var(--amber);stroke-width:3;fill-opacity:.7}
+#fig .badge circle{fill:var(--bg-1);stroke:var(--text);stroke-width:1}
+#fig .badge text{fill:var(--text);font-size:11px;font-weight:700;font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif}
+#fig .badge{pointer-events:none}
+#fig .ori{fill:var(--muted);font-size:13px;font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif}
+#fig .sch{fill:var(--faint);font-size:12px;font-style:italic;font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif}
+#fig-cap{margin-top:8px}
+#side-col h2{font-size:1.05rem;margin:16px 0 8px}
+#note{padding:16px}
+#note h3{font-size:1.2rem;margin-bottom:6px}
+#note p{margin:6px 0;font-size:.95rem}
+#plist{list-style:none}
+#plist li{margin:6px 0}
+.pbtn{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:6px 12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface-solid);color:var(--text);text-align:left;font-size:.92rem}
+.pbtn[aria-pressed="true"]{border-color:var(--amber);background:rgba(251,191,36,.12)}
+.pbtn:hover{border-color:rgba(139,108,255,.55)}
+.pn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;border:1px solid var(--muted);font-size:.78rem;font-weight:700}
+@media (max-width:860px){#viewer{grid-template-columns:1fr}}
+@media (max-width:480px){#levels button{padding:0 8px;font-size:.84rem}}
+</style>
+</head>
+<body>
+
+<header id="topbar">
+  <a href="./index.html" class="brand" aria-label="Gyrafold home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ng" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#8b6cff"/>
+          <stop offset="100%" stop-color="#22d3ee"/>
+        </linearGradient>
+      </defs>
+      <circle cx="15" cy="15" r="4.5" stroke="url(#ng)" stroke-width="1.8" fill="none"/>
+      <path d="M15 10.5 C14 6, 10 4, 8 2" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M15 10.5 C16.5 7, 20 5.5, 22 3.5" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M18.9 13 C22 12, 25.5 10, 28 9" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M18.9 17 C22 19, 26 20.5, 28 22" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M15 19.5 C14 23, 11 26, 9 28" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M11.1 17 C8 18.5, 5 20, 2 21" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    </svg>
+    Gyrafold
+  </a>
+  <nav class="modes" aria-label="Modes">
+    <a href="./index.html">Site home</a>
+    <a href="./atlas-viewer.html">Whole brain</a>
+    <a href="./artificial.html">Artificial</a>
+    <a href="./imaging.html">Imaging</a>
+    <a href="./scans.html">Real scans</a>
+    <a href="./nervous.html">Nervous system</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section id="opening" aria-labelledby="h-open">
+    <h1 id="h-open">Brainstem <span>cross-sections</span></h1>
+    <p class="lede">Four schematic cuts through the brainstem, from top to bottom. <strong>Tap a part, or pick it from the list,</strong> to read what it is and what damage there can cause.</p>
+  </section>
+
+  <div class="seg" id="levels" role="group" aria-label="Choose a level of the brainstem"></div>
+  <p class="note-small" id="level-intro" style="margin-top:8px;max-width:72ch"></p>
+
+  <div id="viewer">
+    <div id="fig-col">
+      <div class="card" id="fig-card">
+        <svg id="fig" viewBox="0 0 400 350" role="group" aria-labelledby="fig-title" focusable="false"></svg>
+        <p class="note-small" id="fig-cap">Schematic, not to scale. Dorsal (back) is at the top and ventral (front) at the bottom. The drawing is symmetric, so left and right are not labelled.</p>
+      </div>
+    </div>
+    <div id="side-col">
+      <div id="note" class="card" aria-live="polite" tabindex="-1"><p class="note-small">Select a part to read its note.</p></div>
+      <h2 id="h-list">Parts in this cut</h2>
+      <ul id="plist" aria-labelledby="h-list"></ul>
+    </div>
+  </div>
+
+  <section id="about" aria-labelledby="h-about">
+    <h2 id="h-about">About these drawings</h2>
+    <div class="card">
+      <p>These are teaching sketches, not tracings of a real section. Shapes are simple outlines placed to follow what the sources say about dorsal and ventral, medial and lateral.</p>
+      <p>Where a source gives no exact position, the part's note says it is a schematic placement. Several notes come from case reports and reviews of stroke, so they describe typical patterns, not every person.</p>
+      <p class="note-small">Educational use only; not medical advice. The atlas used for the section levels is based on one donor brain, a 68-year-old man.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>Educational use only; not medical advice.</span>
+  <a href="./index.html">Site home</a>
+  <a href="./privacy.html" data-feedback hidden>Send feedback</a>
+  <button type="button" class="btn" id="foot-src-btn" aria-expanded="false" aria-controls="foot-sources">Sources</button>
+</footer>
+<div id="foot-sources" hidden><ol class="srcs" id="foot-src-list"></ol></div>
+
+<div id="cite-pop" role="dialog" aria-label="Source" hidden></div>
+
+<script>
+(function () {
+'use strict';
+var NS = 'http://www.w3.org/2000/svg';
+var $ = function (id) { return document.getElementById(id); };
+var data = null, level = null, selId = null;
+var citeNum = new Map();
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function el(tag, attrs) {
+  var n = document.createElement(tag);
+  if (attrs) Object.keys(attrs).forEach(function (k) {
+    var v = attrs[k];
+    if (v == null || v === false) return;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.indexOf('on') === 0) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? '' : v);
+  });
+  for (var i = 2; i < arguments.length; i++) {
+    var c = arguments[i];
+    if (c == null) continue;
+    if (Array.isArray(c)) c.forEach(function (x) { if (x != null) n.append(x instanceof Node ? x : document.createTextNode(String(x))); });
+    else n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return n;
+}
+function sv(tag, attrs) {
+  var n = document.createElementNS(NS, tag);
+  if (attrs) Object.keys(attrs).forEach(function (k) { n.setAttribute(k, String(attrs[k])); });
+  return n;
+}
+function safeUrl(u) {
+  try { var url = new URL(String(u), window.location.href);
+    return (url.protocol === 'https:' || url.protocol === 'http:') ? url.href : null; } catch (e) { return null; }
+}
+
+// ---- validation: anything wrong and the page shows a plain message instead ----
+var PATH_RE = /^[MmLlHhVvCcSsZz0-9 .,\-]+$/;
+function num() { for (var i = 0; i < arguments.length; i++) if (typeof arguments[i] !== 'number' || !isFinite(arguments[i])) return false; return true; }
+function citeOk(c, src) { return c && Array.isArray(c.cite) && c.cite.length > 0 && typeof c.text === 'string' && c.text &&
+  c.cite.every(function (id) { return src[id]; }); }
+function validate(d) {
+  if (!d || d.version !== 1 || !d.sources || !Array.isArray(d.levels) || d.levels.length === 0) return false;
+  for (var id in d.sources) { var s = d.sources[id]; if (!s || typeof s.citation !== 'string' || !safeUrl(s.url)) return false; }
+  var seen = {};
+  return d.levels.every(function (L) {
+    if (typeof L.id !== 'string' || typeof L.title !== 'string' || typeof L.outline !== 'string' || !PATH_RE.test(L.outline)) return false;
+    if (!citeOk(L.intro, d.sources) || !Array.isArray(L.parts) || !L.parts.length) return false;
+    return L.parts.every(function (p) {
+      if (typeof p.id !== 'string' || seen[p.id] || typeof p.name !== 'string') return false;
+      seen[p.id] = 1;
+      if (!Array.isArray(p.badge) || !num(p.badge[0], p.badge[1])) return false;
+      if (!Array.isArray(p.shape) || !p.shape.length) return false;
+      if (!p.shape.every(function (s) {
+        if (s.type === 'ellipse') return num(s.cx, s.cy, s.rx, s.ry);
+        if (s.type === 'circle') return num(s.cx, s.cy, s.r);
+        if (s.type === 'path') return typeof s.d === 'string' && PATH_RE.test(s.d);
+        return false;
+      })) return false;
+      if (!citeOk(p.what, d.sources)) return false;
+      if (p.damage && !citeOk(p.damage, d.sources)) return false;
+      if (p.where) { if (!citeOk(p.where, d.sources)) return false; } else if (!p.positionIsSchematic) return false;
+      return true;
+    });
+  });
+}
+
+// ---- citations ----
+function citeButtons(ids) {
+  return ids.map(function (id) {
+    if (!citeNum.has(id)) citeNum.set(id, citeNum.size + 1);
+    var n = citeNum.get(id);
+    return el('button', { type: 'button', class: 'cite', 'data-src': id, 'aria-label': 'Source ' + n + ': ' + data.sources[id].citation, 'aria-expanded': 'false', text: String(n) });
+  });
+}
+var pop = $('cite-pop'), popOwner = null;
+function closePop(back) {
+  if (pop.hidden) return;
+  pop.hidden = true;
+  if (popOwner) { popOwner.setAttribute('aria-expanded', 'false'); if (back) popOwner.focus(); }
+  popOwner = null;
+}
+function openPop(btn) {
+  var id = btn.getAttribute('data-src'), s = data && data.sources[id];
+  if (!s) return;
+  if (popOwner === btn) { closePop(true); return; }
+  closePop(false);
+  pop.replaceChildren();
+  pop.append(el('button', { type: 'button', class: 'close', 'aria-label': 'Close', text: '×', onclick: function () { closePop(true); } }));
+  pop.append(el('p', { text: '[' + citeNum.get(id) + '] ' + s.citation }));
+  var href = safeUrl(s.url);
+  if (href) pop.append(el('p', null, el('a', { href: href, target: '_blank', rel: 'noopener noreferrer', text: href })));
+  if (s.license) pop.append(el('p', { class: 'note-small', text: 'Licence: ' + s.license }));
+  pop.hidden = false;
+  var r = btn.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+  var left = r.left + window.scrollX - 20;
+  left = Math.max(window.scrollX + 12, Math.min(left, window.scrollX + document.documentElement.clientWidth - pw - 12));
+  var top = r.bottom + window.scrollY + 8;
+  if (r.bottom + ph + 16 > window.innerHeight && r.top > ph + 16) top = r.top + window.scrollY - ph - 8;
+  pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  popOwner = btn; btn.setAttribute('aria-expanded', 'true');
+  var a = pop.querySelector('a'); (a || pop.querySelector('.close')).focus();
+}
+document.addEventListener('click', function (e) {
+  var b = e.target.closest ? e.target.closest('.cite') : null;
+  if (b) { e.preventDefault(); openPop(b); return; }
+  if (!pop.hidden && !pop.contains(e.target)) closePop(false);
+});
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(true); });
+var fBtn = $('foot-src-btn');
+fBtn.addEventListener('click', function () {
+  var box = $('foot-sources');
+  box.hidden = !box.hidden; fBtn.setAttribute('aria-expanded', String(!box.hidden));
+  if (!box.hidden) box.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'auto' : 'smooth' });
+});
+function renderSources() {
+  var items = [];
+  citeNum.forEach(function (n, id) {
+    var s = data.sources[id], href = safeUrl(s.url);
+    items.push(el('li', { value: String(n) }, s.citation, ' ', href ? el('a', { href: href, target: '_blank', rel: 'noopener noreferrer', text: href }) : null,
+      s.license ? ' (' + s.license + ')' : null));
+  });
+  $('foot-src-list').replaceChildren.apply($('foot-src-list'), items);
+}
+
+// ---- drawing ----
+function shapeEl(s) {
+  if (s.type === 'ellipse') return sv('ellipse', { cx: s.cx, cy: s.cy, rx: s.rx, ry: s.ry });
+  if (s.type === 'circle') return sv('circle', { cx: s.cx, cy: s.cy, r: s.r });
+  return sv('path', { d: s.d });
+}
+var PAD = 30; // half-size in viewBox units: 60 units is about 48 px on a 375 px phone
+function drawLevel() {
+  var svg = $('fig');
+  svg.replaceChildren();
+  svg.append(sv('title', { id: 'fig-title' }));
+  svg.firstChild.textContent = level.title + '. Schematic, not to scale. Dorsal at the top, ventral at the bottom.';
+  svg.append(sv('path', { d: level.outline, class: 'outline' }));
+  // Larger invisible tap pads for small parts, drawn under every part so a part's own shape always wins at its centre.
+  var pads = sv('g', { 'aria-hidden': 'true' });
+  svg.append(pads);
+  level.parts.forEach(function (p, i) {
+    var g = sv('g', { class: 'part kind-' + p.kind, 'data-part': p.id, tabindex: '0', role: 'button',
+      'aria-label': (i + 1) + '. ' + p.name + (p.mirror ? ' (both sides)' : '') });
+    g.setAttribute('aria-pressed', p.id === selId ? 'true' : 'false');
+    var sides = [g];
+    if (p.mirror) { var m = sv('g', { transform: 'translate(400 0) scale(-1 1)' }); g.append(m); sides.push(m); }
+    p.shape.forEach(function (s) {
+      sides.forEach(function (host) {
+        var hit = shapeEl(s); hit.setAttribute('class', 'hit'); host.append(hit);
+        var sh = shapeEl(s); sh.setAttribute('class', 'shp'); host.append(sh);
+      });
+    });
+    p.shape.forEach(function (s) {
+      var rx = s.type === 'circle' ? s.r : s.rx, ry = s.type === 'circle' ? s.r : s.ry;
+      if (s.type === 'path' || !(rx < PAD || ry < PAD)) return;
+      (p.mirror ? [s.cx, 400 - s.cx] : [s.cx]).forEach(function (cx) {
+        var pad = sv('ellipse', { cx: cx, cy: s.cy, rx: Math.max(rx, PAD), ry: Math.max(ry, PAD), class: 'pad' });
+        pad.addEventListener('click', function () { select(p.id, false); });
+        pads.append(pad);
+      });
+    });
+    var b = sv('g', { class: 'badge', 'aria-hidden': 'true' });
+    b.append(sv('circle', { cx: p.badge[0], cy: p.badge[1], r: 8 }));
+    var t = sv('text', { x: p.badge[0], y: p.badge[1] + 3.6, 'text-anchor': 'middle' });
+    t.textContent = String(i + 1);
+    b.append(t); g.append(b);
+    g.addEventListener('click', function () { select(p.id, false); });
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(p.id, false); }
+    });
+    svg.append(g);
+  });
+  var dl = sv('text', { x: 200, y: 20, 'text-anchor': 'middle', class: 'ori' }); dl.textContent = 'Dorsal (back)';
+  var vl = sv('text', { x: 200, y: 328, 'text-anchor': 'middle', class: 'ori' }); vl.textContent = 'Ventral (front)';
+  var sl = sv('text', { x: 200, y: 346, 'text-anchor': 'middle', class: 'sch' }); sl.textContent = 'Schematic, not to scale';
+  svg.append(dl, vl, sl);
+}
+function drawList() {
+  var ul = $('plist');
+  ul.replaceChildren();
+  level.parts.forEach(function (p, i) {
+    ul.append(el('li', null, el('button', { type: 'button', class: 'pbtn', 'data-part': p.id, 'aria-pressed': p.id === selId ? 'true' : 'false',
+      onclick: function () { select(p.id, true); } },
+      el('span', { class: 'pn', 'aria-hidden': 'true', text: String(i + 1) }), el('span', { text: p.name }))));
+  });
+}
+function line(label, c) {
+  return el('p', null, el('strong', { text: label + ' ' }), c.text, ' ', citeButtons(c.cite));
+}
+function drawNote() {
+  var box = $('note');
+  box.replaceChildren();
+  var p = level.parts.filter(function (x) { return x.id === selId; })[0];
+  if (!p) { box.append(el('p', { class: 'note-small', text: 'Select a part to read its note.' })); return; }
+  closePop(false);
+  box.append(el('h3', { text: p.name }));
+  box.append(p.where ? line('Where:', p.where) : el('p', null, el('strong', { text: 'Where: ' }), 'The sources used here give no exact position. It is a schematic placement.'));
+  if (p.where && p.positionIsSchematic) box.append(el('p', { class: 'note-small', text: 'The exact spot in the drawing is a schematic choice, because the source gives only the wording above.' }));
+  box.append(line('What it is:', p.what));
+  box.append(p.damage ? line('If damaged:', p.damage) : el('p', null, el('strong', { text: 'If damaged: ' }), 'The sources used here do not say.'));
+  renderSources();
+}
+function markSelection() {
+  Array.prototype.forEach.call(document.querySelectorAll('#fig .part'), function (g) {
+    var on = g.getAttribute('data-part') === selId;
+    g.classList.toggle('sel', on); g.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('#plist .pbtn'), function (b) {
+    b.setAttribute('aria-pressed', b.getAttribute('data-part') === selId ? 'true' : 'false');
+  });
+}
+function select(id, fromList) {
+  selId = (selId === id && !fromList) ? null : id;
+  if (fromList) selId = id;
+  markSelection(); drawNote();
+  if (selId) {
+    var box = $('note'), r = box.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > window.innerHeight) box.scrollIntoView({ block: 'nearest', behavior: reduced.matches ? 'auto' : 'smooth' });
+  }
+}
+function setLevel(id, push) {
+  var L = data.levels.filter(function (x) { return x.id === id; })[0] || data.levels[0];
+  var hadFocus = !pop.hidden && pop.contains(document.activeElement);
+  closePop(false);
+  level = L; selId = null;
+  Array.prototype.forEach.call(document.querySelectorAll('#levels button'), function (b) {
+    b.setAttribute('aria-pressed', b.getAttribute('data-level') === L.id ? 'true' : 'false');
+  });
+  $('level-intro').replaceChildren(el('strong', { text: L.title + '. ' }), L.intro.text, ' ', ...[].concat(citeButtons(L.intro.cite)));
+  drawLevel(); drawList(); drawNote(); renderSources();
+  if (hadFocus) { var ab = document.querySelector('#levels button[aria-pressed="true"]'); if (ab) ab.focus(); }
+  if (push) { try { history.replaceState(null, '', '#' + L.id); } catch (e) { /* ignore */ } }
+}
+function init() {
+  fetch('./content/brainstem.json', { cache: 'no-cache' }).then(function (r) {
+    if (!r.ok) throw new Error('load'); return r.json();
+  }).then(function (d) {
+    if (!validate(d)) throw new Error('invalid');
+    data = d;
+    var bar = $('levels');
+    d.levels.forEach(function (L) {
+      bar.append(el('button', { type: 'button', 'data-level': L.id, 'aria-pressed': 'false', text: L.short || L.title, onclick: function () { setLevel(L.id, true); } }));
+    });
+    setLevel(location.hash ? location.hash.slice(1) : d.levels[0].id, false);
+  }).catch(function () {
+    $('level-intro').textContent = 'The cross-sections could not be loaded. Please reload the page.';
+    $('fig-card').hidden = true;
+  });
+}
+window.addEventListener('hashchange', function () { if (data) setLevel(location.hash.slice(1), false); });
+init();
+})();
+</script>
+<script src="./path.js"></script>
+<script src="./feedback.js"></script>
+<script>
+/* Offline support: register the service worker (https or localhost only). */
+(function () {
+  try {
+    var h = location.hostname, local = h === "localhost" || h === "127.0.0.1" || h === "[::1]";
+    if (!("serviceWorker" in navigator) || !(location.protocol === "https:" || local)) return;
+    window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); });
+  } catch (e) { /* no offline support here */ }
+})();
+</script>
+</body>
+</html>
