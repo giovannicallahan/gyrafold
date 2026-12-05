@@ -14,6 +14,9 @@ What is changed from the source (also listed in NOTICE.md):
   - The brain and the skeleton are context only: their parts are merged and simplified by
     vertex clustering, except the relay stations, cortex strips and cranial nerve nuclei listed below,
     which stay separate so pathways can show them. Eyes, ears and text labels are left out.
+  - Blood vessels (the arteries that supply the brain, the dural venous sinuses, the internal jugular vein) come
+    from the cardiovascular collection (objects listed in vessel_groups.py). Their curves were turned into tubes at
+    1.5x (arteries) or 2x (veins and sinuses) the source radius. They form division "blood", group "vessels".
   - Left and right objects of one structure share one entry; names are the source's, except a
     source misspelling ("Automatic division") and the group names added here.
 
@@ -23,6 +26,7 @@ import gzip, hashlib, json, re, struct
 from pathlib import Path
 import numpy as np
 from pack_models import encode
+import vessel_groups as VG
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "z-anatomy-src" / "export"
@@ -43,7 +47,8 @@ NUCLEI = ("Nucleus of oculomotor nerve", "Accessory nucleus of oculomotor nerve"
 PALETTE = {  # one colour per top group, chosen to read on the site's dark background
     "brain": "#8a93a8", "relay": "#a9b4ff", "nuclei": "#ffb86b", "spinal-cord": "#f2c14e", "tracts": "#5fb3ff", "grey": "#c9a27e", "meninges": "#b48ead",
     "cranial": "#ff8a5c", "roots": "#ffd166", "cervical": "#7bd389", "brachial": "#4dd0c8", "thoracic": "#9bb7ff",
-    "lumbar": "#e58fd0", "sacral": "#ff6b8b", "autonomic": "#c3e86b", "other": "#d9d9d9", "context": "#5b6170"}
+    "lumbar": "#e58fd0", "sacral": "#ff6b8b", "autonomic": "#c3e86b", "other": "#d9d9d9", "context": "#5b6170",
+    "vessels": "#d94a4a", "artery": "#e5383b", "vein": "#2f6bff"}   # arteries red, veins and sinuses a deeper blue than the tracts
 
 
 def slug(s):
@@ -87,7 +92,8 @@ def main():
                 if best is None or len(q) > len(best): best = q
         return best
 
-    objs = idx_json["objects"]
+    allobjs = idx_json["objects"]
+    objs = [o for o in allobjs if "vessel" not in o]    # the nervous system and the skeleton; vessels are added last
     meshes, structures, groups = [], {}, {}
 
     def group(gid, name, division, parent, color):
@@ -175,6 +181,24 @@ def main():
             for m in s_["meshes"]:
                 if m["side"] == "midline": m["side"] = other
 
+    # ---- blood vessels (division "blood"): arteries red, veins and sinuses blue
+    clash = set(structures) & {slug(n) for g in VG.GROUPS for n in g[3]}
+    if clash: raise SystemExit("vessel ids clash with existing structures: " + ", ".join(sorted(clash)))
+    g_ves = group("vessels", "Blood vessels", "blood", None, "vessels")
+    for gid, gname, kind, _ in VG.GROUPS:
+        groups[gid] = {"id": gid, "name": gname, "division": "blood", "parent": g_ves, "color": PALETTE[kind], "kind": kind}
+    v0 = len(meshes)
+    for o in allobjs:
+        v = o.get("vessel")
+        if not v: continue
+        gid, kind = VG.BY_NAME[v["name"]]
+        add(o, v["name"], "blood", gid, v["side"])
+        structures[slug(v["name"])]["kind"] = kind
+    vessel_ids = {m["id"] for m in meshes[v0:]}   # kept out of the body bounds, so the camera views do not change
+    for gid, _, _, names in VG.GROUPS:
+        for n in names:
+            if slug(n) not in structures: print("MISSING vessel object:", n)
+
     # ---- context
     sk = next(o for o in objs if o["name"] == "Skeleton")
     pos, idx = cluster(*geom(sk), 0.006)
@@ -191,7 +215,7 @@ def main():
     fname = f"nervous.{hashlib.sha256(data).hexdigest()[:10]}.gfpk"
     (OUT / fname).write_bytes(data)
     stale = [p for p in OUT.glob("*.gfpk") if p.name != fname]  # removed only after the manifest is written
-    allp = np.concatenate([m["pos"] for m in meshes])
+    allp = np.concatenate([m["pos"] for m in meshes if m["id"] not in vessel_ids])
     manifest = {
         "source": "Z-Anatomy (Startup.blend, 2023-05-02), https://github.com/Z-Anatomy/Models-of-human-anatomy",
         "license": "CC BY-SA 4.0", "units": "m", "up": "+Y", "left": "+X",
@@ -199,7 +223,8 @@ def main():
         "pack": {"url": f"./models_nervous/{fname}", "bytes": len(data), "meshes": len(meshes)},
         "context": [{"id": "skeleton", "name": "Skeleton", "color": PALETTE["context"]}],
         "groups": list(groups.values()),
-        "structures": sorted(structures.values(), key=lambda s: (s["division"], s["group"], s["name"])),
+        "structures": sorted(structures.values(), key=lambda s: (s["division"] == "blood", s["division"], s["group"], s["name"])),
+        "vesselKinds": {k: {"name": VG.KIND_NAME[k], "color": PALETTE[k]} for k in ("artery", "vein")},
     }
     (PUBLIC / "content" / "nervous-manifest.json").write_text(json.dumps(manifest, indent=1) + "\n")
     for old in stale: old.unlink()

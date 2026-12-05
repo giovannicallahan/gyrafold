@@ -718,6 +718,26 @@ body{padding-bottom:96px}
         <p>Move through real MRI slices of one healthy volunteer's brain and tap any spot to see which structure it is.</p>
         <span class="mode-go">Look at the scans</span>
       </a>
+      <a class="mode-card" href="./brainstem.html">
+        <div class="icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 22 22" fill="none" stroke="#060912" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="11" cy="11" rx="8" ry="6.5"/><circle cx="11" cy="8" r="1.4"/><path d="M6.5 13.5h3M12.5 13.5h3"/>
+          </svg>
+        </div>
+        <h4>Brainstem cross-sections</h4>
+        <p>Four schematic cuts through the midbrain, pons and medulla. Tap a part to read what it is and what damage there can cause.</p>
+        <span class="mode-go">See the sections</span>
+      </a>
+      <a class="mode-card" href="./print.html">
+        <div class="icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 22 22" fill="none" stroke="#060912" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 2.5l7.5 4.2v8.6L11 19.5l-7.5-4.2V6.7z"/><path d="M3.5 6.7L11 11l7.5-4.3M11 11v8.5"/>
+          </svg>
+        </div>
+        <h4>Printable models</h4>
+        <p>Download parts of the atlas brain as STL files in millimetres, for 3D printing or a mesh tool.</p>
+        <span class="mode-go">Get the files</span>
+      </a>
       <a class="mode-card" href="./nervous.html">
         <div class="icon-wrap" aria-hidden="true">
           <svg viewBox="0 0 22 22" fill="none" stroke="#060912" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -1168,28 +1188,48 @@ body{padding-bottom:96px}
     return u;
   }
 
+  function readProfile() {
+    let p = null;
+    try { const raw = localStorage.getItem("neuroapp.profile.v1"); p = raw ? JSON.parse(raw) : null; } catch (e) { p = null; }
+    if (!p || typeof p !== "object" || Array.isArray(p)) p = {};
+    return p;
+  }
+
+  // Show a level (or none) in the pills and the call-to-action links.
+  function applyLevel(level) {
+    pills.forEach(p => p.setAttribute("aria-pressed", p.dataset.level === level ? "true" : "false"));
+    ctaLinks.forEach(a => {
+      if (!a) return;
+      const base = baseUrl(a);
+      if (level) {
+        const sep = base.includes("?") ? "&" : "?";
+        a.href = base + sep + "level=" + level;
+      } else {
+        a.href = base;
+      }
+    });
+  }
+
   pills.forEach(btn => {
     btn.addEventListener("click", () => {
       const active = btn.getAttribute("aria-pressed") === "true";
-      pills.forEach(p => p.setAttribute("aria-pressed", "false"));
-      if (!active) {
-        btn.setAttribute("aria-pressed", "true");
-        const level = btn.dataset.level;
-        ctaLinks.forEach(a => {
-          if (a) {
-            const base = baseUrl(a);
-            const sep = base.includes("?") ? "&" : "?";
-            a.href = base + sep + "level=" + level;
-          }
-        });
-      } else {
-        // deselected — restore base URLs
-        ctaLinks.forEach(a => {
-          if (a) a.href = baseUrl(a);
-        });
-      }
+      const level = active ? null : btn.dataset.level;
+      applyLevel(level);
+      // Save the choice so the Artificial page opens at this level (same key and shape as artificial.html).
+      try {
+        const p = readProfile();
+        if (level) { p.level = level; if (!p.seen) p.seen = {}; }
+        else delete p.level;
+        localStorage.setItem("neuroapp.profile.v1", JSON.stringify(p));
+      } catch (err) { /* storage unavailable */ }
     });
   });
+
+  // Show the saved level on load.
+  try {
+    const saved = readProfile().level;
+    if (saved && Array.prototype.some.call(pills, p => p.dataset.level === saved)) applyLevel(saved);
+  } catch (err) { /* storage unavailable */ }
 
   /* ──────────────────────────────────────────
      3.  Stats strip: fetch + count-up animation

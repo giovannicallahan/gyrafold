@@ -7,10 +7,14 @@ Run (Blender 4.2, headless, scripts in the file are NOT executed):
 Writes meshes.bin (float32 positions then uint32 triangle indices per object) and index.json.
 Coordinates are the file's world space: metres, +Z up, +X = subject's left.
 Nerves are curves in the source; they are turned into tubes here (radius NERVE_RADIUS_SCALE x source).
+Blood vessels (the objects listed in scripts/vessel_groups.py, from the cardiovascular collection) are exported
+the same way, with their own radius scale (VG.RADIUS_SCALE).
 scripts/pack_nervous.py turns this export into the files the site loads.
 """
 import bpy, bmesh, json, os, sys, re
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import vessel_groups as VG
 
 out = sys.argv[sys.argv.index("--") + 1]
 NERVE_RADIUS_SCALE = 2.0
@@ -30,12 +34,13 @@ def coll_paths():
 paths = coll_paths()
 deps = bpy.context.evaluated_depsgraph_get()
 
-def tri_mesh(o):
+scaled = set()   # vessel curve data already widened. Nerves .l/.r share data and have always been widened once per object; kept so they come out unchanged
+def tri_mesh(o, scale=NERVE_RADIUS_SCALE, once=False):   # once: widen shared curve data a single time (vessels)
     if o.type == "CURVE":
         d = o.data
         d.bevel_resolution = 1
         d.resolution_u = min(d.resolution_u, 6)
-        if d.bevel_depth > 0: d.bevel_depth *= NERVE_RADIUS_SCALE
+        if d.bevel_depth > 0 and not (once and d.name in scaled): d.bevel_depth *= scale; scaled.add(d.name)
         d.use_fill_caps = True
     return o
 
@@ -68,12 +73,26 @@ def color(o):
 
 objs = [o for o in bpy.data.objects if o.type in ("MESH", "CURVE") and not LABEL.search(o.name)]
 nerv = [o for o in objs if any(p and p[0] == SYS_NERVOUS for p in paths.get(o.name, []))]
+vess = {}   # object -> (canonical name, side, kind)
+nerv_names = {x.name for x in nerv}
+for o in objs:
+    if o.name in nerv_names: continue
+    if not any(p and p[0] == VG.CV_COLLECTION for p in paths.get(o.name, [])): continue
+    v = VG.split(o.name)
+    if v: vess[o] = (v[0], v[1], VG.BY_NAME[v[0]][1])
 for o in nerv: tri_mesh(o)
+for o, (_, _, kind) in vess.items(): tri_mesh(o, VG.RADIUS_SCALE[kind], once=True)
 deps = bpy.context.evaluated_depsgraph_get(); deps.update()
 for o in nerv:
     r = evaluated(o)
     if r is None: continue
     add(o.name, o.type.lower(), r[0], r[1], {"paths": paths.get(o.name, []), "color": color(o), "parent": o.parent.name if o.parent else ""})
+
+for o, (base, side, kind) in vess.items():
+    r = evaluated(o)
+    if r is None: continue
+    add(o.name, o.type.lower(), r[0], r[1], {"paths": paths.get(o.name, []), "color": color(o), "parent": o.parent.name if o.parent else "",
+                                              "vessel": {"name": base, "side": side, "kind": kind}})
 
 # Skeleton: every bone mesh merged into one context mesh.
 allp, alli, base = [], [], 0

@@ -106,6 +106,11 @@ main{position:relative;z-index:1;max-width:1280px;margin:0 auto;padding:0 clamp(
 .item[aria-pressed="true"]{background:rgba(34,211,238,.16);color:#fff;font-weight:600}
 .item span:last-child{min-width:0;overflow-wrap:anywhere}
 .sw{flex:none;width:12px;height:12px;border-radius:3px;border:1px solid rgba(255,255,255,.3)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;flex-basis:100%;margin:0;font-size:.86rem;color:var(--muted)}
+.legend[hidden]{display:none}
+.legend .lg{display:inline-flex;align-items:center;gap:6px;min-width:0;overflow-wrap:anywhere}
+.ktag{display:block;font-weight:400;font-size:.78rem;color:var(--muted)}
+@media (max-width:480px){#tabs button{font-size:.84rem;padding:4px 3px}}
 .empty{color:var(--muted);padding:10px;font-size:.9rem}
 .empty[hidden],.list[hidden]{display:none}
 
@@ -226,7 +231,7 @@ footer p{margin:4px 0;max-width:90ch}
 <main id="main">
   <section id="opening" aria-labelledby="h-open">
     <h1 id="h-open">Nervous <span>system</span></h1>
-    <p class="lede">Choose Central or Peripheral, then tap a part in the 3D view or in the list to read about it. Pathways shows how parts connect, step by step.</p>
+    <p class="lede">Choose Central, Peripheral or Blood supply, then tap a part in the 3D view or in the list to read about it. Pathways shows how parts connect, step by step.</p>
   </section>
 
   <div id="layout">
@@ -252,12 +257,17 @@ footer p{margin:4px 0;max-width:90ch}
       </div>
       <div class="ctl-row">
         <button type="button" class="btn small" id="skel-btn" aria-pressed="true" disabled>Skeleton</button>
+        <button type="button" class="btn small" id="ves-btn" aria-pressed="false" aria-describedby="ves-legend" disabled>Blood vessels</button>
         <span class="lbl" id="side-lbl">Body side:</span>
         <div class="seg" id="sides" role="group" aria-labelledby="side-lbl">
           <button type="button" data-side="left" aria-pressed="false" disabled>Left</button>
           <button type="button" data-side="right" aria-pressed="false" disabled>Right</button>
           <button type="button" data-side="both" aria-pressed="true" disabled>Both</button>
         </div>
+        <p class="legend" id="ves-legend" hidden>
+          <span class="lg"><span class="sw" id="sw-artery" aria-hidden="true"></span>Arteries</span>
+          <span class="lg"><span class="sw" id="sw-vein" aria-hidden="true"></span>Veins and sinuses</span>
+        </p>
       </div>
     </div>
 
@@ -265,6 +275,7 @@ footer p{margin:4px 0;max-width:90ch}
       <div id="tabs" role="tablist" aria-label="Nervous system sections">
         <button type="button" role="tab" id="tab-cns" data-div="cns" aria-controls="tabpanel-cns" aria-selected="true" tabindex="0">Central (CNS)</button>
         <button type="button" role="tab" id="tab-pns" data-div="pns" aria-controls="tabpanel-pns" aria-selected="false" tabindex="-1">Peripheral (PNS)</button>
+        <button type="button" role="tab" id="tab-blood" data-div="blood" aria-controls="tabpanel-blood" aria-selected="false" tabindex="-1">Blood supply</button>
         <button type="button" role="tab" id="tab-paths" data-div="paths" aria-controls="tabpanel-paths" aria-selected="false" tabindex="-1">Pathways</button>
       </div>
       <div class="tabpanel" id="tabpanel-cns" role="tabpanel" aria-labelledby="tab-cns" tabindex="0">
@@ -279,6 +290,13 @@ footer p{margin:4px 0;max-width:90ch}
         <div class="list" id="list-pns"></div>
         <p class="sr-only" id="found-pns" aria-live="polite"></p>
       </div>
+      <div class="tabpanel" id="tabpanel-blood" role="tabpanel" aria-labelledby="tab-blood" tabindex="0" hidden>
+        <label class="sr-only" for="search-blood">Find a blood vessel</label>
+        <input type="search" class="search" id="search-blood" data-div="blood" placeholder="Find a vessel by name" autocomplete="off">
+        <p class="note-small" id="ves-hint" hidden>The vessels are hidden in the 3D view. Use the Blood vessels button under it to show them.</p>
+        <div class="list" id="list-blood"></div>
+        <p class="sr-only" id="found-blood" aria-live="polite"></p>
+      </div>
       <div class="tabpanel" id="tabpanel-paths" role="tabpanel" aria-labelledby="tab-paths" tabindex="0" hidden>
         <p class="note-small" id="paths-hint">Choose a pathway. Its parts light up in the 3D view one step after another.</p>
         <div class="list" id="list-paths" role="group" aria-labelledby="paths-hint"></div>
@@ -290,7 +308,7 @@ footer p{margin:4px 0;max-width:90ch}
 </main>
 
 <footer>
-  <p id="credit">3D models: <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener noreferrer">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>), based on BodyParts3D. Changes: nerves drawn as tubes, brain and skeleton simplified.</p>
+  <p id="credit">3D models: <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener noreferrer">Z-Anatomy</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>), based on BodyParts3D. Changes: nerves and blood vessels drawn as tubes, brain and skeleton simplified.</p>
   <p>Shapes are a teaching model of one body, not a measurement of yours.</p>
   <div class="row">
     <span>Educational use only; not medical advice.</span>
@@ -318,9 +336,13 @@ const $ = id => document.getElementById(id);
 const reducedMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
 const narrowMQ = window.matchMedia('(max-width: 860px)'); // where the layout stacks
 const STORE_KEY = 'neuroapp.nervous.v1';
-const DIVS = ['cns', 'pns'];
-const TABS = ['cns', 'pns', 'paths'];
-const DIV_LABEL = { cns: 'Central (CNS)', pns: 'Peripheral (PNS)' };
+const DIVS = ['cns', 'pns', 'blood'];
+const TABS = ['cns', 'pns', 'blood', 'paths'];
+const DIV_LABEL = { cns: 'Central (CNS)', pns: 'Peripheral (PNS)', blood: 'Blood supply' };
+const VKIND = { artery: 'Arteries', vein: 'Veins and sinuses' }; // the two kinds of vessel, named in text as well as colour
+const vk = k => (typeof k === 'string' && Object.hasOwn(VKIND, k)) ? VKIND[k] : '';
+const VES_KEY = 'neuroapp.nervous.vessels.v1'; // '1' when the Blood vessels layer was left on
+const SHELLS = new Set(['brain', 'meninges']); // groups drawn see-through while the vessels are shown
 const KIND_LABEL = { sensory: 'Sensory', motor: 'Motor', autonomic: 'Autonomic', special: 'Special sense' };
 const DIR_LABEL = { 'to-brain': 'to the brain', 'from-brain': 'from the brain' };
 const STEP_MS = 500;     // how long each step of a pathway takes to light up
@@ -334,7 +356,7 @@ let activeDiv = 'cns';
 let selection = null;    // { kind: 'structure' | 'group', id }
 let level = 'beginner';
 const srcNum = new Map(); // source id -> number shown
-const listState = { cns: new Map(), pns: new Map() }; // group id -> list nodes
+const listState = { cns: new Map(), pns: new Map(), blood: new Map() }; // group id -> list nodes
 const itemButtons = new Map(); // structure id -> list button
 let pathways = [];             // validated nervous.json "pathways"
 const pathwaysById = new Map();
@@ -351,7 +373,7 @@ const altMatByStruct = new Map(); // structure id -> { mid, faint }: per-mesh lo
 const baseColorByStruct = new Map();
 const pickables = [];
 let skeletonMesh = null, greyColor = null;
-let showSkeleton = true, sideFilter = 'both';
+let showSkeleton = true, showVessels = false, sideFilter = 'both';
 let needsRender = false, tween = null, ready3D = false;
 const canvas = $('c');
 
@@ -359,6 +381,9 @@ try {
   const p = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
   if (p && (p.level === 'beginner' || p.level === 'expert')) level = p.level;
 } catch (e) { /* storage unavailable */ }
+let vesselsSavedOff = false;
+try { const v = localStorage.getItem(VES_KEY); showVessels = v === '1'; vesselsSavedOff = v === '0'; } catch (e) { /* storage unavailable */ }
+function saveVessels() { try { localStorage.setItem(VES_KEY, showVessels ? '1' : '0'); } catch (e) { /* ignore */ } }
 function savePrefs() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ level })); } catch (e) { /* ignore */ } }
 
 function el(tag, attrs, ...kids) {
@@ -430,7 +455,7 @@ function buildGroup(div, g) {
   const sw = el('span', { class: 'sw', 'aria-hidden': 'true' }); sw.style.background = safeColor(g.color);
   const count = el('span', { class: 'count' }, el('span', { text: String(total) }), el('span', { class: 'sr-only', text: total === 1 ? ' part' : ' parts' }));
   const toggle = el('button', { type: 'button', class: 'grp-toggle', 'aria-expanded': 'false', 'aria-controls': bodyId },
-    el('span', { class: 'chev', 'aria-hidden': 'true', text: '▸' }), sw, el('span', { class: 'gname', text: str(g.name) }), count);
+    el('span', { class: 'chev', 'aria-hidden': 'true', text: '▸' }), sw, el('span', { class: 'gname' }, str(g.name), vk(g.kind) ? el('span', { class: 'ktag', text: vk(g.kind) }) : null), count);
   const show = el('button', { type: 'button', class: 'grp-show', 'aria-pressed': 'false', 'aria-label': 'Show all of ' + str(g.name), text: 'Show' });
   const body = el('div', { class: 'grp-body', id: bodyId, hidden: true });
   const ul = el('ul');
@@ -515,6 +540,7 @@ function setTab(div, opts) {
   if (!TABS.includes(div)) div = 'cns';
   if (route && (div !== 'paths' || !o.keepSelection)) closeRouteState();
   activeDiv = div;
+  if (div === 'blood' && !showVessels && !(o.restore && vesselsSavedOff)) setVessels(true, false); // the Blood supply list is for the vessels, so show them (not remembered)
   for (const t of tabs) {
     const on = t.dataset.div === div;
     t.setAttribute('aria-selected', String(on));
@@ -552,6 +578,7 @@ function selectStructure(id, from) {
   if (!s) return;
   if (s.division !== activeDiv) setTab(s.division, { keepSelection: true });
   selection = { kind: 'structure', id };
+  if (s.division === 'blood' && !showVessels) setVessels(true, false); // a picked vessel must be on screen
   openPathTo(s.group);
   afterSelect(from);
   if (from === '3d') { const b = itemButtons.get(id); const box = b && !b.closest('[hidden]') && b.closest('.list');
@@ -565,9 +592,20 @@ function selectGroup(gid) {
   if (!g) return;
   if (g.division !== activeDiv) setTab(g.division, { keepSelection: true });
   selection = { kind: 'group', id: gid };
+  if (g.division === 'blood' && !showVessels) setVessels(true, false);
   afterSelect('list');
 }
+function sideOk(m) { return sideFilter === 'both' || m.userData.side === 'midline' || m.userData.side === sideFilter; }
+function selectionHidden() { // true when the Body side choice hides every mesh of the selection
+  const ms = [...selectedIds()].flatMap(id => meshesByStruct.get(id) || []);
+  return ms.length > 0 && !ms.some(sideOk);
+}
+function setSide(v) {
+  sideFilter = v;
+  document.querySelectorAll('#sides button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.side === v)));
+}
 function afterSelect() {
+  if (ready3D && selection && selectionHidden()) setSide('both'); // a picked one-sided part must be on screen
   markList(); renderLesson(); updateSelBar(); applyLook(); frameSelection(true); setUrl();
 }
 function clearSelection(e) {
@@ -787,6 +825,7 @@ function renderLesson() {
     const n = structsInGroup(obj.id).length;
     box.append(el('p', { class: 'meta', text: 'Group of ' + n + (n === 1 ? ' part, all shown in the 3D view.' : ' parts, all shown in the 3D view.') }));
   }
+  if (vk(obj.kind)) box.append(el('p', { class: 'meta', text: 'Type: ' + vk(obj.kind) }));
   const L = isGroup ? lessonForGroup(obj.id) : lessonForStructure(obj);
   const acts = el('div', { class: 'acts' });
   if (!L) {
@@ -1252,13 +1291,15 @@ function applyLook() {
     mat.depthTest = true;
     mat.emissive.setRGB(0, 0, 0);
     if (sel.has(sid)) { setOpacity(mat, 1); mat.emissive.copy(base).multiplyScalar(0.35); }
+    else if (s.division === 'blood') setOpacity(mat, anySel ? 0.22 : 1); // vessels keep their red or blue on every tab
     else if (s.division !== activeDiv && activeDiv !== 'paths') { mat.color.lerp(greyColor, 0.7); setOpacity(mat, anySel ? 0.06 : 0.14); }
     else if (anySel) setOpacity(mat, 0.09); // faint enough that a deep part shows through
+    else if (showVessels && s.division === 'cns' && SHELLS.has(s.group)) setOpacity(mat, 0.28); // the brain surface would hide the vessels
     else setOpacity(mat, 1);
   }
   // a route keeps its own parts in view whatever the Body side choice, or a step could light nothing
   const keep = route ? new Set(route.p.steps.flatMap(st => st.parts.flatMap(partMeshes))) : null;
-  for (const m of pickables) m.visible = sideFilter === 'both' || m.userData.side === 'midline' || m.userData.side === sideFilter || (!!keep && keep.has(m));
+  for (const m of pickables) m.visible = (!m.userData.vessel || showVessels || (!!keep && keep.has(m))) && (sideFilter === 'both' || m.userData.side === 'midline' || m.userData.side === sideFilter || (!!keep && keep.has(m)));
   if (skeletonMesh) { skeletonMesh.visible = showSkeleton; skeletonMesh.material.opacity = route ? 0.03 : anySel ? 0.05 : 0.13; }
   requestRender();
 }
@@ -1412,14 +1453,14 @@ async function load3D() {
       meshesByStruct.set(sid, []);
     }
     const mesh = new THREE.Mesh(geometry, mat);
-    mesh.userData = { sid, side: info.side };
+    mesh.userData = { sid, side: info.side, vessel: info.s.division === 'blood' };
     scene.add(mesh);
     pickables.push(mesh);
     meshesByStruct.get(sid).push(mesh);
   }
   ready3D = true;
   st.hidden = true;
-  document.querySelectorAll('.view-btn, #skel-btn, #sides button').forEach(b => { b.disabled = false; });
+  document.querySelectorAll('.view-btn, #skel-btn, #ves-btn, #sides button').forEach(b => { b.disabled = false; });
   applyLook();
   // first view: the whole body from the front, then the selection if one came with the link
   const b = bodyBox();
@@ -1466,7 +1507,10 @@ function pickAt(x, y) {
   if (!hits.length) return;
   // a solid part in front wins; the active division is preferred only through faded parts
   let hit = hits[0];
-  if (hit.object.material.transparent) {
+  const seeThrough = h => { const t = structsById.get(h.object.userData.sid); return t.division === 'cns' && SHELLS.has(t.group) && h.object.material.transparent; };
+  const past = !route && showVessels ? hits.find(h => !seeThrough(h)) : null; // a vessel seen through the see-through brain wins
+  if (past && past.object.userData.vessel && !past.object.material.transparent) hit = past; // only an opaque vessel; a faded one follows the usual rules
+  else if (hit.object.material.transparent) {
     const solid = hits.find(h => !h.object.material.transparent);
     const L = route ? routeLevels() : null; // with a pathway open, its lit parts are preferred
     const pref = h => L ? meshLevel(L.get(h.object.userData.sid), h.object.userData.side) > 0 : structsById.get(h.object.userData.sid).division === activeDiv;
@@ -1493,12 +1537,22 @@ $('skel-btn').addEventListener('click', () => {
   b.setAttribute('aria-pressed', String(showSkeleton));
   applyLook();
 });
+function setVessels(on, remember) {
+  showVessels = !!on;
+  if (remember) saveVessels();
+  $('ves-btn').setAttribute('aria-pressed', String(showVessels));
+  $('ves-legend').hidden = !showVessels;
+  $('ves-hint').hidden = showVessels;
+  if (!showVessels && selection && (selection.kind === 'group' ? groupsById.get(selection.id) : structsById.get(selection.id)).division === 'blood') clearSelection();
+  applyLook();
+}
+$('ves-btn').addEventListener('click', () => setVessels(!showVessels, true));
 $('sides').addEventListener('click', e => {
   const b = e.target.closest('button[data-side]');
   if (!b || b.disabled) return;
-  sideFilter = b.dataset.side;
-  document.querySelectorAll('#sides button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.side === sideFilter)));
-  applyLook();
+  setSide(b.dataset.side);
+  if (ready3D && selection && selectionHidden()) clearSelection(); // the choice hides the selected part
+  else applyLook();
 });
 reducedMQ.addEventListener && reducedMQ.addEventListener('change', () => { tween = null; requestRender(); });
 
@@ -1516,13 +1570,15 @@ async function init() {
   indexManifest();
   buildSources();
   for (const div of DIVS) buildList(div);
+  for (const k of ['artery', 'vein']) { const k0 = man.vesselKinds && man.vesselKinds[k]; $('sw-' + k).style.background = safeColor(k0 && k0.color); }
+  setVessels(showVessels, false); // restore the remembered choice (hidden unless it was left on)
   indexPathways();
   buildRouteList();
   const h = location.hash.slice(1);
   const q = readQuery();   // read before setTab(), which rewrites the address
   if (q.p && pathwaysById.has(q.p)) openRoute(q.p, { step: q.step });
   else {
-    setTab(TABS.includes(h) ? h : 'cns');
+    setTab(TABS.includes(h) ? h : 'cns', { restore: true }); // startup: a saved Off stays off
     if (h !== 'paths' && q.s && structsById.has(q.s)) selectStructure(q.s, 'link');
   }
   load3D();

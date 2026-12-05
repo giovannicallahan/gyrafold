@@ -17,9 +17,9 @@
   ]
  },
  "pack": {
-  "url": "./models_nervous/nervous.6a26468ec2.gfpk",
-  "bytes": 2247428,
-  "meshes": 344
+  "url": "./models_nervous/nervous.72f93883b1.gfpk",
+  "bytes": 2558229,
+  "meshes": 416
  },
  "context": [
   {
@@ -147,6 +147,149 @@
    "division": "pns",
    "parent": null,
    "color": "#9bb7ff"
+  },
+  {
+   "id": "vessels",
+   "name": "Blood vessels",
+   "division": "blood",
+   "parent": null,
+   "color": "#d94a4a"
+  },
+  {
+   "id": "vessel-internal-carotid",
+   "name": "Carotid arteries",
+   "division": "blood",
+   "parent": "vessels",
+   "color": "#e5383b",
+   "kind": "artery"
+  },
+  {
+   "id": "vessel-vertebral",
+   "name": "Vertebral arteries",
+   "division": "blood",
+   "parent": "vessels",
+   "color": "#e5383b",
+   "kind": "artery"
+  },
+  {
+   "id": "vessel-basilar",
+   "name": "Basilar artery and pontine branches",
+   "division": "blood",
+   "parent": "vessels",
+   "color": "#e5383b",
+   "kind": "artery"
+  },
+  {
+   "id": "vessel-circle-of-willis",
+   "name": "Circle of Willis connecting arteries",
+   "division": "blood",
+   "parent": "vessels",
+   "color": "#e5383b",
+   "kind": "artery"
+  },
+  {
+   "id": "vessel-anterior-cerebral",
+   "name": "Anterior cerebral artery and branches",
+   "division": "blood",
+   "parent": "vessels",
+   "color": "#e5383b",
+   "kind": "artery"
+  },
+  {
+   "id": "vessel-middle-cerebral",
+   "name": "Middle cerebral artery and branches",
+   "division": "blood",
+   "parent": "vessels",
+   "color": "#e5383b",
+   "kind": "artery"
+  },
+  {
+   "id": "vessel-lenticulostriate",
+   "name": "Lateral striate (lenticulostriate) branches",
+   "division": "blood",
+   "parent": "vessels",
+   "color": "#e5383b",
+   "kind": "artery"
+  },
+  {
+   "id": "vessel-posterior-cerebral",
+   "name": "Posterior cerebral artery",
+   "division": "blood",
+   "parent": "vessels",
+   "color": "#e5383b",
+   "kind": "artery"
+  },
+  {
+   "id": "vessel-superior-cerebellar",
+   "name": "Superior cerebellar artery",
+   "division": "blood",
+   "parent": "vessels",
+   "color": "#e5383b",
+   "kind": "artery"
+  },
+  {
+   "id": "vessel-aica",
+   "name": "Anterior inferior cerebellar artery",
+   "division": "blood",
+   "parent": "vessels",
+   "color": "#e5383b",
+   "kind": "artery"
+  },
+  {
+   "id": "vessel-pica",
+   "name": "Posterior inferior cerebellar artery",
+   "division": "blood",
+   "parent": "vessels",
+   "color": "#e5383b",
+   "kind": "artery"
+  },
+  {
+   "id": "vessel-anterior-spinal",
+   "name": "Anterior spinal artery",
+   "division": "blood",
+   "parent": "vessels",
+   "color": "#e5383b",
+   "kind": "artery"
+  },
+  {
+   "id": "vessel-middle-meningeal",
+   "name": "Middle meningeal artery",
+   "division": "blood",
+   "parent": "vessels",
+   "color": "#e5383b",
+   "kind": "artery"
+  },
+  {
+   "id": "vessel-superior-sagittal-sinus",
+   "name": "Sagittal and straight sinuses",
+   "division": "blood",
+   "parent": "vessels",
+   "color": "#2f6bff",
+   "kind": "vein"
+  },
+  {
+   "id": "vessel-transverse-sigmoid-sinus",
+   "name": "Transverse, sigmoid and occipital sinuses",
+   "division": "blood",
+   "parent": "vessels",
+   "color": "#2f6bff",
+   "kind": "vein"
+  },
+  {
+   "id": "vessel-cavernous-sinus",
+   "name": "Cavernous and petrosal sinuses",
+   "division": "blood",
+   "parent": "vessels",
+   "color": "#2f6bff",
+   "kind": "vein"
+  },
+  {
+   "id": "vessel-internal-jugular",
+   "name": "Internal jugular vein",
+   "division": "blood",
+   "parent": "vessels",
+   "color": "#2f6bff",
+   "kind": "vein"
   }
  ],
  "structures": [
@@ -3041,6 +3184,673 @@
      "side": "right"
     }
    ]
+  },
+  {
+   "id": "anterior-inferior-cerebellar-artery",
+   "name": "Anterior inferior cerebellar artery",
+   "division": "blood",
+   "group": "vessel-aica",
+   "meshes": [
+    {
+     "id": "anterior-inferior-cerebellar-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "anterior-inferior-cerebellar-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "anterior-cerebral-artery",
+   "name": "Anterior cerebral artery",
+   "division": "blood",
+   "group": "vessel-anterior-cerebral",
+   "meshes": [
+    {
+     "id": "anterior-cerebral-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "anterior-cerebral-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "callosomarginal-artery",
+   "name": "Callosomarginal artery",
+   "division": "blood",
+   "group": "vessel-anterior-cerebral",
+   "meshes": [
+    {
+     "id": "callosomarginal-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "callosomarginal-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "frontal-branches-of-callosomarginal-artery",
+   "name": "Frontal branches of callosomarginal artery",
+   "division": "blood",
+   "group": "vessel-anterior-cerebral",
+   "meshes": [
+    {
+     "id": "frontal-branches-of-callosomarginal-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "frontal-branches-of-callosomarginal-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "orbitofrontal-branches-of-anterior-cerebral-artery",
+   "name": "Orbitofrontal branches of anterior cerebral artery",
+   "division": "blood",
+   "group": "vessel-anterior-cerebral",
+   "meshes": [
+    {
+     "id": "orbitofrontal-branches-of-anterior-cerebral-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "orbitofrontal-branches-of-anterior-cerebral-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "pericallosal-artery",
+   "name": "Pericallosal artery",
+   "division": "blood",
+   "group": "vessel-anterior-cerebral",
+   "meshes": [
+    {
+     "id": "pericallosal-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "pericallosal-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "anterior-spinal-artery",
+   "name": "Anterior spinal artery",
+   "division": "blood",
+   "group": "vessel-anterior-spinal",
+   "meshes": [
+    {
+     "id": "anterior-spinal-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "anterior-spinal-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "basilar-artery",
+   "name": "Basilar artery",
+   "division": "blood",
+   "group": "vessel-basilar",
+   "meshes": [
+    {
+     "id": "basilar-artery",
+     "side": "midline"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "lateral-pontine-branches-of-basilar-artery",
+   "name": "Lateral pontine branches of basilar artery",
+   "division": "blood",
+   "group": "vessel-basilar",
+   "meshes": [
+    {
+     "id": "lateral-pontine-branches-of-basilar-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "lateral-pontine-branches-of-basilar-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "medial-pontine-branches-of-basilar-artery",
+   "name": "Medial pontine branches of basilar artery",
+   "division": "blood",
+   "group": "vessel-basilar",
+   "meshes": [
+    {
+     "id": "medial-pontine-branches-of-basilar-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "medial-pontine-branches-of-basilar-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "anterior-intercavernous-sinus",
+   "name": "Anterior intercavernous sinus",
+   "division": "blood",
+   "group": "vessel-cavernous-sinus",
+   "meshes": [
+    {
+     "id": "anterior-intercavernous-sinus",
+     "side": "midline"
+    }
+   ],
+   "kind": "vein"
+  },
+  {
+   "id": "cavernous-sinus",
+   "name": "Cavernous sinus",
+   "division": "blood",
+   "group": "vessel-cavernous-sinus",
+   "meshes": [
+    {
+     "id": "cavernous-sinus.l",
+     "side": "left"
+    },
+    {
+     "id": "cavernous-sinus.r",
+     "side": "right"
+    }
+   ],
+   "kind": "vein"
+  },
+  {
+   "id": "inferior-petrosal-sinus",
+   "name": "Inferior petrosal sinus",
+   "division": "blood",
+   "group": "vessel-cavernous-sinus",
+   "meshes": [
+    {
+     "id": "inferior-petrosal-sinus.l",
+     "side": "left"
+    },
+    {
+     "id": "inferior-petrosal-sinus.r",
+     "side": "right"
+    }
+   ],
+   "kind": "vein"
+  },
+  {
+   "id": "posterior-intercavernous-sinus",
+   "name": "Posterior intercavernous sinus",
+   "division": "blood",
+   "group": "vessel-cavernous-sinus",
+   "meshes": [
+    {
+     "id": "posterior-intercavernous-sinus",
+     "side": "midline"
+    }
+   ],
+   "kind": "vein"
+  },
+  {
+   "id": "superior-petrosal-sinus",
+   "name": "Superior petrosal sinus",
+   "division": "blood",
+   "group": "vessel-cavernous-sinus",
+   "meshes": [
+    {
+     "id": "superior-petrosal-sinus.l",
+     "side": "left"
+    },
+    {
+     "id": "superior-petrosal-sinus.r",
+     "side": "right"
+    }
+   ],
+   "kind": "vein"
+  },
+  {
+   "id": "anterior-communicating-artery",
+   "name": "Anterior communicating artery",
+   "division": "blood",
+   "group": "vessel-circle-of-willis",
+   "meshes": [
+    {
+     "id": "anterior-communicating-artery",
+     "side": "midline"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "posterior-communicating-artery",
+   "name": "Posterior communicating artery",
+   "division": "blood",
+   "group": "vessel-circle-of-willis",
+   "meshes": [
+    {
+     "id": "posterior-communicating-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "posterior-communicating-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "internal-carotid-artery",
+   "name": "Internal carotid artery",
+   "division": "blood",
+   "group": "vessel-internal-carotid",
+   "meshes": [
+    {
+     "id": "internal-carotid-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "internal-carotid-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "left-common-carotid-artery",
+   "name": "Left common carotid artery",
+   "division": "blood",
+   "group": "vessel-internal-carotid",
+   "meshes": [
+    {
+     "id": "left-common-carotid-artery.l",
+     "side": "left"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "ophthalmic-artery",
+   "name": "Ophthalmic artery",
+   "division": "blood",
+   "group": "vessel-internal-carotid",
+   "meshes": [
+    {
+     "id": "ophthalmic-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "ophthalmic-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "right-common-carotid-artery",
+   "name": "Right common carotid artery",
+   "division": "blood",
+   "group": "vessel-internal-carotid",
+   "meshes": [
+    {
+     "id": "right-common-carotid-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "internal-jugular-vein",
+   "name": "Internal jugular vein",
+   "division": "blood",
+   "group": "vessel-internal-jugular",
+   "meshes": [
+    {
+     "id": "internal-jugular-vein.l",
+     "side": "left"
+    },
+    {
+     "id": "internal-jugular-vein.r",
+     "side": "right"
+    }
+   ],
+   "kind": "vein"
+  },
+  {
+   "id": "distal-lateral-striate-branches",
+   "name": "Distal lateral striate branches",
+   "division": "blood",
+   "group": "vessel-lenticulostriate",
+   "meshes": [
+    {
+     "id": "distal-lateral-striate-branches.l",
+     "side": "left"
+    },
+    {
+     "id": "distal-lateral-striate-branches.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "proximal-lateral-striate-branches",
+   "name": "Proximal lateral striate branches",
+   "division": "blood",
+   "group": "vessel-lenticulostriate",
+   "meshes": [
+    {
+     "id": "proximal-lateral-striate-branches.l",
+     "side": "left"
+    },
+    {
+     "id": "proximal-lateral-striate-branches.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "insular-branches-of-middle-cerebral-artery-m2",
+   "name": "Insular branches of middle cerebral artery (M2)",
+   "division": "blood",
+   "group": "vessel-middle-cerebral",
+   "meshes": [
+    {
+     "id": "insular-branches-of-middle-cerebral-artery-m2.r",
+     "side": "right"
+    },
+    {
+     "id": "insular-branches-of-middle-cerebral-artery-m2.l",
+     "side": "left"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "middle-cerebral-artery-m1-segment",
+   "name": "Middle cerebral artery (M1-segment)",
+   "division": "blood",
+   "group": "vessel-middle-cerebral",
+   "meshes": [
+    {
+     "id": "middle-cerebral-artery-m1-segment.l",
+     "side": "left"
+    },
+    {
+     "id": "middle-cerebral-artery-m1-segment.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "middle-cerebral-artery-m3-segment",
+   "name": "Middle cerebral artery (M3 segment)",
+   "division": "blood",
+   "group": "vessel-middle-cerebral",
+   "meshes": [
+    {
+     "id": "middle-cerebral-artery-m3-segment.l",
+     "side": "left"
+    },
+    {
+     "id": "middle-cerebral-artery-m3-segment.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "parietal-branches-of-middle-cerebral-artery",
+   "name": "Parietal branches of middle cerebral artery",
+   "division": "blood",
+   "group": "vessel-middle-cerebral",
+   "meshes": [
+    {
+     "id": "parietal-branches-of-middle-cerebral-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "parietal-branches-of-middle-cerebral-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "temporal-branches-of-middle-cerebral-artery",
+   "name": "Temporal branches of middle cerebral artery",
+   "division": "blood",
+   "group": "vessel-middle-cerebral",
+   "meshes": [
+    {
+     "id": "temporal-branches-of-middle-cerebral-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "temporal-branches-of-middle-cerebral-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "accessory-branch-of-middle-meningeal-artery",
+   "name": "Accessory branch of middle meningeal artery",
+   "division": "blood",
+   "group": "vessel-middle-meningeal",
+   "meshes": [
+    {
+     "id": "accessory-branch-of-middle-meningeal-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "accessory-branch-of-middle-meningeal-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "middle-meningeal-artery",
+   "name": "Middle meningeal artery",
+   "division": "blood",
+   "group": "vessel-middle-meningeal",
+   "meshes": [
+    {
+     "id": "middle-meningeal-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "middle-meningeal-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "posterior-inferior-cerebellar-artery",
+   "name": "Posterior inferior cerebellar artery",
+   "division": "blood",
+   "group": "vessel-pica",
+   "meshes": [
+    {
+     "id": "posterior-inferior-cerebellar-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "posterior-inferior-cerebellar-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "posterior-cerebral-artery",
+   "name": "Posterior cerebral artery",
+   "division": "blood",
+   "group": "vessel-posterior-cerebral",
+   "meshes": [
+    {
+     "id": "posterior-cerebral-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "posterior-cerebral-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "superior-cerebellar-artery",
+   "name": "Superior cerebellar artery",
+   "division": "blood",
+   "group": "vessel-superior-cerebellar",
+   "meshes": [
+    {
+     "id": "superior-cerebellar-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "superior-cerebellar-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
+  },
+  {
+   "id": "inferior-sagittal-sinus",
+   "name": "Inferior sagittal sinus",
+   "division": "blood",
+   "group": "vessel-superior-sagittal-sinus",
+   "meshes": [
+    {
+     "id": "inferior-sagittal-sinus",
+     "side": "midline"
+    }
+   ],
+   "kind": "vein"
+  },
+  {
+   "id": "straight-sinus",
+   "name": "Straight sinus",
+   "division": "blood",
+   "group": "vessel-superior-sagittal-sinus",
+   "meshes": [
+    {
+     "id": "straight-sinus",
+     "side": "midline"
+    }
+   ],
+   "kind": "vein"
+  },
+  {
+   "id": "superior-sagittal-sinus",
+   "name": "Superior sagittal sinus",
+   "division": "blood",
+   "group": "vessel-superior-sagittal-sinus",
+   "meshes": [
+    {
+     "id": "superior-sagittal-sinus",
+     "side": "midline"
+    }
+   ],
+   "kind": "vein"
+  },
+  {
+   "id": "occipital-sinus",
+   "name": "Occipital sinus",
+   "division": "blood",
+   "group": "vessel-transverse-sigmoid-sinus",
+   "meshes": [
+    {
+     "id": "occipital-sinus",
+     "side": "midline"
+    }
+   ],
+   "kind": "vein"
+  },
+  {
+   "id": "sigmoid-sinus",
+   "name": "Sigmoid sinus",
+   "division": "blood",
+   "group": "vessel-transverse-sigmoid-sinus",
+   "meshes": [
+    {
+     "id": "sigmoid-sinus.l",
+     "side": "left"
+    },
+    {
+     "id": "sigmoid-sinus.r",
+     "side": "right"
+    }
+   ],
+   "kind": "vein"
+  },
+  {
+   "id": "transverse-sinus",
+   "name": "Transverse sinus",
+   "division": "blood",
+   "group": "vessel-transverse-sigmoid-sinus",
+   "meshes": [
+    {
+     "id": "transverse-sinus.l",
+     "side": "left"
+    },
+    {
+     "id": "transverse-sinus.r",
+     "side": "right"
+    }
+   ],
+   "kind": "vein"
+  },
+  {
+   "id": "vertebral-artery",
+   "name": "Vertebral artery",
+   "division": "blood",
+   "group": "vessel-vertebral",
+   "meshes": [
+    {
+     "id": "vertebral-artery.l",
+     "side": "left"
+    },
+    {
+     "id": "vertebral-artery.r",
+     "side": "right"
+    }
+   ],
+   "kind": "artery"
   }
- ]
+ ],
+ "vesselKinds": {
+  "artery": {
+   "name": "Arteries",
+   "color": "#e5383b"
+  },
+  "vein": {
+   "name": "Veins and sinuses",
+   "color": "#2f6bff"
+  }
+ }
 }

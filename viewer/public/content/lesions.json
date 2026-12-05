@@ -1,0 +1,1134 @@
+{
+ "version": 1,
+ "note": "Lesion cases for atlas regions. Keyed by topic id in learning.json.",
+ "sources": {
+  "squire2009": {
+   "citation": "Squire, L. R. (2009). The legacy of patient H.M. for neuroscience. Neuron, 61(1), 6-9.",
+   "url": "https://doi.org/10.1016/j.neuron.2008.12.023",
+   "license": "abstract and PMC full text read (open access)"
+  },
+  "feinstein2011": {
+   "citation": "Feinstein, J. S., Adolphs, R., Damasio, A., & Tranel, D. (2011). The human amygdala and the induction and experience of fear. Current Biology, 21(1), 34-38.",
+   "url": "https://doi.org/10.1016/j.cub.2010.11.042",
+   "license": "abstract only (read via PubMed); PMC full text exists but was not opened"
+  },
+  "vanhorn2012": {
+   "citation": "Van Horn, J. D., Irimia, A., Torgerson, C. M., Chambers, M. C., Kikinis, R., & Toga, A. W. (2012). Mapping connectivity damage in the case of Phineas Gage. PLoS ONE, 7(5), e37454.",
+   "url": "https://doi.org/10.1371/journal.pone.0037454",
+   "license": "PMC full text read (open access, PLoS ONE)"
+  },
+  "dronkers2007": {
+   "citation": "Dronkers, N. F., Plaisant, O., Iba-Zizen, M. T., & Cabanis, E. A. (2007). Paul Broca's historic cases: High resolution MR imaging of the brains of Leborgne and Lelong. Brain, 130(5), 1432-1441.",
+   "url": "https://doi.org/10.1093/brain/awm042",
+   "license": "abstract only (read via PubMed)"
+  },
+  "binder2017": {
+   "citation": "Binder, J. R. (2017). Current controversies on Wernicke's area and its role in language. Current Neurology and Neuroscience Reports, 17(8), 58.",
+   "url": "https://doi.org/10.1007/s11910-017-0764-8",
+   "license": "abstract only (read via PubMed)"
+  },
+  "orosz2018": {
+   "citation": "Orosz, P., Szocs, I., Rudas, G., Folyovich, A., Bereczki, D., & Vastagh, I. (2018). Cortical hand knob stroke: Report of 25 cases. Journal of Stroke and Cerebrovascular Diseases, 27(7), 1949-1955.",
+   "url": "https://doi.org/10.1016/j.jstrokecerebrovasdis.2018.02.045",
+   "license": "abstract only (read via PubMed)"
+  },
+  "finkelsteyn2019": {
+   "citation": "Finkelsteyn, A. M., Saucedo, M. A., Miquelini, L. A., Chertcoff, A., Bandeo, L., Pacha, S., Leon Cejas, L., Uribe Roca, C., Fernandez Pardal, M., Reisin, R., & Bonardo, P. (2019). Ischemic stroke of the \"hand knob area\": A case series and literature review. Journal of Clinical Neuroscience, 65, 100-105.",
+   "url": "https://doi.org/10.1016/j.jocn.2019.03.025",
+   "license": "abstract only (read via PubMed)"
+  },
+  "rusconi2010": {
+   "citation": "Rusconi, E., Pinel, P., Dehaene, S., & Kleinschmidt, A. (2010). The enigma of Gerstmann's syndrome revisited: A telling tale of the vicissitudes of neuropsychology. Brain, 133(2), 320-332.",
+   "url": "https://doi.org/10.1093/brain/awp281",
+   "license": "abstract only (read via PubMed)"
+  },
+  "vallar2007": {
+   "citation": "Vallar, G. (2007). Spatial neglect, Balint-Holmes' and Gerstmann's syndrome, and other spatial disorders. CNS Spectrums, 12(7), 527-536.",
+   "url": "https://doi.org/10.1017/s1092852900021271",
+   "license": "abstract only (read via PubMed)"
+  },
+  "rizzo2002": {
+   "citation": "Rizzo, M., & Vecera, S. P. (2002). Psychoanatomical substrates of Balint's syndrome. Journal of Neurology, Neurosurgery, and Psychiatry, 72(2), 162-178.",
+   "url": "https://doi.org/10.1136/jnnp.72.2.162",
+   "license": "abstract only (read via PubMed); PMC full text exists but was not opened"
+  },
+  "argenta1998": {
+   "citation": "Argenta, P. A., & Morgan, M. A. (1998). Cortical blindness and Anton syndrome in a patient with obstetric hemorrhage. Obstetrics and Gynecology, 91(5 Pt 2), 810-812.",
+   "url": "https://doi.org/10.1016/s0029-7844(97)00718-7",
+   "license": "abstract only (read via PubMed)"
+  },
+  "chokron2014": {
+   "citation": "Chokron, S. (2014). Cortical blindness [Cecite corticale]. Journal Francais d'Ophtalmologie, 37(2), 166-172.",
+   "url": "https://doi.org/10.1016/j.jfo.2013.10.001",
+   "license": "abstract only (read via PubMed)"
+  },
+  "weiskrantz1996": {
+   "citation": "Weiskrantz, L. (1996). Blindsight revisited. Current Opinion in Neurobiology, 6(2), 215-220.",
+   "url": "https://doi.org/10.1016/s0959-4388(96)80075-4",
+   "license": "abstract only (read via PubMed)"
+  },
+  "cohen2019": {
+   "citation": "Cohen, A. L., Soussand, L., Corrow, S. L., Martinaud, O., Barton, J. J. S., & Fox, M. D. (2019). Looking beyond the face area: Lesion network mapping of prosopagnosia. Brain, 142(12), 3975-3990.",
+   "url": "https://doi.org/10.1093/brain/awz332",
+   "license": "abstract only (read via PubMed); PMC full text exists but was not opened"
+  },
+  "freemon1971": {
+   "citation": "Freemon, F. R. (1971). Akinetic mutism and bilateral anterior cerebral artery occlusion. Journal of Neurology, Neurosurgery, and Psychiatry, 34(6), 693-698.",
+   "url": "https://doi.org/10.1136/jnnp.34.6.693",
+   "license": "abstract only (read via PubMed); PMC full text exists but was not opened"
+  },
+  "gazzaniga2005": {
+   "citation": "Gazzaniga, M. S. (2005). Forty-five years of split-brain research and still going strong. Nature Reviews Neuroscience, 6(8), 653-659.",
+   "url": "https://doi.org/10.1038/nrn1723",
+   "license": "abstract only (read via PubMed)"
+  },
+  "segatore1996": {
+   "citation": "Segatore, M. (1996). Understanding central post-stroke pain. Journal of Neuroscience Nursing, 28(1), 28-35.",
+   "url": "https://doi.org/10.1097/01376517-199602000-00006",
+   "license": "abstract only (read via PubMed)"
+  },
+  "chen2017": {
+   "citation": "Chen, X. Y., Wang, Q., Wang, X., & Wong, K. S. (2017). Clinical features of thalamic stroke. Current Treatment Options in Neurology, 19(2), 5.",
+   "url": "https://doi.org/10.1007/s11940-017-0441-x",
+   "license": "abstract only (read via PubMed)"
+  },
+  "guridi2001": {
+   "citation": "Guridi, J., & Obeso, J. A. (2001). The subthalamic nucleus, hemiballismus and Parkinson's disease: Reappraisal of a neurosurgical dogma. Brain, 124(1), 5-19.",
+   "url": "https://doi.org/10.1093/brain/124.1.5",
+   "license": "abstract only (read via PubMed)"
+  },
+  "langston1983": {
+   "citation": "Langston, J. W., Ballard, P., Tetrud, J. W., & Irwin, I. (1983). Chronic parkinsonism in humans due to a product of meperidine-analog synthesis. Science, 219(4587), 979-980.",
+   "url": "https://doi.org/10.1126/science.6823561",
+   "license": "abstract only (read via PubMed)"
+  },
+  "schmahmann1998": {
+   "citation": "Schmahmann, J. D., & Sherman, J. C. (1998). The cerebellar cognitive affective syndrome. Brain, 121(4), 561-579.",
+   "url": "https://doi.org/10.1093/brain/121.4.561",
+   "license": "abstract only (read via PubMed)"
+  },
+  "gasca2020": {
+   "citation": "Gasca-Gonzalez, O. O., Perez-Cruz, J. C., Baldoncini, M., Macias-Duvignau, M. A., & Delgado-Reyes, L. (2020). Neuroanatomical basis of Wallenberg syndrome. Cirugia y Cirujanos, 88(3), 376-382.",
+   "url": "https://doi.org/10.24875/CIRU.19000801",
+   "license": "abstract only (read via PubMed)"
+  },
+  "laureys2005": {
+   "citation": "Laureys, S., Pellas, F., Van Eeckhout, P., Ghorbel, S., Schnakers, C., Perrin, F., Berre, J., Faymonville, M.-E., Pantke, K.-H., Damas, F., Lamy, M., Moonen, G., & Goldman, S. (2005). The locked-in syndrome: What is it like to be conscious but paralyzed and voiceless? Progress in Brain Research, 150, 495-511.",
+   "url": "https://doi.org/10.1016/S0079-6123(05)50034-7",
+   "license": "abstract only (read via PubMed)"
+  },
+  "virgile1984": {
+   "citation": "Virgile, R. S. (1984). Locked-in syndrome: Case and literature review. Clinical Neurology and Neurosurgery, 86(4), 275-279.",
+   "url": "https://doi.org/10.1016/0303-8467(84)90289-0",
+   "license": "abstract only (read via PubMed)"
+  },
+  "hatgaonkar2024": {
+   "citation": "Hatgaonkar, A., Hatgoankar, K., Jobanputra, M., & Desale, P. (2024). Clinico-radiological correlation of Weber's syndrome. Cureus, 16(1), e51624.",
+   "url": "https://doi.org/10.7759/cureus.51624",
+   "license": "abstract only (read via PubMed); PMC full text exists but was not opened"
+  },
+  "hassan2022": {
+   "citation": "Sheikh Hassan, M., Osman Sidow, N., Adam, B. A., & Adani, A. A. (2022). Superior alternating hemiplegia (Weber's syndrome): Case report. Annals of Medicine and Surgery, 77, 103674.",
+   "url": "https://doi.org/10.1016/j.amsu.2022.103674",
+   "license": "abstract only (read via PubMed); PMC full text exists but was not opened"
+  },
+  "sullivan2009": {
+   "citation": "Sullivan, E. V., & Pfefferbaum, A. (2009). Neuroimaging of the Wernicke-Korsakoff syndrome. Alcohol and Alcoholism, 44(2), 155-165.",
+   "url": "https://doi.org/10.1093/alcalc/agn103",
+   "license": "abstract only (read via PubMed); PMC full text exists but was not opened"
+  },
+  "ratiu2004": {
+   "citation": "Ratiu, P., Talos, I.-F., Haker, S., Lieberman, D., & Everett, P. (2004). The tale of Phineas Gage, digitally remastered. Journal of Neurotrauma, 21(5), 637-643.",
+   "url": "https://doi.org/10.1089/089771504774129964",
+   "license": "abstract only (read via PubMed)"
+  },
+  "chen2006": {
+   "citation": "Chen, W. H., Lan, M. Y., Chang, Y. Y., Lui, C. C., Chen, S. S., & Liu, J. S. (2006). Cortical cheiro-oral syndrome: A revisit of clinical significance and pathogenesis. Clinical Neurology and Neurosurgery, 108(5), 446-450.",
+   "url": "https://doi.org/10.1016/j.clineuro.2005.07.007",
+   "license": "abstract only (read via PubMed)"
+  },
+  "miller2025": {
+   "citation": "Miller, M. B., Volz, L. J., Simonson, J. M., & Gazzaniga, M. S. (2025). Split-brain patients: A clinical vs experimental perspective. Handbook of Clinical Neurology, 208, 155-166.",
+   "url": "https://doi.org/10.1016/B978-0-443-15646-5.00015-4",
+   "license": "abstract only (read via PubMed)"
+  }
+ },
+ "topics": [
+  {
+   "id": "hippocampus",
+   "cases": [
+    {
+     "title": "Patient H.M.",
+     "damage": {
+      "text": "In 1953, at age 27, H.M. had both medial temporal lobes surgically removed to control severe seizures. The removal included the hippocampus, amygdala and nearby parahippocampal gyrus.",
+      "cite": [
+       "squire2009"
+      ]
+     },
+     "findings": [
+      {
+       "text": "His memory impairment was severe: he forgot daily events almost as fast as they happened.",
+       "cite": [
+        "squire2009"
+       ]
+      },
+      {
+       "text": "His intellect and perception stayed intact, and he could hold information for minutes by rehearsing it.",
+       "cite": [
+        "squire2009"
+       ]
+      },
+      {
+       "text": "He learned a mirror-drawing skill over ten trials but had no memory of doing the task.",
+       "cite": [
+        "squire2009"
+       ]
+      },
+      {
+       "text": "Damage limited to the hippocampus causes significant memory impairment, but less than H.M. had.",
+       "cite": [
+        "squire2009"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "H.M. showed that memory is a distinct brain function, separable from perception and intellect. His lesion also included nearby cortex, so it did not isolate the hippocampus.",
+      "cite": [
+       "squire2009"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "amygdala",
+   "cases": [
+    {
+     "title": "Patient S.M.",
+     "damage": {
+      "text": "S.M. has focal damage to the amygdala on both sides of the brain.",
+      "cite": [
+       "feinstein2011"
+      ]
+     },
+     "findings": [
+      {
+       "text": "Live snakes and spiders, a haunted house and scary films did not make her show fear.",
+       "cite": [
+        "feinstein2011"
+       ]
+      },
+      {
+       "text": "She reported no more than minimal fear across questionnaires and three months of everyday sampling.",
+       "cite": [
+        "feinstein2011"
+       ]
+      },
+      {
+       "text": "She could still show other basic emotions and feel them.",
+       "cite": [
+        "feinstein2011"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "The authors conclude that the human amygdala plays a pivotal role in triggering a state of fear.",
+      "cite": [
+       "feinstein2011"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "frontal-lobe",
+   "cases": [
+    {
+     "title": "Phineas Gage",
+     "damage": {
+      "text": "In 1848 an iron rod was accidentally shot up through Gage's left cheek, his brain and the top of his skull.",
+      "cite": [
+       "vanhorn2012"
+      ]
+     },
+     "findings": [
+      {
+       "text": "A 3D reconstruction from a skull scan found the injury limited to the left frontal lobe.",
+       "cite": [
+        "ratiu2004"
+       ]
+      },
+      {
+       "text": "A computer model estimated that about 4 percent of the cortex and 11 percent of the white matter were damaged.",
+       "cite": [
+        "vanhorn2012"
+       ]
+      },
+      {
+       "text": "The model also found widespread damage to connections between brain areas, a probable contributor to his behavior changes.",
+       "cite": [
+        "vanhorn2012"
+       ]
+      },
+      {
+       "text": "The authors say the white matter damage may not have been worse than an average lesion of similar size.",
+       "cite": [
+        "vanhorn2012"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "These are computer reconstructions from a skull scan, not direct measurements of Gage's brain.",
+      "cite": [
+       "vanhorn2012",
+       "ratiu2004"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "inferior-frontal-gyrus",
+   "cases": [
+    {
+     "title": "Leborgne and Lelong (Broca's patients)",
+     "damage": {
+      "text": "In 1861 Broca described two patients who lost the ability to speak after injury to the posterior inferior frontal gyrus.",
+      "cite": [
+       "dronkers2007"
+      ]
+     },
+     "findings": [
+      {
+       "text": "Modern high resolution MRI of their preserved brains found lesions reaching into medial regions as well as the surface.",
+       "cite": [
+        "dronkers2007"
+       ]
+      },
+      {
+       "text": "The area Broca identified differs from what is now called Broca's area.",
+       "cite": [
+        "dronkers2007"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "The authors note that studies often credit Broca's area alone with the whole disorder, though other regions may also help produce speech.",
+      "cite": [
+       "dronkers2007"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "superior-temporal-gyrus",
+   "cases": [
+    {
+     "title": "Wernicke's area and Wernicke aphasia",
+     "damage": {
+      "text": "Wernicke's area is a label usually applied to the left posterior superior temporal gyrus and the nearby supramarginal gyrus.",
+      "cite": [
+       "binder2017"
+      ]
+     },
+     "findings": [
+      {
+       "text": "Recent evidence shows this region is not critical for speech perception or word comprehension.",
+       "cite": [
+        "binder2017"
+       ]
+      },
+      {
+       "text": "Focal damage there produces phonemic paraphasia without impairing word comprehension, called conduction aphasia.",
+       "cite": [
+        "binder2017"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "Imaging points to a widely distributed temporal, parietal and frontal network for comprehension, which does not include the anatomically defined Wernicke area.",
+      "cite": [
+       "binder2017"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "precentral-gyrus",
+   "cases": [
+    {
+     "title": "Cortical hand knob stroke",
+     "damage": {
+      "text": "These were 25 patients with isolated hand weakness caused by a stroke in the brain's cortex.",
+      "cite": [
+       "orosz2018"
+      ]
+     },
+     "findings": [
+      {
+       "text": "The palsy can mimic damage to a peripheral nerve.",
+       "cite": [
+        "orosz2018"
+       ]
+      },
+      {
+       "text": "In 18 of 25 cases the only infarct was in the hand knob region.",
+       "cite": [
+        "orosz2018"
+       ]
+      },
+      {
+       "text": "Symptoms improved quickly in almost every case, and 9 patients recovered fully.",
+       "cite": [
+        "orosz2018"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "A small cortical stroke can weaken just the hand, and most such strokes in one series lay in the precentral gyrus.",
+      "cite": [
+       "orosz2018",
+       "finkelsteyn2019"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "postcentral-gyrus",
+   "cases": [
+    {
+     "title": "Cortical cheiro-oral syndrome",
+     "damage": {
+      "text": "Eleven patients had cortical lesions that caused sensory symptoms at the corner of the mouth or lip and at the finger or hand.",
+      "cite": [
+       "chen2006"
+      ]
+     },
+     "findings": [
+      {
+       "text": "The causes were infarct, subdural hematoma, meningioma and vascular malformation.",
+       "cite": [
+        "chen2006"
+       ]
+      },
+      {
+       "text": "The lesions were large enough to involve areas beyond the postcentral gyrus.",
+       "cite": [
+        "chen2006"
+       ]
+      },
+      {
+       "text": "A cortical sensory sign was found in only six of the 11 patients.",
+       "cite": [
+        "chen2006"
+       ]
+      },
+      {
+       "text": "In a separate series of 12 hand-only strokes, 3 involved the postcentral gyrus and 1 involved both gyri.",
+       "cite": [
+        "finkelsteyn2019"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "Hand and mouth symptoms from cortical lesions were not confined to the postcentral gyrus in these series.",
+      "cite": [
+       "chen2006",
+       "finkelsteyn2019"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "inferior-parietal-lobule",
+   "cases": [
+    {
+     "title": "Gerstmann syndrome",
+     "damage": {
+      "text": "About 80 years before the review, Josef Gerstmann saw patients who could not tell fingers apart, write, tell left from right or calculate.",
+      "cite": [
+       "rusconi2010"
+      ]
+     },
+     "findings": [
+      {
+       "text": "He assigned the four symptoms to a lesion of the dominant parietal lobe.",
+       "cite": [
+        "rusconi2010"
+       ]
+      },
+      {
+       "text": "Another review links the tetrad to lesions of the left angular gyrus.",
+       "cite": [
+        "vallar2007"
+       ]
+      },
+      {
+       "text": "The 2010 review proposes that a lesion could disconnect separate fibre tracts in the parietal white matter.",
+       "cite": [
+        "rusconi2010"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "A 2010 review finds the syndrome legitimate but doubts one group of neurons explains all four symptoms.",
+      "cite": [
+       "rusconi2010"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "parietal-lobe",
+   "cases": [
+    {
+     "title": "Balint syndrome",
+     "damage": {
+      "text": "The syndrome is typically linked to damage on both sides of the posterior parietal and occipital regions.",
+      "cite": [
+       "vallar2007"
+      ]
+     },
+     "findings": [
+      {
+       "text": "Patients perceive the visual world erratically, as a series of single objects.",
+       "cite": [
+        "rizzo2002"
+       ]
+      },
+      {
+       "text": "It affects eye and hand movements guided by vision, called ocular apraxia and optic ataxia.",
+       "cite": [
+        "rizzo2002"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "The literature is mostly case reports, and poor lesion localisation makes the responsible regions uncertain.",
+      "cite": [
+       "rizzo2002"
+      ]
+     }
+    },
+    {
+     "title": "Spatial neglect",
+     "damage": {
+      "text": "Neglect is more frequent and severe after right hemisphere damage, especially the posterior inferior parietal cortex.",
+      "cite": [
+       "vallar2007"
+      ]
+     },
+     "findings": [
+      {
+       "text": "Patients show a bias of attention and spatial representation toward the side of the lesion.",
+       "cite": [
+        "vallar2007"
+       ]
+      },
+      {
+       "text": "The bias can affect the space around them, their own body, or both.",
+       "cite": [
+        "vallar2007"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "The network behind spatial attention is wider than one region and includes the right premotor cortex.",
+      "cite": [
+       "vallar2007"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "occipital-lobe",
+   "cases": [
+    {
+     "title": "Cortical blindness",
+     "damage": {
+      "text": "Cortical blindness refers to visual loss caused by a lesion in the occipital lobes on both sides.",
+      "cite": [
+       "chokron2014"
+      ]
+     },
+     "findings": [
+      {
+       "text": "Vision is lost although the front part of the visual pathway is intact.",
+       "cite": [
+        "argenta1998"
+       ]
+      },
+      {
+       "text": "The review says research and imaging progress now make earlier diagnosis possible, with new ideas for rehabilitation.",
+       "cite": [
+        "chokron2014"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "Studying such deficits helps infer how the normal visual system works.",
+      "cite": [
+       "chokron2014"
+      ]
+     }
+    },
+    {
+     "title": "Anton syndrome case",
+     "damage": {
+      "text": "A woman had cortical blindness and visual anosognosia after severe hemorrhage from an incomplete abortion at 21 weeks.",
+      "cite": [
+       "argenta1998"
+      ]
+     },
+     "findings": [
+      {
+       "text": "Anton syndrome is a form of anosognosia in which the patient denies being blind.",
+       "cite": [
+        "argenta1998"
+       ]
+      },
+      {
+       "text": "Both syndromes have been linked to CT findings of localized cortical ischemia.",
+       "cite": [
+        "argenta1998"
+       ]
+      },
+      {
+       "text": "The authors note that in most cases the clinical and imaging features are reversible.",
+       "cite": [
+        "argenta1998"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "Damage involving the visual association centers can leave a person unaware of being blind.",
+      "cite": [
+       "argenta1998"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "calcarine-sulcus",
+   "cases": [
+    {
+     "title": "Blindsight after lesions of primary visual cortex",
+     "damage": {
+      "text": "Some patients have lesions of the primary visual cortex (V1).",
+      "cite": [
+       "weiskrantz1996"
+      ]
+     },
+     "findings": [
+      {
+       "text": "They show residual visual abilities without acknowledged perceptual awareness.",
+       "cite": [
+        "weiskrantz1996"
+       ]
+      },
+      {
+       "text": "Some can discriminate orientation, direction of movement and wavelength in the blind field.",
+       "cite": [
+        "weiskrantz1996"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "The review concludes that retinal pathways other than those to V1 are crucially involved in vision.",
+      "cite": [
+       "weiskrantz1996"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "fusiform-gyrus",
+   "cases": [
+    {
+     "title": "Acquired prosopagnosia",
+     "damage": {
+      "text": "Damage to the right fusiform face area can disrupt the ability to recognize faces.",
+      "cite": [
+       "cohen2019"
+      ]
+     },
+     "findings": [
+      {
+       "text": "A literature search found 44 lesions that caused prosopagnosia.",
+       "cite": [
+        "cohen2019"
+       ]
+      },
+      {
+       "text": "Only 29 of these intersected the right fusiform face area.",
+       "cite": [
+        "cohen2019"
+       ]
+      },
+      {
+       "text": "All 44 fell within one connected brain network.",
+       "cite": [
+        "cohen2019"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "Face recognition appears to depend on a distributed network, not on the fusiform area alone.",
+      "cite": [
+       "cohen2019"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cingulate-gyrus",
+   "cases": [
+    {
+     "title": "Akinetic mutism with bilateral anterior cerebral artery occlusion",
+     "damage": {
+      "text": "Three patients had blockage of the anterior cerebral arteries on both sides, with akinetic mutism.",
+      "cite": [
+       "freemon1971"
+      ]
+     },
+     "findings": [
+      {
+       "text": "If intraventricular pressure is not raised, a clinician can suspect a bilateral lesion of the cingulate gyrus.",
+       "cite": [
+        "freemon1971"
+       ]
+      },
+      {
+       "text": "The lesion may also involve the medial basal ganglia or the anterior and reticular nuclei of the thalamus.",
+       "cite": [
+        "freemon1971"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "The author suggests the syndrome has some value for localizing damage.",
+      "cite": [
+       "freemon1971"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "corpus-callosum",
+   "cases": [
+    {
+     "title": "Split-brain patients",
+     "damage": {
+      "text": "Patients had split-brain surgery, a callosotomy that disconnects the two hemispheres.",
+      "cite": [
+       "miller2025"
+      ]
+     },
+     "findings": [
+      {
+       "text": "For decades clinical reports said the surgery had no untoward effect apart from transient disconnection effects.",
+       "cite": [
+        "miller2025"
+       ]
+      },
+      {
+       "text": "Lateralized testing later showed profound disconnection effects that can last a lifetime.",
+       "cite": [
+        "miller2025"
+       ]
+      },
+      {
+       "text": "The patients seem to have two neural systems working independently, yet a seemingly unified conscious experience.",
+       "cite": [
+        "miller2025"
+       ]
+      },
+      {
+       "text": "Split-brain methods also showed how the corpus callosum differs in function across its regions.",
+       "cite": [
+        "gazzaniga2005"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "These studies gave much of what is known about hemispheric specialization and integration.",
+      "cite": [
+       "gazzaniga2005"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "thalamus",
+   "cases": [
+    {
+     "title": "Dejerine-Roussy thalamic pain syndrome",
+     "damage": {
+      "text": "Two French neurologists described an unusual pain syndrome after stroke, almost a century before the 1996 review.",
+      "cite": [
+       "segatore1996"
+      ]
+     },
+     "findings": [
+      {
+       "text": "It is called thalamic pain and was estimated to affect about 30,000 US stroke survivors.",
+       "cite": [
+        "segatore1996"
+       ]
+      },
+      {
+       "text": "Lesions involving the neospinothalamocortical tract are thought to cause it.",
+       "cite": [
+        "segatore1996"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "Damage along pain pathways can itself cause pain after stroke, and the exact mechanism is still unclear.",
+      "cite": [
+       "segatore1996"
+      ]
+     }
+    },
+    {
+     "title": "Thalamic stroke",
+     "damage": {
+      "text": "Thalamic strokes can occur alone or with infarcts in other structures.",
+      "cite": [
+       "chen2017"
+      ]
+     },
+     "findings": [
+      {
+       "text": "Presentations vary widely because thalamic nuclei are complex and arteries vary.",
+       "cite": [
+        "chen2017"
+       ]
+      },
+      {
+       "text": "Impaired vigilance is a clue that thalamic disease may be involved.",
+       "cite": [
+        "chen2017"
+       ]
+      },
+      {
+       "text": "The characteristic stroke syndrome of paramedian thalamic infarction is probably underdiagnosed.",
+       "cite": [
+        "chen2017"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "Because the thalamus serves memory, emotion, sleep-wake cycle and sensory relay, thalamic damage can produce a wide range of deficits.",
+      "cite": [
+       "chen2017"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "subthalamic-nucleus",
+   "cases": [
+    {
+     "title": "Hemiballismus after Parkinson's surgery",
+     "damage": {
+      "text": "Before levodopa, surgery for Parkinson's disease (thalamotomy, pallidotomy or campotomy) sometimes caused hemichorea or ballism.",
+      "cite": [
+       "guridi2001"
+      ]
+     },
+     "findings": [
+      {
+       "text": "Only a small number of such patients had a lesion of the subthalamic nucleus.",
+       "cite": [
+        "guridi2001"
+       ]
+      },
+      {
+       "text": "Preliminary data suggest the complication is very rare after modern subthalamotomy in Parkinson's disease.",
+       "cite": [
+        "guridi2001"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "The authors suggest that in Parkinson's disease the threshold for dyskinesia after subthalamic lesioning is raised.",
+      "cite": [
+       "guridi2001"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "substantia-nigra",
+   "cases": [
+    {
+     "title": "MPTP parkinsonism",
+     "damage": {
+      "text": "Four people developed marked parkinsonism after injecting an illicit drug, and the substance contained MPTP.",
+      "cite": [
+       "langston1983"
+      ]
+     },
+     "findings": [
+      {
+       "text": "Analysis of the drug from two patients found mainly MPTP.",
+       "cite": [
+        "langston1983"
+       ]
+      },
+      {
+       "text": "The proposal rested on the striking parkinsonian features and pathology from one earlier case.",
+       "cite": [
+        "langston1983"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "The authors proposed that this chemical selectively damages cells in the substantia nigra.",
+      "cite": [
+       "langston1983"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "cerebellum",
+   "cases": [
+    {
+     "title": "Cerebellar cognitive affective syndrome",
+     "damage": {
+      "text": "Researchers studied 20 patients with disease confined to the cerebellum.",
+      "cite": [
+       "schmahmann1998"
+      ]
+     },
+     "findings": [
+      {
+       "text": "Changes were prominent with lesions of the posterior lobe and vermis.",
+       "cite": [
+        "schmahmann1998"
+       ]
+      },
+      {
+       "text": "They included poorer planning, verbal fluency and spatial cognition.",
+       "cite": [
+        "schmahmann1998"
+       ]
+      },
+      {
+       "text": "Some patients had blunted affect or disinhibited behavior.",
+       "cite": [
+        "schmahmann1998"
+       ]
+      },
+      {
+       "text": "Anterior lobe lesions caused only minor changes.",
+       "cite": [
+        "schmahmann1998"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "The authors suggest the cerebellum modulates circuits linking it to prefrontal, posterior parietal, superior temporal and limbic cortices.",
+      "cite": [
+       "schmahmann1998"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "medulla",
+   "cases": [
+    {
+     "title": "Wallenberg (lateral medullary) syndrome",
+     "damage": {
+      "text": "It is the clinical picture of an infarct in the territory of the posterior inferior cerebellar artery.",
+      "cite": [
+       "gasca2020"
+      ]
+     },
+     "findings": [
+      {
+       "text": "Signs include vertigo, nystagmus, difficulty swallowing and ipsilateral Horner syndrome.",
+       "cite": [
+        "gasca2020"
+       ]
+      },
+      {
+       "text": "Pain and temperature loss affects the ipsilateral face and the contralateral trunk and limbs.",
+       "cite": [
+        "gasca2020"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "Knowing the anatomy of the medulla explains the classic signs.",
+      "cite": [
+       "gasca2020"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "pons",
+   "cases": [
+    {
+     "title": "Locked-in syndrome",
+     "damage": {
+      "text": "Patients are awake and conscious but cannot produce speech, limb or facial movements. Acute ventral pontine lesions are the most common cause.",
+      "cite": [
+       "laureys2005"
+      ]
+     },
+     "findings": [
+      {
+       "text": "Most cases follow basilar artery occlusion with infarction of the ventral pons.",
+       "cite": [
+        "virgile1984"
+       ]
+      },
+      {
+       "text": "Vertical eye movements and blinking usually remain.",
+       "cite": [
+        "virgile1984"
+       ]
+      },
+      {
+       "text": "Diagnosis took more than 2.5 months on average in recent studies.",
+       "cite": [
+        "laureys2005"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "Cognition can be intact despite near-total paralysis, so patients may be aware when they seem unresponsive.",
+      "cite": [
+       "virgile1984",
+       "laureys2005"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "midbrain",
+   "cases": [
+    {
+     "title": "Weber syndrome, 35-year-old woman",
+     "damage": {
+      "text": "A paramedian midbrain infarct on the left affected the oculomotor nucleus and cerebral peduncle.",
+      "cite": [
+       "hatgaonkar2024"
+      ]
+     },
+     "findings": [
+      {
+       "text": "She had right hemiparesis, diplopia and a drooping left eyelid.",
+       "cite": [
+        "hatgaonkar2024"
+       ]
+      },
+      {
+       "text": "She also had cognitive impairment.",
+       "cite": [
+        "hatgaonkar2024"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "Midbrain lesions can cause eye palsy on one side with weakness on the opposite side.",
+      "cite": [
+       "hatgaonkar2024"
+      ]
+     }
+    },
+    {
+     "title": "Weber syndrome, 62-year-old man",
+     "damage": {
+      "text": "MRI showed a tiny acute infarct on the right side of the midbrain.",
+      "cite": [
+       "hassan2022"
+      ]
+     },
+     "findings": [
+      {
+       "text": "He had left hemiparesis, right eyelid ptosis and a right medial gaze palsy.",
+       "cite": [
+        "hassan2022"
+       ]
+      },
+      {
+       "text": "He improved a lot within three weeks of treatment.",
+       "cite": [
+        "hassan2022"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "The authors describe a crossed picture: oculomotor palsy on one side and limb weakness on the other.",
+      "cite": [
+       "hassan2022"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "mammillary-body",
+   "cases": [
+    {
+     "title": "Wernicke-Korsakoff syndrome",
+     "damage": {
+      "text": "Wernicke's encephalopathy results from thiamine depletion, most often after chronic alcohol dependence.",
+      "cite": [
+       "sullivan2009"
+      ]
+     },
+     "findings": [
+      {
+       "text": "In the acute phase MRI shows swelling in regions including the mammillary bodies and thalamus.",
+       "cite": [
+        "sullivan2009"
+       ]
+      },
+      {
+       "text": "Untreated cases can progress to Korsakoff syndrome, with global amnesia.",
+       "cite": [
+        "sullivan2009"
+       ]
+      },
+      {
+       "text": "Shrinkage of the mammillary bodies and thalamus is seen in Korsakoff syndrome.",
+       "cite": [
+        "sullivan2009"
+       ]
+      }
+     ],
+     "lesson": {
+      "text": "Amnesia here involves several structures, not the mammillary bodies alone; hippocampal volume is also reduced.",
+      "cite": [
+       "sullivan2009"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

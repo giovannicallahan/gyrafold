@@ -10,7 +10,7 @@
  *
  * Same-origin GET requests only. Nothing here talks to any other host.
  */
-const VERSION = "2026-12-04.9";
+const VERSION = "2026-12-05.1";
 const SHELL_CACHE = "gyrafold-shell-" + VERSION;
 const RUNTIME_CACHE = "gyrafold-runtime-" + VERSION;
 const MODELS_CACHE = "gyrafold-models-v1"; // also named in atlas-viewer.html
@@ -25,8 +25,11 @@ const SHELL = [
   "./scans.html",
   "./nervous.html",
   "./privacy.html",
+  "./brainstem.html",
+  "./print.html",
   "./feedback.js",
   "./path.js",
+  "./notes.js",
   "./manifest.webmanifest",
   "./assets/favicon.svg",
   "./assets/brain-lateral.webp",
@@ -48,6 +51,9 @@ const SHELL = [
   "./content/atlas-depth.json",
   "./content/nervous.json",
   "./content/cognition.json",
+  "./content/lesions.json",
+  "./content/brainstem.json",
+  "./print/print-manifest.json",   // the zips themselves are downloaded only when asked for
   "./content/nervous-manifest.json",   // the nervous-system model pack is saved the first time the page is opened
   "./scans/scans.json",   // the scan images themselves are saved the first time the page is opened
   "./atlas-manifest.json",
@@ -84,6 +90,25 @@ self.addEventListener("install", event => {
     }));
     const cache = await caches.open(SHELL_CACHE);
     await Promise.all(fetched.map(([url, res]) => cache.put(url, res)));
+    // If this device already saved a nervous-system pack, save the pack the new
+    // manifest names too, so the page keeps working offline after an update.
+    // Best effort: a failure here never fails the install.
+    try {
+      const models = await caches.open(MODELS_CACHE);
+      const had = (await models.keys()).some(r => /\/models_nervous\/[^/]+\.gfpk$/.test(new URL(r.url).pathname));
+      const manRes = had && fetched.find(([url]) => url === "./content/nervous-manifest.json");
+      if (manRes) {
+        const man = await manRes[1].clone().json();
+        const file = man && man.pack && (man.pack.file || man.pack.url || man.pack);
+        if (typeof file === "string" && /^[\w.\-/]+\.gfpk$/.test(file)) {
+          const packUrl = new URL(file.includes("/") ? file : "./models_nervous/" + file, self.location).href;
+          if (!(await models.match(packUrl))) {
+            const res = await fetch(packUrl);
+            if (cacheable(res)) await models.put(packUrl, res);
+          }
+        }
+      }
+    } catch (e) {}
     // The new shell is complete, so take over now: pages and their assets
     // then always come from the same version.
     await self.skipWaiting();

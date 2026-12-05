@@ -30,6 +30,16 @@ Modifications made by this project (`scripts/convert_atlas.py`):
 
 `viewer/public/content/atlas-depth.json` is **derived from** the same release by `scripts/pack_depth.py`: for each brain structure, its depth below the brain's outer surface, the shortest straight line from the scalp, and three fixed straight routes (from above, from the front, from the nearer side), measured on the label map and the T1 volume. It holds measurements only, no image data.
 
+### Printable models
+
+`viewer/public/print/*.zip` (the Printable models page, `print.html`) are **modified versions** of the same atlas models, made by `scripts/export_print.py` from `viewer/public/models/*.glb`. Each zip holds binary STL files in millimetres (atlas RAS space), a `README.txt` with the citation and a list of what was changed, and `LICENSE.txt`, which is the 3D Slicer License (`third_party/spl-brain-atlas/SLICER-LICENSE.txt`) preceded by the sentence quoted above. They are for research and education, not for clinical use.
+
+Modifications: structures were grouped into parts using the group hierarchy in `atlas-manifest.json` (the ventricles are left out of the whole-brain set; the left superior temporal sulcus is listed with the temporal lobe, not the frontal lobe as the manifest has it); vertices at the same position were merged and zero-area triangles removed; floating pieces of fewer than 100 triangles next to a larger piece of the same structure were deleted; each structure was simplified by edge collapse (quadric error metric, topology kept) to keep the files small; inside-out closed shells were flipped. Nothing was smoothed, filled or repaired. Most parts are not watertight, and `print.html` and the zip READMEs say so.
+
+The fourth zip, `gyrafold-brain-solid.zip`, is also a **modified version**, and a stronger change. Its parts (the hemispheres, cerebellum, brainstem, thalamus and each side's basal nuclei) were rebuilt as one closed solid each: the simplified atlas surfaces were voxelised on a 0.8 mm grid, the inside was filled, the largest connected piece was kept, the volume was blurred slightly (Gaussian, 1 voxel) and a new surface was drawn with marching cubes. This fills the inside and any gap between neighbouring gyri narrower than about 1.6 mm and rounds off fine folds, so these are outer-shape models, not segmented ones. Cortex, white matter, nuclei and ventricles are no longer separate parts, and surfaces can differ from the atlas by around a millimetre. The same README, licence and citation are in that zip.
+
+`viewer/public/print/print-manifest.json` holds the measured triangle counts, sizes and watertight results shown on that page.
+
 Citation: Halle, M., Talos, I.-F., Jakab, M., Makris, N., Meier, D., Wald, L. L., Fischl, B., & Kikinis, R. (2017). *Multi-modality MRI-based atlas of the brain* [Data set]. Surgical Planning Laboratory, Brigham and Women's Hospital. http://www.spl.harvard.edu/publications/item/view/1265
 
 The atlas was developed with support from the National Institutes of Health under grants P41 EB015902/RR/NIBIB (Neuroimage Analysis Center), P41 RR013218/RR/NCRR and R01 MH050740/MH/NIMH, and a Google Research Grant.
@@ -59,8 +69,8 @@ Credits required by Z-Anatomy:
   Dundee, CAHID - CC-BY 4.0".
 
 Not used: the parts of Z-Anatomy that it lists under non-commercial licenses (the inner ear and
-the kidney), the eyes and ears, text labels, and every system other than the nervous system and
-the skeleton.
+the kidney), the eyes and ears, text labels, and every system other than the nervous system, the
+skeleton and the blood vessels listed below.
 
 Changes made by this project (`scripts/export_zanatomy.py`, `scripts/pack_nervous.py`):
 
@@ -69,6 +79,14 @@ Changes made by this project (`scripts/export_zanatomy.py`, `scripts/pack_nervou
   for orientation only: their parts were merged and simplified by vertex clustering. The thalamus,
   hypothalamus, precentral and postcentral gyri, geniculate bodies, colliculi, red nucleus, optic
   chiasm and tract, and fifteen cranial nerve nuclei are kept as separate, unsimplified parts.
+- Blood vessels from the source's "5: Cardiovascular system" collection are included (41 entries,
+  72 objects): the carotid, vertebral, basilar, cerebral, cerebellar, spinal, ophthalmic, communicating and
+  middle meningeal arteries and their listed branches (arteries), and the sagittal, straight, transverse,
+  sigmoid, occipital, cavernous, intercavernous and petrosal sinuses and the internal jugular vein (veins).
+  The exact object list is in `scripts/vessel_groups.py`. Vessels are curves in the source; they were
+  turned into tubes at 1.5 times (arteries) or 2 times (veins and sinuses) the source radius of 0.5 mm.
+  The cavernous sinuses and the anterior communicating artery are meshes and were used as they are.
+  The page shows them red (arteries) and blue (veins and sinuses), hidden until switched on.
 - Axes were changed from +Z up to +Y up; units stay metres. Positions were stored at 16-bit precision.
 - Left and right objects of one structure share one list entry. Nerves are listed by plexus or
   nerve family following the source's collection tree, with these corrections: the sural nerves,

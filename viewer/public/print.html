@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; manifest-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Download parts of the Gyrafold brain atlas as STL files in millimetres, for 3D printing or other study.">
+<link rel="icon" href="./assets/favicon.svg">
+<link rel="canonical" href="https://gyrafold.com/print.html">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0b1120">
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon-180.png">
+<title>Printable models: Gyrafold</title>
+<style>
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("./vendor/fonts/atkinson-hyperlegible-next-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("./vendor/fonts/bricolage-grotesque-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  --bg-0:#060912; --bg-1:#0b1120; --bg-2:#111a2e;
+  --surface:rgba(16,24,42,.72); --surface-solid:#121b30; --border:rgba(148,163,209,.16);
+  --text:#e8ecf6; --muted:#9aa5bd; --faint:#6b7590;
+  --violet:#8b6cff; --cyan:#22d3ee; --pink:#f472b6; --green:#34d399; --amber:#fbbf24; --red:#f87171;
+  --grad:linear-gradient(135deg,#8b6cff 0%,#22d3ee 100%);
+  --radius:14px; --radius-sm:10px; --shadow:0 10px 40px rgba(0,0,0,.45);
+  --link:#a5b4fc;
+}
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{background:var(--bg-0);color:var(--text);font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;font-size:16px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;z-index:0}
+body::after{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 60vw 60vw at 0% 0%,rgba(139,108,255,.18) 0%,transparent 65%),radial-gradient(ellipse 55vw 55vw at 100% 100%,rgba(34,211,238,.16) 0%,transparent 65%);filter:blur(120px);pointer-events:none;z-index:0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+a{color:var(--link)}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.2;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* header (same as imaging.html) */
+#topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:8px clamp(14px,4vw,48px);min-height:60px;background:rgba(10,15,28,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:1.1rem;color:var(--text);min-height:44px}
+.modes{display:flex;gap:4px;flex-wrap:wrap}
+.modes a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:.88rem;border:1px solid transparent}
+.modes a:hover{color:var(--text)}
+.modes a[aria-current="page"]{color:var(--text);border-color:rgba(139,108,255,.55);background:rgba(139,108,255,.14)}
+main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 clamp(14px,4vw,40px) 40px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin:16px 0}
+#opening{padding:26px 0 8px}
+#opening h1{font-size:clamp(1.6rem,4vw,2.4rem);margin-bottom:8px}
+#opening h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);max-width:68ch}
+.lede strong{color:var(--text);font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface-solid);color:var(--text);font-weight:600;text-decoration:none}
+.btn.primary{background:var(--grad);color:#060912;border:0}
+.btn:hover{border-color:rgba(139,108,255,.55)}
+.set h2{font-size:1.25rem;margin-bottom:4px}
+.set p{color:var(--muted);margin:4px 0 10px}
+.meta{font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.tablewrap{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:520px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted);font-weight:600}
+.note{color:var(--muted);font-size:.92rem;max-width:72ch}
+.note+.note{margin-top:10px}
+.warn{border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.07)}
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18px clamp(14px,4vw,40px);color:var(--muted);font-size:.88rem;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:760px){
+  #topbar{position:relative}
+  .modes a{padding:0 10px;font-size:.84rem}
+  #opening{padding:18px 0 8px}
+  .card{padding:14px}
+}
+@media (max-width:560px){
+  .tablewrap{overflow-x:visible}
+  table{min-width:0}
+  table,tbody,tr,th,td{display:block}
+  thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  tr{border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+  th,td{border-bottom:0;padding:2px 0;overflow-wrap:anywhere}
+  tbody th{color:var(--text);font-weight:600!important;padding-bottom:4px}
+  td[data-label]::before{content:attr(data-label) ": ";color:var(--muted)}
+}
+@media (max-width:400px){.brand{font-size:1rem}.modes a{padding:0 8px}}
+</style>
+</head>
+<body>
+
+<header id="topbar">
+  <a href="./index.html" class="brand" aria-label="Gyrafold home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="ng" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#8b6cff"/>
+          <stop offset="100%" stop-color="#22d3ee"/>
+        </linearGradient>
+      </defs>
+      <circle cx="15" cy="15" r="4.5" stroke="url(#ng)" stroke-width="1.8" fill="none"/>
+      <path d="M15 10.5 C14 6, 10 4, 8 2" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M15 10.5 C16.5 7, 20 5.5, 22 3.5" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M18.9 13 C22 12, 25.5 10, 28 9" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M18.9 17 C22 19, 26 20.5, 28 22" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M15 19.5 C14 23, 11 26, 9 28" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M11.1 17 C8 18.5, 5 20, 2 21" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    </svg>
+    Gyrafold
+  </a>
+  <nav class="modes" aria-label="Modes">
+    <a href="./index.html">Site home</a>
+    <a href="./atlas-viewer.html">Whole brain</a>
+    <a href="./artificial.html">Artificial</a>
+    <a href="./imaging.html">Imaging</a>
+    <a href="./scans.html">Real scans</a>
+    <a href="./nervous.html">Nervous system</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section id="opening" aria-labelledby="h-open">
+    <h1 id="h-open">Printable <span>models</span></h1>
+    <p class="lede">Parts of the 3D atlas brain as <strong>STL files in millimetres</strong>, for 3D printing or for opening in a mesh tool. Each download is one zip. <strong>To print, use the solid set at the top.</strong> The other three are detailed surfaces.</p>
+  </section>
+
+  <section class="card warn" aria-labelledby="h-read">
+    <h2 id="h-read">Read this first</h2>
+    <p class="note"><strong>These are modified versions</strong> of models from the SPL/NAC Multi-modality MRI-based Atlas of the Brain (release brain-2017-01). They were simplified and regrouped by Gyrafold. They are for research and education, not for clinical use, and they are not reviewed by any health agency.</p>
+    <p class="note"><strong>Solid outer shapes</strong> (first set, the one to print): each part is one closed solid, made by rebuilding the shape on a 0.8 mm grid. This fills the inside and any gap between gyri narrower than about 1.6 mm, and rounds off fine folds. It is an outer-shape model, not a segmented one: cortex, white matter, nuclei and ventricles are no longer separate. Each part was measured as watertight with one shell. Whether a slicer accepts it was not tested.</p>
+    <p class="note"><strong>Detailed surfaces</strong> (the other three sets): one surface per structure, kept separate. They touch each other and most are not watertight as measured below, so a slicer may need to repair them. Check the result before you print.</p>
+    <p class="note">The brain is one healthy volunteer's, not an average. Parts share one origin, so parts from different zips line up when loaded together.</p>
+  </section>
+
+  <div id="sets" aria-live="polite"><p class="note" id="loading">Loading the list of downloads.</p></div>
+  <noscript><p class="note">This list needs JavaScript. The zip files are in the print folder of this site: gyrafold-brain-whole.zip, gyrafold-brain-left-lobes.zip and gyrafold-brain-deep-structures.zip.</p></noscript>
+
+  <section class="card" aria-labelledby="h-lic">
+    <h2 id="h-lic">Licence and credit</h2>
+    <p class="note">All or portions of this licensed product (such portions are the "Software") have been obtained under license from The Brigham and Women's Hospital, Inc. and are subject to the terms of the 3D Slicer License. The full licence text, the citation and a list of what was changed are inside every zip.</p>
+    <p class="note">Citation: Halle, M., Talos, I.-F., Jakab, M., Makris, N., Meier, D., Wald, L. L., Fischl, B., and Kikinis, R. (2017). Multi-modality MRI-based atlas of the brain [Data set]. Surgical Planning Laboratory, Brigham and Women's Hospital. <a href="http://www.spl.harvard.edu/publications/item/view/1265" rel="noopener noreferrer">spl.harvard.edu</a>.</p>
+    <p class="note">No endorsement by Brigham and Women's Hospital or the atlas contributors is implied. If you share these files, keep the licence, README and citation with them.</p>
+  </section>
+</main>
+
+<footer>
+  <span>Educational use only; not medical advice.</span>
+  <a href="./index.html">Site home</a>
+  <a href="./atlas-viewer.html">Whole brain</a>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  function el(tag, text, cls) {
+    var e = document.createElement(tag);
+    if (text != null) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  }
+  function mb(n) { return (n / 1e6).toFixed(1) + ' MB'; }
+  function fmt(n) { return Number(n).toLocaleString('en-US'); }
+  var mount = document.getElementById('sets');
+  fetch('./print/print-manifest.json').then(function (r) {
+    if (!r.ok) throw new Error('http ' + r.status);
+    return r.json();
+  }).then(function (d) {
+    if (!d || !Array.isArray(d.sets)) throw new Error('bad data');
+    mount.textContent = '';
+    d.sets.forEach(function (s) {
+      var sec = el('section', null, 'card set');
+      sec.appendChild(el('h2', s.title));
+      sec.appendChild(el('p', s.blurb));
+      sec.appendChild(el('p', 'Whole set: ' + s.size_mm[0] + ' x ' + s.size_mm[1] + ' x ' + s.size_mm[2] +
+        ' mm (width x length x height). Millimetres, atlas coordinates. Zip size ' + mb(s.zip_bytes) + '.', 'meta'));
+      var a = el('a', 'Download ' + s.title + ' (zip, ' + mb(s.zip_bytes) + ')', 'btn primary');
+      a.href = s.zip;
+      a.setAttribute('download', '');
+      sec.appendChild(a);
+      sec.appendChild(el('p', 'The zip files need a connection to download. They are not saved for offline use.', 'note'));
+      var solid = s.kind === 'solid';
+      var wrap = el('div', null, 'tablewrap');
+      wrap.tabIndex = 0;
+      wrap.setAttribute('role', 'region');
+      wrap.setAttribute('aria-label', 'Parts in ' + s.title);
+      var t = el('table');
+      var cap = el('caption', 'Parts in ' + s.title, 'sr-only');
+      t.appendChild(cap);
+      var hr = el('tr');
+      (solid ? ['Part', 'Triangles', 'Size in mm', 'Closed solid', 'Volume'] : ['Part', 'Triangles', 'Size in mm', 'Watertight']).forEach(function (h) {
+        var th = el('th', h); th.scope = 'col'; hr.appendChild(th);
+      });
+      var thead = el('thead'); thead.appendChild(hr); t.appendChild(thead);
+      var tb = el('tbody');
+      var heads = solid ? ['Part', 'Triangles', 'Size in mm', 'Closed solid', 'Volume'] : ['Part', 'Triangles', 'Size in mm', 'Watertight'];
+      s.parts.forEach(function (p) {
+        var tr = el('tr');
+        var c1 = el('th', p.label); c1.scope = 'row'; c1.style.fontWeight = '400';
+        tr.appendChild(c1);
+        tr.appendChild(el('td', fmt(p.stats.triangles)));
+        tr.appendChild(el('td', p.stats.size_mm.join(' x ')));
+        var w = p.stats.watertight ? 'Yes' : 'No';
+        if (solid) {
+          w += ', ' + p.stats.shells + (p.stats.shells === 1 ? ' shell' : ' shells');
+          tr.appendChild(el('td', w));
+          tr.appendChild(el('td', p.stats.volume_cm3 + ' cm\u00b3'));
+        } else {
+          w += ' (' + p.stats.closed_shells + ' of ' + p.stats.shells + ' pieces closed)';
+          tr.appendChild(el('td', w));
+        }
+        Array.prototype.forEach.call(tr.children, function (c, i) { if (i) c.setAttribute('data-label', heads[i]); });
+        tb.appendChild(tr);
+      });
+      t.appendChild(tb);
+      wrap.appendChild(t);
+      sec.appendChild(wrap);
+      if (solid) {
+        sec.appendChild(el('p', 'Made on a ' + s.grid_mm + ' mm grid: inside detail and narrow gaps between gyri are filled in, so this is an outer-shape model. The thalamus joins both sides; the basal nuclei are one solid per side. Measured by loading each STL back: every edge shared by exactly two triangles, one connected shell.', 'note'));
+      } else sec.appendChild(el('p', 'Watertight was measured by loading each STL file back and checking that every edge is shared by exactly two triangles. "Pieces" are the separate connected surfaces in the file.', 'note'));
+      mount.appendChild(sec);
+    });
+  }).catch(function () {
+    mount.textContent = '';
+    mount.appendChild(el('p', 'The list of downloads could not be loaded. Reload the page to try again.', 'note'));
+  });
+})();
+</script>
+<script src="./path.js"></script>
+<script src="./feedback.js"></script>
+<script>
+/* Offline support: register the service worker (https or localhost only). */
+(function () {
+  try {
+    var h = location.hostname, local = h === "localhost" || h === "127.0.0.1" || h === "[::1]";
+    if (!("serviceWorker" in navigator) || !(location.protocol === "https:" || local)) return;
+    window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); });
+  } catch (e) { /* no offline support here */ }
+})();
+</script>
+</body>
+</html>
