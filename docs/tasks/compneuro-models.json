@@ -1,0 +1,222 @@
+[
+{
+"id": "psychometric",
+"family": "Perception and psychophysics",
+"title": "Psychometric Function"
+},
+{
+"id": "sdt_2afc",
+"family": "Perception and psychophysics",
+"title": "Signal Detection Theory (2-AFC)"
+},
+{
+"id": "weber_fechner",
+"family": "Perception and psychophysics",
+"title": "Weber\u2013Fechner Law"
+},
+{
+"id": "stevens_power",
+"family": "Perception and psychophysics",
+"title": "Stevens' Power Law"
+},
+{
+"id": "softmax_choice",
+"family": "Decision and choice",
+"title": "Softmax (Luce) Choice Rule"
+},
+{
+"id": "hyperbolic_discount",
+"family": "Decision and choice",
+"title": "Hyperbolic Delay Discounting"
+},
+{
+"id": "exponential_discount",
+"family": "Decision and choice",
+"title": "Exponential Delay Discounting"
+},
+{
+"id": "prospect_value",
+"family": "Decision and choice",
+"title": "Prospect Theory Value Function"
+},
+{
+"id": "hick_hyman",
+"family": "Response time and effort",
+"title": "Hick\u2013Hyman Law"
+},
+{
+"id": "fitts_law",
+"family": "Response time and effort",
+"title": "Fitts' Law"
+},
+{
+"id": "speed_accuracy",
+"family": "Response time and effort",
+"title": "Speed\u2013Accuracy Tradeoff Function"
+},
+{
+"id": "effort_discount",
+"family": "Response time and effort",
+"title": "Effort Discounting (parabolic)"
+},
+{
+"id": "rescorla_wagner",
+"family": "Learning and memory",
+"title": "Rescorla\u2013Wagner Learning"
+},
+{
+"id": "ebbinghaus_savings",
+"family": "Learning and memory",
+"title": "Ebbinghaus Savings Function"
+},
+{
+"id": "practice_power",
+"family": "Learning and memory",
+"title": "Power Law of Practice"
+},
+{
+"id": "ddm_accuracy",
+"family": "Drift-diffusion model",
+"title": "Drift-Diffusion Model \u2014 Accuracy"
+},
+{
+"id": "ddm_rt",
+"family": "Drift-diffusion model",
+"title": "Drift-Diffusion Model \u2014 Mean RT"
+},
+{
+"id": "perceptron",
+"family": "Neural networks",
+"title": "Perceptron"
+},
+{
+"id": "mlp_backprop",
+"family": "Neural networks",
+"title": "Multilayer Perceptron (Backpropagation)"
+},
+{
+"id": "hopfield_network",
+"family": "Neural networks",
+"title": "Hopfield Network"
+},
+{
+"id": "rate_network",
+"family": "Neural networks",
+"title": "Rate-Coded Network"
+},
+{
+"id": "hodgkin_huxley",
+"family": "Dynamical systems",
+"title": "Hodgkin-Huxley Neuron"
+},
+{
+"id": "lif_neuron",
+"family": "Dynamical systems",
+"title": "Leaky Integrate-and-Fire Neuron"
+},
+{
+"id": "wilson_cowan",
+"family": "Dynamical systems",
+"title": "Wilson-Cowan Oscillator"
+},
+{
+"id": "gaussian_inference",
+"family": "Bayesian models",
+"title": "Gaussian Bayesian Inference"
+},
+{
+"id": "kalman_filter",
+"family": "Bayesian models",
+"title": "Kalman Filter"
+},
+{
+"id": "predictive_coding",
+"family": "Bayesian models",
+"title": "Predictive Coding"
+},
+{
+"id": "belief_updating",
+"family": "Bayesian models",
+"title": "Discrete Belief Updating"
+},
+{
+"id": "rescorla_wagner_sim",
+"family": "Reinforcement learning",
+"title": "Rescorla-Wagner (Simulation)"
+},
+{
+"id": "td_learning",
+"family": "Reinforcement learning",
+"title": "TD(0) Learning"
+},
+{
+"id": "actor_critic",
+"family": "Reinforcement learning",
+"title": "Actor-Critic"
+},
+{
+"id": "multi_armed_bandit",
+"family": "Reinforcement learning",
+"title": "Multi-Armed Bandit"
+},
+{
+"id": "sdt_yes_no",
+"family": "Perception and psychophysics",
+"title": "Signal Detection Theory (Yes/No Task)"
+},
+{
+"id": "q_learning",
+"family": "Reinforcement learning",
+"title": "Q-Learning with Softmax Choice"
+},
+{
+"id": "fitzhugh_nagumo",
+"family": "Dynamical systems",
+"title": "FitzHugh-Nagumo Neuron"
+},
+{
+"id": "later_model",
+"family": "Response time and effort",
+"title": "LATER Model of Reaction Time"
+},
+{
+"id": "cue_combination",
+"family": "Bayesian models",
+"title": "Bayesian Cue Combination"
+},
+{
+"id": "ddm_simulation",
+"family": "Drift-diffusion model",
+"title": "Drift-Diffusion Model (Trial-by-Trial Simulation)"
+},
+{
+"id": "kuramoto",
+"family": "Dynamical systems",
+"title": "Kuramoto Model of Coupled Oscillators"
+},
+{
+"id": "hidden_markov",
+"family": "Bayesian models",
+"title": "Hidden Markov Model (Two States, Forward Filtering)"
+},
+{
+"id": "lba",
+"family": "Response time and effort",
+"title": "Linear Ballistic Accumulator"
+},
+{
+"id": "wm_mixture",
+"family": "Learning and memory",
+"title": "Mixture Model of Visual Working Memory"
+},
+{
+"id": "izhikevich",
+"family": "Dynamical systems",
+"title": "Izhikevich Spiking Neuron"
+},
+{
+"id": "lca",
+"family": "Drift-diffusion model",
+"title": "Leaky Competing Accumulator"
+}
+]

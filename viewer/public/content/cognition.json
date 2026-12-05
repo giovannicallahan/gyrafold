@@ -1,0 +1,481 @@
+{
+  "version": 1,
+  "note": "Cognition and computation notes for atlas regions. Keyed by topic id in learning.json.",
+  "sources": {
+    "friedman2022": {"citation": "Friedman, N. P., & Robbins, T. W. (2022). The role of prefrontal cortex in cognitive control and executive function. Neuropsychopharmacology, 47(1), 72-89.", "url": "https://doi.org/10.1038/s41386-021-01132-0", "license": "abstract only"},
+    "badre2018": {"citation": "Badre, D., & Nee, D. E. (2018). Frontal cortex and the hierarchical control of behavior. Trends in Cognitive Sciences, 22(2), 170-188.", "url": "https://doi.org/10.1016/j.tics.2017.11.005", "license": "abstract only"},
+    "owen2005": {"citation": "Owen, A. M., McMillan, K. M., Laird, A. R., & Bullmore, E. (2005). N-back working memory paradigm: A meta-analysis of normative functional neuroimaging studies. Human Brain Mapping, 25(1), 46-59.", "url": "https://doi.org/10.1002/hbm.20131", "license": "abstract only"},
+    "japee2015": {"citation": "Japee, S., Holiday, K., Satyshur, M. D., Mukai, I., & Ungerleider, L. G. (2015). A role of right middle frontal gyrus in reorienting of attention: A case study. Frontiers in Systems Neuroscience, 9, 23.", "url": "https://doi.org/10.3389/fnsys.2015.00023", "license": "abstract only"},
+    "aron2014": {"citation": "Aron, A. R., Robbins, T. W., & Poldrack, R. A. (2014). Inhibition and the right inferior frontal cortex: One decade on. Trends in Cognitive Sciences, 18(4), 177-185.", "url": "https://doi.org/10.1016/j.tics.2013.12.003", "license": "abstract only"},
+    "fedorenko2020": {"citation": "Fedorenko, E., & Blank, I. A. (2020). Broca's area is not a natural kind. Trends in Cognitive Sciences, 24(4), 270-284.", "url": "https://doi.org/10.1016/j.tics.2020.01.001", "license": "abstract only"},
+    "shenhav2013": {"citation": "Shenhav, A., Botvinick, M. M., & Cohen, J. D. (2013). The expected value of control: An integrative theory of anterior cingulate cortex function. Neuron, 79(2), 217-240.", "url": "https://doi.org/10.1016/j.neuron.2013.07.007", "license": "abstract only"},
+    "botvinick2004": {"citation": "Botvinick, M. M., Cohen, J. D., & Carter, C. S. (2004). Conflict monitoring and anterior cingulate cortex: An update. Trends in Cognitive Sciences, 8(12), 539-546.", "url": "https://doi.org/10.1016/j.tics.2004.10.003", "license": "abstract only"},
+    "leech2014": {"citation": "Leech, R., & Sharp, D. J. (2014). The role of the posterior cingulate cortex in cognition and disease. Brain, 137(Pt 1), 12-32.", "url": "https://doi.org/10.1093/brain/awt162", "license": "abstract only"},
+    "sanes2000": {"citation": "Sanes, J. N., & Donoghue, J. P. (2000). Plasticity and primary motor cortex. Annual Review of Neuroscience, 23, 393-415.", "url": "https://doi.org/10.1146/annurev.neuro.23.1.393", "license": "abstract only"},
+    "shenoy2013": {"citation": "Shenoy, K. V., Sahani, M., & Churchland, M. M. (2013). Cortical control of arm movements: A dynamical systems perspective. Annual Review of Neuroscience, 36, 337-359.", "url": "https://doi.org/10.1146/annurev-neuro-062111-150509", "license": "abstract only"},
+    "hochberg2006": {"citation": "Hochberg, L. R., Serruya, M. D., Friehs, G. M., Mukand, J. A., Saleh, M., Caplan, A. H., Branner, A., Chen, D., Penn, R. D., & Donoghue, J. P. (2006). Neuronal ensemble control of prosthetic devices by a human with tetraplegia. Nature, 442(7099), 164-171.", "url": "https://doi.org/10.1038/nature04970", "license": "abstract only"},
+    "romo2002": {"citation": "Romo, R., Hernández, A., Zainos, A., Brody, C., & Salinas, E. (2002). Exploring the cortical evidence of a sensory-discrimination process. Philosophical Transactions of the Royal Society of London. Series B, Biological Sciences, 357(1424), 1039-1051.", "url": "https://doi.org/10.1098/rstb.2002.1100", "license": "abstract only"},
+    "romo2003": {"citation": "Romo, R., & Salinas, E. (2003). Flutter discrimination: Neural codes, perception, memory and decision making. Nature Reviews Neuroscience, 4(3), 203-218.", "url": "https://doi.org/10.1038/nrn1058", "license": "abstract only"},
+    "churchland2008": {"citation": "Churchland, A. K., Kiani, R., & Shadlen, M. N. (2008). Decision-making with multiple alternatives. Nature Neuroscience, 11(6), 693-702.", "url": "https://doi.org/10.1038/nn.2123", "license": "abstract only"},
+    "kira2015": {"citation": "Kira, S., Yang, T., & Shadlen, M. N. (2015). A neural implementation of Wald's sequential probability ratio test. Neuron, 85(4), 861-873.", "url": "https://doi.org/10.1016/j.neuron.2015.01.007", "license": "abstract only"},
+    "oconnell2018": {"citation": "O'Connell, R. G., Shadlen, M. N., Wong-Lin, K., & Kelly, S. P. (2018). Bridging neural and computational viewpoints on perceptual decision-making. Trends in Neurosciences, 41(11), 838-852.", "url": "https://doi.org/10.1016/j.tins.2018.06.005", "license": "abstract only"},
+    "koenigs2009": {"citation": "Koenigs, M., Barbey, A. K., Postle, B. R., & Grafman, J. (2009). Superior parietal cortex is critical for the manipulation of information in working memory. Journal of Neuroscience, 29(47), 14980-14986.", "url": "https://doi.org/10.1523/JNEUROSCI.3706-09.2009", "license": "abstract only"},
+    "corbetta2002": {"citation": "Corbetta, M., & Shulman, G. L. (2002). Control of goal-directed and stimulus-driven attention in the brain. Nature Reviews Neuroscience, 3(3), 201-215.", "url": "https://doi.org/10.1038/nrn755", "license": "abstract only"},
+    "seghier2013": {"citation": "Seghier, M. L. (2013). The angular gyrus: Multiple functions and multiple subdivisions. The Neuroscientist, 19(1), 43-61.", "url": "https://doi.org/10.1177/1073858412440596", "license": "abstract only"},
+    "cavanna2006": {"citation": "Cavanna, A. E., & Trimble, M. R. (2006). The precuneus: A review of its functional anatomy and behavioural correlates. Brain, 129(Pt 3), 564-583.", "url": "https://doi.org/10.1093/brain/awl004", "license": "abstract only"},
+    "tong2003": {"citation": "Tong, F. (2003). Primary visual cortex and visual awareness. Nature Reviews Neuroscience, 4(3), 219-229.", "url": "https://doi.org/10.1038/nrn1055", "license": "abstract only"},
+    "rao1999": {"citation": "Rao, R. P., & Ballard, D. H. (1999). Predictive coding in the visual cortex: A functional interpretation of some extra-classical receptive-field effects. Nature Neuroscience, 2(1), 79-87.", "url": "https://doi.org/10.1038/4580", "license": "abstract only"},
+    "wandell2007": {"citation": "Wandell, B. A., Dumoulin, S. O., & Brewer, A. A. (2007). Visual field maps in human cortex. Neuron, 56(2), 366-383.", "url": "https://doi.org/10.1016/j.neuron.2007.10.012", "license": "abstract only"},
+    "schultz2013": {"citation": "Schultz, W. (2013). Updating dopamine reward signals. Current Opinion in Neurobiology, 23(2), 229-238.", "url": "https://doi.org/10.1016/j.conb.2012.11.012", "license": "abstract only"},
+    "amo2024": {"citation": "Amo, R. (2024). Prediction error in dopamine neurons during associative learning. Neuroscience Research, 199, 12-20.", "url": "https://doi.org/10.1016/j.neures.2023.07.003", "license": "abstract only"},
+    "weismuller2018": {"citation": "Weismüller, B., Ghio, M., Logmin, K., Hartmann, C., Schnitzler, A., Pollok, B., Südmeyer, M., & Bellebaum, C. (2018). Effects of feedback delay on learning from positive and negative feedback in patients with Parkinson's disease off medication. Neuropsychologia, 117, 46-54.", "url": "https://doi.org/10.1016/j.neuropsychologia.2018.05.010", "license": "abstract only"},
+    "grogan2017": {"citation": "Grogan, J. P., Tsivos, D., Smith, L., Knight, B. E., Bogacz, R., Whone, A., & Coulthard, E. J. (2017). Effects of dopamine on reinforcement learning and consolidation in Parkinson's disease. eLife, 6, e26801.", "url": "https://doi.org/10.7554/eLife.26801", "license": "abstract only"},
+    "joel2002": {"citation": "Joel, D., Niv, Y., & Ruppin, E. (2002). Actor-critic models of the basal ganglia: New anatomical and computational perspectives. Neural Networks, 15(4-6), 535-547.", "url": "https://doi.org/10.1016/s0893-6080(02)00047-3", "license": "abstract only"},
+    "odoherty2004": {"citation": "O'Doherty, J., Dayan, P., Schultz, J., Deichmann, R., Friston, K., & Dolan, R. J. (2004). Dissociable roles of ventral and dorsal striatum in instrumental conditioning. Science, 304(5669), 452-454.", "url": "https://doi.org/10.1126/science.1094285", "license": "abstract only"},
+    "odoherty2003": {"citation": "O'Doherty, J. P., Dayan, P., Friston, K., Critchley, H., & Dolan, R. J. (2003). Temporal difference models and reward-related learning in the human brain. Neuron, 38(2), 329-337.", "url": "https://doi.org/10.1016/s0896-6273(03)00169-7", "license": "abstract only"},
+    "bogacz2011": {"citation": "Bogacz, R., & Larsen, T. (2011). Integration of reinforcement learning and optimal decision-making theories of the basal ganglia. Neural Computation, 23(4), 817-851.", "url": "https://doi.org/10.1162/NECO_a_00103", "license": "abstract only"},
+    "salamone2012": {"citation": "Salamone, J. D., & Correa, M. (2012). The mysterious motivational functions of mesolimbic dopamine. Neuron, 76(3), 470-485.", "url": "https://doi.org/10.1016/j.neuron.2012.10.021", "license": "abstract only"},
+    "volkow2019": {"citation": "Volkow, N. D., Michaelides, M., & Baler, R. (2019). The neuroscience of drug reward and addiction. Physiological Reviews, 99(4), 2115-2140.", "url": "https://doi.org/10.1152/physrev.00014.2018", "license": "abstract only"},
+    "srirangarajan2021": {"citation": "Srirangarajan, T., Mortazavi, L., Bortolini, T., Moll, J., & Knutson, B. (2021). Multi-band FMRI compromises detection of mesolimbic reward responses. NeuroImage, 244, 118617.", "url": "https://doi.org/10.1016/j.neuroimage.2021.118617", "license": "abstract only"},
+    "sacchet2013": {"citation": "Sacchet, M. D., & Knutson, B. (2013). Spatial smoothing systematically biases the localization of reward-related brain activity. NeuroImage, 66, 270-277.", "url": "https://doi.org/10.1016/j.neuroimage.2012.10.056", "license": "abstract only"},
+    "phelps2005": {"citation": "Phelps, E. A., & LeDoux, J. E. (2005). Contributions of the amygdala to emotion processing: From animal models to human behavior. Neuron, 48(2), 175-187.", "url": "https://doi.org/10.1016/j.neuron.2005.09.025", "license": "abstract only"},
+    "gross2012": {"citation": "Gross, C. T., & Canteras, N. S. (2012). The many paths to fear. Nature Reviews Neuroscience, 13(9), 651-658.", "url": "https://doi.org/10.1038/nrn3301", "license": "abstract only"},
+    "boll2013": {"citation": "Boll, S., Gamer, M., Gluth, S., Finsterbusch, J., & Büchel, C. (2013). Separate amygdala subregions signal surprise and predictiveness during associative fear learning in humans. European Journal of Neuroscience, 37(5), 758-767.", "url": "https://doi.org/10.1111/ejn.12094", "license": "abstract only"},
+    "pezze2004": {"citation": "Pezze, M. A., & Feldon, J. (2004). Mesolimbic dopaminergic pathways in fear conditioning. Progress in Neurobiology, 74(5), 301-320.", "url": "https://doi.org/10.1016/j.pneurobio.2004.09.004", "license": "abstract only"},
+    "rolls2013": {"citation": "Rolls, E. T. (2013). The mechanisms for pattern completion and pattern separation in the hippocampus. Frontiers in Systems Neuroscience, 7, 74.", "url": "https://doi.org/10.3389/fnsys.2013.00074", "license": "abstract only"},
+    "deuker2014": {"citation": "Deuker, L., Doeller, C. F., Fell, J., & Axmacher, N. (2014). Human neuroimaging studies on the hippocampal CA3 region: Integrating evidence for pattern separation and completion. Frontiers in Cellular Neuroscience, 8, 64.", "url": "https://doi.org/10.3389/fncel.2014.00064", "license": "abstract only"},
+    "liu2016": {"citation": "Liu, K. Y., Gould, R. L., Coulson, M. C., Ward, E. V., & Howard, R. J. (2016). Tests of pattern separation and pattern completion in humans: A systematic review. Hippocampus, 26(6), 705-717.", "url": "https://doi.org/10.1002/hipo.22561", "license": "abstract only"},
+    "squire2011": {"citation": "Squire, L. R., & Wixted, J. T. (2011). The cognitive neuroscience of human memory since H.M. Annual Review of Neuroscience, 34, 259-288.", "url": "https://doi.org/10.1146/annurev-neuro-061010-113720", "license": "abstract only"},
+    "aminoff2013": {"citation": "Aminoff, E. M., Kveraga, K., & Bar, M. (2013). The role of the parahippocampal cortex in cognition. Trends in Cognitive Sciences, 17(8), 379-390.", "url": "https://doi.org/10.1016/j.tics.2013.06.009", "license": "open access"},
+    "yi2019": {"citation": "Yi, H. G., Leonard, M. K., & Chang, E. F. (2019). The encoding of speech sounds in the superior temporal gyrus. Neuron, 102(6), 1096-1110.", "url": "https://doi.org/10.1016/j.neuron.2019.04.023", "license": "abstract only"},
+    "bhayagrossman2022": {"citation": "Bhaya-Grossman, I., & Chang, E. F. (2022). Speech computations of the human superior temporal gyrus. Annual Review of Psychology, 73, 79-102.", "url": "https://doi.org/10.1146/annurev-psych-022321-035256", "license": "abstract only"},
+    "lambonralph2014": {"citation": "Lambon Ralph, M. A. (2014). Neurocognitive insights on conceptual knowledge and its breakdown. Philosophical Transactions of the Royal Society B, 369(1634), 20120392.", "url": "https://doi.org/10.1098/rstb.2012.0392", "license": "abstract only"},
+    "gainotti2018": {"citation": "Gainotti, G. (2018). The anterior temporal lobes: New frontiers opened to neuropsychological research by changes in health care and disease epidemiology. The Journal of Neuropsychiatry and Clinical Neurosciences, 30(1), 22-30.", "url": "https://doi.org/10.1176/appi.neuropsych.17010002", "license": "abstract only"},
+    "burns2019": {"citation": "Burns, E. J., Arnold, T., & Bukach, C. M. (2019). P-curving the fusiform face area: Meta-analyses support the expertise hypothesis. Neuroscience and Biobehavioral Reviews, 104, 209-221.", "url": "https://doi.org/10.1016/j.neubiorev.2019.07.003", "license": "abstract only"},
+    "weiner2012": {"citation": "Weiner, K. S., & Grill-Spector, K. (2012). The improbable simplicity of the fusiform face area. Trends in Cognitive Sciences, 16(5), 251-254.", "url": "https://doi.org/10.1016/j.tics.2012.03.003", "license": "abstract only"},
+    "yovel2016": {"citation": "Yovel, G. (2016). Neural and cognitive face-selective markers: An integrative review. Neuropsychologia, 83, 5-13.", "url": "https://doi.org/10.1016/j.neuropsychologia.2015.09.026", "license": "abstract only"},
+    "kubota2024": {"citation": "Kubota, E., Grill-Spector, K., & Nordt, M. (2024). Rethinking cortical recycling in ventral temporal cortex. Trends in Cognitive Sciences, 28(1), 8-17.", "url": "https://doi.org/10.1016/j.tics.2023.09.006", "license": "abstract only"},
+    "behrmann2015": {"citation": "Behrmann, M., & Plaut, D. C. (2015). A vision of graded hemispheric specialization. Annals of the New York Academy of Sciences, 1359, 30-46.", "url": "https://doi.org/10.1111/nyas.12833", "license": "abstract only"},
+    "koziol2014": {"citation": "Koziol, L. F., Budding, D., Andreasen, N., D'Arrigo, S., Bulgheroni, S., Imamizu, H., Ito, M., Manto, M., Marvel, C., Parker, K., Pezzulo, G., Ramnani, N., Riva, D., Schmahmann, J., Vandervert, L., & Yamazaki, T. (2014). Consensus paper: The cerebellum's role in movement and cognition. The Cerebellum, 13(1), 151-177.", "url": "https://doi.org/10.1007/s12311-013-0511-x", "license": "abstract only"},
+    "dangelo2018": {"citation": "D'Angelo, E. (2018). Physiology of the cerebellum. Handbook of Clinical Neurology, 154, 85-108.", "url": "https://doi.org/10.1016/B978-0-444-63956-1.00006-0", "license": "abstract only"},
+    "tanaka2020": {"citation": "Tanaka, H., Ishikawa, T., Lee, J., & Kakei, S. (2020). The cerebro-cerebellum as a locus of forward model: A review. Frontiers in Systems Neuroscience, 14, 19.", "url": "https://doi.org/10.3389/fnsys.2020.00019", "license": "abstract only"},
+    "wolff2024": {"citation": "Wolff, M., & Halassa, M. M. (2024). The mediodorsal thalamus in executive control. Neuron, 112(6), 893-908.", "url": "https://doi.org/10.1016/j.neuron.2024.01.002", "license": "abstract only"},
+    "ouhaz2018": {"citation": "Ouhaz, Z., Fleming, H., & Mitchell, A. S. (2018). Cognitive functions and neurodevelopmental disorders involving the prefrontal cortex and mediodorsal thalamus. Frontiers in Neuroscience, 12, 33.", "url": "https://doi.org/10.3389/fnins.2018.00033", "license": "abstract only"},
+    "fernandez2020": {"citation": "Fernandez, L. M. J., & Lüthi, A. (2020). Sleep spindles: Mechanisms and functions. Physiological Reviews, 100(2), 805-868.", "url": "https://doi.org/10.1152/physrev.00042.2018", "license": "abstract only"},
+    "krauzlis2013": {"citation": "Krauzlis, R. J., Lovejoy, L. P., & Zénon, A. (2013). Superior colliculus and visual spatial attention. Annual Review of Neuroscience, 36, 165-182.", "url": "https://doi.org/10.1146/annurev-neuro-062012-170249", "license": "abstract only"},
+    "dutta2014": {"citation": "Dutta, A., & Gutfreund, Y. (2014). Saliency mapping in the optic tectum and its relationship to habituation. Frontiers in Integrative Neuroscience, 8, 1.", "url": "https://doi.org/10.3389/fnint.2014.00001", "license": "abstract only"}
+  },
+  "topics": [
+    {
+      "id": "frontal-lobe",
+      "summary": "The prefrontal part of the frontal lobe is linked to cognitive control. This means steering behaviour by goals rather than by habit.",
+      "points": [
+        {"text": "The prefrontal cortex is associated with cognitive control: goal-directed rather than habitual behaviour, and controlled rather than automatic processing.", "cite": ["friedman2022"]},
+        {"text": "Tests of many tasks suggest control has a common part, plus parts for switching mental sets and updating working memory.", "cite": ["friedman2022"]},
+        {"text": "The common part of control appears distinct from general intelligence and closely related to stopping a response.", "cite": ["friedman2022"]},
+        {"text": "Lateral frontal cortex does not seem to work as one unit or along one simple gradient of abstraction.", "cite": ["badre2018"]},
+        {"text": "Instead, separate frontal networks appear to interact in a hierarchy to meet different task demands.", "cite": ["badre2018"]}
+      ],
+      "methods": [
+        {"text": "Evidence comes from lesion, neurochemical and neuroimaging studies in humans and other species.", "cite": ["friedman2022"]},
+        {"text": "In the n-back task, people report whether an item matches one shown n trials earlier. Imaging meta-analysis shows robust dorsolateral and ventrolateral prefrontal activity.", "cite": ["owen2005"]}
+      ],
+      "models": [
+      ]
+    },
+    {
+      "id": "middle-frontal-gyrus",
+      "summary": "A single-patient study suggests the right middle frontal gyrus may help return attention from an outside cue to goal-driven control.",
+      "points": [
+        {"text": "The right middle frontal gyrus has been proposed as a meeting point of the dorsal and ventral attention networks.", "cite": ["japee2015"]},
+        {"text": "One idea is that it acts as a circuit breaker, interrupting goal-driven attention so attention can turn to an outside stimulus.", "cite": ["japee2015"]},
+        {"text": "A patient with part of this gyrus removed struggled to return to goal-driven attention once an outside cue had faded.", "cite": ["japee2015"]},
+        {"text": "The same patient could still use top-down control when told directly to attend to both locations.", "cite": ["japee2015"]}
+      ],
+      "methods": [
+        {"text": "A single patient with a right middle frontal gyrus resection and healthy controls did a cued orientation-discrimination task.", "cite": ["japee2015"]},
+        {"text": "Resting-state fMRI showed stronger coupling between some regions in the patient, which the authors suggest may be compensation.", "cite": ["japee2015"]}
+      ],
+      "models": [
+      ]
+    },
+    {
+      "id": "inferior-frontal-gyrus",
+      "summary": "The inferior frontal gyrus contributes to language on the left. On the right, it is linked to stopping or pausing actions.",
+      "points": [
+        {"text": "Broca's area is not one uniform unit; it varies in both structure and function.", "cite": ["fedorenko2020"]},
+        {"text": "Evidence suggests one subregion belongs to a language-specific network and another to a domain-general multiple-demand network.", "cite": ["fedorenko2020"]},
+        {"text": "A sector of the right inferior frontal cortex is proposed to act as a brake on responses, with linked basal ganglia networks.", "cite": ["aron2014"]},
+        {"text": "This brake may stop a response completely or only pause it, triggered by outside signals or internal goals.", "cite": ["aron2014"]},
+        {"text": "Disruption of the right inferior frontal cortex could underlie disorders of response control.", "cite": ["aron2014"]}
+      ],
+      "methods": [
+      ],
+      "models": [
+      ]
+    },
+    {
+      "id": "cingulate-gyrus",
+      "summary": "The front of the cingulate gyrus is linked to monitoring and setting mental effort. The back is linked to inward-focused thought and attention.",
+      "points": [
+        {"text": "The dorsal anterior cingulate cortex is implicated in reward processing, performance monitoring, control and action selection.", "cite": ["shenhav2013"]},
+        {"text": "The conflict-monitoring hypothesis proposes that it signals processing conflicts, which then trigger adjustments in cognitive control.", "cite": ["botvinick2004"]},
+        {"text": "Another theory proposes it weighs a task's expected payoff against the cost of cognitive effort to set how much control to use.", "cite": ["shenhav2013"]},
+        {"text": "The posterior cingulate cortex is a key node of the default mode network.", "cite": ["leech2014"]},
+        {"text": "It is more active when people recall personal memories or plan the future, and relatively less active in attention-demanding tasks.", "cite": ["leech2014"]}
+      ],
+      "methods": [
+        {"text": "The posterior cingulate is well protected against stroke, so there is relatively little lesion data on its function.", "cite": ["leech2014"]},
+        {"text": "Much evidence supports the conflict-monitoring idea, but findings on how errors are processed challenge it.", "cite": ["botvinick2004"]}
+      ],
+      "models": [
+      ]
+    },
+    {
+      "id": "precentral-gyrus",
+      "summary": "Primary motor cortex does more than send fixed commands. Its maps change with practice, and its activity can drive brain-computer interfaces.",
+      "points": [
+        {"text": "Its control of voluntary movement seems to emerge from distributed networks rather than separate, fixed representations.", "cite": ["sanes2000"]},
+        {"text": "Its maps and cell properties change with motor-skill learning, everyday experience, and injury.", "cite": ["sanes2000"]},
+        {"text": "Horizontal connections inside motor cortex show activity-dependent plasticity and are a likely substrate for this reorganisation.", "cite": ["sanes2000"]},
+        {"text": "A dynamical systems view asks how present population activity shapes future activity, not only what single neurons encode.", "cite": ["shenoy2013"]},
+        {"text": "In a man with tetraplegia, intended hand movement still changed motor cortex firing three years after spinal cord injury.", "cite": ["hochberg2006"]}
+      ],
+      "methods": [
+        {"text": "Neuronal recordings and neuroimaging reveal plasticity in motor cortex representations.", "cite": ["sanes2000"]},
+        {"text": "A 96-electrode array in motor cortex, with decoders, let a paralysed man move a cursor and open a prosthetic hand.", "cite": ["hochberg2006"]}
+      ],
+      "models": [
+      ]
+    },
+    {
+      "id": "postcentral-gyrus",
+      "summary": "In monkeys, primary somatosensory cortex encodes fingertip vibration in step with discrimination and drives higher areas that make the decision.",
+      "points": [
+        {"text": "Neurons in primary somatosensory cortex represent vibrating touch in a way that closely matches discrimination performance.", "cite": ["romo2002"]},
+        {"text": "Microstimulating clusters of these neurons supported discrimination that was indistinguishable from real touch.", "cite": ["romo2002"]},
+        {"text": "This area drives higher areas, where remembered and current touch are compared to reach a decision.", "cite": ["romo2003"]},
+        {"text": "Neurons in S2, prefrontal and medial premotor cortex hold the first vibration in memory; S2 and medial premotor neurons show the comparison.", "cite": ["romo2002"]},
+        {"text": "Evidence suggests decisions emerge from highly distributed processes rather than a single area.", "cite": ["romo2003"]}
+      ],
+      "methods": [
+        {"text": "In the flutter task, monkeys compare the frequencies of two vibrations applied one after another to a fingertip.", "cite": ["romo2002"]},
+        {"text": "Researchers recorded and stimulated neurons in several cortical areas while monkeys performed the task.", "cite": ["romo2002"]}
+      ],
+      "models": [
+      ]
+    },
+    {
+      "id": "parietal-lobe",
+      "summary": "Parts of the parietal lobe are linked to forming decisions by gathering evidence over time. It is also active during working memory.",
+      "points": [
+        {"text": "In monkeys, firing in the lateral intraparietal area appears to reflect accumulating evidence for or against each choice.", "cite": ["churchland2008"]},
+        {"text": "This firing reached a similar level just before the monkey committed to a choice, consistent with a decision threshold.", "cite": ["kira2015"]},
+        {"text": "With four choices instead of two, accumulation started from a lower level, suggesting more evidence was needed.", "cite": ["churchland2008"]},
+        {"text": "Firing there tracked summed log likelihood ratios, an optimal statistical way to weigh evidence.", "cite": ["kira2015"]},
+        {"text": "Medial and lateral posterior parietal cortex are robustly active in n-back working memory tasks.", "cite": ["owen2005"]}
+      ],
+      "methods": [
+        {"text": "Researchers recorded single neurons while monkeys did two-choice and four-choice motion direction tasks.", "cite": ["churchland2008"]},
+        {"text": "Sequential sampling models are tested by looking for neural signals that seem to reflect core decision steps.", "cite": ["oconnell2018"]}
+      ],
+      "models": [
+        {"id": "ddm_simulation", "title": "Drift-Diffusion Model (Trial-by-Trial Simulation)", "why": "Sequential sampling models like this one accumulate evidence to a bound, as lateral intraparietal firing appears to do.", "cite": ["oconnell2018", "churchland2008"]},
+        {"id": "ddm_rt", "title": "Drift-Diffusion Model: Mean RT", "why": "Lateral intraparietal activity rising to a threshold helped explain monkeys' choices and reaction times.", "cite": ["kira2015"]}
+      ]
+    },
+    {
+      "id": "superior-parietal-lobule",
+      "summary": "Lesion evidence suggests the superior parietal lobule is important for manipulating information held in working memory.",
+      "points": [
+        {"text": "Views of posterior parietal function have widened from visuospatial processing to include long-term and working memory.", "cite": ["koenigs2009"]},
+        {"text": "Damage to the superior parietal lobule was reliably linked to trouble manipulating and rearranging information in working memory.", "cite": ["koenigs2009"]},
+        {"text": "The same damage did not reliably impair simple rehearsal and retrieval, or long-term memory.", "cite": ["koenigs2009"]}
+      ],
+      "methods": [
+        {"text": "Researchers compared 19 patients with superior parietal lesions, 146 with other lesions, and 55 people without brain lesions.", "cite": ["koenigs2009"]}
+      ],
+      "models": [
+      ]
+    },
+    {
+      "id": "inferior-parietal-lobule",
+      "summary": "The angular gyrus, at the back of this lobule, is active in many tasks. It is described as a hub that combines information to make sense of events.",
+      "points": [
+        {"text": "Meta-analyses link the angular gyrus to meaning, reading, numbers, memory retrieval, attention, reasoning and social cognition.", "cite": ["seghier2013"]},
+        {"text": "It appears to process concepts more than raw percepts.", "cite": ["seghier2013"]},
+        {"text": "It has been described as a cross-modal hub where converging information from several senses is combined.", "cite": ["seghier2013"]},
+        {"text": "Temporoparietal cortex is part of a mostly right-sided system that detects salient or unexpected stimuli.", "cite": ["corbetta2002"]},
+        {"text": "The angular gyrus may contain several subdivisions, and its role is best understood together with other regions.", "cite": ["seghier2013"]}
+      ],
+      "methods": [
+        {"text": "Much of the evidence comes from functional neuroimaging meta-analyses showing consistent activation across many tasks.", "cite": ["seghier2013"]},
+        {"text": "Unilateral spatial neglect disrupts both the goal-directed and the stimulus-driven attention systems.", "cite": ["corbetta2002"]}
+      ],
+      "models": [
+      ]
+    },
+    {
+      "id": "precuneus",
+      "summary": "The precuneus is one of the most active brain areas at rest. It is linked to self-related thought, mental imagery and memory.",
+      "points": [
+        {"text": "It is among the brain areas with the highest metabolic rates at rest.", "cite": ["cavanna2006"]},
+        {"text": "Its activity drops during goal-directed tasks that are not about the self, part of the brain's default mode.", "cite": ["cavanna2006"]},
+        {"text": "The posteromedial region around it shows reduced metabolism in sleep, anaesthesia and vegetative states.", "cite": ["cavanna2006"]},
+        {"text": "Self-processing linked to it includes taking a first-person perspective and the experience of agency.", "cite": ["cavanna2006"]},
+        {"text": "Evidence suggests a front part for self-centred mental imagery and a back part for successful episodic memory retrieval.", "cite": ["cavanna2006"]}
+      ],
+      "methods": [
+        {"text": "Most evidence comes from functional imaging, because its hidden location means focal lesion studies are nearly absent.", "cite": ["cavanna2006"]},
+        {"text": "Connection data from non-human primates are combined with imaging to propose its functional subdivisions.", "cite": ["cavanna2006"]}
+      ],
+      "models": [
+      ]
+    },
+    {
+      "id": "occipital-lobe",
+      "summary": "The occipital lobe holds many maps of the visual field. Debate continues over how V1 contributes to conscious seeing.",
+      "points": [
+        {"text": "Much of visual cortex is organised into visual field maps, where nearby neurons respond to nearby image locations.", "cite": ["wandell2007"]},
+        {"text": "Whether V1 contributes directly to conscious visual experience is debated.", "cite": ["tong2003"]},
+        {"text": "Recent studies found effects of visual awareness in V1 as strong as those in later visual areas.", "cite": ["tong2003"]},
+        {"text": "Interactive models propose that loops between V1 and higher areas support awareness.", "cite": ["tong2003"]},
+        {"text": "Predictive coding proposes that feedback carries predictions down the visual hierarchy while feedforward signals carry the errors.", "cite": ["rao1999"]}
+      ],
+      "methods": [
+        {"text": "Functional MRI made it possible to identify visual field maps in human occipital cortex.", "cite": ["wandell2007"]},
+        {"text": "Lesion and inactivation studies suggest V1 might be necessary for conscious perception.", "cite": ["tong2003"]}
+      ],
+      "models": [
+        {"id": "predictive_coding", "title": "Predictive Coding", "why": "A predictive coding network trained on natural images developed simple-cell-like receptive fields and surround effects seen in visual cortex.", "cite": ["rao1999"]}
+      ]
+    },
+    {
+      "id": "calcarine-sulcus",
+      "summary": "V1 lies with V2 and V3 near the medial occipital surface; whether V1 contributes directly to awareness is debated.",
+      "points": [
+        {"text": "Visual field maps V1, V2 and V3 lie near the medial occipital surface.", "cite": ["wandell2007"]},
+        {"text": "Several maps form clusters that share a layout for distance from the centre of gaze.", "cite": ["wandell2007"]},
+        {"text": "Visual field maps have been linked to perception at many scales, from single maps to dorsal and ventral streams.", "cite": ["wandell2007"]},
+        {"text": "V1 is probably the best characterised area of primate cortex.", "cite": ["tong2003"]},
+        {"text": "Hierarchical models say V1 damage cuts the flow of information to later areas; interactive models give V1 a direct role in awareness.", "cite": ["tong2003"]}
+      ],
+      "methods": [
+        {"text": "Functional MRI is used to measure visual field maps in human cortex.", "cite": ["wandell2007"]},
+        {"text": "Lesion and inactivation studies test whether V1 is needed for conscious perception.", "cite": ["tong2003"]}
+      ],
+      "models": [
+      ]
+    },
+    {
+      "id": "temporal-lobe",
+      "summary": "The anterior temporal lobes are linked to conceptual knowledge, and medial temporal structures to memory.",
+      "points": [
+        {"text": "Evidence from patients, imaging and models suggests the anterior temporal lobes act as a hub that binds features from different senses into concepts.", "cite": ["lambonralph2014"]},
+        {"text": "In this hub-and-spokes view, sense-specific regions supply features, and the anterior temporal hub helps build concepts that generalise.", "cite": ["lambonralph2014", "gainotti2018"]},
+        {"text": "Damage studies tie the anterior temporal lobes especially to knowledge of biological categories.", "cite": ["gainotti2018"]},
+        {"text": "The right anterior temporal lobe is associated with recognising familiar people.", "cite": ["gainotti2018"]},
+        {"text": "Work with patient H.M. showed that medial temporal lobe structures are important for memory.", "cite": ["squire2011"]}
+      ],
+      "methods": [
+        {"text": "Researchers study how concepts break down in neurological patients, and combine this with imaging and computational models.", "cite": ["lambonralph2014"]},
+        {"text": "Patients with degenerative disease of both anterior temporal lobes revealed functions that stroke patients rarely showed.", "cite": ["gainotti2018"]}
+      ],
+      "models": [
+      ]
+    },
+    {
+      "id": "superior-temporal-gyrus",
+      "summary": "The superior temporal gyrus helps turn the sound of speech into the building blocks of words.",
+      "points": [
+        {"text": "Evidence suggests the human superior temporal gyrus is critical for extracting meaningful language features from speech.", "cite": ["yi2019"]},
+        {"text": "Local groups of neurons are tuned to the acoustic features of consonants and vowels, and to pitch cues for intonation.", "cite": ["yi2019"]},
+        {"text": "Its speech responses are shaped by learned knowledge and by what the listener is trying to hear.", "cite": ["yi2019"]},
+        {"text": "It is described as processing speech through steps like sorting sounds into categories and restoring missing sounds from context.", "cite": ["bhayagrossman2022"]},
+        {"text": "Activity spread across many small sites may combine into abstract representations of phonemes and syllables.", "cite": ["bhayagrossman2022"]}
+      ],
+      "methods": [
+        {"text": "Electrodes placed on the brain surface (electrocorticography) record how local sites respond to different speech features.", "cite": ["yi2019", "bhayagrossman2022"]}
+      ],
+      "models": [
+      ]
+    },
+    {
+      "id": "fusiform-gyrus",
+      "summary": "Parts of the fusiform gyrus respond strongly to faces or to written words, but how specialised they are is debated.",
+      "points": [
+        {"text": "The fusiform face area is often described as an easily found face module, but face-selective cortex is more complex than that.", "cite": ["weiner2012"]},
+        {"text": "Researchers debate whether the right fusiform face area is face-specific or serves any objects we have visual expertise with.", "cite": ["burns2019"]},
+        {"text": "A meta-analysis found real evidential value for the expertise effect in the right fusiform face area.", "cite": ["burns2019"]},
+        {"text": "Word-selective regions in ventral temporal cortex are left lateralised and emerge when reading instruction begins.", "cite": ["kubota2024"]},
+        {"text": "One account says reading draws word processing to the left fusiform and pushes faces right. Recent longitudinal studies do not support this competition idea.", "cite": ["behrmann2015", "kubota2024"]}
+      ],
+      "methods": [
+        {"text": "fMRI and EEG measure face-selective responses; one EEG response peaks about 170 ms after a face appears.", "cite": ["yovel2016"]},
+        {"text": "Behavioural markers such as the face inversion effect are strongly associated with these neural face responses.", "cite": ["yovel2016"]}
+      ],
+      "models": [
+      ]
+    },
+    {
+      "id": "hippocampus",
+      "summary": "The hippocampus is linked to storing and recalling memories of events and places, and to recalling a whole memory from a part.",
+      "points": [
+        {"text": "Work with patient H.M. set out key principles of how memory is organised and inspired decades of research.", "cite": ["squire2011"]},
+        {"text": "One theory proposes that region CA3 acts as an autoassociation network, linking a place with an object or reward in one trial.", "cite": ["rolls2013"]},
+        {"text": "In this view, CA3 can rebuild a whole memory from a partial cue, a process called pattern completion.", "cite": ["rolls2013", "deuker2014"]},
+        {"text": "The theory places pattern separation in the dentate granule cells, which turn grid-like entorhinal input into place-like firing.", "cite": ["rolls2013"]},
+        {"text": "Some human imaging results have not matched these models, so the roles of each subfield are still being worked out.", "cite": ["deuker2014"]}
+      ],
+      "methods": [
+        {"text": "Studies of patients with memory disorders, starting with H.M., show which medial temporal structures matter for memory.", "cite": ["squire2011"]},
+        {"text": "High-resolution fMRI separates hippocampal subfields to test the role of CA3 in pattern separation and completion.", "cite": ["deuker2014"]},
+        {"text": "Human behavioural tests of pattern separation vary widely; a systematic review found none fully met proposed validity criteria.", "cite": ["liu2016"]}
+      ],
+      "models": [
+        {"id": "hopfield_network", "why": "Rolls models CA3 as an autoassociative attractor network that recalls a stored pattern from a fragment, the computation a Hopfield network shows.", "title": "Hopfield Network", "cite": ["rolls2013"]}
+      ]
+    },
+    {
+      "id": "parahippocampal-gyrus",
+      "summary": "Parahippocampal cortex is linked to scenes, navigation and memory, and one account ties these together as processing context.",
+      "points": [
+        {"text": "fMRI responses here are associated with viewing scenes and landmarks, using maps, and remembering where objects are.", "cite": ["aminoff2013"]},
+        {"text": "Its back part responds so strongly to scenes that it was named the parahippocampal place area.", "cite": ["aminoff2013"]},
+        {"text": "It is also active in memory tasks with no clear spatial content, such as linking pairs of objects.", "cite": ["aminoff2013"]},
+        {"text": "Spatial contexts engage its back part more, while non-spatial contexts, like objects that go together, engage its front part more.", "cite": ["aminoff2013"]}
+      ],
+      "methods": [
+        {"text": "Patients with parahippocampal damage are impaired in landmark identification, orientation, navigation and spatial memory.", "cite": ["aminoff2013"]},
+        {"text": "Imaging studies find that virtual navigation and imagined navigation tasks recruit parahippocampal cortex.", "cite": ["aminoff2013"]},
+        {"text": "In monkeys and rats, lesions here impair learning of object-place and odour associations, giving causal evidence.", "cite": ["aminoff2013"]}
+      ],
+      "models": [
+      ]
+    },
+    {
+      "id": "amygdala",
+      "summary": "The amygdala contributes to learning what is threatening, and to how emotion shapes memory, attention and social behaviour.",
+      "points": [
+        {"text": "Animal and human work points to parallel amygdala roles in implicit emotional learning, emotional effects on attention and perception, and emotion regulation.", "cite": ["phelps2005"]},
+        {"text": "Fear of pain, predators and aggressive members of the same species appear to use separate amygdala output circuits.", "cite": ["gross2012"]},
+        {"text": "In human fear learning, the corticomedial amygdala tracked surprise, responding when a shock was unexpectedly given or left out.", "cite": ["boll2013"]},
+        {"text": "The basolateral amygdala instead tracked how reliable a cue's predictions had become.", "cite": ["boll2013"]},
+        {"text": "Dopamine acting in the amygdala, prefrontal cortex and nucleus accumbens is thought to affect forming, retrieving and extinguishing fear memories.", "cite": ["pezze2004"]}
+      ],
+      "methods": [
+        {"text": "Pavlovian fear conditioning pairs a neutral cue, such as a tone, with an unpleasant event until the cue alone triggers fear.", "cite": ["pezze2004"]},
+        {"text": "High-resolution fMRI during an aversive reversal-learning task separated signals from different amygdala subregions in humans.", "cite": ["boll2013"]}
+      ],
+      "models": [
+        {"id": "rescorla_wagner", "why": "Amygdala signals fit a hybrid Rescorla-Wagner and Pearce-Hall model: surprise and associability were tracked, not a plain Rescorla-Wagner error.", "title": "Rescorla–Wagner Learning", "cite": ["boll2013"]}
+      ]
+    },
+    {
+      "id": "basal-nuclei",
+      "summary": "The basal nuclei are linked to learning which actions pay off and to choosing between competing options.",
+      "points": [
+        {"text": "Actor-critic models of the basal ganglia build on the resemblance between dopamine activity and a temporal difference prediction error.", "cite": ["joel2002"]},
+        {"text": "In these models, dopamine-dependent plasticity in the striatum lets the actor learn which actions to choose.", "cite": ["joel2002"]},
+        {"text": "Human fMRI suggests the ventral striatum behaves like the critic and the dorsal striatum like the actor.", "cite": ["odoherty2004"]},
+        {"text": "Another line of theory proposes that the basal ganglia select actions using sensory evidence accumulated in the cortex.", "cite": ["bogacz2011"]},
+        {"text": "A review argued that some critic implementations rely on assumptions that conflict with known basal ganglia anatomy.", "cite": ["joel2002"]}
+      ],
+      "methods": [
+        {"text": "People are scanned with fMRI while they learn to choose actions that lead to reward.", "cite": ["odoherty2004"]},
+        {"text": "Computational models are checked against dopamine firing patterns and basal ganglia anatomy to judge their plausibility.", "cite": ["joel2002"]}
+      ],
+      "models": [
+        {"id": "actor_critic", "why": "Actor-critic models map the critic's prediction error onto dopamine and the actor onto striatal learning of action choices.", "title": "Actor-Critic", "cite": ["joel2002", "odoherty2004"]}
+      ]
+    },
+    {
+      "id": "nucleus-accumbens",
+      "summary": "The nucleus accumbens is linked to motivation, reward anticipation and learning from reward.",
+      "points": [
+        {"text": "Accumbens dopamine is involved in behavioural activation, effort, approach and staying engaged with a task.", "cite": ["salamone2012"]},
+        {"text": "Evidence suggests accumbens dopamine does not drive basic appetite, so calling it simply a reward signal overgeneralises.", "cite": ["salamone2012"]},
+        {"text": "The reinforcing effects of drugs mostly depend on dopamine signalling in the nucleus accumbens.", "cite": ["volkow2019"]},
+        {"text": "In addiction, drug cues trigger dopamine increases that energise drug seeking, while taking the drug gives a blunted increase.", "cite": ["volkow2019"]},
+        {"text": "In human fMRI, ventral striatal responses correlated with a temporal difference prediction error during learning with a taste reward.", "cite": ["odoherty2003"]}
+      ],
+      "methods": [
+        {"text": "The Monetary Incentive Delay task measures reward anticipation in the accumbens with fMRI; one meta-analysis pooled 44 studies.", "cite": ["srirangarajan2021"]},
+        {"text": "Spatial smoothing shifts where accumbens activity is localised, and multi-band scanning more than halved reward-anticipation effect sizes.", "cite": ["sacchet2013", "srirangarajan2021"]},
+        {"text": "Drug manipulations of dopamine in animals separate which parts of motivation depend on it.", "cite": ["salamone2012"]}
+      ],
+      "models": [
+        {"id": "td_learning", "why": "Ventral striatal fMRI responses correlated with a TD prediction error during taste-reward conditioning; the study did not isolate the accumbens.", "title": "TD(0) Learning", "cite": ["odoherty2003"]}
+      ]
+    },
+    {
+      "id": "substantia-nigra",
+      "summary": "Dopamine neurons, including those of the substantia nigra, are linked to learning from the gap between expected and actual reward.",
+      "points": [
+        {"text": "Phasic dopamine neuron activity signals a reward prediction error that closely matches temporal difference learning models.", "cite": ["schultz2013"]},
+        {"text": "The signal is bidirectional and reflects subjective reward value rather than physical amount, for example when rewards are delayed.", "cite": ["schultz2013"]},
+        {"text": "Dopamine bursts sent from the substantia nigra to the striatum are thought to aid learning from positive feedback, and dips from negative feedback.", "cite": ["weismuller2018"]},
+        {"text": "Recent recordings found a gradual backward shift of dopamine activity, a pattern consistent with prediction error theory.", "cite": ["amo2024"]}
+      ],
+      "methods": [
+        {"text": "Unmedicated Parkinson's patients, with reduced nigrostriatal dopamine, showed stronger learning from negative feedback in a probabilistic selection task.", "cite": ["weismuller2018"]},
+        {"text": "Results are mixed: a study testing patients on and off medication failed to replicate dopamine effects on reinforcement learning.", "cite": ["grogan2017"]},
+        {"text": "Dopamine neuron activity is recorded during associative learning to test predictions of reinforcement learning models.", "cite": ["amo2024"]}
+      ],
+      "models": [
+        {"id": "td_learning", "why": "Phasic responses of midbrain dopamine neurons, not the nigra specifically, are described as matching the TD prediction error.", "title": "TD(0) Learning", "cite": ["schultz2013", "amo2024"]}
+      ]
+    },
+    {
+      "id": "thalamus",
+      "summary": "Beyond relaying signals, parts of the thalamus are linked to executive control, working memory and memory processing during sleep.",
+      "points": [
+        {"text": "It is well established that local thalamic damage reduces cognitive capacity.", "cite": ["wolff2024"]},
+        {"text": "The mediodorsal thalamus regulates activity within and across frontal cortical areas during executive control.", "cite": ["wolff2024"]},
+        {"text": "Through its links with prefrontal cortex, the mediodorsal nucleus is implicated in planning, working memory and decision-making.", "cite": ["ouhaz2018"]},
+        {"text": "Causal evidence in monkeys suggests the mediodorsal thalamus and frontal cortex work closely together when tasks need rapid updating.", "cite": ["ouhaz2018"]},
+        {"text": "Sleep spindles reflect thalamic oscillations and may help reactivate and route memory traces between hippocampus and cortex.", "cite": ["fernandez2020"]}
+      ],
+      "methods": [
+        {"text": "Behavioural and neurophysiological studies in monkeys and rodents probe how the mediodorsal thalamus supports cognition.", "cite": ["ouhaz2018"]},
+        {"text": "EEG records sleep spindles, the surface signature of thalamic oscillations, to study their links with memory and cognition.", "cite": ["fernandez2020"]}
+      ],
+      "models": [
+      ]
+    },
+    {
+      "id": "cerebellum",
+      "summary": "Besides coordinating movement, the cerebellum is thought to learn predictions, and evidence suggests it contributes to some cognition.",
+      "points": [
+        {"text": "The cerebellum is described as a forward controller that learns to predict the precise timing of correlated events.", "cite": ["dangelo2018"]},
+        {"text": "The cerebro-cerebellum is proposed to hold internal forward models, predictive computations used for movement and possibly for cognition.", "cite": ["tanaka2020"]},
+        {"text": "Classic theory held that learning at Purkinje cells is supervised by climbing fibres from the inferior olive; learning now appears to occur at multiple synapses.", "cite": ["dangelo2018"]},
+        {"text": "A consensus paper agreed that the cerebellum plays a role in cognition, but stressed this conclusion is still highly inferential.", "cite": ["koziol2014"]}
+      ],
+      "methods": [
+        {"text": "Patients with cerebellar ataxia lag behind a moving target, while healthy people move predictively.", "cite": ["tanaka2020"]},
+        {"text": "Recordings show that output from the dentate nucleus predicts the cerebellum's own mossy fibre inputs.", "cite": ["tanaka2020"]},
+        {"text": "Much evidence for cerebellar roles in cognition comes from patients with cerebellar damage.", "cite": ["koziol2014"]}
+      ],
+      "models": [
+      ]
+    },
+    {
+      "id": "superior-colliculus",
+      "summary": "The superior colliculus helps choose where to attend and look, not only how to move the eyes.",
+      "points": [
+        {"text": "It plays a key role in selecting a target before a movement, not just in carrying out orienting movements.", "cite": ["krauzlis2013"]},
+        {"text": "Even without eye movements, its activity relates to covert shifts of attention.", "cite": ["krauzlis2013"]},
+        {"text": "Evidence suggests it is needed for normal control of spatial attention during perceptual judgments.", "cite": ["krauzlis2013"]},
+        {"text": "Its contribution can work independently of the known signatures of attention in visual cortex.", "cite": ["krauzlis2013"]},
+        {"text": "One hypothesis is that it selects the most salient target, judged by contrast with surroundings, novelty and task relevance.", "cite": ["dutta2014"]}
+      ],
+      "methods": [
+        {"text": "Neural studies in primates and barn owls compare how the colliculus, or its bird homolog the optic tectum, computes saliency.", "cite": ["dutta2014"]},
+        {"text": "Habituation of the orienting response serves as a model system for studying attention, learning and surprise.", "cite": ["dutta2014"]}
+      ],
+      "models": [
+      ]
+    }
+  ]
+}
