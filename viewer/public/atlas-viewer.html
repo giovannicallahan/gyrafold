@@ -1698,7 +1698,7 @@ function setupFooter(atlas) {
   const strong = document.createElement('strong');
   strong.textContent = atlas.name || 'Atlas';
   f.appendChild(strong);
-  [['License', atlas.license_url], ['Citation', atlas.citation_url], ['Privacy', './privacy.html']].forEach(([label, url]) => {
+  [['License', atlas.license_url], ['Citation', atlas.citation_url], ['Privacy', './privacy.html']].concat(window.GYRAFOLD_FEEDBACK_URL ? [['Send feedback', window.GYRAFOLD_FEEDBACK_URL]] : []).forEach(([label, url]) => {
     const href = safeUrl(url);
     if (!href) return;
     f.appendChild(document.createTextNode(' · '));
@@ -8335,6 +8335,7 @@ if (typeof ResizeObserver === 'function') {
   MOBILE_QUERY.addEventListener('change', () => onResize());
 })();
 </script>
+<script src="./feedback.js"></script>
 <script>
 /* Offline support: register the service worker (https or localhost only). */
 (function () {

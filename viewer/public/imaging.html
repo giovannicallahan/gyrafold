@@ -425,6 +425,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
 
 <footer>
   <span>Educational use only; not medical advice.</span>
+  <a href="./privacy.html" data-feedback hidden>Send feedback</a>
   <button type="button" class="btn" id="foot-src-btn" aria-expanded="false" aria-controls="foot-sources">Sources</button>
 </footer>
 <div id="foot-sources" hidden><ol class="srcs" id="foot-src-list"></ol></div>
@@ -1290,6 +1291,7 @@ async function init() {
 }
 init();
 </script>
+<script src="./feedback.js"></script>
 <script>
 /* Offline support: register the service worker (https or localhost only). */
 (function () {
