@@ -413,6 +413,7 @@ footer a:hover{color:var(--text)}
   .hero-subtitle{max-width:100%}
   .hero-cta{justify-content:center}
   .level-pills{justify-content:center}
+  .path-picker .pill-btn{min-height:44px}
   .features-grid{grid-template-columns:1fr}
   .steps-row{flex-direction:column;align-items:center;gap:32px}
   .steps-row::before{display:none}
@@ -420,6 +421,12 @@ footer a:hover{color:var(--text)}
 }
 @media(max-width:480px){
   #topbar .btn{font-size:.78rem;padding:7px 13px}
+}
+/* Tablet widths: the links plus the path switch do not fit one 60px row,
+   so tighten the gaps and let the nav wrap instead of clipping. */
+@media(min-width:761px) and (max-width:1100px){
+  #topbar{height:auto;min-height:60px;padding-top:8px;padding-bottom:8px;gap:16px}
+  .nav-links{gap:6px 14px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
 }
 
 /* ══ MOTION ══ (only active once the script adds .motion to <html>) */
@@ -596,6 +603,15 @@ body{padding-bottom:96px}
           <button type="button" class="pill-btn" aria-pressed="false" data-level="beginner">New to it</button>
           <button type="button" class="pill-btn" aria-pressed="false" data-level="some">Some background</button>
           <button type="button" class="pill-btn" aria-pressed="false" data-level="expert">Expert</button>
+        </div>
+      </div>
+
+      <!-- Path picker (saved as neuroapp.path.v1 by path.js) -->
+      <div class="level-picker path-picker fx" style="--d:.97s" id="path-picker">
+        <span class="level-label" id="path-label">What are you here for?</span>
+        <div class="level-pills" role="group" aria-labelledby="path-label">
+          <button type="button" class="pill-btn" aria-pressed="false" data-path="anatomy">Anatomy and clinical</button>
+          <button type="button" class="pill-btn" aria-pressed="false" data-path="cognition">Cognition and computation</button>
         </div>
       </div>
 
@@ -1137,7 +1153,7 @@ body{padding-bottom:96px}
   /* ──────────────────────────────────────────
      2.  Level picker → append ?level= to CTA URLs
   ────────────────────────────────────────── */
-  const pills = document.querySelectorAll(".pill-btn");
+  const pills = document.querySelectorAll(".pill-btn[data-level]");
   const ctaLinks = [
     document.getElementById("cta-explore"),
     document.getElementById("cta-tour"),
@@ -1456,7 +1472,70 @@ body{padding-bottom:96px}
   } catch (e) { /* optional */ }
 })();
 </script>
+<script src="./path.js"></script>
 <script src="./feedback.js"></script>
+<script>
+/* Path picker: keeps aria-pressed in sync with the saved path (path.js).
+   Pressing the pressed one again clears the choice. With cognition chosen,
+   "The artificial brain" becomes the primary hero button and comes first. */
+(function () {
+  try {
+    var P = window.GyrafoldPath;
+    if (!P) return;
+    var btns = document.querySelectorAll("#path-picker button[data-path]");
+    var human = document.getElementById("cta-explore");
+    var art = document.getElementById("cta-artificial");
+
+    var sync = function (path) {
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute("aria-pressed", btns[i].dataset.path === path ? "true" : "false");
+      }
+      if (!human || !art || human.parentNode !== art.parentNode) return;
+      var cog = path === "cognition";
+      art.classList.toggle("btn-primary", cog);
+      art.classList.toggle("btn-secondary", !cog);
+      human.classList.toggle("btn-primary", !cog);
+      human.classList.toggle("btn-secondary", cog);
+      var first = cog ? art : human, second = cog ? human : art;
+      if (first.nextElementSibling !== second) {
+        var focused = document.activeElement;
+        first.parentNode.insertBefore(first, second);
+        if (focused === first && document.activeElement !== first) {
+          try { first.focus({ preventScroll: true }); } catch (err) { first.focus(); }
+        }
+      }
+    };
+
+    // The Artificial page reads its level from the saved profile
+    // (neuroapp.profile.v1), not from ?level=, so save the level picked here
+    // when the visitor follows the hero's Artificial button.
+    if (art) art.addEventListener("click", function () {
+      var on = document.querySelector('.level-pills button[data-level][aria-pressed="true"]');
+      if (!on) return;
+      try {
+        var raw = localStorage.getItem("neuroapp.profile.v1");
+        var p = raw ? JSON.parse(raw) : null;
+        if (!p || typeof p !== "object" || Array.isArray(p)) p = {};
+        p.level = on.dataset.level;
+        if (!p.seen) p.seen = {};
+        localStorage.setItem("neuroapp.profile.v1", JSON.stringify(p));
+      } catch (err) { /* storage unavailable */ }
+    });
+
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function (e) {
+        var b = e.currentTarget;
+        P.set(b.getAttribute("aria-pressed") === "true" ? null : b.dataset.path);
+      });
+    }
+    // path.js also fires this event when another tab changes the path
+    window.addEventListener("gyrafold:path", function (e) {
+      sync(e && e.detail && "path" in e.detail ? e.detail.path : P.get());
+    });
+    sync(P.get());
+  } catch (e) { /* optional */ }
+})();
+</script>
 <script>
 /* Offline support: register the service worker (https or localhost only). */
 (function () {

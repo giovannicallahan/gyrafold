@@ -218,6 +218,18 @@ button.sr-item{display:block;width:100%;text-align:left;font-family:inherit;back
 .learn-sources-title{font-size:12px;color:#8b949e;margin-bottom:4px;font-weight:600;text-transform:none;letter-spacing:.04em}
 .learn-source-item{font-size:12px;color:#8b949e;margin-bottom:3px}
 .learn-source-item a{color:#58a6ff}
+/* Cognition and computation section (content/cognition.json) */
+.cog-section{margin:8px 0 10px;padding-top:6px;border-top:1px solid #21262d;overflow-wrap:anywhere;min-width:0}
+.cog-section h3,.cog-section>summary{font-size:12px;font-weight:600;color:#c9d1d9;margin:0 0 6px}
+.cog-section>summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:6px;margin:0;list-style:none;border-radius:4px}
+.cog-section>summary::-webkit-details-marker{display:none}
+.cog-section>summary::before{content:'▸';flex-shrink:0;width:1em;color:#8b949e}
+.cog-section[open]>summary::before{content:'▾'}
+.cog-section>summary:focus-visible{outline:2px solid rgba(139,108,255,.7);outline-offset:2px}
+.cog-section[open]>summary{margin-bottom:6px}
+.cog-sub{font-size:12px;font-weight:600;color:#8b949e;margin:8px 0 4px}
+.cog-model a{color:#58a6ff}
+.cog-note{font-size:12px;color:#8b949e;margin-top:4px}
 .learn-connections{margin-bottom:8px}
 .learn-connections-title{font-size:12px;color:#8b949e;margin-bottom:4px;font-weight:600}
 .conn-chip{display:inline-block;margin:2px;padding:2px 7px;background:#1a2433;border:1px solid #388bfd;border-radius:10px;font-size:12px;color:#58a6ff;cursor:pointer}
@@ -499,6 +511,14 @@ body{
 .home-link{margin-left:auto;font-size:12px;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:3px;padding:2px 6px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-solid)}
 .home-link:hover{color:var(--text);border-color:rgba(139,108,255,.45)}
 .home-link.mode-link{margin-left:4px}
+/* Path switch (path.js fills the mount with one plain button once a path is chosen) */
+#path-switch-mount:empty{display:none}
+#path-switch-mount{display:flex;justify-content:flex-end;flex-shrink:0;min-width:0;padding:4px 12px;border-bottom:1px solid var(--border)}
+#path-switch-mount button{font:inherit;font-family:inherit;font-size:12px;font-weight:400;line-height:1.2;color:var(--muted);
+  padding:2px 10px;margin:0;min-height:28px;max-width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;
+  border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface-solid)}
+#path-switch-mount button:hover{color:var(--text);border-color:rgba(139,108,255,.45)}
+#path-switch-mount button:focus-visible{outline:2px solid rgba(139,108,255,.7);outline-offset:1px}
 
 /* ── tabs ── */
 #panel-tabs{background:var(--surface-solid);border-bottom:1px solid var(--border)}
@@ -741,6 +761,8 @@ body.quizzing #nav-back,body.quizzing #nav-reset,body.touring #nav-back,body.tou
   .sheet-sizes button:focus-visible span{outline:2px solid var(--violet);outline-offset:1px}
   #panel-tabs{position:sticky;top:44px;z-index:3}
   #panel-top{display:none}
+  #path-switch-mount button{min-height:44px;padding:0 14px;font-size:13px}
+  .cog-section>summary{min-height:44px}
   .panel-pane,.pane-scroll,#focus-subpane,#info{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .panel-pane{flex:none;overflow:visible}
   .pane-scroll{flex:none;overflow:visible;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
@@ -964,6 +986,8 @@ button.tour-list-item:focus-visible{outline:2px solid #58a6ff;outline-offset:1px
     <button class="ptab" data-pane="pane-progress">Progress</button>
     <button class="ptab" data-pane="pane-tools">Tools</button>
   </div>
+  <!-- path.js puts the path switch here once a path is chosen; empty (hidden) otherwise -->
+  <div id="path-switch-mount"></div>
 
   <!-- ══ PANE 1: Explore ══ -->
   <div class="panel-pane active" id="pane-explore">
@@ -1690,6 +1714,21 @@ fetch('./content/learning.json')
     buildAboutSources();
   })
   .catch(() => { /* leave learningData as empty skeleton */ });
+
+// ── Cognition notes load (optional file; missing or malformed = show nothing) ──
+const PATH_KEY   = 'neuroapp.path.v1';
+let   cogData    = null;   // { sources: null-proto object, topics: Map<id, topic> } once valid
+const cogSlots   = [];     // live lesson views that can hold a cognition section
+let   cogPath    = readLearnerPath();
+fetch('./content/cognition.json')
+  .then(r => (r.ok ? r.json() : null))
+  .then(d => {
+    cogData = validateCognition(d);
+    if (!cogData) return;
+    buildAboutSources();
+    refreshCognitionSlots();
+  })
+  .catch(() => { /* optional content: stay silent */ });
 
 // ── footer ──────────────────────────────────────────────────────────────────
 function setupFooter(atlas) {
@@ -4853,7 +4892,9 @@ function onFunctionAnswer(chosenIdx, correctIdx, check, modelId) {
 
 // ── Feature 7: About & Sources ───────────────────────────────────────────────
 function buildAboutSources() {
-  const srcs = learningData.sources || {};
+  // learning.json sources first, then cognition.json sources not already listed
+  const srcs = Object.assign(Object.create(null), learningData.sources || {});
+  if (cogData) Object.keys(cogData.sources).forEach(k => { if (!(k in srcs)) srcs[k] = cogData.sources[k]; });
   const listEl = document.getElementById('about-sources-list');
   listEl.innerHTML = '';
   const ids = Object.keys(srcs);
@@ -5447,6 +5488,7 @@ function renderFocusModel(mod) {
 
   // ── Overview sub-pane ─────────────────────────────────────────────────────
   const overviewEl = focusSubpanes.overview;
+  let cogTop = null;
   // Color swatch + level badge
   const colorStr = s0.color ? (s0.color.startsWith('rgba') ? rgbaToRgb(s0.color) : s0.color) : '#888';
   const swatchWrap = document.createElement('div');
@@ -5460,6 +5502,7 @@ function renderFocusModel(mod) {
   swatchWrap.appendChild(sw);
   swatchWrap.appendChild(lvlBadge);
   overviewEl.appendChild(swatchWrap);
+  if (topic) cogTop = cognitionAnchor(overviewEl);
 
   // Summary
   if (topic) {
@@ -5493,6 +5536,7 @@ function renderFocusModel(mod) {
       overviewEl.appendChild(anatHdr);
       _renderPointsList(overviewEl, anatPts, sources);
     }
+    mountCognition(topic.id, cogTop, cognitionAnchor(overviewEl));
   }
 
   // Meta fields
@@ -5739,6 +5783,8 @@ function renderFocusGroup(g, groupId) {
   countLine.style.cssText = 'font-size:12px;color:#c9d1d9;margin-bottom:6px';
   countLine.textContent = g.name + ' — ' + memberIds.size + ' structures';
   overviewEl.appendChild(countLine);
+  // Cognition notes only for the group's own topic, never an inherited one
+  const cogTop = (groupTopic && !groupTopicLabel) ? cognitionAnchor(overviewEl) : null;
 
   if (groupTopic) {
     if (groupTopicLabel) {
@@ -5765,6 +5811,7 @@ function renderFocusGroup(g, groupId) {
       overviewEl.appendChild(anatHdr);
       _renderPointsList(overviewEl, anatPts, sources);
     }
+    if (cogTop) mountCognition(groupTopic.id, cogTop, cognitionAnchor(overviewEl));
   }
 
   // ── Functions ─────────────────────────────────────────────────────────────
@@ -6006,6 +6053,226 @@ function _renderPointsList(container, points, sources) {
   });
   container.appendChild(ul);
 }
+
+// ── Cognition and computation (content/cognition.json, two-paths round) ──────
+const COMPNEURO_BASE = 'https://compneuro-study-tool.onrender.com/model/';
+const COG_MODEL_ID   = /^[a-z0-9_]+$/;
+
+// Saved path choice: 'anatomy' | 'cognition' | null (no choice = anatomy layout)
+function readLearnerPath() {
+  try {
+    return validLearnerPath(localStorage.getItem(PATH_KEY));
+  } catch (e) { return null; }
+}
+
+// Plain string only: exactly 'anatomy' or 'cognition', anything else is no choice
+function validLearnerPath(v) {
+  return (v === 'anatomy' || v === 'cognition') ? v : null;
+}
+
+// Defensive shape check. Returns null when the file is unusable.
+function validateCognition(d) {
+  if (!d || typeof d !== 'object' || Array.isArray(d) || d.version !== 1) return null;
+  const isStr = v => typeof v === 'string' && v.trim() !== '';
+  const sources = Object.create(null);
+  const rawSrc = d.sources;
+  if (rawSrc && typeof rawSrc === 'object' && !Array.isArray(rawSrc)) {
+    Object.keys(rawSrc).forEach(k => {
+      const s = rawSrc[k];
+      if (!s || typeof s !== 'object' || !isStr(s.citation)) return;
+      const out = { citation: s.citation };
+      if (isStr(s.url) && safeUrl(s.url)) out.url = s.url;
+      if (isStr(s.license)) out.license = s.license;
+      sources[k] = out;
+    });
+  }
+  const cites = c => (Array.isArray(c) ? c.filter(id => typeof id === 'string' && id in sources) : []);
+  const items = (arr, textKey) => (Array.isArray(arr) ? arr : []).map(it => {
+    if (!it || typeof it !== 'object' || !isStr(it[textKey])) return null;
+    const cite = cites(it.cite);
+    return cite.length ? { text: it[textKey], cite } : null;
+  }).filter(Boolean);
+  const topics = new Map();
+  (Array.isArray(d.topics) ? d.topics : []).forEach(t => {
+    if (!t || typeof t !== 'object' || !isStr(t.id) || topics.has(t.id)) return;
+    const models = (Array.isArray(t.models) ? t.models : []).map(m => {
+      if (!m || typeof m !== 'object' || typeof m.id !== 'string' || !COG_MODEL_ID.test(m.id)) return null;
+      const why = items([m], 'why')[0];
+      if (!why) return null;
+      return { id: m.id, title: isStr(m.title) ? m.title : m.id, text: why.text, cite: why.cite };
+    }).filter(Boolean).slice(0, 3);
+    if (!isStr(t.summary)) return;
+    const points = items(t.points, 'text').slice(0, 5);
+    if (!points.length) return;
+    topics.set(t.id, {
+      summary: t.summary,
+      points,
+      methods: items(t.methods, 'text').slice(0, 3),
+      models,
+    });
+  });
+  return topics.size ? { sources, topics } : null;
+}
+
+// An invisible marker a lesson view drops where the section may go.
+function cognitionAnchor(host) {
+  const c = document.createComment('cognition');
+  host.appendChild(c);
+  return c;
+}
+
+// Register a lesson view's two possible spots: top (cognition path) and bottom.
+function mountCognition(topicId, top, bottom) {
+  if (!top || !bottom) return;
+  for (let i = cogSlots.length - 1; i >= 0; i--) if (!cogSlots[i].top.isConnected) cogSlots.splice(i, 1);
+  const slot = { topicId, top, bottom, el: null };
+  cogSlots.push(slot);
+  placeCognition(slot);
+}
+
+function placeCognition(slot) {
+  if (slot.el) { slot.el.remove(); slot.el = null; }
+  const t = cogData && cogData.topics.get(slot.topicId);
+  if (!t || !slot.top.isConnected) return;
+  const lead = cogPath === 'cognition';
+  slot.el = buildCognitionSection(t, lead);
+  const anchor = lead ? slot.top : slot.bottom;
+  anchor.parentNode.insertBefore(slot.el, anchor);
+}
+
+function refreshCognitionSlots() {
+  for (let i = cogSlots.length - 1; i >= 0; i--) {
+    if (!cogSlots[i].top.isConnected) cogSlots.splice(i, 1);
+    else placeCognition(cogSlots[i]);
+  }
+}
+
+let cogSectionSeq = 0;
+function buildCognitionSection(t, open) {
+  const sources = cogData.sources;
+  const used = new Set();
+  const note = list => list.forEach(it => it.cite.forEach(c => used.add(c)));
+  let root, body;
+  if (open) {
+    root = document.createElement('section');
+    const h = document.createElement('h3');
+    h.id = 'cog-h-' + (++cogSectionSeq);
+    h.textContent = 'Cognition and computation';
+    root.setAttribute('aria-labelledby', h.id);
+    root.appendChild(h);
+    body = root;
+  } else {
+    root = document.createElement('details');
+    const s = document.createElement('summary');
+    s.textContent = 'Cognition and computation';
+    root.appendChild(s);
+    body = document.createElement('div');
+    root.appendChild(body);
+  }
+  root.className = 'cog-section';
+
+  if (t.summary) {
+    const el = document.createElement('div');
+    el.className = 'learn-summary';
+    applyGlossaryMarkup(el, t.summary);
+    body.appendChild(el);
+  }
+  const sub = label => {
+    const el = document.createElement('div');
+    el.className = 'cog-sub';
+    el.textContent = label;
+    body.appendChild(el);
+  };
+  if (t.points.length)  { sub('What it does');      note(t.points);  _renderPointsList(body, t.points, sources); }
+  if (t.methods.length) { sub('How it is studied'); note(t.methods); _renderPointsList(body, t.methods, sources); }
+
+  if (t.models.length) {
+    sub('Try a model');
+    note(t.models);
+    const ul = document.createElement('ul');
+    ul.className = 'learn-points';
+    t.models.forEach(m => {
+      const li = document.createElement('li');
+      li.className = 'learn-point cog-model';
+      const bullet = document.createElement('span');
+      bullet.className = 'learn-point-bullet';
+      bullet.textContent = '•';
+      bullet.setAttribute('aria-hidden', 'true');
+      const text = document.createElement('span');
+      const a = document.createElement('a');
+      a.href   = COMPNEURO_BASE + encodeURIComponent(m.id);
+      a.target = '_blank';
+      a.rel    = 'noopener noreferrer';
+      a.textContent = m.title;
+      a.setAttribute('aria-label', m.title + ' (opens the CompNeuro Study Tool in a new tab)');
+      text.appendChild(a);
+      text.appendChild(document.createTextNode(': '));
+      // own child: applyGlossaryMarkup may reset its container's textContent
+      const why = document.createElement('span');
+      applyGlossaryMarkup(why, m.text);
+      text.appendChild(why);
+      m.cite.forEach(c => {
+        const sup = document.createElement('sup');
+        sup.className   = 'cite-sup';
+        sup.textContent = '[src]';
+        sup.title       = sources[c].citation;
+        text.appendChild(sup);
+      });
+      li.appendChild(bullet);
+      li.appendChild(text);
+      ul.appendChild(li);
+    });
+    body.appendChild(ul);
+    const muted = document.createElement('div');
+    muted.className = 'cog-note';
+    muted.textContent = 'Opens the CompNeuro Study Tool, a separate site.';
+    body.appendChild(muted);
+  }
+
+  // Sources for this section, in the same style as the lesson sources list
+  if (used.size) {
+    const srcDiv = document.createElement('div');
+    srcDiv.className = 'learn-sources';
+    const srcTitle = document.createElement('div');
+    srcTitle.className   = 'learn-sources-title';
+    srcTitle.textContent = 'Sources';
+    srcDiv.appendChild(srcTitle);
+    used.forEach(cid => {
+      const src  = sources[cid];
+      const item = document.createElement('div');
+      item.className = 'learn-source-item';
+      const citeEl = document.createElement('span');
+      citeEl.textContent = src.citation;
+      item.appendChild(citeEl);
+      const href = src.url ? safeUrl(src.url) : null;
+      if (href) {
+        const a = document.createElement('a');
+        a.href   = href;
+        a.target = '_blank';
+        a.rel    = 'noopener noreferrer';
+        a.textContent = ' [link]';
+        item.appendChild(a);
+      }
+      srcDiv.appendChild(item);
+    });
+    body.appendChild(srcDiv);
+  }
+  return root;
+}
+
+// Re-place every live section when the path changes (this tab or another tab)
+function onLearnerPathChange(e) {
+  // Same-tab event: its detail.path is the new choice (null or missing = no choice).
+  // Storage event from another tab: read the saved value.
+  const p = (e && e.type === 'gyrafold:path')
+    ? validLearnerPath(e.detail ? e.detail.path : null)
+    : readLearnerPath();
+  if (p === cogPath) return;
+  cogPath = p;
+  refreshCognitionSlots();
+}
+window.addEventListener('gyrafold:path', onLearnerPathChange);
+window.addEventListener('storage', e => { if (e.key === null || e.key === PATH_KEY) onLearnerPathChange(); });
 
 function _renderFocusBreadcrumb(mod) {
   focusBreadcrumb.innerHTML = '';
@@ -8335,6 +8602,7 @@ if (typeof ResizeObserver === 'function') {
   MOBILE_QUERY.addEventListener('change', () => onResize());
 })();
 </script>
+<script src="./path.js"></script>
 <script src="./feedback.js"></script>
 <script>
 /* Offline support: register the service worker (https or localhost only). */
