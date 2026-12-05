@@ -1,0 +1,53 @@
+/* Gyrafold clinical look ("radiology dark").
+ *
+ * Applies only when <html data-path="anatomy">: the attribute is set from the
+ * saved path (neuroapp.path.v1) by a one-line script in each page's <head>,
+ * before first paint, and kept in step by path.js. With any other value, or
+ * none, nothing in this file applies and every page looks as it always did.
+ *
+ * Colour and type only: no rule here changes layout. Each page's :root holds
+ * the default value of every token below.
+ */
+html[data-path="anatomy"]{
+  color-scheme:dark;
+  --bg-0:#050505; --bg-1:#0a0a0b; --bg-2:#141414;
+  --surface:rgba(18,18,18,.84); --surface-solid:#161616; --border:rgba(255,255,255,.17);
+  --text:#e9e9e6; --muted:#a8a8a1; --faint:#7f7f79;
+  --violet:#ef9f27; --cyan:#f5c26b; --link:#f5c26b;
+  --grad:linear-gradient(135deg,#e9e9e6 0%,#e9e9e6 100%);
+
+  --violet-rgb:239,159,39; --cyan-rgb:245,194,107; --line-rgb:255,255,255; --blue-rgb:239,159,39;
+  --surf-rgb:18,18,18; --ink-rgb:10,10,10; --bg0-rgb:5,5,5; --bg1-rgb:10,10,11; --solid-rgb:22,22,22; --deep-rgb:0,0,0;
+
+  /* light tints of the old violet and cyan */
+  --c-c4b5fd:#fac775; --c-e9d5ff:#fdeccb; --c-c9bcff:#fad491; --c-a78bfa:#f0b24e; --c-9a82ff:#f3ad45; --c-a891ff:#f5b85a;
+  --c-67e8f9:#f0e6d2; --c-9ccbff:#fad491; --c-cfe8ff:#fdeccb;
+  /* deep violets (filled buttons) */
+  --c-6c50e0:#9a5b00; --c-5f43d6:#864f00; --c-5b46b8:#8a5a12;
+  /* navy surfaces */
+  --c-1b2747:#222221; --c-16213b:#1c1c1b; --c-13213a:#1a1a19; --c-1a2342:#202020; --c-18234a:#242423; --c-0c1322:#0e0e0e;
+  /* slate text */
+  --c-94a3b8:#a8a8a1; --c-cbd5e1:#d8d8d3; --c-5b6683:#74746e;
+  /* atlas viewer chrome */
+  --c-0d1117:#0a0a0b; --c-161b22:#131313; --c-21262d:#1f1f1e; --c-30363d:#383836; --c-2d333b:#2c2c2b;
+  --c-1a2433:#1c1c1b; --c-1f2937:#232322;
+  --c-8b949e:#a3a39c; --c-c9d1d9:#d8d8d3; --c-e6edf3:#e9e9e6;
+  --c-58a6ff:#f5c26b; --c-388bfd:#c47a0c; --c-1a4a6a:#5a3c0c; --c-163f5c:#4a310a;
+
+  --font-head:"Atkinson Hyperlegible Next",system-ui,sans-serif;
+  --font-ui:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+
+/* Labels and controls take the monospace face; reading text keeps Atkinson. */
+html[data-path="anatomy"] :is(button,.btn,nav a,summary,th,kbd,select,
+  .hero-pill,.side-tag,.pill,.chip,.tag,.badge,.tab,[role="tab"]){
+  font-family:var(--font-ui);
+  letter-spacing:-.01em;
+}
+html[data-path="anatomy"] :is(h1,h2,h3){letter-spacing:-.005em}
+
+/* The decorative backgrounds lose their colour, not their place. */
+html[data-path="anatomy"] :is(#neural-bg,.hero-image-wrap img,.hero-image-wrap canvas){filter:grayscale(1)}
+
+/* White text on the old violet is unreadable on amber: use the dark ink there. */
+html[data-path="anatomy"] .dot[aria-current="step"]{color:#0a0a0b}

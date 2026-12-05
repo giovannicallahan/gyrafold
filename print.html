@@ -12,6 +12,7 @@
 <meta name="theme-color" content="#0b1120">
 <link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon-180.png">
 <title>Printable models: Gyrafold</title>
+<script>try{var p=localStorage.getItem("neuroapp.path.v1");if(p==="anatomy"||p==="cognition")document.documentElement.setAttribute("data-path",p)}catch(e){}</script>
 <style>
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url("./vendor/fonts/atkinson-hyperlegible-next-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Bricolage Grotesque";src:url("./vendor/fonts/bricolage-grotesque-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
@@ -23,26 +24,30 @@
   --grad:linear-gradient(135deg,#8b6cff 0%,#22d3ee 100%);
   --radius:14px; --radius-sm:10px; --shadow:0 10px 40px rgba(0,0,0,.45);
   --link:#a5b4fc;
+  /* theme tokens: defaults here, swapped by theme.css when <html data-path="anatomy"> */
+  --violet-rgb:139,108,255; --cyan-rgb:34,211,238; --line-rgb:148,163,209; --surf-rgb:16,24,42; --ink-rgb:10,15,28; --bg0-rgb:6,9,18; --bg1-rgb:11,17,32; --solid-rgb:18,27,48; --blue-rgb:88,166,255; --deep-rgb:3,5,10;
+  --c-c4b5fd:#c4b5fd; --c-67e8f9:#67e8f9; --c-1b2747:#1b2747; --c-16213b:#16213b; --c-13213a:#13213a; --c-1a2342:#1a2342; --c-18234a:#18234a; --c-e9d5ff:#e9d5ff; --c-a78bfa:#a78bfa; --c-c9bcff:#c9bcff; --c-9a82ff:#9a82ff; --c-5b46b8:#5b46b8; --c-9ccbff:#9ccbff; --c-94a3b8:#94a3b8; --c-cbd5e1:#cbd5e1; --c-a891ff:#a891ff; --c-6c50e0:#6c50e0; --c-5f43d6:#5f43d6; --c-5b6683:#5b6683; --c-cfe8ff:#cfe8ff; --c-0c1322:#0c1322; --c-8b949e:#8b949e; --c-c9d1d9:#c9d1d9; --c-30363d:#30363d; --c-21262d:#21262d; --c-58a6ff:#58a6ff; --c-388bfd:#388bfd; --c-161b22:#161b22; --c-e6edf3:#e6edf3; --c-0d1117:#0d1117; --c-1a2433:#1a2433; --c-1f2937:#1f2937; --c-2d333b:#2d333b; --c-1a4a6a:#1a4a6a; --c-163f5c:#163f5c;
+  --font-head:"Bricolage Grotesque",sans-serif; --font-body:"Atkinson Hyperlegible Next",system-ui,sans-serif; --font-ui:var(--font-body); --font-body2:"Atkinson Hyperlegible Next",sans-serif;
 }
 *,::before,::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{background:var(--bg-0);color:var(--text);font-family:"Atkinson Hyperlegible Next",system-ui,sans-serif;font-size:16px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+body{background:var(--bg-0);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;min-height:100vh;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;z-index:0}
-body::after{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 60vw 60vw at 0% 0%,rgba(139,108,255,.18) 0%,transparent 65%),radial-gradient(ellipse 55vw 55vw at 100% 100%,rgba(34,211,238,.16) 0%,transparent 65%);filter:blur(120px);pointer-events:none;z-index:0}
+body::after{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 60vw 60vw at 0% 0%,rgba(var(--violet-rgb),.18) 0%,transparent 65%),radial-gradient(ellipse 55vw 55vw at 100% 100%,rgba(var(--cyan-rgb),.16) 0%,transparent 65%);filter:blur(120px);pointer-events:none;z-index:0}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
 a{color:var(--link)}
-h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;line-height:1.2;font-weight:600}
+h1,h2,h3{font-family:var(--font-head);line-height:1.2;font-weight:600}
 button{font:inherit;color:inherit;cursor:pointer}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* header (same as imaging.html) */
-#topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:8px clamp(14px,4vw,48px);min-height:60px;background:rgba(10,15,28,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:600;font-size:1.1rem;color:var(--text);min-height:44px}
+#topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:8px clamp(14px,4vw,48px);min-height:60px;background:rgba(var(--ink-rgb),.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--font-head);font-weight:600;font-size:1.1rem;color:var(--text);min-height:44px}
 .modes{display:flex;gap:4px;flex-wrap:wrap}
 .modes a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:.88rem;border:1px solid transparent}
 .modes a:hover{color:var(--text)}
-.modes a[aria-current="page"]{color:var(--text);border-color:rgba(139,108,255,.55);background:rgba(139,108,255,.14)}
+.modes a[aria-current="page"]{color:var(--text);border-color:rgba(var(--violet-rgb),.55);background:rgba(var(--violet-rgb),.14)}
 main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 clamp(14px,4vw,40px) 40px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin:16px 0}
 #opening{padding:26px 0 8px}
@@ -51,8 +56,8 @@ main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 clamp(1
 .lede{color:var(--muted);max-width:68ch}
 .lede strong{color:var(--text);font-weight:600}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface-solid);color:var(--text);font-weight:600;text-decoration:none}
-.btn.primary{background:var(--grad);color:#060912;border:0}
-.btn:hover{border-color:rgba(139,108,255,.55)}
+.btn.primary{background:var(--grad);color:var(--bg-0);border:0}
+.btn:hover{border-color:rgba(var(--violet-rgb),.55)}
 .set h2{font-size:1.25rem;margin-bottom:4px}
 .set p{color:var(--muted);margin:4px 0 10px}
 .meta{font-size:.9rem;color:var(--muted);margin-bottom:12px}
@@ -83,6 +88,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 }
 @media (max-width:400px){.brand{font-size:1rem}.modes a{padding:0 8px}}
 </style>
+<link rel="stylesheet" href="./theme.css">
 </head>
 <body>
 
