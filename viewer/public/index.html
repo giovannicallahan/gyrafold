@@ -119,12 +119,16 @@ body::after{
   font-family:var(--font-head);font-weight:600;font-size:1.1rem;
   color:var(--text);
 }
-.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links{display:flex;align-items:center;gap:8px}
+/* Page links read as quiet buttons, so neighbours do not run together. */
 .nav-links a.nav-link{
-  color:var(--muted);font-size:.88rem;text-decoration:none;
-  transition:color .15s;
+  color:var(--muted);font-size:.84rem;text-decoration:none;white-space:nowrap;
+  padding:6px 12px;border-radius:999px;
+  border:1px solid var(--border);background:rgba(var(--line-rgb),.03);
+  transition:color .15s,background .15s,border-color .15s;
 }
-.nav-links a.nav-link:hover{color:var(--text)}
+.nav-links a.nav-link:hover{color:var(--text);background:rgba(var(--line-rgb),.09);border-color:rgba(var(--line-rgb),.32)}
+.nav-links a.nav-link:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 .nav-links .btn{font-size:.82rem;padding:8px 16px}
 
 /* ── Hero ── */
@@ -459,7 +463,7 @@ footer a:hover{color:var(--text)}
    so tighten the gaps and let the nav wrap instead of clipping. */
 @media(min-width:761px) and (max-width:1100px){
   #topbar{height:auto;min-height:60px;padding-top:8px;padding-bottom:8px;gap:16px}
-  .nav-links{gap:6px 14px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
+  .nav-links{gap:6px 8px;flex-wrap:wrap;justify-content:flex-end;min-width:0}
 }
 
 /* ══ MOTION ══ (only active once the script adds .motion to <html>) */
