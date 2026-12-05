@@ -233,20 +233,11 @@ body::after{
 @media(prefers-reduced-motion:reduce){
   .hero-brain-img{animation:none}
 }
-/* Network brain: shown in place of the picture on the cognition path */
-.hero-net{display:none;position:relative;z-index:1;max-width:100%;width:480px;height:auto;overflow:visible;
-  filter:drop-shadow(0 0 40px rgba(var(--violet-rgb),.28))}
+/* Network brain (canvas, drawn by the script before </body>): shown in place of the picture on the cognition path */
+.hero-net{display:none;position:relative;z-index:1;max-width:100%;width:480px;height:auto;aspect-ratio:920/804}
 html[data-path="cognition"] .hero-brain-img{display:none}
 html[data-path="cognition"] .hero-net{display:block}
-.hero-net .hn-e{fill:none;stroke:rgba(var(--violet-rgb),.55);stroke-width:1.6;stroke-linecap:round}
-.hero-net .hn-n{fill:var(--c-c4b5fd)}
-.hero-net .hn-h{fill:var(--cyan)}
-.hero-net .hn-s{fill:none;stroke:var(--cyan);stroke-width:5;stroke-linecap:round;stroke-dasharray:9 200;stroke-dashoffset:9;opacity:0}
-@keyframes hnRun{0%{stroke-dashoffset:9;opacity:0}8%{opacity:1}70%{opacity:1}80%,100%{stroke-dashoffset:-100;opacity:0}}
-@keyframes hnBlink{0%,100%{opacity:.55}50%{opacity:1}}
 .motion .hero-net{animation:float 6s ease-in-out infinite}
-.motion .hero-net .hn-s{animation:hnRun 4.2s linear infinite;animation-delay:var(--d)}
-.motion .hero-net .hn-n{animation:hnBlink 3.6s ease-in-out infinite;animation-delay:var(--d)}
 
 /* ── Stats strip ── */
 #stats-strip{
@@ -440,7 +431,8 @@ footer a:hover{color:var(--text)}
     text-align:center;
   }
   .hero-image-wrap{order:1} /* the question comes first on phones; the brain picture follows the buttons */
-  .hero-brain-img,.hero-net{width:52%;max-width:220px}
+  .hero-brain-img{width:52%;max-width:220px}
+  .hero-net{width:82%;max-width:330px}
   #hero{min-height:auto;padding-top:28px}
   #neural-bg{opacity:.45}
   .hero-subtitle{max-width:100%}
@@ -700,117 +692,7 @@ body{padding-bottom:96px}
         width="460" height="402"
         loading="eager"
       >
-      <!-- Cognition path: the same brain outline as a network (theme and path set by <html data-path>).
-           Generated from the outline of brain-lateral.webp; decorative, hidden from assistive tech with its wrap. -->
-      <svg class="hero-net" viewBox="0 0 920 804" width="460" height="402" aria-hidden="true" focusable="false">
-      <path class="hn-e" d="M435 594L479 510M435 594L410 518M435 594L499 573M788 670L742 713M788 670L735 627M232 58L269 154M232 58L173 169M232 58L323 116M688 752L742 713M688 752L628 776M688 752L666 646M688 752L605 675M311 612L333 517M707 106L658 62M707 106L760 131M707 106L716 186M707 106L641 138M336 43L404 38M336 43L323 116M336 43L393 114M85 384L25 315M85 384L101 283M85 384L163 352M58 173L139 110M58 173L40 238M58 173L144 231M58 173L173 169M511 26L586 49M511 26L404 38M511 26L552 106M511 26L464 73M876 572L893 466M876 572L826 617M876 572L806 547M181 485L206 540M181 485L229 433M181 485L263 501M792 180L760 131M792 180L716 186M792 180L736 279M139 110L173 169M570 779L628 776M570 779L549 715M824 239L736 279M25 315L40 238M25 315L101 283M893 466L820 459M893 466L806 547M475 662L508 768M475 662L557 615M475 662L549 715M475 662L499 573M508 768L549 715M248 581L206 540M248 581L333 517M248 581L263 501M586 49L552 106M586 49L641 138M373 579L333 517M373 579L410 518M860 298L874 360M860 298L750 345M860 298L736 279M860 298L805 389M404 38L393 114M404 38L464 73M874 360L820 459M874 360L805 389M156 421L163 352M156 421L229 433M658 62L641 138M40 238L144 231M40 238L101 283M742 713L666 646M742 713L735 627M826 617L806 547M826 617L735 627M628 776L605 675M628 776L549 715M760 131L716 186M206 540L263 501M480 378L587 320M480 378L425 453M480 378L514 438M480 378L462 307M480 378L582 395M480 378L411 352M587 320L647 377M587 320L548 245M587 320L657 291M587 320L605 205M587 320L462 307M587 320L582 395M552 106L641 138M552 106L463 140M552 106L605 205M552 106L525 178M552 106L464 73M638 582L735 559M638 582L666 646M638 582L605 675M638 582L557 615M638 582L735 627M638 582L635 516M638 582L574 550M144 231L101 283M144 231L173 169M144 231L163 352M144 231L214 251M425 453L514 438M425 453L479 510M425 453L333 517M425 453L364 407M425 453L411 352M425 453L410 518M269 154L280 237M269 154L387 190M269 154L173 169M269 154L323 116M269 154L214 251M647 377L676 464M647 377L750 345M647 377L657 291M647 377L712 406M647 377L582 395M716 186L641 138M716 186L657 291M716 186L605 205M716 186L736 279M735 559L676 464M735 559L751 472M735 559L806 547M735 559L735 627M735 559L635 516M676 464L751 472M676 464L568 483M676 464L712 406M676 464L582 395M676 464L635 516M280 237L387 190M280 237L381 273M280 237L214 251M280 237L287 303M750 345L657 291M750 345L712 406M750 345L736 279M750 345L805 389M666 646L605 675M666 646L735 627M514 438L479 510M514 438L568 483M514 438L582 395M479 510L568 483M479 510L574 550M479 510L410 518M479 510L499 573M387 190L381 273M387 190L463 140M387 190L323 116M387 190L393 114M387 190L449 235M381 273L345 335M381 273L462 307M381 273L449 235M381 273L411 352M381 273L287 303M751 472L820 459M751 472L712 406M751 472L806 547M751 472L805 389M605 675L557 615M605 675L549 715M548 245L605 205M548 245L462 307M548 245L449 235M548 245L525 178M101 283L163 352M224 325L290 407M224 325L163 352M224 325L229 433M224 325L214 251M224 325L287 303M290 407L333 517M290 407L345 335M290 407L364 407M290 407L229 433M290 407L263 501M290 407L287 303M568 483L582 395M568 483L635 516M568 483L574 550M641 138L605 205M333 517L364 407M333 517L263 501M333 517L410 518M463 140L393 114M463 140L449 235M463 140L525 178M463 140L464 73M557 615L549 715M557 615L574 550M557 615L499 573M820 459L806 547M820 459L805 389M345 335L364 407M345 335L411 352M345 335L287 303M364 407L411 352M657 291L605 205M657 291L736 279M173 169L214 251M163 352L229 433M163 352L214 251M323 116L393 114M605 205L525 178M393 114L464 73M462 307L449 235M462 307L411 352M712 406L805 389M229 433L263 501M806 547L735 627M449 235L525 178M635 516L574 550M214 251L287 303M574 550L499 573"/>
-      <path class="hn-s" pathLength="100" style="--d:0.0s" d="M181 485L229 433L156 421L163 352L214 251"/>
-      <path class="hn-s" pathLength="100" style="--d:0.6s" d="M628 776L688 752L605 675L666 646L742 713L788 670"/>
-      <path class="hn-s" pathLength="100" style="--d:1.1s" d="M373 579L333 517L248 581L206 540L263 501L181 485"/>
-      <path class="hn-s" pathLength="100" style="--d:1.7s" d="M463 140L387 190L449 235L381 273L287 303"/>
-      <path class="hn-s" pathLength="100" style="--d:2.2s" d="M638 582L735 559L751 472L676 464L635 516L568 483"/>
-      <path class="hn-s" pathLength="100" style="--d:2.8s" d="M876 572L893 466L820 459L806 547L735 559L638 582"/>
-      <path class="hn-s" pathLength="100" style="--d:3.3s" d="M638 582L635 516L676 464L751 472L735 559L806 547L735 627"/>
-      <path class="hn-s" pathLength="100" style="--d:3.9s" d="M232 58L269 154L323 116L393 114L464 73L463 140L449 235"/>
-      <path class="hn-s" pathLength="100" style="--d:4.4s" d="M805 389L751 472L820 459L874 360L860 298L750 345L657 291"/>
-      <path class="hn-s" pathLength="100" style="--d:5.0s" d="M323 116L269 154L214 251L173 169L139 110L58 173L144 231"/>
-      <path class="hn-s" pathLength="100" style="--d:5.5s" d="M574 550L638 582L735 627L735 559L751 472"/>
-      <path class="hn-s" pathLength="100" style="--d:6.1s" d="M229 433L290 407L364 407L425 453L410 518"/>
-      <path class="hn-s" pathLength="100" style="--d:6.6s" d="M173 169L269 154L387 190L463 140L449 235L525 178L605 205"/>
-      <path class="hn-s" pathLength="100" style="--d:7.2s" d="M750 345L860 298L736 279L657 291L587 320"/>
-      <circle class="hn-n" style="--d:0.0s" cx="435" cy="594" r="5"/>
-      <circle class="hn-n hn-h" style="--d:3.7s" cx="788" cy="670" r="9"/>
-      <circle class="hn-n hn-h" style="--d:2.4s" cx="232" cy="58" r="9"/>
-      <circle class="hn-n" style="--d:1.1s" cx="688" cy="752" r="5"/>
-      <circle class="hn-n" style="--d:4.8s" cx="311" cy="612" r="5"/>
-      <circle class="hn-n" style="--d:3.5s" cx="707" cy="106" r="5"/>
-      <circle class="hn-n" style="--d:2.2s" cx="336" cy="43" r="5"/>
-      <circle class="hn-n" style="--d:0.9s" cx="85" cy="384" r="5"/>
-      <circle class="hn-n" style="--d:4.6s" cx="58" cy="173" r="5"/>
-      <circle class="hn-n" style="--d:3.3s" cx="511" cy="26" r="5"/>
-      <circle class="hn-n hn-h" style="--d:2.0s" cx="876" cy="572" r="9"/>
-      <circle class="hn-n hn-h" style="--d:0.7s" cx="181" cy="485" r="9"/>
-      <circle class="hn-n" style="--d:4.4s" cx="792" cy="180" r="5"/>
-      <circle class="hn-n" style="--d:3.1s" cx="139" cy="110" r="5"/>
-      <circle class="hn-n" style="--d:1.8s" cx="570" cy="779" r="5"/>
-      <circle class="hn-n" style="--d:0.5s" cx="824" cy="239" r="5"/>
-      <circle class="hn-n" style="--d:4.2s" cx="25" cy="315" r="5"/>
-      <circle class="hn-n" style="--d:2.9s" cx="893" cy="466" r="5"/>
-      <circle class="hn-n" style="--d:1.6s" cx="475" cy="662" r="5"/>
-      <circle class="hn-n" style="--d:0.3s" cx="508" cy="768" r="5"/>
-      <circle class="hn-n" style="--d:4.0s" cx="248" cy="581" r="5"/>
-      <circle class="hn-n" style="--d:2.7s" cx="586" cy="49" r="5"/>
-      <circle class="hn-n hn-h" style="--d:1.4s" cx="373" cy="579" r="9"/>
-      <circle class="hn-n" style="--d:0.1s" cx="860" cy="298" r="5"/>
-      <circle class="hn-n" style="--d:3.8s" cx="404" cy="38" r="5"/>
-      <circle class="hn-n" style="--d:2.5s" cx="874" cy="360" r="5"/>
-      <circle class="hn-n" style="--d:1.2s" cx="156" cy="421" r="5"/>
-      <circle class="hn-n" style="--d:4.9s" cx="658" cy="62" r="5"/>
-      <circle class="hn-n" style="--d:3.6s" cx="40" cy="238" r="5"/>
-      <circle class="hn-n" style="--d:2.3s" cx="742" cy="713" r="5"/>
-      <circle class="hn-n" style="--d:1.0s" cx="826" cy="617" r="5"/>
-      <circle class="hn-n hn-h" style="--d:4.7s" cx="628" cy="776" r="9"/>
-      <circle class="hn-n" style="--d:3.4s" cx="760" cy="131" r="5"/>
-      <circle class="hn-n" style="--d:2.1s" cx="206" cy="540" r="5"/>
-      <circle class="hn-n" style="--d:0.8s" cx="480" cy="378" r="6"/>
-      <circle class="hn-n hn-h" style="--d:4.5s" cx="587" cy="320" r="9"/>
-      <circle class="hn-n" style="--d:3.2s" cx="552" cy="106" r="6"/>
-      <circle class="hn-n hn-h" style="--d:1.9s" cx="638" cy="582" r="9"/>
-      <circle class="hn-n hn-h" style="--d:0.6s" cx="144" cy="231" r="9"/>
-      <circle class="hn-n" style="--d:4.3s" cx="425" cy="453" r="6"/>
-      <circle class="hn-n" style="--d:3.0s" cx="269" cy="154" r="6"/>
-      <circle class="hn-n" style="--d:1.7s" cx="647" cy="377" r="6"/>
-      <circle class="hn-n" style="--d:0.4s" cx="716" cy="186" r="6"/>
-      <circle class="hn-n" style="--d:4.1s" cx="735" cy="559" r="6"/>
-      <circle class="hn-n" style="--d:2.8s" cx="676" cy="464" r="6"/>
-      <circle class="hn-n" style="--d:1.5s" cx="280" cy="237" r="6"/>
-      <circle class="hn-n hn-h" style="--d:0.2s" cx="750" cy="345" r="9"/>
-      <circle class="hn-n" style="--d:3.9s" cx="666" cy="646" r="6"/>
-      <circle class="hn-n" style="--d:2.6s" cx="514" cy="438" r="6"/>
-      <circle class="hn-n" style="--d:1.3s" cx="479" cy="510" r="6"/>
-      <circle class="hn-n" style="--d:0.0s" cx="387" cy="190" r="6"/>
-      <circle class="hn-n" style="--d:3.7s" cx="381" cy="273" r="6"/>
-      <circle class="hn-n hn-h" style="--d:2.4s" cx="751" cy="472" r="9"/>
-      <circle class="hn-n" style="--d:1.1s" cx="605" cy="675" r="6"/>
-      <circle class="hn-n" style="--d:4.8s" cx="548" cy="245" r="6"/>
-      <circle class="hn-n" style="--d:3.5s" cx="101" cy="283" r="6"/>
-      <circle class="hn-n" style="--d:2.2s" cx="224" cy="325" r="6"/>
-      <circle class="hn-n" style="--d:0.9s" cx="290" cy="407" r="6"/>
-      <circle class="hn-n hn-h" style="--d:4.6s" cx="568" cy="483" r="9"/>
-      <circle class="hn-n" style="--d:3.3s" cx="641" cy="138" r="6"/>
-      <circle class="hn-n" style="--d:2.0s" cx="333" cy="517" r="6"/>
-      <circle class="hn-n hn-h" style="--d:0.7s" cx="463" cy="140" r="9"/>
-      <circle class="hn-n" style="--d:4.4s" cx="557" cy="615" r="6"/>
-      <circle class="hn-n" style="--d:3.1s" cx="820" cy="459" r="6"/>
-      <circle class="hn-n" style="--d:1.8s" cx="345" cy="335" r="6"/>
-      <circle class="hn-n" style="--d:0.5s" cx="364" cy="407" r="6"/>
-      <circle class="hn-n hn-h" style="--d:4.2s" cx="657" cy="291" r="9"/>
-      <circle class="hn-n hn-h" style="--d:2.9s" cx="173" cy="169" r="9"/>
-      <circle class="hn-n" style="--d:1.6s" cx="163" cy="352" r="6"/>
-      <circle class="hn-n hn-h" style="--d:0.3s" cx="323" cy="116" r="9"/>
-      <circle class="hn-n hn-h" style="--d:4.0s" cx="605" cy="205" r="9"/>
-      <circle class="hn-n" style="--d:2.7s" cx="393" cy="114" r="6"/>
-      <circle class="hn-n" style="--d:1.4s" cx="462" cy="307" r="6"/>
-      <circle class="hn-n" style="--d:0.1s" cx="712" cy="406" r="6"/>
-      <circle class="hn-n hn-h" style="--d:3.8s" cx="229" cy="433" r="9"/>
-      <circle class="hn-n" style="--d:2.5s" cx="736" cy="279" r="6"/>
-      <circle class="hn-n" style="--d:1.2s" cx="263" cy="501" r="6"/>
-      <circle class="hn-n" style="--d:4.9s" cx="806" cy="547" r="6"/>
-      <circle class="hn-n hn-h" style="--d:3.6s" cx="449" cy="235" r="9"/>
-      <circle class="hn-n" style="--d:2.3s" cx="582" cy="395" r="6"/>
-      <circle class="hn-n hn-h" style="--d:1.0s" cx="805" cy="389" r="9"/>
-      <circle class="hn-n hn-h" style="--d:4.7s" cx="735" cy="627" r="9"/>
-      <circle class="hn-n" style="--d:3.4s" cx="411" cy="352" r="6"/>
-      <circle class="hn-n" style="--d:2.1s" cx="549" cy="715" r="6"/>
-      <circle class="hn-n" style="--d:0.8s" cx="635" cy="516" r="6"/>
-      <circle class="hn-n hn-h" style="--d:4.5s" cx="214" cy="251" r="9"/>
-      <circle class="hn-n hn-h" style="--d:3.2s" cx="574" cy="550" r="9"/>
-      <circle class="hn-n hn-h" style="--d:1.9s" cx="410" cy="518" r="9"/>
-      <circle class="hn-n" style="--d:0.6s" cx="525" cy="178" r="6"/>
-      <circle class="hn-n" style="--d:4.3s" cx="464" cy="73" r="6"/>
-      <circle class="hn-n" style="--d:3.0s" cx="499" cy="573" r="6"/>
-      <circle class="hn-n hn-h" style="--d:1.7s" cx="287" cy="303" r="9"/>
-      </svg>
+      <canvas id="hero-net3d" class="hero-net" width="920" height="804"></canvas>
     </div>
   </div>
 </section>
@@ -1828,6 +1710,143 @@ body{padding-bottom:96px}
     if (!("serviceWorker" in navigator) || !(location.protocol === "https:" || local)) return;
     window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); });
   } catch (e) { /* no offline support here */ }
+})();
+</script>
+<!-- Cognition path: a slowly turning 3D network in the shape of the brain. Points were sampled from the
+     surface of the printable brain solids (print/gyrafold-brain-solid.zip); drawn on a 2D canvas, no library. -->
+<script>
+(function () {
+  "use strict";
+  var cv = document.getElementById("hero-net3d");
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext("2d");
+  var root = document.documentElement;
+  var D = [96,14,83,138,248,188,208,90,190,45,122,183,164,163,73,112,35,194,193,60,67,58,154,80,134,154,229,205,183,158,56,213,157,113,94,123,115,108,23,171,19,136,47,76,70,52,48,144,128,170,146,217,120,111,107,91,231,127,233,124,94,205,211,39,110,122,129,117,179,133,55,48,190,147,205,161,106,90,209,65,134,99,8,142,165,199,210,113,135,76,169,45,188,68,161,137,66,69,194,180,233,150,78,147,220,160,104,225,152,19,85,162,92,143,165,98,38,180,196,111,132,51,146,92,249,163,82,49,44,213,131,161,51,173,187,91,63,92,96,197,121,143,63,98,154,136,126,77,109,58,120,207,173,105,141,120,132,75,196,203,161,98,115,90,66,125,162,188,63,34,104,189,34,100,43,85,161,133,18,120,68,105,213,78,32,170,76,121,96,209,83,96,47,72,112,109,87,162,140,195,118,129,193,221,64,184,105,147,254,151,188,213,181,189,103,65,92,164,93,140,161,103,75,227,187,104,129,154,41,149,112,148,24,165,127,120,215,90,66,129,198,59,171,216,94,156,122,39,80,46,134,150,134,117,53,196,179,192,168,56,41,87,83,35,210,151,131,174,83,200,181,135,85,106,238,199,94,227,137,97,64,208,61,45,72,104,171,228,100,186,156,69,89,93,163,137,225,126,104,95,48,179,154,138,223,211,144,202,150,190,111,208,137,112,146,164,169,221,139,144,161,143,132,89,173,72,89,121,236,156,148,72,223,71,23,141,85,13,114,168,237,179,162,217,130,101,127,228,170,38,66,192,206,140,105,32,56,125,6,93,193,40,147,72,183,208,116,174,117,134,48,177,136,85,43,67,198,133,159,185,93,160,166,125,208,152,182,140,183,174,197,177,126,119,20,165,56,146,199,168,80,117,98,109,80,50,93,192,118,207,137,144,109,117,60,201,187,61,88,48,131,72,124,205,120,186,112,154,164,158,8,110,84,96,122,98,101,206,184,80,49,43,155,167,218,90,124,162,110,63,54,56,170,104,116,109,105,62,52,146,51,202,197,113,90,71,235,152,144,33,58,100,88,100,175,30,166,131,151,128,133,72,165,132,45,115,146,97,166,117,67,101,87,55,181,133,93,217,140,98,73,92,165,122,109,3,118,119,69,222,171,107,117,39,86,134,125,191,194,185,178,90,51,108,98,217,114,137,83,37,84,203,56,110,62,59,94,110,109,48,129,138,196,39,108,148,162,48,89,51,134,94,96,116,134,145,88,102,133,87,144,125,126,128,175,185,134,59,97,72,208,158,157,80,83,210,206,136,96,107,110,171,161,222,197,131,26,144,111,134,180,188,79,181,119,142,98,193,82,78,129,169,211,192,39,123,46,153,135,111,74,141,149,237,134,112,247,177,62,64,49,110,176,176,120,216,197,133,28,99,89,139,88,95,178,208,115,104,144,62,123,199,118,113,235,164,105,203,105,247,140,103,37,168,168,62,207,187,158,80,111,148,142,130,94,183,197,204,162,51,166,101,180,182,208,144,126,231,157,74,33,88,182,106,196,52,88,179,19,115,49,51,120,147,119,165,81,123,216,95,90,141,213,74,164,126,211,116,143,161,175,107,86,44,130,249,138,109,148,230,72,171,88,118,52,208,139,176,229,132,79,74,152,152,87,121,9,136,160,186,117,54,170,124,178,128,213,70,218,140,158,134,143,85,167,144,102,101,126,142,192,147,105,126,171,117,140,130,144,159,172,144,102,128,82,130,138,106,162,173,152,165,129,116,173,139,131,136,157,100,102,156,153,112,160,164,160,152,166,143,119,122,115,137,100,146,150,101,183,158,140,129,127,134,157,144];
+  var DEEP = 22;                       // the last DEEP points sit inside the brain (hubs)
+  var N = D.length / 3, P = new Float32Array(N * 3), i, j;
+  // file axes: x left-right, y back-front, z up. Scene: X = y (front to the left), Y = up, Z = x.
+  for (i = 0; i < N; i++) {
+    P[i * 3] = -(D[i * 3 + 1] - 128) / 127;
+    P[i * 3 + 1] = (D[i * 3 + 2] - 128) / 127;
+    P[i * 3 + 2] = (D[i * 3] - 128) / 127;
+  }
+  // edges: each point to its three nearest neighbours
+  var E = [], seen = {}, adj = [];
+  for (i = 0; i < N; i++) adj.push([]);
+  for (i = 0; i < N; i++) {
+    var best = [];
+    for (j = 0; j < N; j++) {
+      if (j === i) continue;
+      var dx = P[i*3]-P[j*3], dy = P[i*3+1]-P[j*3+1], dz = P[i*3+2]-P[j*3+2];
+      best.push([dx*dx + dy*dy + dz*dz, j]);
+    }
+    best.sort(function (a, b) { return a[0] - b[0]; });
+    for (var k = 0; k < 3; k++) {
+      var a = Math.min(i, best[k][1]), b = Math.max(i, best[k][1]), key = a * 1000 + b;
+      if (seen[key] || best[k][0] > 0.16) continue;
+      seen[key] = 1; E.push(a, b); adj[a].push(b); adj[b].push(a);
+    }
+  }
+  // signals: each runs along an edge, then hops to a neighbouring one
+  var SIG = [];
+  for (i = 0; i < 22; i++) {
+    var from = Math.floor(Math.random() * N);
+    SIG.push({ a: from, b: adj[from][0] === undefined ? from : adj[from][0], t: Math.random(), v: 0.5 + Math.random() * 0.7 });
+  }
+  var S = new Float32Array(N * 3);     // projected x, y, depth (0 far .. 1 near)
+  var w = 0, h = 0, violet = "139,108,255", cyan = "34,211,238", soft = "196,181,253";
+  function size() {
+    var r = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (!r.width) return false;
+    w = r.width; h = r.height;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var cs = getComputedStyle(root);
+    violet = (cs.getPropertyValue("--violet-rgb") || violet).trim() || violet;
+    cyan = (cs.getPropertyValue("--cyan-rgb") || cyan).trim() || cyan;
+    return true;
+  }
+  function draw(time) {
+    var ang = time * 0.00028 + 0.5, tilt = 0.22;
+    var ca = Math.cos(ang), sa = Math.sin(ang), ct = Math.cos(tilt), st = Math.sin(tilt);
+    var R = Math.min(w, h * 1.12) * 0.47, cx = w / 2, cy = h / 2;
+    for (var n = 0; n < N; n++) {
+      var x = P[n*3], y = P[n*3+1], z = P[n*3+2];
+      var x1 = x * ca + z * sa, z1 = -x * sa + z * ca;
+      var y1 = y * ct - z1 * st, z2 = y * st + z1 * ct;
+      var p = 2.6 / (2.6 - z2);                       // perspective: nearer is larger
+      S[n*3] = cx + x1 * R * p; S[n*3+1] = cy - y1 * R * p; S[n*3+2] = (z2 + 1) / 2;
+    }
+    ctx.clearRect(0, 0, w, h);
+    ctx.lineCap = "round";
+    // edges in four depth bands, far to near
+    for (var band = 0; band < 4; band++) {
+      ctx.beginPath();
+      for (var e = 0; e < E.length; e += 2) {
+        var d = (S[E[e]*3+2] + S[E[e+1]*3+2]) / 2;
+        if (Math.min(3, Math.floor(d * 4)) !== band) continue;
+        ctx.moveTo(S[E[e]*3], S[E[e]*3+1]); ctx.lineTo(S[E[e+1]*3], S[E[e+1]*3+1]);
+      }
+      ctx.strokeStyle = "rgba(" + violet + "," + (0.10 + band * 0.15) + ")";
+      ctx.lineWidth = 0.6 + band * 0.35;
+      ctx.stroke();
+    }
+    // nodes
+    for (n = 0; n < N; n++) {
+      var dn = S[n*3+2], hub = n >= N - DEEP;
+      var r = (hub ? 2.6 : 1.3) + dn * (hub ? 2.2 : 1.9);
+      ctx.beginPath(); ctx.arc(S[n*3], S[n*3+1], r, 0, 6.2832);
+      ctx.fillStyle = "rgba(" + (hub ? cyan : soft) + "," + (0.22 + dn * 0.78) + ")";
+      ctx.fill();
+    }
+    // signals
+    for (var s = 0; s < SIG.length; s++) {
+      var g = SIG[s], ax = S[g.a*3], ay = S[g.a*3+1], bx = S[g.b*3], by = S[g.b*3+1];
+      var dp = S[g.a*3+2] + (S[g.b*3+2] - S[g.a*3+2]) * g.t, al = 0.35 + dp * 0.65;
+      var px = ax + (bx - ax) * g.t, py = ay + (by - ay) * g.t, t0 = Math.max(0, g.t - 0.45);
+      ctx.beginPath(); ctx.moveTo(ax + (bx - ax) * t0, ay + (by - ay) * t0); ctx.lineTo(px, py);
+      ctx.strokeStyle = "rgba(" + cyan + "," + al * 0.8 + ")"; ctx.lineWidth = 1.2 + dp * 1.6; ctx.stroke();
+      ctx.beginPath(); ctx.arc(px, py, 5 + dp * 5, 0, 6.2832);
+      ctx.fillStyle = "rgba(" + cyan + "," + al * 0.16 + ")"; ctx.fill();
+      ctx.beginPath(); ctx.arc(px, py, 1.6 + dp * 1.8, 0, 6.2832);
+      ctx.fillStyle = "rgba(255,255,255," + al + ")"; ctx.fill();
+    }
+  }
+  function step(dt) {
+    for (var s = 0; s < SIG.length; s++) {
+      var g = SIG[s]; g.t += g.v * dt * 0.0011;
+      if (g.t >= 1) {
+        var nx = adj[g.b], prev = g.a; g.a = g.b; g.t = 0;
+        g.b = nx.length ? nx[Math.floor(Math.random() * nx.length)] : prev;
+        if (g.b === prev && nx.length > 1) g.b = nx[(nx.indexOf(prev) + 1) % nx.length];
+      }
+    }
+  }
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var raf = 0, last = 0, clock = 0, seenOn = true;
+  function active() { return root.getAttribute("data-path") === "cognition" && seenOn && !document.hidden; }
+  function frame(now) {
+    raf = 0;
+    if (!active()) return;
+    var dt = last ? Math.min(60, now - last) : 16; last = now; clock += dt;
+    step(dt); draw(clock);
+    raf = requestAnimationFrame(frame);
+  }
+  function start() {
+    if (root.getAttribute("data-path") !== "cognition") return;
+    if (!size()) return;
+    if (still) { draw(2600); return; }       // reduced motion: one still frame at a three-quarter view
+    last = 0;
+    if (!raf) raf = requestAnimationFrame(frame);
+  }
+  window.addEventListener("gyrafold:path", function () { setTimeout(start, 0); });
+  window.addEventListener("storage", function () { setTimeout(start, 50); });
+  document.addEventListener("visibilitychange", start);
+  window.addEventListener("resize", start);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) { seenOn = en[0].isIntersecting; start(); }).observe(cv.parentNode);
+  }
+  start();
 })();
 </script>
 </body>
