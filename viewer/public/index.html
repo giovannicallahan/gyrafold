@@ -187,6 +187,19 @@ body::after{
   font-weight:600;
 }
 
+/* Path question: the first choice on the page */
+.path-q{font-family:inherit;font-size:1.05rem;font-weight:600;color:var(--text)}
+.path-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:560px}
+.path-choice{display:flex;flex-direction:column;gap:4px;text-align:left;min-height:44px;padding:12px 14px;
+  background:var(--surface-solid);border:1px solid var(--border);border-radius:14px;color:var(--muted);
+  font-family:inherit;font-size:.85rem;line-height:1.4;cursor:pointer;transition:border-color .15s,background .15s}
+.path-choice strong{color:var(--text);font-size:.98rem;font-weight:600}
+.path-choice:hover{border-color:rgba(139,108,255,.55)}
+.path-choice .path-on{display:none;color:var(--text);font-size:.78rem}
+.path-choice[aria-pressed="true"]{border-color:#8b6cff;background:rgba(139,108,255,.16);box-shadow:0 0 0 1px #8b6cff inset}
+.path-choice[aria-pressed="true"] .path-on{display:block}
+@media(max-width:520px){.path-choices{grid-template-columns:1fr;max-width:100%}}
+
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:4px}
 
 /* Hero image column */
@@ -406,7 +419,7 @@ footer a:hover{color:var(--text)}
     grid-template-columns:1fr;
     text-align:center;
   }
-  .hero-image-wrap{order:-1}
+  .hero-image-wrap{order:1} /* the question comes first on phones; the brain picture follows the buttons */
   .hero-brain-img{width:52%;max-width:220px}
   #hero{min-height:auto;padding-top:28px}
   #neural-bg{opacity:.45}
@@ -590,7 +603,25 @@ body{padding-bottom:96px}
     <div class="hero-text">
       <p class="hero-pill"><span class="dot" aria-hidden="true"></span>New: the artificial side, with neural networks you can run</p>
       <h1 class="hero-heading" id="hero-heading">Explore the human brain and the artificial one</h1>
-      <p class="hero-subtitle fx" style="--d:.75s">
+      <!-- Path picker (saved as neuroapp.path.v1 by path.js): the first question on the page -->
+      <div class="level-picker path-picker fx" style="--d:.7s" id="path-picker">
+        <span class="path-q" id="path-label">What are you here for?</span>
+        <div class="path-choices" role="group" aria-labelledby="path-label">
+          <button type="button" class="path-choice" aria-pressed="false" data-path="anatomy">
+            <strong>Anatomy and clinical</strong>
+            <span>Structures, nerves, blood supply and what damage does.</span>
+            <span class="path-on">Selected. Tap again to clear.</span>
+          </button>
+          <button type="button" class="path-choice" aria-pressed="false" data-path="cognition">
+            <strong>Cognition and computation</strong>
+            <span>What regions compute, neural networks and models.</span>
+            <span class="path-on">Selected. Tap again to clear.</span>
+          </button>
+        </div>
+        <span class="level-label" id="path-hint">Pick one and this page changes to match. Everything stays reachable either way.</span>
+      </div>
+
+      <p class="hero-subtitle fx" style="--d:.75s" id="hero-subtitle">
         One you were born with, one that was built. Spin, slice and click through
         300+ structures of the real brain in 3D, then cross to the artificial side
         and watch a neural network compute and learn. Every lesson is cited.
@@ -603,15 +634,6 @@ body{padding-bottom:96px}
           <button type="button" class="pill-btn" aria-pressed="false" data-level="beginner">New to it</button>
           <button type="button" class="pill-btn" aria-pressed="false" data-level="some">Some background</button>
           <button type="button" class="pill-btn" aria-pressed="false" data-level="expert">Expert</button>
-        </div>
-      </div>
-
-      <!-- Path picker (saved as neuroapp.path.v1 by path.js) -->
-      <div class="level-picker path-picker fx" style="--d:.97s" id="path-picker">
-        <span class="level-label" id="path-label">What are you here for?</span>
-        <div class="level-pills" role="group" aria-labelledby="path-label">
-          <button type="button" class="pill-btn" aria-pressed="false" data-path="anatomy">Anatomy and clinical</button>
-          <button type="button" class="pill-btn" aria-pressed="false" data-path="cognition">Cognition and computation</button>
         </div>
       </div>
 
@@ -1526,10 +1548,85 @@ body{padding-bottom:96px}
     var human = document.getElementById("cta-explore");
     var art = document.getElementById("cta-artificial");
 
+    // The welcome text, third hero button and card order for each path.
+    // null = no choice yet: the page as it was written.
+    var h1 = document.getElementById("hero-heading");
+    var sub = document.getElementById("hero-subtitle");
+    var third = document.getElementById("cta-tour");
+    var modesH = document.getElementById("modes-heading");
+    var hint = document.getElementById("path-hint");
+    var bioSide = document.querySelector("#modes .side-bio");
+    var artSide = document.querySelector("#modes .side-art");
+    var bioGrid = bioSide && bioSide.querySelector(".modes-grid");
+    var base = {
+      h1: h1 ? (h1.getAttribute("aria-label") || h1.textContent).trim() : "",
+      sub: sub ? sub.textContent.replace(/\s+/g, " ").trim() : "",
+      third: third ? third.textContent : "",
+      thirdHref: third ? third.getAttribute("href") : "",
+      modes: modesH ? modesH.textContent : "",
+      hint: hint ? hint.textContent : "",
+      order: bioGrid ? Array.prototype.map.call(bioGrid.children, function (c) { return c.getAttribute("href"); }) : []
+    };
+    var WELCOME = {
+      anatomy: {
+        h1: "The human brain, structure by structure",
+        sub: "Spin, slice and click through 300+ structures in 3D. Follow nerves and blood vessels through the body, and read what happens when an area is damaged. Every lesson is cited.",
+        third: "Nervous system and blood supply", thirdHref: "./nervous.html",
+        modes: "Start with the anatomy",
+        hint: "This page now leads with anatomy. Everything else is still here.",
+        order: ["./atlas-viewer.html", "./nervous.html", "./brainstem.html", "./scans.html", "./neuron.html?from=atlas", "./imaging.html", "./print.html"],
+        artFirst: false
+      },
+      cognition: {
+        h1: "How the brain computes, and how machines copy it",
+        sub: "Watch a neural network compute and learn, read what each brain region does in cognition, and open matching models in the CompNeuro Study Tool. Every lesson is cited.",
+        third: "Brain imaging methods", thirdHref: "./imaging.html",
+        modes: "Start with computation",
+        hint: "This page now leads with cognition and computation. Everything else is still here.",
+        order: ["./atlas-viewer.html", "./imaging.html", "./neuron.html?from=atlas", "./scans.html", "./nervous.html", "./brainstem.html", "./print.html"],
+        artFirst: true
+      }
+    };
+    var welcomeShown;
+    var welcome = function (path) {
+      if (path === welcomeShown) return;
+      var first = welcomeShown === undefined;
+      welcomeShown = path;
+      var w = WELCOME[path] || null;
+      if (first && !w) return;            // nothing chosen: leave the page as written
+      var t = w || base;
+      if (h1) { h1.textContent = t.h1; h1.setAttribute("aria-label", t.h1); }
+      if (sub) sub.textContent = t.sub;
+      if (modesH) modesH.textContent = t.modes;
+      if (hint) hint.textContent = t.hint;
+      if (third) {
+        third.textContent = t.third;
+        // keep the level picked above on the link, as the level picker does
+        var on = document.querySelector('.level-pills button[data-level][aria-pressed="true"]');
+        third.dataset.base = t.thirdHref;
+        third.setAttribute("href", on ? t.thirdHref + (t.thirdHref.indexOf("?") < 0 ? "?" : "&") + "level=" + on.dataset.level : t.thirdHref);
+      }
+      if (bioGrid) {
+        var order = w ? w.order : base.order;
+        for (var k = 0; k < order.length; k++) {
+          var card = null;
+          for (var c = 0; c < bioGrid.children.length; c++) {
+            if (bioGrid.children[c].getAttribute("href") === order[k]) { card = bioGrid.children[c]; break; }
+          }
+          if (card) bioGrid.appendChild(card);
+        }
+      }
+      if (bioSide && artSide && bioSide.parentNode === artSide.parentNode) {
+        var lead = w && w.artFirst ? artSide : bioSide, other = lead === artSide ? bioSide : artSide;
+        if (lead.nextElementSibling !== other) lead.parentNode.insertBefore(lead, other);
+      }
+    };
+
     var sync = function (path) {
       for (var i = 0; i < btns.length; i++) {
         btns[i].setAttribute("aria-pressed", btns[i].dataset.path === path ? "true" : "false");
       }
+      welcome(path);
       if (!human || !art || human.parentNode !== art.parentNode) return;
       var cog = path === "cognition";
       art.classList.toggle("btn-primary", cog);
