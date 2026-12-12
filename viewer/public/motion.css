@@ -14,7 +14,7 @@
 @keyframes gf-page-in { from { opacity: 0; filter: blur(8px); transform: scale(1.012); } }
 
 /* tabs: the pill is drawn by .tab-blob, so the selected tab itself goes clear */
-.tfx > [role="tab"] { position: relative; z-index: 1; }
+.tfx > [role="tab"] { position: relative; z-index: 1; -webkit-tap-highlight-color: transparent; }   /* the pill is the tap feedback; no blue flash on Android */
 .tfx > [role="tab"][aria-selected="true"] { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
 .tab-blob { position: absolute; z-index: 0; left: 0; top: 0; pointer-events: none; box-sizing: border-box; }
 
