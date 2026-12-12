@@ -5,11 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex">
-<meta name="description" content="Prototype: a simulation of what a model could read from a brain signal. Made-up data only.">
+<meta name="description" content="A simulation of what a model could read from a brain signal: made-up EEG, the numbers a model sees, its guesses, and a round to try yourself.">
+<link rel="canonical" href="https://gyrafold.com/signal-demo.html">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./assets/icons/apple-touch-icon-180.png">
 <link rel="icon" href="./assets/favicon.svg">
 <meta name="theme-color" content="#0b1120">
-<title>Signal demo (prototype): Gyrafold</title>
+<title>What can a model read from a signal?: Gyrafold</title>
 <script>try{var p=localStorage.getItem("neuroapp.path.v1");if(p==="anatomy"||p==="cognition")document.documentElement.setAttribute("data-path",p)}catch(e){}</script>
 <style>
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url("./vendor/fonts/atkinson-hyperlegible-next-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
@@ -191,11 +193,11 @@ html[data-path="anatomy"] .sim-badge{font-family:var(--font-ui)}
     <p class="sim-badge">Simulation: made-up data</p>
     <h2 id="h-sees">What the model sees</h2>
     <p class="lede">A real foundation model turns each stretch of signal into a list of numbers like the coloured cells below.</p>
-    <canvas class="trace" id="trace-sees" role="img" aria-label="The same trace cut into 2-second windows. Under each finished window is a row of 16 coloured cells, brighter on the left half when the eyes are closed."></canvas>
+    <canvas class="trace" id="trace-sees" role="img" aria-label="The same trace cut into 2-second windows. Under each finished window are two rows of 8 coloured cells; the top row is brighter when the eyes are closed."></canvas>
     <div class="player" data-player></div>
     <div class="legend">
-      <span><i class="sw" data-sw="a" aria-hidden="true"></i>Left 8 cells: slow rhythm (8 to 12 Hz), one per channel</span>
-      <span><i class="sw" data-sw="b" aria-hidden="true"></i>Right 8 cells: faster activity (16 to 26 Hz)</span>
+      <span><i class="sw" data-sw="a" aria-hidden="true"></i>Top row "slow": 8 to 12 Hz, one cell per channel</span>
+      <span><i class="sw" data-sw="b" aria-hidden="true"></i>Bottom row "fast": 16 to 26 Hz</span>
       <span>Brighter = more</span>
     </div>
   </section>
@@ -206,7 +208,7 @@ html[data-path="anatomy"] .sim-badge{font-family:var(--font-ui)}
     <p class="sim-badge">Simulation: made-up data</p>
     <h2 id="h-answer">The model's answer</h2>
     <p class="lede">A pretend model reads the 16 numbers for each window and guesses: eyes open or closed? Its mistakes come where the eyes opened or closed partway through a window; there, the true answer is whichever lasted longer.</p>
-    <canvas class="trace" id="trace-answer" role="img" aria-label="The same made-up trace, playing. Rows below fill in as each window finishes."></canvas>
+    <canvas class="trace" id="trace-answer" role="img" aria-label="The same made-up trace, playing. The newest windows are listed below as each one finishes."></canvas>
     <div class="player" data-player></div>
     <div class="try-actions" style="align-items:center;justify-content:space-between">
       <p class="score" id="score" aria-live="polite" style="margin:0"></p>
@@ -247,8 +249,8 @@ html[data-path="anatomy"] .sim-badge{font-family:var(--font-ui)}
 </main>
 
 <footer>
-  <span>Gyrafold prototype. Made-up data only.</span>
-  <a href="./index.html">Home</a>
+  <span>A simulation with made-up data.</span>
+  <span><a href="./imaging.html">Back to Imaging</a> · <a href="./index.html">Site home</a></span>
 </footer>
 
 <div id="cite-pop" role="dialog" aria-label="Source" hidden></div>
@@ -378,6 +380,8 @@ const WORD = ['Open', 'Closed'];
 
 // ── drawing ──
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+// on the clinical look violet and cyan are both amber, so fast activity is drawn in the line colour there
+const FAST_RGB = () => (document.documentElement.dataset.path === 'anatomy' ? '--line-rgb' : '--violet-rgb');
 function rgba(rgbVar, a) { return 'rgba(' + css(rgbVar) + ',' + a + ')'; }
 function fitCanvas(cv, h) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth;
@@ -388,7 +392,7 @@ function fitCanvas(cv, h) {
 const mod = (a, n) => ((a % n) + n) % n;
 // draws the seconds [t0, t1] (may run past the ends: the recording loops)
 function drawTrace(cv, t0, t1, opts) {
-  const phone = cv.clientWidth < 560, rowH = phone ? 28 : 34, top = opts.states ? 24 : 6, cellsH = opts.cells ? 30 : 0;
+  const phone = cv.clientWidth < 560, rowH = phone ? 28 : 34, top = opts.states ? 24 : 6, cellsH = opts.cells ? 40 : 0;
   const H = top + rowH * 8 + cellsH + 6;
   const { g, w } = fitCanvas(cv, H);
   const L = 36, R = 8, pw = w - L - R, xOf = t => L + (t - t0) / (t1 - t0) * pw;
@@ -401,7 +405,8 @@ function drawTrace(cv, t0, t1, opts) {
       if (st) { g.fillStyle = rgba('--cyan-rgb', 0.09); g.fillRect(x, top - 4, x2 - x, rowH * 8 + 4); }
       g.fillStyle = st ? rgba('--cyan-rgb', 0.28) : rgba('--line-rgb', 0.12);
       g.fillRect(x, 4, x2 - x - 1, 16);
-      if (x2 - x > 62) { g.fillStyle = css('--text'); g.fillText(st ? 'eyes closed' : 'eyes open', x + 6, 16); }
+      const word = x2 - x > 78 ? (st ? 'eyes closed' : 'eyes open') : x2 - x > 46 ? (st ? 'closed' : 'open') : '';
+      if (word) { g.fillStyle = css('--text'); g.fillText(word, x + 6, 16); }
       x = x2;
     }
   }
@@ -426,14 +431,16 @@ function drawTrace(cv, t0, t1, opts) {
   }
   if (opts.cells) {
     const y = top + rowH * 8 + 8, ch = cellsH - 12;
+    g.fillStyle = label; g.fillText('slow', 2, y + 10); g.fillText('fast', 2, y + ch);
     for (let k = Math.floor(t0 / WIN); k * WIN < t1; k++) {
       const a = Math.max(xOf(k * WIN), L), b = Math.min(xOf((k + 1) * WIN), L + pw);
       if (b - a < 20) continue;
       if ((k + 1) * WIN > opts.now) { g.fillStyle = label; g.fillText('…', a + 6, y + ch - 2); continue; }
-      const f = FEATS[mod(k, NW)], gap = 4, cw = (b - a - 6 - gap) / 16;
+      const f = FEATS[mod(k, NW)], cw = (b - a - 6) / 8, rh = (ch - 3) / 2;
       for (let i = 0; i < 16; i++) {
-        g.fillStyle = rgba(i < 8 ? '--cyan-rgb' : '--violet-rgb', 0.12 + 0.88 * f[i]);
-        g.fillRect(a + 3 + i * cw + (i < 8 ? 0 : gap), y, Math.max(1, cw - 1), ch);
+        const row = i < 8 ? 0 : 1;
+        g.fillStyle = rgba(row ? FAST_RGB() : '--cyan-rgb', 0.12 + 0.88 * f[i]);
+        g.fillRect(a + 3 + (i % 8) * cw, y + row * (rh + 3), Math.max(1, cw - 2), rh);
       }
     }
   }
@@ -484,8 +491,9 @@ function renderRows() {
   if (done === shown) return;
   shown = done;
   const list = WINS.slice(0, done), right = list.filter(x => x.ok).length;
+  const visible = showAll ? list : list.slice(-4).reverse(); // newest first; the score counts them all
   document.getElementById('score').textContent = done ? right + ' of ' + done + ' correct' + (done < NW ? ' so far' : '') : 'Waiting for the first window to finish…';
-  rowsBox.replaceChildren(...list.map(x => el('li', { class: 'row' + (x.ok ? '' : ' wrong') },
+  rowsBox.replaceChildren(...visible.map(x => el('li', { class: 'row' + (x.ok ? '' : ' wrong') },
     el('span', { class: 't', text: x.w * WIN + '–' + (x.w + 1) * WIN + ' s' }),
     el('span', null, el('span', { class: 'lbl', text: 'Model' }), WORD[x.guess] + ' ' + Math.round(x.conf * 100) + '%',
       el('span', { class: 'bar', 'aria-hidden': 'true' }, el('i', { style: 'width:' + Math.round(x.conf * 100) + '%' }))),
@@ -699,7 +707,7 @@ const tabs = setupTabs({
   }
 });
 function paintSwatches() {
-  document.querySelectorAll('[data-sw]').forEach(s => { s.style.background = rgba(s.dataset.sw === 'a' ? '--cyan-rgb' : '--violet-rgb', 0.9); });
+  document.querySelectorAll('[data-sw]').forEach(s => { s.style.background = rgba(s.dataset.sw === 'a' ? '--cyan-rgb' : FAST_RGB(), 0.9); });
 }
 let rsT = 0;
 window.addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { drawActive(); if (view === 'try') drawTry(); }, 120); });
@@ -710,5 +718,15 @@ setPlaying(!reducedMQ.matches);
 drawActive();
 </script>
 <script src="./path.js"></script>
+<script>
+/* Offline support: register the service worker (https or localhost only). */
+(function () {
+  try {
+    var h = location.hostname, local = h === "localhost" || h === "127.0.0.1" || h === "[::1]";
+    if (!("serviceWorker" in navigator) || !(location.protocol === "https:" || local)) return;
+    window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); });
+  } catch (e) { /* no offline support here */ }
+})();
+</script>
 </body>
 </html>
