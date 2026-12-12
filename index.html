@@ -1961,7 +1961,7 @@ body{padding-bottom:96px}
     draw(clock);
     raf = requestAnimationFrame(frame);
   }
-  function fail() { state = "failed"; wrap.classList.remove("solid-on"); }
+  function fail() { state = "failed"; wrap.classList.remove("solid-on"); wrap.classList.add("solid-failed"); }
   function start() {
     if (!wanted() || state === "failed" || state === "loading") return;
     if (state === "idle") {
@@ -2114,6 +2114,12 @@ body{padding-bottom:96px}
   }, true);
 
   var pending = 0, seen = null, startA = null;
+  // reduced motion switched on mid-morph or while one waits: stop it and show the new look as it is
+  if (mq.addEventListener) mq.addEventListener("change", function () {
+    if (!mq.matches) return;
+    pending = 0; if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    finish(++run);
+  });
   if ("IntersectionObserver" in window) {
     seen = new IntersectionObserver(function (en) {
       if (en[0].isIntersecting && pending && pending === run) { var id = pending; pending = 0; setTimeout(function () { go(id); }, 120); }
@@ -2130,7 +2136,7 @@ body{padding-bottom:96px}
       (function wait() {
         if (id !== run) return;
         // the solid brain's mesh may still be loading: wait up to 1.5 s, else the picture is shown
-        if (path === "anatomy" && solid && !wrap.classList.contains("solid-on") && waited < 1500) { waited += 100; setTimeout(wait, 100); return; }
+        if (path === "anatomy" && solid && !wrap.classList.contains("solid-on") && !wrap.classList.contains("solid-failed") && waited < 1500) { waited += 100; setTimeout(wait, 100); return; }
         var el = visualFor(path);
         sampleSoon(el, el === img ? 0 : 6, function (B) {
           if (id !== run) return;

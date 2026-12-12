@@ -13,7 +13,7 @@
   window.addEventListener("pagereveal", quiet);
   if (!window.MutationObserver) return;
   var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
-  var PROPS = ["backgroundColor", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth",
+  var PROPS = ["backgroundColor", "backgroundImage", "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth",
     "borderTopStyle", "borderRightStyle", "borderBottomStyle", "borderLeftStyle", "borderTopColor",
     "borderRightColor", "borderBottomColor", "borderLeftColor", "borderRadius", "boxShadow"];
   var bars = [];
@@ -90,7 +90,7 @@
   new MutationObserver(function (muts) {
     for (var i = 0; i < muts.length; i++) {
       var m = muts[i], el = m.target, role = el.getAttribute && el.getAttribute("role");
-      if (m.attributeName === "aria-selected" && role === "tab" && el.getAttribute("aria-selected") === "true") {
+      if (m.attributeName === "aria-selected" && role === "tab" && el.getAttribute("aria-selected") === "true" && m.oldValue !== "true") {   // a real change, not a rewrite
         var list = el.parentNode && el.parentNode.getAttribute && el.parentNode.getAttribute("role") === "tablist" ? el.parentNode : null;
         if (!list) continue;
         var known = bars.some(function (b) { return b.list === list; }), bar = setup(list);
