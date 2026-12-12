@@ -436,12 +436,15 @@ function drawTrace(cv, t0, t1, opts) {
       const a = Math.max(xOf(k * WIN), L), b = Math.min(xOf((k + 1) * WIN), L + pw);
       if (b - a < 20) continue;
       if ((k + 1) * WIN > opts.now) { g.fillStyle = label; g.fillText('…', a + 6, y + ch - 2); continue; }
-      const f = FEATS[mod(k, NW)], cw = (b - a - 6) / 8, rh = (ch - 3) / 2;
+      // cells keep the full window's width; a window cut by the edge is cut, not squeezed
+      const x0 = xOf(k * WIN), f = FEATS[mod(k, NW)], cw = (xOf((k + 1) * WIN) - x0 - 6) / 8, rh = (ch - 3) / 2;
+      g.save(); g.beginPath(); g.rect(L, y, pw, ch); g.clip();
       for (let i = 0; i < 16; i++) {
         const row = i < 8 ? 0 : 1;
         g.fillStyle = rgba(row ? FAST_RGB() : '--cyan-rgb', 0.12 + 0.88 * f[i]);
-        g.fillRect(a + 3 + (i % 8) * cw, y + row * (rh + 3), Math.max(1, cw - 2), rh);
+        g.fillRect(x0 + 3 + (i % 8) * cw, y + row * (rh + 3), Math.max(1, cw - 2), rh);
       }
+      g.restore();
     }
   }
 }
