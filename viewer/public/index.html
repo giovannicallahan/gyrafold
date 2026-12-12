@@ -250,6 +250,11 @@ html[data-path="anatomy"] .solid-on .hero-brain-img,
 html[data-path="anatomy"] .solid-on .chip,
 html[data-path="anatomy"] .solid-on .links{display:none}
 .motion .hero-solid{animation:float 6s ease-in-out infinite}
+/* Path pick morph (script at the end of the page): points flow from the old look to the new one, which then fades in */
+.hero-morph{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0;transition:opacity .6s ease}
+.hero-morph.on{opacity:1;transition:none}
+.morphing :is(.hero-brain-img,.hero-net,.hero-solid,.chip,.links){opacity:0!important;transition:none}
+.morphing.morph-reveal :is(.hero-brain-img,.hero-net,.hero-solid,.chip,.links){opacity:1!important;transition:opacity .6s ease}
 
 /* ── Stats strip ── */
 #stats-strip{
@@ -594,6 +599,8 @@ body{padding-bottom:96px}
 }
 </style>
 <link rel="stylesheet" href="./theme.css">
+<link rel="stylesheet" href="./motion.css">
+<script src="./motion.js"></script>
 </head>
 <body>
 
@@ -1897,7 +1904,8 @@ body{padding-bottom:96px}
       var nx = uy*vz - uz*vy, ny = uz*vx - ux*vz, nz = ux*vy - uy*vx;
       N[a] += nx; N[a+1] += ny; N[a+2] += nz; N[b] += nx; N[b+1] += ny; N[b+2] += nz; N[c] += nx; N[c+1] += ny; N[c+2] += nz;
     }
-    gl = cv.getContext("webgl", { alpha: true, antialias: true }) || cv.getContext("experimental-webgl", { alpha: true, antialias: true });
+    // preserveDrawingBuffer: the path pick morph reads the last frame when the path changes
+    gl = cv.getContext("webgl", { alpha: true, antialias: true, preserveDrawingBuffer: true }) || cv.getContext("experimental-webgl", { alpha: true, antialias: true, preserveDrawingBuffer: true });
     if (!gl) throw new Error("no webgl");
     function sh_(type, src) {
       var x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x);
@@ -1980,6 +1988,159 @@ body{padding-bottom:96px}
     new IntersectionObserver(function (en) { seenOn = en[0].isIntersecting; start(); }).observe(wrap);
   }
   start();
+})();
+</script>
+<!-- Path pick morph: when a path is picked, cleared or switched, the brain at the top breaks into points that
+     flow (with a slight swirl) into the next look, which then fades in. Points are sampled from the pixels
+     of what is on screen, so the cloud starts and ends as the real picture, network or solid brain.
+     Skipped for reduced motion; if anything cannot be sampled the page simply swaps as before. -->
+<script>
+(function () {
+  "use strict";
+  var picker = document.getElementById("path-picker");
+  var wrap = document.querySelector(".hero-image-wrap");
+  if (!picker || !wrap || !window.requestAnimationFrame) return;
+  var root = document.documentElement;
+  var img = wrap.querySelector(".hero-brain-img"), net = document.getElementById("hero-net3d"), solid = document.getElementById("hero-solid");
+  var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  var cv = document.createElement("canvas");
+  cv.className = "hero-morph"; cv.setAttribute("aria-hidden", "true");
+  wrap.appendChild(cv);
+  var N = window.innerWidth < 600 ? 900 : 1500;
+  var run = 0, raf = 0;
+
+  // what is showing right now for a path value
+  function visualFor(path) {
+    if (path === "cognition" && net) return net;
+    if (path === "anatomy" && solid && wrap.classList.contains("solid-on")) return solid;
+    return img;
+  }
+  // N points (wrap coordinates + colour) from the bright, opaque pixels of an image or canvas
+  // src: draw this instead of el itself (the picture, in el's place, when el has nothing drawn yet)
+  function sample(el, src) {
+    if (!el) return null;
+    var r = el.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+    if (r.width < 20 || r.height < 20) return null;
+    var W = Math.min(360, Math.round(r.width)), H = Math.round(W * r.height / r.width);
+    var c = document.createElement("canvas"); c.width = W; c.height = H;
+    var g = c.getContext("2d"), d;
+    try { g.drawImage(src || el, 0, 0, W, H); d = g.getImageData(0, 0, W, H).data; } catch (e) { return null; }
+    var cand = [];
+    for (var i = 0; i < W * H; i++) {
+      var a = d[i * 4 + 3] / 255, l = (d[i * 4] + d[i * 4 + 1] + d[i * 4 + 2]) / 765;
+      if (a * (0.25 + l) > 0.22) cand.push(i);
+    }
+    if (cand.length < 60) return null;            // nothing drawn (for example a WebGL frame already shown)
+    var out = { x: new Float32Array(N), y: new Float32Array(N), c: new Uint8Array(N * 3) };
+    var ox = r.left - wr.left, oy = r.top - wr.top, sx = r.width / W, sy = r.height / H;
+    for (var k = 0; k < N; k++) {
+      var p = cand[Math.floor(Math.random() * cand.length)];
+      out.x[k] = ox + (p % W + Math.random()) * sx; out.y[k] = oy + (Math.floor(p / W) + Math.random()) * sy;
+      // lift dark pixels so every point reads as a bright dot, keeping its hue
+      var mx = Math.max(d[p * 4], d[p * 4 + 1], d[p * 4 + 2], 1), f = Math.max(1, 215 / mx);
+      out.c[k * 3] = Math.min(255, d[p * 4] * f); out.c[k * 3 + 1] = Math.min(255, d[p * 4 + 1] * f); out.c[k * 3 + 2] = Math.min(255, d[p * 4 + 2] * f);
+    }
+    return out;
+  }
+  // a WebGL canvas can only be read in the frame it was drawn in, so try over a few frames
+  function sampleSoon(el, tries, done) {
+    requestAnimationFrame(function () {
+      var s = sample(el);
+      if (s || tries <= 0) done(s); else sampleSoon(el, tries - 1, done);
+    });
+  }
+  function finish(id) {
+    if (id !== run) return;
+    wrap.classList.remove("morphing", "morph-reveal");
+    cv.style.opacity = ""; cv.style.transition = ""; cv.classList.remove("on");
+    var g = cv.getContext("2d"); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, cv.width, cv.height);
+  }
+  function play(id, A, B) {
+    var wr = wrap.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(wr.width * dpr); cv.height = Math.round(wr.height * dpr);
+    var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var delay = new Float32Array(N), sw = new Float32Array(N), ph = new Float32Array(N);
+    // pair points by angle around the centre, so the cloud swirls instead of crossing itself
+    var cx = wr.width / 2, cy = wr.height / 2;
+    function order(S) { var ix = []; for (var i = 0; i < N; i++) ix.push(i); ix.sort(function (a, b) { return Math.atan2(S.y[a] - cy, S.x[a] - cx) - Math.atan2(S.y[b] - cy, S.x[b] - cx); }); return ix; }
+    var ia = order(A), ib = order(B);
+    for (var i = 0; i < N; i++) { delay[i] = Math.random() * 0.3; sw[i] = (Math.random() - 0.5) * 70; ph[i] = Math.random() * 6.283; }
+    var T = 1500, t0 = performance.now(), revealed = false;
+    cv.classList.add("on");
+    function frame(now) {
+      raf = 0;
+      if (id !== run) return;
+      var p = Math.min(1, (now - t0) / T), sz = N > 1000 ? 2 : 2.2;
+      g.clearRect(0, 0, wr.width, wr.height);
+      for (var k = 0; k < N; k++) {
+        var a = ia[k], b = ib[k];
+        var q = Math.max(0, Math.min(1, (p - delay[k]) / 0.7)), e = q < 0.5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+        var x0 = A.x[a], y0 = A.y[a], x1 = B.x[b], y1 = B.y[b], dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy) || 1;
+        var bend = Math.sin(Math.PI * e) * sw[k], wob = Math.sin(Math.PI * e) * 6 * Math.sin(now * 0.004 + ph[k]);
+        var x = x0 + dx * e - dy / len * bend + wob, y = y0 + dy * e + dx / len * bend + wob * 0.6;
+        var r = A.c[a * 3] + (B.c[b * 3] - A.c[a * 3]) * e, gg = A.c[a * 3 + 1] + (B.c[b * 3 + 1] - A.c[a * 3 + 1]) * e, bb = A.c[a * 3 + 2] + (B.c[b * 3 + 2] - A.c[a * 3 + 2]) * e;
+        g.fillStyle = "rgb(" + (r | 0) + "," + (gg | 0) + "," + (bb | 0) + ")";
+        g.fillRect(x - sz / 2, y - sz / 2, sz, sz);
+      }
+      if (p > 0.78 && !revealed) { revealed = true; wrap.classList.add("morph-reveal"); cv.style.transition = "opacity .6s ease"; cv.style.opacity = "0"; }
+      if (p < 1) raf = requestAnimationFrame(frame);
+      else setTimeout(function () { finish(id); }, 650);
+    }
+    frame(t0);   // first frame now, so the canvas is never left blank
+  }
+  // capture phase: runs before the picker's own click handler changes the path
+  picker.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest("button[data-path]");
+    if (!btn || mq.matches) return;
+    var from = visualFor(root.getAttribute("data-path") || null);
+    var A = sample(from) || sample(from, img);
+    if (!A) return;
+    startA = A;
+    var id = ++run;
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    wrap.classList.remove("morph-reveal");
+    wrap.classList.add("morphing");               // hides the old and new look while the points move
+    cv.style.opacity = ""; cv.style.transition = ""; cv.classList.remove("on");
+    // draw the start points at once so nothing blinks
+    var wr = wrap.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(wr.width * dpr); cv.height = Math.round(wr.height * dpr);
+    var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (var k = 0; k < N; k++) { g.fillStyle = "rgb(" + A.c[k * 3] + "," + A.c[k * 3 + 1] + "," + A.c[k * 3 + 2] + ")"; g.fillRect(A.x[k] - 1, A.y[k] - 1, 2, 2); }
+    cv.classList.add("on");
+    // on phones the brain sits below the picker: hold the old shape as points until it scrolls into view
+    var wr0 = wrap.getBoundingClientRect();
+    if (seen && (wr0.bottom < 40 || wr0.top > window.innerHeight - 40)) { pending = id; return; }
+    setTimeout(function () { go(id); }, 60);
+  }, true);
+
+  var pending = 0, seen = null, startA = null;
+  if ("IntersectionObserver" in window) {
+    seen = new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting && pending && pending === run) { var id = pending; pending = 0; setTimeout(function () { go(id); }, 120); }
+    }, { threshold: 0.6 });
+    seen.observe(wrap);
+  }
+
+  // after the path has changed and the new look has started: sample it and play
+  function go(id) {
+    var A = startA;
+    {
+      if (id !== run || !A) return;
+      var path = root.getAttribute("data-path") || null, waited = 0;
+      (function wait() {
+        if (id !== run) return;
+        // the solid brain's mesh may still be loading: wait up to 1.5 s, else the picture is shown
+        if (path === "anatomy" && solid && !wrap.classList.contains("solid-on") && waited < 1500) { waited += 100; setTimeout(wait, 100); return; }
+        var el = visualFor(path);
+        sampleSoon(el, el === img ? 0 : 6, function (B) {
+          if (id !== run) return;
+          B = B || sample(el, img);
+          if (!B) { finish(id); return; }
+          play(id, A, B);
+        });
+      })();
+    }
+  }
 })();
 </script>
 </body>
