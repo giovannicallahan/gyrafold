@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="A simulation of what a model could read from a brain signal: made-up EEG, the numbers a model sees, its guesses, and a round to try yourself.">
 <link rel="canonical" href="https://gyrafold.com/signal-demo.html">
@@ -60,6 +60,12 @@ section > h2{font-size:clamp(1.35rem,2.6vw,1.8rem);margin-bottom:8px}
 /* simulation badge */
 .sim-badge{display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:2px 12px;margin-bottom:12px;border-radius:999px;border:1px solid rgba(251,191,36,.55);background:rgba(251,191,36,.12);color:#fde68a;font-size:.82rem;font-weight:700}
 .sim-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber)}
+
+/* morph: one cloud of points per tab (illustration) */
+.morph{margin:0 0 14px}
+.morph canvas{display:block;width:100%;height:150px}
+.morph-cap{color:var(--muted);font-size:.8rem;text-align:center;min-height:1.3em}
+@media (min-width:761px){.morph canvas{height:210px}}
 
 /* trace + player */
 .trace{display:block;width:100%;background:var(--bg-1);border:1px solid var(--border);border-radius:var(--radius-sm)}
@@ -694,6 +700,205 @@ function setupTabs(cfg) {
   };
 }
 
+// ── morph: one cloud of points that re-forms for each tab (an illustration, not data) ──
+const morph = (() => {
+  const wrap = el('figure', { class: 'morph' });
+  const cv = el('canvas', { 'aria-hidden': 'true' });
+  const cap = el('figcaption', { class: 'morph-cap' });
+  wrap.append(cv, cap);
+  const n = window.innerWidth < 600 ? 1600 : 2800;
+  const R = rng(4242);
+  const DELAY = Float32Array.from({ length: n }, () => R());       // per-point stagger: the flow looks liquid
+  const SEED = Float32Array.from({ length: n * 3 }, () => R() * 6.283);
+
+  function shape(fill, opts) {
+    const pos = new Float32Array(n * 3), bright = new Float32Array(n).fill(0.7), hue = new Uint8Array(n);
+    for (let i = 0; i < n; i++) fill(i, pos, bright, hue);
+    return Object.assign({ pos, bright, hue, spin: 'none', wave: false }, opts);
+  }
+  const put = (pos, i, x, y, z) => { pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; };
+
+  // brain: sampled from the site's own mesh (assets/brain-hero.bin); an egg shape until it loads
+  function brainFrom(tri) {
+    const r = rng(11);
+    return shape((i, pos) => {
+      if (!tri) { const u = r() * 6.283, v = Math.acos(2 * r() - 1); put(pos, i, 0.95 * Math.sin(v) * Math.cos(u), 0.62 * Math.cos(v), 0.7 * Math.sin(v) * Math.sin(u)); return; }
+      const { P, I, cum, total } = tri, a = r() * total;
+      let lo = 0, hi = cum.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < a) lo = m + 1; else hi = m; }
+      let s = r(), t = r(); if (s + t > 1) { s = 1 - s; t = 1 - t; }
+      const p = k => P[I[lo * 3] * 3 + k] + s * (P[I[lo * 3 + 1] * 3 + k] - P[I[lo * 3] * 3 + k]) + t * (P[I[lo * 3 + 2] * 3 + k] - P[I[lo * 3] * 3 + k]);
+      put(pos, i, -p(1) * 0.95, p(2) * 0.95, p(0) * 0.95);   // mesh: x left-right, y back-front, z up; seen from the left
+    }, { spin: 'full', name: 'brain' });
+  }
+  let brain = brainFrom(null);
+
+  // neuron: cell body, branching dendrites, one long axon with end branches (drawn, not measured)
+  const neuron = (() => {
+    const r = rng(23), segs = [], axon = [];
+    const soma = [-0.5, 0.02, 0];
+    function branch(from, dir, len, depth) {
+      const to = [from[0] + dir[0] * len, from[1] + dir[1] * len, from[2] + dir[2] * len];
+      segs.push([from, to, 0.5 + depth * 0.25]);
+      if (depth < 2) for (const s of [-1, 1]) {
+        const a = s * (0.45 + r() * 0.3), c = Math.cos(a), si = Math.sin(a);
+        branch(to, [dir[0] * c - dir[1] * si, dir[0] * si + dir[1] * c, dir[2] + (r() - 0.5) * 0.4], len * 0.62, depth + 1);
+      }
+    }
+    for (let k = 0; k < 6; k++) {
+      const a = Math.PI * 0.55 + k / 5 * Math.PI * 0.9 + (r() - 0.5) * 0.3;
+      branch(soma, [Math.cos(a), Math.sin(a), (r() - 0.5) * 0.6], 0.2 + r() * 0.08, 0);
+    }
+    for (let k = 0; k <= 24; k++) { const t = k / 24; axon.push([soma[0] + 0.12 + t * 1.25, soma[1] + Math.sin(t * 3.2) * 0.07, 0]); }
+    const end = axon[axon.length - 1];
+    for (let k = 0; k < 4; k++) { const a = -0.7 + k * 0.47; segs.push([end, [end[0] + Math.cos(a) * 0.14, end[1] + Math.sin(a) * 0.14, (r() - 0.5) * 0.1], 1]); }
+    for (let k = 0; k < axon.length - 1; k++) segs.push([axon[k], axon[k + 1], 0.9]);
+    const lens = segs.map(([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2])), tot = lens.reduce((x, y) => x + y, 0);
+    const s = shape((i, pos, bright) => {
+      if (i < n * 0.2) {   // cell body
+        const u = r() * 6.283, v = Math.acos(2 * r() - 1), rr = 0.11 * Math.cbrt(r());
+        put(pos, i, soma[0] + rr * Math.sin(v) * Math.cos(u), soma[1] + rr * Math.cos(v), soma[2] + rr * Math.sin(v) * Math.sin(u)); bright[i] = 0.95; return;
+      }
+      let a = r() * tot, k = 0; while (a > lens[k] && k < segs.length - 1) a -= lens[k++];
+      const [p, q, b] = segs[k], t = a / lens[k], j = () => (r() - 0.5) * 0.018;
+      put(pos, i, p[0] + (q[0] - p[0]) * t + j(), p[1] + (q[1] - p[1]) * t + j(), p[2] + (q[2] - p[2]) * t + j()); bright[i] = b;
+    }, { spin: 'sway', name: 'neuron' });
+    s.axon = axon;
+    return s;
+  })();
+
+  // 8 channels as wavy lines; the bottom two carry a stronger regular wave, as in the trace below
+  function lines(x0, x1, name) {
+    const r = rng(31);
+    return shape((i, pos) => { const row = i % 8; put(pos, i, x0 + r() * (x1 - x0), 0.72 - row * 0.205, 0); }, { wave: true, name });
+  }
+  const signalLines = lines(-1, 1, 'lines'), windowLines = lines(-0.42, 0.42, 'window');
+  // 16 cells: two rows of 8 blocks, brightness from one closed-eyes window's features
+  const grid = (() => {
+    const r = rng(37), f = FEATS[4];
+    return shape((i, pos, bright, hue) => {
+      const c = i % 16, row = c < 8 ? 0 : 1, col = c % 8, w = 0.19;
+      put(pos, i, -0.9 + col * 0.255 + r() * w, (row ? -0.08 : 0.32) - r() * 0.3, 0);
+      bright[i] = 0.15 + 0.85 * f[c]; hue[i] = row;
+    }, { name: 'grid' });
+  })();
+  // two answers: a scattered cloud (open) and a ringed one (closed)
+  const split = (() => {
+    const r = rng(41);
+    return shape((i, pos, bright) => {
+      const right = i % 2, a = r() * 6.283;
+      const rr = right ? 0.1 + Math.round(r() * 3) * 0.11 + (r() - 0.5) * 0.02 : 0.42 * Math.sqrt(r());
+      put(pos, i, (right ? 0.52 : -0.52) + Math.cos(a) * rr, Math.sin(a) * rr * 0.9, 0); bright[i] = right ? 0.9 : 0.55;
+    }, { name: 'split', labels: [['eyes open', -0.52], ['eyes closed', 0.52]] });
+  })();
+  const CAP = { brain: 'Illustration: points shaped like a brain', neuron: 'Illustration: one neuron', lines: 'The signal: 8 channels',
+    grid: 'Each window becomes 16 numbers', split: 'Two possible answers', window: 'One 2-second window' };
+
+  // ── motion ──
+  let introDone = false, target = brain, start = 0, dur = 1500, raf = 0, visible = true, seqT = [];
+  const from = new Float32Array(n * 3), fromB = new Float32Array(n), shown = new Float32Array(n * 3), shownB = new Float32Array(n);
+  for (let i = 0; i < n * 3; i++) shown[i] = from[i] = (R() - 0.5) * 2.4;
+  let fromHue = new Uint8Array(n);
+  const spinAt = (s, now) => s.spin === 'full' ? now * 0.00025 : s.spin === 'sway' ? Math.sin(now * 0.0004) * 0.45 : 0;
+  function world(s, i, now, out) {
+    let x = s.pos[i * 3], y = s.pos[i * 3 + 1], z = s.pos[i * 3 + 2];
+    if (s.wave) {
+      const row = i % 8, big = row >= 6 ? 0.06 : 0.025;
+      y += big * Math.sin(x * (row >= 6 ? 26 : 13) + now * 0.004 + row * 1.7) + 0.012 * Math.sin(x * 61 + now * 0.009 + SEED[i]);
+    }
+    const a = spinAt(s, now), c = Math.cos(a), si = Math.sin(a);
+    out[0] = x * c + z * si; out[1] = y; out[2] = -x * si + z * c;
+  }
+  function go(s, instant) {
+    from.set(shown); fromB.set(shownB); fromHue = Uint8Array.from({ length: n }, (_, i) => (target.hue[i]));
+    target = s; start = performance.now(); if (instant) start -= dur * 2;
+    cap.textContent = CAP[s.name] || '';
+    wake();
+  }
+  const ease = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const tmp = [0, 0, 0];
+  function frame(now) {
+    raf = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+    const S = Math.min(w * 0.46, h * 0.62), cx = w / 2, cy = h / 2, p = Math.min(1, (now - start) / dur), still = reducedMQ.matches;
+    const buckets = [[], []].map(() => Array.from({ length: 6 }, () => []));
+    for (let i = 0; i < n; i++) {
+      world(target, i, still ? 0 : now, tmp);
+      const pi = Math.max(0, Math.min(1, p * 1.35 - DELAY[i] * 0.35)), e = ease(pi), lq = still ? 0 : Math.sin(Math.PI * pi) * 0.22;
+      const x = from[i * 3] + (tmp[0] - from[i * 3]) * e + lq * Math.sin(now * 0.0013 + SEED[i * 3]);
+      const y = from[i * 3 + 1] + (tmp[1] - from[i * 3 + 1]) * e + lq * Math.cos(now * 0.0011 + SEED[i * 3 + 1]);
+      const z = from[i * 3 + 2] + (tmp[2] - from[i * 3 + 2]) * e + lq * Math.sin(now * 0.0009 + SEED[i * 3 + 2]);
+      shown[i * 3] = x; shown[i * 3 + 1] = y; shown[i * 3 + 2] = z;
+      const b = fromB[i] + (target.bright[i] - fromB[i]) * e; shownB[i] = b;
+      const ps = 1 / (1 + z * 0.35), depth = Math.max(0.35, Math.min(1, 0.75 - z * 0.3));
+      const k = Math.max(0, Math.min(5, Math.floor(b * depth * 6)));
+      buckets[e > 0.5 ? target.hue[i] : fromHue[i]][k].push(cx + x * S * ps, cy - y * S * ps);
+    }
+    const sz = n > 2000 ? 1.5 : 1.8;
+    buckets.forEach((hb, hueI) => hb.forEach((pts, k) => {
+      if (!pts.length) return;
+      g.fillStyle = rgba(hueI ? FAST_RGB() : '--cyan-rgb', 0.18 + k * 0.16); g.beginPath();
+      for (let j = 0; j < pts.length; j += 2) g.rect(pts[j], pts[j + 1], sz, sz);
+      g.fill();
+    }));
+    if (p >= 1 && target === neuron && !still) {   // a few bright dots running along the axon
+      const ax = neuron.axon, a = spinAt(neuron, now), c = Math.cos(a), si = Math.sin(a);
+      g.fillStyle = css('--text');
+      for (let k = 0; k < 3; k++) {
+        const f = ((now * 0.0005 + k / 3) % 1) * (ax.length - 1), j = Math.floor(f), t = f - j;
+        const x = ax[j][0] + (ax[j + 1][0] - ax[j][0]) * t, y = ax[j][1] + (ax[j + 1][1] - ax[j][1]) * t;
+        g.beginPath(); g.arc(cx + x * c * S, cy - y * S, 2.6, 0, 6.283); g.fill();
+      }
+    }
+    if (p >= 1 && target.labels) {
+      g.fillStyle = css('--muted'); g.font = '600 12px ' + css('--font-body'); g.textAlign = 'center';
+      for (const [t, x] of target.labels) g.fillText(t, cx + x * S, h - 6);
+      g.textAlign = 'start';
+    }
+    if (!still && visible && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+  function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) wake(); }).observe(cv);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+  window.addEventListener('resize', wake);
+  window.addEventListener('gyrafold:path', () => requestAnimationFrame(wake));
+
+  // load the brain mesh (same file the home page uses); keep the egg if it fails
+  fetch('./assets/brain-hero.bin').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(buf => {
+    const dv = new DataView(buf);
+    if (dv.getUint32(0, true) !== 0x42484647) return;
+    const nv = dv.getUint32(4, true), ni = dv.getUint32(8, true);
+    const q = new Int16Array(buf.slice(12, 12 + nv * 6)), o = 12 + nv * 6 + nv + ((4 - nv % 4) % 4);
+    const I = new Uint16Array(buf.slice(o, o + ni * 2)), P = Float32Array.from(q, v => v / 32767);
+    const cum = new Float32Array(ni / 3); let total = 0;
+    for (let t = 0; t < ni / 3; t++) {
+      const A = I[t * 3] * 3, B = I[t * 3 + 1] * 3, C = I[t * 3 + 2] * 3;
+      const ux = P[B] - P[A], uy = P[B + 1] - P[A + 1], uz = P[B + 2] - P[A + 2], vx = P[C] - P[A], vy = P[C + 1] - P[A + 1], vz = P[C + 2] - P[A + 2];
+      total += Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) / 2; cum[t] = total;
+    }
+    const was = target === brain; brain = brainFrom({ P, I, cum, total });
+    if (was) go(brain, reducedMQ.matches);
+  }).catch(() => {});
+
+  function clearSeq() { seqT.forEach(clearTimeout); seqT = []; }
+  return {
+    show(view) {
+      const panel = document.getElementById('view-' + view), badge = panel && panel.querySelector('.sim-badge');
+      if (badge && badge.nextElementSibling !== wrap) badge.after(wrap);
+      clearSeq();
+      const still = reducedMQ.matches;
+      if (view === 'signal') {
+        if (still || introDone) { go(signalLines, still); return; }
+        introDone = true;
+        go(brain);   // brain, then one neuron, then the 8 lines of the trace
+        seqT.push(setTimeout(() => go(neuron), 2600), setTimeout(() => go(signalLines), 6200));
+      } else go({ sees: grid, answer: split, try: windowLines, about: brain }[view] || brain, still);
+    }
+  };
+})();
+
 const tabs = setupTabs({
   label: 'Signal demo',
   views: [
@@ -706,6 +911,7 @@ const tabs = setupTabs({
   onShow: s => {
     closePop(false);
     view = s.view;
+    morph.show(s.view);
     if (s.view === 'try') drawTry(); else drawActive();
   }
 });
