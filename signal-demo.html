@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="description" content="Prototype: a simulation of what a model could read from a brain signal. Made-up data only.">
+<link rel="icon" href="./assets/favicon.svg">
+<meta name="theme-color" content="#0b1120">
+<title>Signal demo (prototype): Gyrafold</title>
+<script>try{var p=localStorage.getItem("neuroapp.path.v1");if(p==="anatomy"||p==="cognition")document.documentElement.setAttribute("data-path",p)}catch(e){}</script>
+<style>
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url("./vendor/fonts/atkinson-hyperlegible-next-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("./vendor/fonts/bricolage-grotesque-var.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  --bg-0:#060912; --bg-1:#0b1120; --bg-2:#111a2e;
+  --surface:rgba(16,24,42,.72); --surface-solid:#121b30; --border:rgba(148,163,209,.16);
+  --text:#e8ecf6; --muted:#9aa5bd; --faint:#6b7590;
+  --violet:#8b6cff; --cyan:#22d3ee; --pink:#f472b6; --green:#34d399; --amber:#fbbf24; --red:#f87171;
+  --grad:linear-gradient(135deg,#8b6cff 0%,#22d3ee 100%);
+  --radius:14px; --radius-sm:10px; --shadow:0 10px 40px rgba(0,0,0,.45);
+  --link:#a5b4fc;
+  --violet-rgb:139,108,255; --cyan-rgb:34,211,238; --line-rgb:148,163,209; --surf-rgb:16,24,42; --ink-rgb:10,15,28; --bg0-rgb:6,9,18; --bg1-rgb:11,17,32; --solid-rgb:18,27,48; --blue-rgb:88,166,255; --deep-rgb:3,5,10;
+  --c-9ccbff:#9ccbff; --c-16213b:#16213b;
+  --font-head:"Bricolage Grotesque",sans-serif; --font-body:"Atkinson Hyperlegible Next",system-ui,sans-serif; --font-ui:var(--font-body);
+}
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg-0);color:var(--text);font-family:var(--font-body);font-size:16px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:24px 24px;pointer-events:none;z-index:0}
+body::after{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 60vw 60vw at 0% 0%,rgba(var(--violet-rgb),.18) 0%,transparent 65%),radial-gradient(ellipse 55vw 55vw at 100% 100%,rgba(var(--cyan-rgb),.16) 0%,transparent 65%);filter:blur(120px);pointer-events:none;z-index:0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+a{color:var(--link)}
+h1,h2,h3{font-family:var(--font-head);line-height:1.2;font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* header (as imaging.html) */
+#topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:8px clamp(14px,4vw,48px);min-height:60px;background:rgba(var(--ink-rgb),.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--font-head);font-weight:600;font-size:1.1rem;color:var(--text);min-height:44px}
+.modes{display:flex;gap:4px;flex-wrap:wrap}
+.modes a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:.88rem;border:1px solid transparent}
+.modes a:hover{color:var(--text)}
+.modes a[aria-current="page"]{color:var(--text);border-color:rgba(var(--violet-rgb),.55);background:rgba(var(--violet-rgb),.14)}
+
+main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 clamp(14px,4vw,40px) 40px}
+section{padding:30px 0 8px}
+h1{font-size:clamp(1.6rem,4.2vw,2.5rem);margin-bottom:10px;max-width:24ch}
+section > h2{font-size:clamp(1.35rem,2.6vw,1.8rem);margin-bottom:8px}
+.lede{color:var(--text);max-width:68ch;margin-bottom:14px}
+.muted{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--border);background:var(--surface-solid);color:var(--text);font-weight:600;text-decoration:none}
+.btn.primary{background:var(--grad);color:var(--bg-0);border:0}
+.btn:hover{border-color:rgba(var(--violet-rgb),.55)}
+
+/* simulation badge */
+.sim-badge{display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:2px 12px;margin-bottom:12px;border-radius:999px;border:1px solid rgba(251,191,36,.55);background:rgba(251,191,36,.12);color:#fde68a;font-size:.82rem;font-weight:700}
+.sim-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber)}
+
+/* trace + player */
+.trace{display:block;width:100%;background:var(--bg-1);border:1px solid var(--border);border-radius:var(--radius-sm)}
+.player{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:10px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:999px;padding:3px;background:var(--surface-solid)}
+.seg button{min-height:44px;min-width:48px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:var(--muted);font-size:.9rem;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--grad);color:var(--bg-0)}
+.speed{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.88rem}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;color:var(--muted);font-size:.88rem}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:3px;flex:none}
+
+/* answers list */
+.score{font-family:var(--font-head);font-size:1.15rem;font-weight:600;margin:12px 0 8px}
+.rows{list-style:none;display:grid;gap:6px}
+.row{display:grid;grid-template-columns:62px minmax(0,1fr) 84px 30px;gap:10px;align-items:center;padding:8px 12px;border-radius:var(--radius-sm);background:var(--surface-solid);border:1px solid var(--border);font-size:.92rem}
+.row .t{color:var(--muted);font-size:.84rem}
+.row .lbl{display:block;color:var(--muted);font-size:.74rem;line-height:1.2}
+.bar{display:block;height:6px;border-radius:3px;background:rgba(var(--line-rgb),.18);margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--cyan)}
+.mark{font-weight:800;font-size:1.1rem;text-align:center}
+.mark.ok{color:#86efac}
+.mark.no{color:#fca5a5}
+.row.wrong{border-color:rgba(248,113,113,.5)}
+
+/* try it */
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;max-width:420px}
+.choice button{min-height:52px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface-solid);font-weight:700;font-size:1.02rem}
+.choice button:hover:not(:disabled){border-color:rgba(var(--violet-rgb),.55)}
+.choice button:disabled{opacity:.55;cursor:default}
+#try-result{margin-top:14px}
+#try-result dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px}
+#try-result dt{color:var(--muted)}
+#try-result dd{font-weight:600}
+.try-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tally{color:var(--muted);margin-top:12px}
+
+/* plain text view */
+.plain{max-width:68ch}
+.plain p,.plain li{margin-bottom:10px}
+.plain ul{padding-left:22px}
+ol.srcs{padding-left:28px}
+ol.srcs li{margin:8px 0;font-size:.9rem}
+ol.srcs a{word-break:break-all;display:inline-block;padding:11px 0}
+
+/* cite markers (as imaging.html) */
+.cite{position:relative;display:inline-block;margin:0 1px 0 3px;padding:1px 6px;min-width:22px;border:0;border-radius:5px;background:rgba(var(--blue-rgb),.14);color:var(--c-9ccbff);font-size:.72rem;line-height:1.5;vertical-align:super;font-weight:600}
+.cite::after{content:"";position:absolute;left:-11px;right:-11px;top:50%;height:44px;transform:translateY(-50%)}
+.cite:hover{background:rgba(var(--blue-rgb),.28)}
+#cite-pop{position:absolute;z-index:80;max-width:min(420px,calc(100vw - 24px));padding:14px 16px;background:var(--c-16213b);border:1px solid rgba(var(--line-rgb),.35);border-radius:var(--radius-sm);box-shadow:var(--shadow);font-size:.88rem;color:var(--text)}
+#cite-pop[hidden]{display:none}
+#cite-pop p{margin-bottom:6px;padding-right:30px}
+#cite-pop a{word-break:break-all}
+#cite-pop .close{position:absolute;top:4px;right:4px;width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:1.2rem}
+
+/* tabbed views (as imaging.html) */
+#tabbar{display:none}
+.tabs-on #tabbar{display:block;position:sticky;top:var(--top-h,60px);z-index:45;background:rgba(var(--ink-rgb),.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+#tablist{display:flex;gap:4px;max-width:1120px;margin:0 auto;padding:6px clamp(14px,4vw,40px);overflow-x:auto;scrollbar-width:none}
+#tablist::-webkit-scrollbar{display:none}
+#tablist [role="tab"]{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--muted);font-size:.9rem;font-weight:600;white-space:nowrap}
+#tablist [role="tab"]:hover{color:var(--text)}
+#tablist [role="tab"][aria-selected="true"]{color:var(--text);border-color:rgba(var(--violet-rgb),.55);background:rgba(var(--violet-rgb),.14)}
+#tablist [role="tab"]:focus-visible{outline-offset:-2px;border-radius:999px}
+html.tabs-on{scroll-padding-top:calc(var(--top-h,60px) + var(--tab-h,57px) + 12px);scroll-behavior:auto}
+.tabs-on .view:not(.active){display:none}
+.pager{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;padding-top:18px;border-top:1px solid var(--border)}
+.pager .next{margin-left:auto}
+
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18px clamp(14px,4vw,40px);color:var(--muted);font-size:.88rem;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;max-width:1120px;margin:0 auto}
+footer a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 8px}
+
+@media (max-width:760px){
+  #topbar{position:relative}
+  .modes a{padding:0 10px;font-size:.84rem}
+  .tabs-on #tabbar{top:0}
+  html.tabs-on{scroll-padding-top:calc(var(--tab-h,57px) + 12px)}
+  .pager .btn{flex:1 1 auto}
+  .cite{margin:0 3px 0 4px;padding:2px 8px;min-width:26px}
+  .cite::after{left:-9px;right:-9px;height:44px}
+  .row{grid-template-columns:50px minmax(0,1fr) 66px 24px;gap:8px;padding:8px 10px}
+}
+@media (max-width:400px){.brand{font-size:1rem}.modes a{padding:0 8px}}
+html[data-path="anatomy"] .sim-badge{font-family:var(--font-ui)}
+</style>
+<link rel="stylesheet" href="./theme.css">
+</head>
+<body>
+
+<header id="topbar">
+  <a href="./index.html" class="brand" aria-label="Gyrafold home">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="ng" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8b6cff"/><stop offset="100%" stop-color="#22d3ee"/></linearGradient></defs>
+      <circle cx="15" cy="15" r="4.5" stroke="url(#ng)" stroke-width="1.8" fill="none"/>
+      <path d="M15 10.5 C14 6, 10 4, 8 2" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M15 10.5 C16.5 7, 20 5.5, 22 3.5" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M18.9 13 C22 12, 25.5 10, 28 9" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M18.9 17 C22 19, 26 20.5, 28 22" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M15 19.5 C14 23, 11 26, 9 28" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M11.1 17 C8 18.5, 5 20, 2 21" stroke="url(#ng)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    </svg>
+    Gyrafold
+  </a>
+  <nav class="modes" aria-label="Modes">
+    <a href="./index.html">Site home</a>
+    <a href="./atlas-viewer.html">Whole brain</a>
+    <a href="./neuron.html">Neuron</a>
+    <a href="./artificial.html">Artificial</a>
+    <a href="./imaging.html" aria-current="page">Imaging</a>
+    <a href="./nervous.html">Nervous system</a>
+  </nav>
+</header>
+
+<div id="tabbar"><div id="tablist"></div></div>
+
+<main id="main">
+<div class="view" id="view-signal">
+  <section aria-labelledby="h-signal">
+    <p class="sim-badge">Simulation: made-up data</p>
+    <h1 id="h-signal">What can a model read from this signal?</h1>
+    <p class="lede">This is a made-up brain-wave recording from 8 electrodes, 30 seconds long. Every few seconds the pretend person opens or closes their eyes.</p>
+    <p class="lede" id="alpha-fact">Closing the eyes strengthens a rhythm of roughly 10 Hz, called alpha, over the back of the head.</p>
+    <canvas class="trace" id="trace-signal" role="img" aria-label="Made-up 8-channel brain-wave trace. When the eyes are closed, a regular wave appears on the bottom rows."></canvas>
+    <div class="player" data-player></div>
+    <p class="muted" style="margin-top:10px">In this demo the bottom rows (P3, P4, O1, O2) stand for the back of the head. Watch them when the label says eyes closed.</p>
+  </section>
+</div>
+
+<div class="view" id="view-sees">
+  <section aria-labelledby="h-sees">
+    <p class="sim-badge">Simulation: made-up data</p>
+    <h2 id="h-sees">What the model sees</h2>
+    <p class="lede">A real foundation model turns each stretch of signal into a list of numbers like the coloured cells below.</p>
+    <canvas class="trace" id="trace-sees" role="img" aria-label="The same trace cut into 2-second windows. Under each finished window is a row of 16 coloured cells, brighter on the left half when the eyes are closed."></canvas>
+    <div class="player" data-player></div>
+    <div class="legend">
+      <span><i class="sw" data-sw="a" aria-hidden="true"></i>Left 8 cells: slow rhythm (8 to 12 Hz), one per channel</span>
+      <span><i class="sw" data-sw="b" aria-hidden="true"></i>Right 8 cells: faster activity (16 to 26 Hz)</span>
+      <span>Brighter = more</span>
+    </div>
+  </section>
+</div>
+
+<div class="view" id="view-answer">
+  <section aria-labelledby="h-answer">
+    <p class="sim-badge">Simulation: made-up data</p>
+    <h2 id="h-answer">The model's answer</h2>
+    <p class="lede">A pretend model reads the 16 numbers for each window and guesses: eyes open or closed? Its mistakes come where the eyes opened or closed partway through a window.</p>
+    <canvas class="trace" id="trace-answer" role="img" aria-label="The same made-up trace, playing. Rows below fill in as each window finishes."></canvas>
+    <div class="player" data-player></div>
+    <div class="try-actions" style="align-items:center;justify-content:space-between">
+      <p class="score" id="score" aria-live="polite" style="margin:0"></p>
+      <button type="button" class="btn" id="show-all" aria-pressed="false">Show all windows</button>
+    </div>
+    <ol class="rows" id="rows" style="margin-top:10px"></ol>
+  </section>
+</div>
+
+<div class="view" id="view-try">
+  <section aria-labelledby="h-try">
+    <p class="sim-badge">Simulation: made-up data</p>
+    <h2 id="h-try">Try it</h2>
+    <p class="lede">Here is one 2-second window. Were the eyes open or closed? Look at the bottom rows.</p>
+    <p class="muted" id="try-count"></p>
+    <canvas class="trace" id="trace-try" role="img" aria-label="One 2-second window of the made-up trace, 8 channels."></canvas>
+    <div class="choice" id="choice">
+      <button type="button" data-ans="0">Open</button>
+      <button type="button" data-ans="1">Closed</button>
+    </div>
+    <div id="try-result" aria-live="polite"></div>
+    <p class="tally" id="tally"></p>
+  </section>
+</div>
+
+<div class="view" id="view-about">
+  <section aria-labelledby="h-about" class="plain">
+    <p class="sim-badge">Simulation: made-up data</p>
+    <h2 id="h-about">What this is and is not</h2>
+    <p>This page is a simulation. The signals are made up in your browser from a fixed recipe, so they are the same on every visit. No real recording and no real model is used.</p>
+    <p>The "model" here is a few lines of arithmetic that pretend to be one. Its answers are made to be right most of the time and wrong now and then, to show what a score looks like.</p>
+    <p>A real version would use a short public EEG recording and the output of Meta's Universal Brain Model, computed once in advance and stored with the page.</p>
+    <p>Models like this are research tools. This page does not use them to diagnose anyone or to read thoughts.</p>
+    <h3 style="margin:22px 0 8px;font-size:1.1rem">Sources</h3>
+    <ol class="srcs" id="src-list"></ol>
+  </section>
+</div>
+</main>
+
+<footer>
+  <span>Gyrafold prototype. Made-up data only.</span>
+  <a href="./index.html">Home</a>
+</footer>
+
+<div id="cite-pop" role="dialog" aria-label="Source" hidden></div>
+
+<script type="module">
+const reducedMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+const SOURCES = {
+  sp_eeg: { citation: 'Nayak, C. S., & Anilkumar, A. C. (2025). Normal EEG waveforms. In StatPearls. StatPearls Publishing.', url: 'https://www.ncbi.nlm.nih.gov/books/NBK539805/' }
+};
+const citeNum = new Map(Object.keys(SOURCES).map((id, i) => [id, i + 1]));
+
+function safeUrl(u) {
+  try { const url = new URL(String(u), window.location.href); return (url.protocol === 'https:' || url.protocol === 'http:') ? url.href : null; } catch (e) { return null; }
+}
+function el(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null) n.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return n;
+}
+
+// ── citations (same pattern as imaging.html) ──
+function citeButtons(ids) {
+  return ids.filter(id => SOURCES[id]).map(id => el('button', { type: 'button', class: 'cite', 'data-src': id, 'aria-label': 'Source ' + citeNum.get(id) + ': ' + SOURCES[id].citation, 'aria-expanded': 'false', text: String(citeNum.get(id)) }));
+}
+const pop = document.getElementById('cite-pop');
+let popOwner = null;
+function closePop(returnFocus) {
+  if (pop.hidden) return;
+  pop.hidden = true;
+  if (popOwner) { popOwner.setAttribute('aria-expanded', 'false'); if (returnFocus) popOwner.focus(); }
+  popOwner = null;
+}
+function openPop(btn) {
+  const id = btn.dataset.src, s = SOURCES[id];
+  if (!s) return;
+  if (popOwner === btn) { closePop(true); return; }
+  closePop(false);
+  pop.replaceChildren();
+  pop.append(el('button', { type: 'button', class: 'close', 'aria-label': 'Close', text: '×', onclick: () => closePop(true) }));
+  pop.append(el('p', { text: '[' + citeNum.get(id) + '] ' + s.citation }));
+  const href = safeUrl(s.url);
+  if (href) pop.append(el('p', null, el('a', { href, target: '_blank', rel: 'noopener noreferrer', text: href })));
+  pop.hidden = false;
+  const r = btn.getBoundingClientRect();
+  const pw = pop.offsetWidth, ph = pop.offsetHeight;
+  let left = r.left + window.scrollX - 20;
+  left = Math.max(window.scrollX + 12, Math.min(left, window.scrollX + document.documentElement.clientWidth - pw - 12));
+  let top = r.bottom + window.scrollY + 8;
+  if (r.bottom + ph + 16 > window.innerHeight && r.top > ph + 16) top = r.top + window.scrollY - ph - 8;
+  pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  popOwner = btn; btn.setAttribute('aria-expanded', 'true');
+  const a = pop.querySelector('a'); (a || pop.querySelector('.close')).focus();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.cite');
+  if (b) { e.preventDefault(); openPop(b); return; }
+  if (!pop.hidden && !pop.contains(e.target)) closePop(false);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(true); });
+document.getElementById('alpha-fact').append(' ', ...citeButtons(['sp_eeg']));
+document.getElementById('src-list').replaceChildren(...[...citeNum.entries()].map(([id, n]) => {
+  const s = SOURCES[id], href = safeUrl(s.url);
+  return el('li', { value: String(n) }, s.citation, ' ', href ? el('a', { href, target: '_blank', rel: 'noopener noreferrer', text: href }) : null);
+}));
+
+// ── the made-up signal: seeded, so it is the same on every visit ──
+const FS = 100, T = 30, N = FS * T, WIN = 2, NW = T / WIN;
+const CH = ['Fp1', 'Fp2', 'C3', 'C4', 'P3', 'P4', 'O1', 'O2'];
+const GAIN = [0.12, 0.12, 0.3, 0.3, 0.65, 0.65, 1, 1];          // how strongly each channel shows the slow rhythm
+const CHANGES = [[0, 0], [5.4, 1], [11.2, 0], [16.9, 1], [22.9, 0]]; // [second, 1 = eyes closed]
+function rng(seed) {
+  let s = seed >>> 0;
+  return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const stateAt = t => { let v = 0; for (const [c, st] of CHANGES) if (t >= c) v = st; return v; };
+const closedAt = t => {
+  let v = 0;
+  for (let i = 0; i < CHANGES.length; i++) {
+    const [c, st] = CHANGES[i];
+    if (t >= c) { const prev = i ? CHANGES[i - 1][1] : st; v = prev + (st - prev) * Math.min(1, (t - c) / 0.4); }
+  }
+  return v;
+};
+const rnd = rng(20261212);
+const DATA = CH.map((_, ci) => {
+  const out = new Float32Array(N); let ar = 0;
+  const fa = 9.7 + rnd() * 0.6, pa = rnd() * 6.28, pb1 = rnd() * 6.28, pb2 = rnd() * 6.28, pm = rnd() * 6.28;
+  for (let i = 0; i < N; i++) {
+    const t = i / FS, c = closedAt(t);
+    ar = 0.94 * ar + (rnd() - 0.5) * 0.5;
+    const fast = 0.22 * (1 - 0.4 * c) * (Math.sin(2 * Math.PI * 18 * t + pb1) + 0.8 * Math.sin(2 * Math.PI * 23.5 * t + pb2)) * (0.7 + 0.3 * Math.sin(2 * Math.PI * 0.7 * t + pm));
+    const slow = 1.5 * c * GAIN[ci] * (0.8 + 0.2 * Math.sin(2 * Math.PI * 0.35 * t + pm)) * Math.sin(2 * Math.PI * fa * t + pa);
+    out[i] = ar * 0.6 + (rnd() - 0.5) * 0.25 + fast + slow;
+  }
+  return out;
+});
+// 16 "features" per window: power in a slow band and a fast band for each channel, log-scaled to 0..1
+const power = (x, a, b, f) => { let re = 0, im = 0; for (let i = a; i < b; i++) { const w = 2 * Math.PI * f * i / FS; re += x[i] * Math.cos(w); im += x[i] * Math.sin(w); } return (re * re + im * im) / ((b - a) ** 2); };
+const RAW = [];
+for (let w = 0; w < NW; w++) {
+  const a = w * WIN * FS, b = a + WIN * FS, f = [];
+  for (const band of [[8, 9, 10, 11, 12], [16, 18, 20, 23, 26]])
+    for (let ci = 0; ci < 8; ci++) f.push(Math.log(band.reduce((m, fr) => m + power(DATA[ci], a, b, fr), 0) / band.length));
+  RAW.push(f);
+}
+const FEATS = RAW.map(r => r.slice());
+for (let k = 0; k < 16; k++) {
+  const col = RAW.map(r => r[k]), mn = Math.min(...col), mx = Math.max(...col);
+  FEATS.forEach((r, w) => { r[k] = (RAW[w][k] - mn) / (mx - mn || 1); });
+}
+// the pretend model: slow rhythm on the back channels, minus a little of the fast activity
+const WINS = FEATS.map((f, w) => {
+  const slow = (f[4] + f[5] + f[6] + f[7]) / 4, fast = (f[12] + f[13] + f[14] + f[15]) / 4;
+  const p = 1 / (1 + Math.exp(-6 * (slow - 0.3 * fast - 0.56)));
+  let n = 0; for (let i = 0; i < 100; i++) n += stateAt(w * WIN + (i + 0.5) * WIN / 100);
+  const truth = n > 50 ? 1 : 0, guess = p >= 0.5 ? 1 : 0;
+  return { w, truth, guess, conf: guess ? p : 1 - p, ok: guess === truth };
+});
+const WORD = ['Open', 'Closed'];
+
+// ── drawing ──
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function rgba(rgbVar, a) { return 'rgba(' + css(rgbVar) + ',' + a + ')'; }
+function fitCanvas(cv, h) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth;
+  if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px'; }
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+  return { g, w };
+}
+const mod = (a, n) => ((a % n) + n) % n;
+// draws the seconds [t0, t1] (may run past the ends: the recording loops)
+function drawTrace(cv, t0, t1, opts) {
+  const phone = cv.clientWidth < 560, rowH = phone ? 28 : 34, top = opts.states ? 24 : 6, cellsH = opts.cells ? 30 : 0;
+  const H = top + rowH * 8 + cellsH + 6;
+  const { g, w } = fitCanvas(cv, H);
+  const L = 36, R = 8, pw = w - L - R, xOf = t => L + (t - t0) / (t1 - t0) * pw;
+  g.font = '600 11px ' + css('--font-body');
+  if (opts.states) {
+    let x = L;
+    while (x < L + pw) {
+      const st = stateAt(mod(t0 + (x - L) / pw * (t1 - t0), T));
+      let x2 = x; while (x2 < L + pw && stateAt(mod(t0 + (x2 - L) / pw * (t1 - t0), T)) === st) x2++;
+      if (st) { g.fillStyle = rgba('--cyan-rgb', 0.09); g.fillRect(x, top - 4, x2 - x, rowH * 8 + 4); }
+      g.fillStyle = st ? rgba('--cyan-rgb', 0.28) : rgba('--line-rgb', 0.12);
+      g.fillRect(x, 4, x2 - x - 1, 16);
+      if (x2 - x > 62) { g.fillStyle = css('--text'); g.fillText(st ? 'eyes closed' : 'eyes open', x + 6, 16); }
+      x = x2;
+    }
+  }
+  if (opts.cells) {
+    g.strokeStyle = rgba('--line-rgb', 0.35); g.setLineDash([3, 4]); g.lineWidth = 1;
+    for (let k = Math.ceil(t0 / WIN) * WIN; k <= t1; k += WIN) { const x = Math.round(xOf(k)) + 0.5; g.beginPath(); g.moveTo(x, top - 4); g.lineTo(x, top + rowH * 8 + cellsH); g.stroke(); }
+    g.setLineDash([]);
+  }
+  g.lineWidth = 1.2; g.lineJoin = 'round';
+  const trace = css('--cyan'), label = css('--muted');
+  for (let ci = 0; ci < 8; ci++) {
+    const mid = top + rowH * ci + rowH / 2;
+    g.fillStyle = label; g.fillText(CH[ci], 4, mid + 4);
+    g.strokeStyle = trace; g.globalAlpha = 0.9; g.beginPath();
+    const n = Math.max(2, Math.round((t1 - t0) * FS));
+    for (let j = 0; j <= n; j++) {
+      const t = t0 + j / FS, v = DATA[ci][mod(Math.round(t * FS), N)];
+      const x = xOf(t), y = mid - Math.max(-1.6, Math.min(1.6, v)) * rowH * 0.3;
+      j ? g.lineTo(x, y) : g.moveTo(x, y);
+    }
+    g.stroke(); g.globalAlpha = 1;
+  }
+  if (opts.cells) {
+    const y = top + rowH * 8 + 8, ch = cellsH - 12;
+    for (let k = Math.floor(t0 / WIN); k * WIN < t1; k++) {
+      const a = Math.max(xOf(k * WIN), L), b = Math.min(xOf((k + 1) * WIN), L + pw);
+      if (b - a < 20) continue;
+      if ((k + 1) * WIN > opts.now) { g.fillStyle = label; g.fillText('…', a + 6, y + ch - 2); continue; }
+      const f = FEATS[mod(k, NW)], gap = 4, cw = (b - a - 6 - gap) / 16;
+      for (let i = 0; i < 16; i++) {
+        g.fillStyle = rgba(i < 8 ? '--cyan-rgb' : '--violet-rgb', 0.12 + 0.88 * f[i]);
+        g.fillRect(a + 3 + i * cw + (i < 8 ? 0 : gap), y, Math.max(1, cw - 1), ch);
+      }
+    }
+  }
+}
+
+// ── playback, shared by the first three views ──
+let t = 10, playing = false, speed = 1, raf = 0, last = 0, view = 'signal';
+const SPAN = () => (document.getElementById('trace-signal').clientWidth < 560 ? 6 : 10);
+const players = [];
+document.querySelectorAll('[data-player]').forEach(box => {
+  const play = el('button', { type: 'button', class: 'btn primary', onclick: () => setPlaying(!playing) });
+  const seg = el('div', { class: 'seg', role: 'group', 'aria-label': 'Speed' },
+    [0.5, 1, 2].map(s => el('button', { type: 'button', 'data-speed': String(s), 'aria-pressed': 'false', onclick: () => { speed = s; syncPlayers(); }, text: s + '×' })));
+  box.append(play, el('span', { class: 'speed' }, el('span', { text: 'Speed' }), seg));
+  players.push({ play, seg });
+});
+function syncPlayers() {
+  for (const p of players) {
+    p.play.textContent = playing ? 'Pause' : 'Play';
+    p.seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === speed)));
+  }
+}
+function setPlaying(on) {
+  playing = on; syncPlayers();
+  cancelAnimationFrame(raf);
+  if (playing) { last = performance.now(); raf = requestAnimationFrame(tick); }
+}
+function tick(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  t += dt * speed;
+  if (t >= T + SPAN()) t -= T;      // loop seamlessly; the trace wraps around the 30 s
+  drawActive();
+  if (playing) raf = requestAnimationFrame(tick);
+}
+function drawActive() {
+  const s = SPAN();
+  if (view === 'signal') drawTrace(document.getElementById('trace-signal'), t - s, t, { states: true });
+  if (view === 'sees') drawTrace(document.getElementById('trace-sees'), t - s, t, { states: true, cells: true, now: t });
+  if (view === 'answer') { drawTrace(document.getElementById('trace-answer'), t - s, t, { states: true }); renderRows(); }
+}
+
+// ── the model's answers ──
+let showAll = false, shown = -1;
+const rowsBox = document.getElementById('rows');
+function renderRows() {
+  const done = showAll ? NW : Math.min(NW, Math.floor(mod(t, T) / WIN));
+  if (done === shown) return;
+  shown = done;
+  const list = WINS.slice(0, done), right = list.filter(x => x.ok).length;
+  document.getElementById('score').textContent = done ? right + ' of ' + done + ' correct' + (done < NW ? ' so far' : '') : 'Waiting for the first window to finish…';
+  rowsBox.replaceChildren(...list.map(x => el('li', { class: 'row' + (x.ok ? '' : ' wrong') },
+    el('span', { class: 't', text: x.w * WIN + '–' + (x.w + 1) * WIN + ' s' }),
+    el('span', null, el('span', { class: 'lbl', text: 'Model' }), WORD[x.guess] + ' ' + Math.round(x.conf * 100) + '%',
+      el('span', { class: 'bar', 'aria-hidden': 'true' }, el('i', { style: 'width:' + Math.round(x.conf * 100) + '%' }))),
+    el('span', null, el('span', { class: 'lbl', text: 'True' }), WORD[x.truth]),
+    el('span', { class: 'mark ' + (x.ok ? 'ok' : 'no'), 'aria-label': x.ok ? 'right' : 'wrong', role: 'img', text: x.ok ? '✓' : '✗' }))));
+}
+const allBtn = document.getElementById('show-all');
+allBtn.addEventListener('click', () => {
+  showAll = !showAll; shown = -1;
+  allBtn.setAttribute('aria-pressed', String(showAll));
+  allBtn.textContent = showAll ? 'Follow the playback' : 'Show all windows';
+  renderRows();
+});
+
+// ── try it ──
+const ORDER = (() => { const r = rng(7), a = WINS.map(x => x.w); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; })();
+let tryI = 0, you = 0, model = 0, answered = 0, waiting = true;
+const choice = document.getElementById('choice'), result = document.getElementById('try-result');
+function drawTry() { const w = ORDER[tryI]; drawTrace(document.getElementById('trace-try'), w * WIN, (w + 1) * WIN, {}); }
+function showTry() {
+  waiting = true; result.replaceChildren();
+  choice.querySelectorAll('button').forEach(b => { b.disabled = false; });
+  document.getElementById('try-count').textContent = 'Window ' + (tryI + 1) + ' of ' + NW;
+  drawTry();
+}
+function tally() {
+  document.getElementById('tally').textContent = answered ? 'You: ' + you + ' of ' + answered + ' right. Model: ' + model + ' of ' + answered + ' right.' : '';
+}
+choice.addEventListener('click', e => {
+  const b = e.target.closest('button[data-ans]');
+  if (!b || !waiting) return;
+  waiting = false;
+  const x = WINS[ORDER[tryI]], ans = Number(b.dataset.ans);
+  answered++; if (ans === x.truth) you++; if (x.ok) model++;
+  choice.querySelectorAll('button').forEach(c => { c.disabled = true; });
+  const last = tryI === NW - 1;
+  const next = el('button', { type: 'button', class: 'btn primary', text: last ? 'Start again' : 'Next window', onclick: () => {
+    if (last) { tryI = 0; you = model = answered = 0; tally(); } else tryI++;
+    showTry(); choice.querySelector('button').focus();
+  } });
+  result.replaceChildren(...[
+    el('dl', null,
+      el('dt', { text: 'You' }), el('dd', { text: WORD[ans] + (ans === x.truth ? ' ✓' : ' ✗') }),
+      el('dt', { text: 'Model' }), el('dd', { text: WORD[x.guess] + ' (' + Math.round(x.conf * 100) + '% sure)' + (x.ok ? ' ✓' : ' ✗') }),
+      el('dt', { text: 'Truth' }), el('dd', { text: 'Eyes ' + WORD[x.truth].toLowerCase() })),
+    last ? el('p', { class: 'muted', style: 'margin-top:8px', text: 'That was every window.' }) : null,
+    el('div', { class: 'try-actions' }, next)].filter(Boolean));
+  tally();
+  next.focus();
+});
+
+// ── tabbed views ──
+// The same setupTabs() is used, word for word, in imaging.html and artificial.html.
+// Views are hidden only under the .tabs-on class it sets, so no-JS and failed loads show one long page.
+function setupTabs(cfg) {
+  const root = document.documentElement, list = document.getElementById('tablist');
+  const bar = document.getElementById('tabbar'), topbar = document.getElementById('topbar');
+  const first = cfg.views[0].id, tabs = new Map(), panels = new Map();
+  let cur = null, on = true;
+  for (const v of cfg.views) {
+    const panel = document.getElementById('view-' + v.id);
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', 'tab-' + v.id);
+    panel.append(el('nav', { class: 'pager', 'aria-label': 'Previous and next' }));
+    const b = el('button', { type: 'button', role: 'tab', id: 'tab-' + v.id, 'aria-controls': 'view-' + v.id, 'aria-selected': 'false', tabindex: '-1', 'data-view': v.id, text: v.label });
+    b.addEventListener('click', () => go({ view: v.id }, { push: true, focus: 'tab' }));
+    list.append(b);
+    tabs.set(v.id, b); panels.set(v.id, panel);
+  }
+  list.setAttribute('role', 'tablist');
+  list.setAttribute('aria-label', cfg.label);
+  list.addEventListener('keydown', e => {
+    const ids = cfg.views.map(v => v.id);
+    let i = ids.indexOf((document.activeElement && document.activeElement.dataset.view) || cur.view);
+    if (e.key === 'ArrowRight') i = (i + 1) % ids.length;
+    else if (e.key === 'ArrowLeft') i = (i - 1 + ids.length) % ids.length;
+    else if (e.key === 'Home') i = 0;
+    else if (e.key === 'End') i = ids.length - 1;
+    else return;
+    e.preventDefault();
+    go({ view: ids[i] }, { push: true, replace: true, focus: 'tab' });
+  });
+  // the sticky stack: tab bar sits under the top bar; its height feeds scroll-padding and sub-bars
+  const measure = () => {
+    root.style.setProperty('--top-h', topbar.offsetHeight + 'px');
+    root.style.setProperty('--tab-h', bar.offsetHeight + 'px');
+  };
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(measure); ro.observe(topbar); ro.observe(bar); }
+  window.addEventListener('resize', measure);
+
+  function resolve(hash) {
+    let h = '';
+    try { h = decodeURIComponent(String(hash || '').replace(/^#/, '')); } catch (e) { return null; }
+    if (!h) return { view: first };
+    const x = cfg.resolve ? cfg.resolve(h) : null;
+    if (x) return x;
+    if (panels.has(h)) return { view: h };
+    const t = document.getElementById(h), p = t && t.closest('.view');
+    return p ? { view: p.id.slice(5), target: h } : null;
+  }
+  const hashOf = s => (cfg.hashOf && cfg.hashOf(s)) || '#' + (s.target || s.view);
+  function pagerLinks(s) {
+    const own = cfg.pager ? cfg.pager(s) : null;
+    if (own) return own;
+    const i = cfg.views.findIndex(v => v.id === s.view), pv = cfg.views[i - 1], nv = cfg.views[i + 1];
+    return { prev: pv && { href: '#' + pv.id, label: 'Previous: ' + pv.label }, next: nv && { href: '#' + nv.id, label: 'Next: ' + nv.label } };
+  }
+  function renderPager(s) {
+    const nav = panels.get(s.view).querySelector(':scope > .pager');
+    const { prev, next } = pagerLinks(s);
+    nav.replaceChildren(...[
+      prev && el('a', { class: 'btn prev', href: prev.href }, el('span', { 'aria-hidden': 'true', text: '←' }), prev.label),
+      next && el('a', { class: 'btn primary next', href: next.href }, next.label, el('span', { 'aria-hidden': 'true', text: '→' }))
+    ].filter(Boolean));
+  }
+  function keepTabVisible(tab) {
+    const lr = list.getBoundingClientRect(), r = tab.getBoundingClientRect();
+    if (r.left < lr.left + 8) list.scrollLeft -= lr.left + 8 - r.left;
+    else if (r.right > lr.right - 8) list.scrollLeft += r.right - (lr.right - 8);
+  }
+  function headingFor(s) {
+    const own = cfg.headingFor ? cfg.headingFor(s) : null;
+    if (own) return own;
+    const t = s.target && document.getElementById(s.target);
+    if (t) return t.matches('h1,h2,h3') ? t : (t.querySelector('h1,h2,h3') || t);
+    return panels.get(s.view).querySelector('h1,h2');
+  }
+  // a view opens at its top; a link to something inside a view lands on that thing
+  function place(s) {
+    const t = s.target && document.getElementById(s.target);
+    if (!t || t === panels.get(s.view).firstElementChild) window.scrollTo({ top: 0, behavior: 'instant' });
+    else t.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
+  function go(s, o) {
+    o = o || {};
+    if (!on) return;
+    const prev = cur; cur = s;
+    for (const [id, panel] of panels) {
+      const act = id === s.view, tab = tabs.get(id);
+      panel.classList.toggle('active', act);
+      tab.setAttribute('aria-selected', String(act));
+      tab.tabIndex = act ? 0 : -1;
+    }
+    if (cfg.onShow) cfg.onShow(s, prev);
+    renderPager(s);
+    const hash = hashOf(s);
+    const same = prev && prev.view === s.view && (prev.sub || '') === (s.sub || '');
+    if (o.push && location.hash !== hash) {
+      // no extra Back step for re-selecting the current view or for arrow-key moves
+      if (same || o.replace) history.replaceState(null, '', hash); else history.pushState(null, '', hash);
+    }
+    place(s);
+    keepTabVisible(tabs.get(s.view));
+    if (o.focus === 'tab') tabs.get(s.view).focus({ preventScroll: true });
+    else if (o.focus === 'heading') {
+      const h = headingFor(s);
+      if (h) { if (!h.hasAttribute('tabindex') && !h.matches('a,button,input,select,textarea')) h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    }
+  }
+  // in-page links (chips, pager, "Read about ...") switch views instead of jumping
+  document.addEventListener('click', e => {
+    if (!on || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const s = resolve(a.getAttribute('href'));
+    if (!s) return;
+    e.preventDefault();
+    go(s, { push: true, focus: a.closest('[data-keep-focus]') ? 'none' : 'heading' });
+  });
+  const sync = () => {
+    if (!on) return;
+    const s = resolve(location.hash) || { view: first };
+    if (cur && s.view === cur.view && hashOf(s) === hashOf(cur)) return;
+    go(s);
+    // the browser may still jump to the fragment after this event; put the view back in place
+    requestAnimationFrame(() => { if (cur === s) place(s); });
+  };
+  window.addEventListener('popstate', sync);
+  window.addEventListener('hashchange', sync);
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  root.classList.add('tabs-on');
+  measure();
+  go(resolve(location.hash) || { view: first });
+  return {
+    refresh() { go(resolve(location.hash) || (location.hash.length > 1 ? { view: first } : cur) || { view: first }); },
+    show(s, o) { go(s, o); },
+    current() { return cur; },
+    off() {
+      on = false;
+      root.classList.remove('tabs-on');
+      for (const p of panels.values()) p.querySelector(':scope > .pager').remove();
+      for (const p of panels.values()) { p.removeAttribute('role'); p.removeAttribute('aria-labelledby'); p.removeAttribute('tabindex'); }
+      if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
+    }
+  };
+}
+
+const tabs = setupTabs({
+  label: 'Signal demo',
+  views: [
+    { id: 'signal', label: 'The signal' },
+    { id: 'sees', label: 'What the model sees' },
+    { id: 'answer', label: "The model's answer" },
+    { id: 'try', label: 'Try it' },
+    { id: 'about', label: 'What this is and is not' }
+  ],
+  onShow: s => {
+    closePop(false);
+    view = s.view;
+    if (s.view === 'try') drawTry(); else drawActive();
+  }
+});
+function paintSwatches() {
+  document.querySelectorAll('[data-sw]').forEach(s => { s.style.background = rgba(s.dataset.sw === 'a' ? '--cyan-rgb' : '--violet-rgb', 0.9); });
+}
+let rsT = 0;
+window.addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { drawActive(); if (view === 'try') drawTry(); }, 120); });
+window.addEventListener('gyrafold:path', () => requestAnimationFrame(() => { paintSwatches(); drawActive(); if (view === 'try') drawTry(); }));
+paintSwatches();
+showTry();
+setPlaying(!reducedMQ.matches);
+drawActive();
+</script>
+<script src="./path.js"></script>
+</body>
+</html>
