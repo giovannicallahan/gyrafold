@@ -1,0 +1,23 @@
+/* Gyrafold motion: shared transitions, loaded on every page after theme.css.
+ *
+ * 1. Between pages: the old page blurs away and the new one settles in, while the top bar stays put
+ *    (cross-document view transitions; browsers without them simply load the page).
+ * 2. Between tabs: tabfx.js moves one liquid pill from tab to tab and opens the new panel
+ *    from the tab that was tapped. These rules only style what that script adds.
+ * Everything here is off for reduced motion.
+ */
+@view-transition { navigation: auto; }
+#topbar { view-transition-name: gf-topbar; }
+::view-transition-old(root) { animation: gf-page-out .26s cubic-bezier(.4,0,1,1) both; }
+::view-transition-new(root) { animation: gf-page-in .42s cubic-bezier(.16,1,.3,1) both; }
+@keyframes gf-page-out { to { opacity: 0; filter: blur(8px); transform: scale(.985); } }
+@keyframes gf-page-in { from { opacity: 0; filter: blur(8px); transform: scale(1.012); } }
+
+/* tabs: the pill is drawn by .tab-blob, so the selected tab itself goes clear */
+.tfx > [role="tab"] { position: relative; z-index: 1; }
+.tfx > [role="tab"][aria-selected="true"] { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+.tab-blob { position: absolute; z-index: 0; left: 0; top: 0; pointer-events: none; box-sizing: border-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
