@@ -455,8 +455,7 @@
       if (travel) {   // where the model sits on the way from the hero to the stage, and how large; the canvas moves with it
         var pl = cfg.place(); S = pl.S * (1 + (fit - 1) * pl.t);
         cv.style.transform = "translate3d(" + Math.round(pl.cx - w / 2) + "px," + Math.round(pl.cy - h / 2) + "px,0)";
-        if (cv.style.clipPath !== pl.clip) cv.style.clipPath = pl.clip;
-        var tm = calm ? 0 : Math.sin(Math.PI * pl.t); scatter = Math.max(scatter, tm); SPREAD = tm; if (metalA > 0) metalA *= 1 - 0.45 * tm;
+                var tm = calm ? 0 : Math.sin(Math.PI * pl.t); scatter = Math.max(scatter, tm); SPREAD = tm; if (metalA > 0) metalA *= 1 - 0.7 * tm;
         base = S * (phone ? 0.021 : 0.016) * (1 + 0.9 * melt);
       }
       var turn = hero ? ang : null, beads = [];
@@ -632,16 +631,9 @@
       var a = heroCv.getBoundingClientRect(), b = storyCv.getBoundingClientRect();
       // reduced motion: no travel; the model rests on the stage and the hero keeps its picture
       var t = travelT(), e = still.matches ? 1 : t * t * (3 - 2 * t);
-      // phones: once docked, the model sits above the page on the stage's solid backing, so the cards slide under it
-      var dock = e >= 1 && window.innerWidth < 760;
-      if (dock !== root.classList.contains("docked")) root.classList.toggle("docked", dock);
       var aS = Math.min(a.width * 0.37, a.height * 0.5), bS = Math.min(b.width * 0.44, b.height * 0.6);
-      var cx = a.left + a.width / 2 + (b.left + b.width / 2 - a.left - a.width / 2) * e, cy = a.top + a.height / 2 + (b.top + b.height / 2 - a.top - a.height / 2) * e, clip = "";
-      if (dock && stage) {   // in canvas coordinates: the canvas is centred on (cx, cy)
-        var c = sv.canvas(), st = stage.getBoundingClientRect(), L = cx - c.clientWidth / 2, T = cy - c.clientHeight / 2;
-        clip = "inset(" + Math.max(0, Math.round(st.top - T)) + "px " + Math.max(0, Math.round(L + c.clientWidth - st.right)) + "px " + Math.max(0, Math.round(T + c.clientHeight - st.bottom)) + "px " + Math.max(0, Math.round(st.left - L)) + "px)";
-      }
-      return { cx: cx, cy: cy, S: aS + (bS - aS) * e, t: e, clip: clip };
+      var cx = a.left + a.width / 2 + (b.left + b.width / 2 - a.left - a.width / 2) * e, cy = a.top + a.height / 2 + (b.top + b.height / 2 - a.top - a.height / 2) * e;
+      return { cx: cx, cy: cy, S: aS + (bS - aS) * e, t: e };
     }
     sv = View(travelCv || storyCv, travelCv ? {
       place: place,

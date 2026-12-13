@@ -250,20 +250,19 @@ html[data-path] .gpu-on :is(.chip,.links){display:none}
 /* One model for the top of the page (story.js adds .travel): a fixed canvas behind the content draws the brain in the
    hero and carries it to the story stage. The hero and stage canvases keep their space but are not drawn. */
 #travel-cloud{display:none}
-.travel #travel-cloud{display:block;position:fixed;left:0;top:0;width:480px;height:560px;z-index:0;pointer-events:none;will-change:transform}   /* sized by story.js; this only keeps it bounded until then */
+.travel #travel-cloud{display:block;position:fixed;left:0;top:0;width:480px;height:560px;z-index:0;pointer-events:none;will-change:transform;
+  -webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}   /* sized by story.js; the edge fades out, so the model never shows a square */
 .travel :is(#hero-gpu,#story-cloud){visibility:hidden}
 .travel .gpu-on :is(.chip,.links){display:none}
-.travel:not(.docked) .story-stage{background:none}
-.travel:not(.docked) .story-stage::after{display:none}
-.travel.docked #travel-cloud{z-index:3}
-/* text the model can pass behind keeps a near-solid backing, so it stays AA over the brightest frame; nothing moves */
-.travel #story-heading,.travel .story-lede,.travel .story-note{background:rgba(var(--bg0-rgb),.9);box-shadow:0 0 14px 12px rgba(var(--bg0-rgb),.9);border-radius:6px;width:fit-content;margin-left:auto;margin-right:auto}
-.travel .story-note{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap;padding:0 4px}
-.travel .story-card{background:var(--surface-solid)}
-.travel #stats-strip{background:rgba(var(--bg0-rgb),.92)}
-/* the travelling model passes behind the hero's buttons: they keep a near-solid fill so their text stays AA */
+/* nothing between the model and the page draws a box: no stage background, no band behind the stats */
+.travel .story-stage{background:none}
+.travel .story-stage::after{display:none}
+.travel #stats-strip{background:none;border-color:transparent}
+/* text the model can pass behind keeps a soft glow of the page colour around each letter (no box), so it stays readable;
+   cards are solid, and slide over the model */
+.travel :is(#story-heading,.story-lede,.story-note,#stats-strip,#hero .hero-note){text-shadow:0 0 2px var(--bg-0),0 0 5px var(--bg-0),0 0 10px rgba(var(--bg0-rgb),.95),0 0 18px rgba(var(--bg0-rgb),.9),0 0 32px rgba(var(--bg0-rgb),.85)}
+.travel .story-card{background:var(--surface-solid);position:relative;z-index:3}   /* above the stage and its caption, so the caption never sits on card text */
 .travel #hero :is(.btn-secondary,.pill-btn:not([aria-pressed="true"])){background-color:rgba(var(--bg0-rgb),.9)}
-.travel #hero .hero-note{background:rgba(var(--bg0-rgb),.9);box-shadow:0 0 10px 8px rgba(var(--bg0-rgb),.9);border-radius:4px;width:fit-content}
 
 /* ── Scroll story: one cloud of points pinned beside four steps ── */
 #story{position:relative;z-index:1;padding:72px clamp(20px,5vw,80px) 24px;max-width:1120px;margin:0 auto}
@@ -638,7 +637,7 @@ body{padding-bottom:96px}
 <link rel="stylesheet" href="./theme.css">
 <link rel="stylesheet" href="./motion.css">
 <script src="./motion.js"></script>
-<script src="./story.js?v=12" defer></script>
+<script src="./story.js?v=14" defer></script>
 </head>
 <body>
 
