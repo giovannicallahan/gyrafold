@@ -113,8 +113,7 @@
   function chain(pts, b, h) { var out = []; for (var k = 0; k < pts.length - 1; k++) out.push([pts[k], pts[k + 1], b, h]); return out; }
   function mirror(pts) { return pts.map(function (p) { return [-p[0], p[1], p[2]]; }); }
 
-  // A2. the nervous system, seen from the front: brain and spinal cord (bright), nerves out to the limbs,
-  // inside a faint outline of the body
+  // A2. the nervous system, seen from the front: brain and spinal cord (bright), nerves out to the limbs
   var nervous = (function () {
     var r = rng(37), Z = 0.9, segs = [];
     var arm = [[0.02, 0.36, 0], [0.22, 0.34, 0.02], [0.33, 0.08, 0.04]];
@@ -126,15 +125,13 @@
       segs.push([[sg * 0.17, -0.83, 0.05], [sg * 0.25, -0.87, 0.07], 0.75, 0]);
     });
     segs.push([[0, 0.48, 0], [0, -0.16, 0], 1, 1]);   // spinal cord
-    var half = [[0, 0.88], [0.12, 0.85], [0.21, 0.74], [0.21, 0.56], [0.11, 0.46], [0.08, 0.41], [0.24, 0.38], [0.32, 0.31], [0.41, 0.08], [0.5, -0.2], [0.45, -0.29], [0.38, -0.2], [0.3, 0.05], [0.24, 0.2], [0.2, 0.0], [0.2, -0.18], [0.23, -0.52], [0.23, -0.85], [0.29, -0.92], [0.12, -0.92], [0.1, -0.55], [0.03, -0.27], [0, -0.27]];
-    var out = chain(half.map(function (q) { return [q[0], q[1], 0]; }), 0.22, 0).concat(chain(mirror(half.map(function (q) { return [q[0], q[1], 0]; })), 0.22, 0));
-    var nerves = alongSegs(segs, r, 0.014), body = alongSegs(out, r, 0.01);
+    var nerves = alongSegs(segs, r, 0.014);
     return shape(function (j, pos, bright, hue) {
       if (j < n * 0.22) {   // brain
         var u = r() * 6.283, v = Math.acos(2 * r() - 1), rr = Math.cbrt(r());
         put(pos, j, 0.17 * rr * Math.sin(v) * Math.cos(u) * Z, (0.66 + 0.13 * rr * Math.cos(v)) * Z, 0.15 * rr * Math.sin(v) * Math.sin(u) * Z); bright[j] = 0.95; hue[j] = 1; return;
       }
-      if (j < n * 0.42) body(j, pos, bright, hue); else nerves(j, pos, bright, hue);
+      nerves(j, pos, bright, hue);
       pos[j * 3] *= Z; pos[j * 3 + 1] *= Z; pos[j * 3 + 2] *= Z;
     }, { spin: "sway" });
   })();
