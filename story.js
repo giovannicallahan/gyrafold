@@ -1,9 +1,9 @@
-/* Scroll story on the home page: one cloud of points that changes shape as the visitor scrolls past four steps,
-   drawn as liquid metal (the points melt into one reflective surface). Two stories:
-     cognition: brain -> neuron -> network -> signal          (brain from assets/brain-hero.bin, the rest drawn)
-     anatomy:   brain -> nervous system -> a pathway -> a scan (sampled from real data: assets/story-points.bin,
-                built by scripts/export_story_points.py from the Nervous system page's models and the atlas MRI)
-   WebGL when there is one, else plain dots on a 2D canvas. No libraries. */
+/* Scroll story on the home page: one cloud of points that changes shape as the visitor scrolls past four steps.
+     cognition: brain -> neuron -> network -> signal. A dense point cloud drawn on the GPU (40,000 points on phones,
+                up to 150,000 on desktop): assets/story-cog-a.bin and -b.bin, built by scripts/export_story_cloud.py.
+     anatomy:   brain -> nervous system -> a pathway -> a scan, drawn as liquid metal (the points melt into one
+                reflective surface), sampled from real data: assets/story-points.bin (scripts/export_story_points.py).
+   WebGL2 when there is one, else plain dots on a 2D canvas. No libraries. */
 (function () {
   "use strict";
   var sec = document.getElementById("story");
@@ -16,7 +16,7 @@
   var story = which(), steps = stepsOf(story);
   var still = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   var phone = window.innerWidth < 700;
-  var n = phone ? 3500 : 6000;
+  var n = phone ? 3500 : 6000;   // points for the liquid metal and the 2D fallback
 
   function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   var R = rng(907);
@@ -24,45 +24,21 @@
   for (var i = 0; i < n; i++) DELAY[i] = R();
   for (i = 0; i < n * 3; i++) PH[i] = R() * 6.283;
 
+  // a shape for the metal and the 2D dots: n points, each with a brightness and a colour (0 violet, 1 cyan)
   function shape(fill, opts) {
-    var s = { pos: new Float32Array(n * 3), bright: new Float32Array(n), hue: new Uint8Array(n), spin: "none", wave: false, blob: 1, scale: 1, smooth: 1 };   // blob: drop size; smooth: how much the resting metal flows together   // blob: how big each point's drop of metal is
+    var s = { pos: new Float32Array(n * 3), bright: new Float32Array(n), hue: new Uint8Array(n), spin: "none", wave: false, blob: 1, scale: 1, smooth: 1 };   // blob: drop size; smooth: how much the resting metal flows together
     for (var k in opts) s[k] = opts[k];
     for (var j = 0; j < n; j++) { s.bright[j] = 0.85; fill(j, s.pos, s.bright, s.hue); }
     return s;
   }
   function put(p, j, x, y, z) { p[j * 3] = x; p[j * 3 + 1] = y; p[j * 3 + 2] = z; }
+  var r0 = rng(11);
+  var egg = shape(function (j, pos) { var u = r0() * 6.283, v = Math.acos(2 * r0() - 1); put(pos, j, 0.95 * Math.sin(v) * Math.cos(u), 0.62 * Math.cos(v), 0.7 * Math.sin(v) * Math.sin(u)); }, { spin: "full", blob: 2.5 });   // stands in until the data loads
 
-  // points on the surfaces of tubes [a, b, radius at a, radius at b, bright, hue] and balls [centre, radius, bright, hue],
-  // spread by surface area, so every part reads as a solid once the points melt together
-  function solids(tubes, balls, r) {
-    var parts = [], tot = 0;
-    tubes.forEach(function (t) { var L = Math.hypot(t[1][0] - t[0][0], t[1][1] - t[0][1], t[1][2] - t[0][2]); var w = L * (t[2] + t[3]) * Math.PI + 1e-6; parts.push([0, t, w, L || 1e-6]); tot += w; });
-    balls.forEach(function (b) { var w = 4 * Math.PI * b[1] * b[1]; parts.push([1, b, w]); tot += w; });
-    var cum = [], c = 0; parts.forEach(function (p) { c += p[2]; cum.push(c); });
-    return function (j, pos, bright, hue) {
-      var a = r() * tot, lo = 0, hi = cum.length - 1;
-      while (lo < hi) { var m = (lo + hi) >> 1; if (cum[m] < a) lo = m + 1; else hi = m; }
-      var p = parts[lo], g = p[1];
-      if (p[0] === 1) {
-        var u = r() * 6.283, v = Math.acos(2 * r() - 1);
-        put(pos, j, g[0][0] + g[1] * Math.sin(v) * Math.cos(u), g[0][1] + g[1] * Math.cos(v), g[0][2] + g[1] * Math.sin(v) * Math.sin(u));
-        bright[j] = g[2]; hue[j] = g[3]; return;
-      }
-      var f = r(), dx = (g[1][0] - g[0][0]) / p[3], dy = (g[1][1] - g[0][1]) / p[3], dz = (g[1][2] - g[0][2]) / p[3];
-      var e1 = Math.abs(dx) < 0.9 ? [0, dz, -dy] : [-dz, 0, dx], l1 = Math.hypot(e1[0], e1[1], e1[2]) || 1;   // two directions across the tube
-      e1 = [e1[0] / l1, e1[1] / l1, e1[2] / l1];
-      var e2 = [dy * e1[2] - dz * e1[1], dz * e1[0] - dx * e1[2], dx * e1[1] - dy * e1[0]];
-      var th = r() * 6.283, rad = g[2] + (g[3] - g[2]) * f, cs = Math.cos(th) * rad, sn = Math.sin(th) * rad;
-      put(pos, j, g[0][0] + (g[1][0] - g[0][0]) * f + e1[0] * cs + e2[0] * sn, g[0][1] + (g[1][1] - g[0][1]) * f + e1[1] * cs + e2[1] * sn, g[0][2] + (g[1][2] - g[0][2]) * f + e1[2] * cs + e2[2] * sn);
-      bright[j] = g[4]; hue[j] = g[5];
-    };
-  }
-
-  // 1. brain: points on the site's own mesh (assets/brain-hero.bin); an egg until it loads
+  // anatomy brain: random points on the site's own mesh (assets/brain-hero.bin), as before the cognition cloud
   function brainFrom(tri) {
     var r = rng(11);
-    return shape(function (j, pos, bright, hue) {
-      if (!tri) { var u = r() * 6.283, v = Math.acos(2 * r() - 1); put(pos, j, 0.95 * Math.sin(v) * Math.cos(u), 0.62 * Math.cos(v), 0.7 * Math.sin(v) * Math.sin(u)); return; }
+    return shape(function (j, pos) {
       var P = tri.P, I = tri.I, cum = tri.cum, a = r() * tri.total, lo = 0, hi = cum.length - 1;
       while (lo < hi) { var m = (lo + hi) >> 1; if (cum[m] < a) lo = m + 1; else hi = m; }
       var s = r(), t = r(); if (s + t > 1) { s = 1 - s; t = 1 - t; }
@@ -70,68 +46,7 @@
       put(pos, j, -p(1) * 0.95, p(2) * 0.95, p(0) * 0.95);   // seen from the left
     }, { spin: "full", blob: 2.5 });
   }
-  var brain = brainFrom(null);
-
-  // 2. one neuron: a cell body, tapering dendrites that branch and bend, an axon in myelin with gaps between
-  //    the sheaths, and end branches with small swellings. Drawn, not measured.
-  var neuron = (function () {
-    var r = rng(23), tubes = [], balls = [], soma = [-0.52, 0.04, 0];
-    function grow(p, d, rad, depth, steps) {
-      for (var k = 0; k < steps; k++) {
-        var turn = (r() - 0.5) * 0.5, c = Math.cos(turn), s = Math.sin(turn);
-        d = [d[0] * c - d[1] * s, d[0] * s + d[1] * c, d[2] + (r() - 0.5) * 0.25]; var l = Math.hypot(d[0], d[1], d[2]); d = [d[0] / l, d[1] / l, d[2] / l];
-        var len = 0.028 + r() * 0.012, q = [p[0] + d[0] * len, p[1] + d[1] * len, p[2] + d[2] * len], r2 = Math.max(0.0045, rad * 0.9);
-        tubes.push([p, q, rad, r2, 0.85, 0]); p = q; rad = r2;
-        if (depth < 3 && k > 2 && r() < 0.22) {
-          var a = (r() < 0.5 ? -1 : 1) * (0.45 + r() * 0.35), ca = Math.cos(a), sa = Math.sin(a);
-          grow(p, [d[0] * ca - d[1] * sa, d[0] * sa + d[1] * ca, d[2]], rad * 0.75, depth + 1, Math.max(3, steps - k - 1));
-        }
-      }
-    }
-    for (var k = 0; k < 7; k++) {
-      var a = Math.PI * 0.5 + k / 6 * Math.PI + (r() - 0.5) * 0.35, d = [Math.cos(a), Math.sin(a), (r() - 0.5) * 0.5];
-      grow([soma[0] + d[0] * 0.07, soma[1] + d[1] * 0.07, soma[2]], d, 0.024, 0, 11 + (r() * 6 | 0));
-    }
-    balls.push([soma, 0.085, 0.95, 0]);
-    var x = soma[0] + 0.07, y = soma[1], path = [];
-    tubes.push([[x, y, 0], [x + 0.07, y, 0], 0.03, 0.011, 0.95, 1]);            // the axon hillock, tapering
-    x += 0.07; path.push([x, y, 0]);
-    for (k = 0; k < 9; k++) {                                                    // sheaths, each ending at a short bare node
-      var x2 = x + 0.115, y2 = soma[1] + Math.sin((x2 + 0.5) * 3.2) * 0.07;
-      tubes.push([[x, y, 0], [x + 0.008, y + (y2 - y) * 0.07, 0], 0.011, 0.02, 1, 1]);
-      tubes.push([[x + 0.008, y + (y2 - y) * 0.07, 0], [x2 - 0.012, y2 - (y2 - y) * 0.1, 0], 0.02, 0.02, 1, 1]);
-      tubes.push([[x2 - 0.012, y2 - (y2 - y) * 0.1, 0], [x2, y2, 0], 0.02, 0.009, 1, 1]);
-      x = x2; y = y2; path.push([x, y, 0]);
-    }
-    for (k = 0; k < 5; k++) {                                                    // end branches and their swellings
-      a = -0.8 + k * 0.4; var e = [x + Math.cos(a) * 0.12, y + Math.sin(a) * 0.12, (r() - 0.5) * 0.05];
-      tubes.push([[x, y, 0], e, 0.009, 0.006, 1, 1]); balls.push([e, 0.018, 1, 1]);
-    }
-    var s = shape(solids(tubes, balls, r), { spin: "sway", scale: 1.22 });
-    s.route = path;
-    return s;
-  })();
-
-  // 3. a small network: balls in 4 layers, thin wires between neighbouring layers
-  var network = (function () {
-    var r = rng(29), L = [4, 6, 6, 3], nodes = [], tubes = [], balls = [];
-    L.forEach(function (cnt, li) {
-      for (var k = 0; k < cnt; k++) nodes.push([-0.85 + li * (1.7 / (L.length - 1)), (k - (cnt - 1) / 2) * 0.24, (r() - 0.5) * 0.25, li]);
-    });
-    nodes.forEach(function (a) { balls.push([[a[0], a[1], a[2]], 0.052, 1, 1]); nodes.forEach(function (b) { if (b[3] === a[3] + 1) tubes.push([a, b, 0.01, 0.01, 0.6, 0]); }); });
-    return shape(solids(tubes, balls, r), { spin: "sway", blob: 1.2 });
-  })();
-
-  // 4. the signal: 8 wavy wires; the bottom two carry a stronger, regular wave (as in the signal demo)
-  var lines = (function () {
-    var r = rng(31);
-    return shape(function (j, pos, bright, hue) {
-      var row = j % 8, u = r() * 6.283, rad = row >= 6 ? 0.012 : 0.008;
-      put(pos, j, -1 + r() * 2, 0.72 - row * 0.205 + Math.cos(u) * rad, Math.sin(u) * rad); hue[j] = row >= 6 ? 1 : 0; bright[j] = row >= 6 ? 0.95 : 0.7;
-    }, { wave: true, blob: 1.1 });
-  })();
-
-  // anatomy: real data, once assets/story-points.bin has loaded; the brain stands in until then
+  // anatomy: real data, once assets/story-points.bin has loaded
   function fromData(view, nn, route, spin, blob, smooth) {
     var s = shape(function (j, pos, bright, hue) {
       var o = (j % nn) * 8;
@@ -141,22 +56,32 @@
     s.route = route;
     return s;
   }
+  // cognition: an even sample of the GPU cloud, for the metal while the path changes and for the 2D fallback
+  var COG_OPTS = [{ spin: "full", blob: 2.5 }, { spin: "sway" }, { spin: "sway", blob: 1.2 }, { wave: true, blob: 1.1 }];
+  function fromCloud(c, k) {
+    var p = c.shapes[k].pos, col = c.shapes[k].col, m = c.core;
+    return shape(function (j, pos, bright, hue) {
+      var i = Math.floor(j * m / n);
+      put(pos, j, p[i * 3], p[i * 3 + 1], p[i * 3 + 2]); hue[j] = col[i] >> 7; bright[j] = (col[i] & 127) / 127;
+    }, COG_OPTS[k]);
+  }
 
-  var SETS = { cog: [brain, neuron, network, lines], anat: [brain, brain, brain, brain] };
+  var SETS = { cog: [egg, egg, egg, egg], anat: [egg, egg, egg, egg] };
   var SHAPES = SETS[story];
 
-  // ── where each point is, for a shape at a moment ──
-  function spinAt(s, now) { return s.spin === "full" ? now * 0.00022 : s.spin === "sway" ? Math.sin(now * 0.0004) * 0.4 : 0; }
+  // ── where each point is, for a shape at a moment (the GPU cloud does the same in its vertex shader) ──
+  var SPIN = ["full", "sway", "sway", "none"], KG = [1, 0.4, 0.8, 0.55];   // per shape: spin, and how bright each point is (thin shapes pack points closer)
+  function spinAt(s, now) { return s === "full" ? now * 0.00022 : s === "sway" ? Math.sin(now * 0.0004) * 0.4 : 0; }
   function world(s, j, now, out) {
     var x = s.pos[j * 3], y = s.pos[j * 3 + 1], z = s.pos[j * 3 + 2];
-    if (s.wave) { var row = j % 8, big = row >= 6; y += (big ? 0.06 : 0.025) * Math.sin(x * (big ? 26 : 13) + now * 0.004 + row * 1.7) + 0.006 * Math.sin(x * 61 + now * 0.009 + PH[j]); }
-    var a = spinAt(s, now), c = Math.cos(a), si = Math.sin(a);
+    if (s.wave) { var row = Math.round((0.72 - y) / 0.205), big = row >= 6; y += (big ? 0.06 : 0.025) * Math.sin(x * (big ? 26 : 13) + now * 0.004 + row * 1.7); }
+    var a = spinAt(s.spin, now), c = Math.cos(a), si = Math.sin(a);
     var sc = s.scale;
     out[0] = (x * c + z * si) * sc; out[1] = y * sc; out[2] = (-x * si + z * c) * sc;
   }
 
   // ── scroll -> progress (0 .. 3): which two steps the reading line sits between, and how far ──
-  var target = 0, shown = 0, visible = false, raf = 0, clock = 0, last = 0, stirred = 0;
+  var target = 0, shown = 0, visible = false, raf = 0, clock = 0, last = 0, stirred = 0, chained = false;
   var SETTLE = 4000;   // ambient motion stops this long after the last scroll, so nothing moves for long while someone reads
   function readLine() { return window.innerWidth < 760 ? window.innerHeight * 0.72 : window.innerHeight * 0.5; }
   function readScroll() {
@@ -174,7 +99,7 @@
   function rgbOf(v) { var p = css(v).split(",").map(Number); return p.length === 3 && p.every(isFinite) ? [p[0] / 255, p[1] / 255, p[2] / 255] : [0.6, 0.6, 0.7]; }
   function ease(p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
   var A = [0, 0, 0], B = [0, 0, 0], P0 = [0, 0, 0, 0, 0, 1], P1 = [0, 0, 0, 0, 0, 1];
-  // one point of a story at a scroll position: x, y, z, brightness, colour (0 or 1)
+  // one point of a story at a scroll position: x, y, z, brightness, colour (0 or 1), drop size
   function pointAt(set, sh, j, calm, out) {
     var from = Math.min(set.length - 2, Math.floor(sh)), t = Math.max(0, Math.min(1, sh - from)), sa = set[from], sb = set[from + 1];
     world(sa, j, clock, A); world(sb, j, clock, B);
@@ -189,17 +114,20 @@
     out[5] = da + (db - da) * u;
   }
 
-  // ── liquid metal in true 3D (WebGL2): every point is drawn as a small sphere with its real depth, the depth is
-  //    smoothed so the spheres flow into one surface (a little at rest, a lot while the shape is changing), and the
-  //    surface is lit with a chrome reflection rendered in Blender (assets/story-matcap.webp, scripts/make_story_matcap.py) ──
-  var EXTRA = 3;   // the moving beads on an axon or a pathway
+  // ── WebGL2: liquid metal for anatomy, a point cloud for cognition ──
+  var EXTRA = 3;   // the moving beads on a pathway
   function initGL() {
     var g = cv.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
     if (!g || !g.getExtension("EXT_color_buffer_float")) return null;
     var V = "#version 300 es\n", F = V + "precision highp float;precision highp sampler2D;\n";
     function sh(type, src) { var s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s); if (!g.getShaderParameter(s, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(s)); return s; }
     function prog(vs, fs) { var p = g.createProgram(); g.attachShader(p, sh(g.VERTEX_SHADER, vs)); g.attachShader(p, sh(g.FRAGMENT_SHADER, fs)); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(p)); return p; }
+    function U(p, names) { var o = {}; names.split(" ").forEach(function (nm) { o[nm] = g.getUniformLocation(p, nm); }); return o; }
     var FULL = V + "void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0.,1.);}";   // one triangle over the screen
+
+    // ── liquid metal in true 3D: every point is drawn as a small sphere with its real depth, the depth is smoothed so
+    //    the spheres flow into one surface (a little at rest, a lot while the shape is changing), and the surface is lit
+    //    with a chrome reflection rendered in Blender (assets/story-matcap.webp, scripts/make_story_matcap.py) ──
     // 1. spheres: depth (css px, smaller is nearer), colour, brightness, coverage
     var splat = prog(
       V + "in vec2 aP;in vec4 aD;uniform vec2 res;uniform float q;out vec4 v;" +
@@ -215,7 +143,7 @@
       "float w=exp(-f*f*2.5);if(c.a>.01&&s.a>.01){float dz=s.r/s.a-zc;w*=exp(-dz*dz/(2.*sz*sz));}acc+=w*s;ws+=w;}o=acc/ws;}");
     // 3. light the surface: its slope from the smoothed depth, its colour from the chrome ball
     var shade = prog(FULL,
-      F + "uniform sampler2D t;uniform sampler2D mc;uniform float q;uniform float hasMc;uniform vec3 c0;uniform vec3 c1;out vec4 o;" +
+      F + "uniform sampler2D t;uniform sampler2D mc;uniform float q;uniform float hasMc;uniform float fade;uniform vec3 c0;uniform vec3 c1;out vec4 o;" +
       "float Z(vec4 s,float z0){return s.a>.05?s.r/s.a:z0;}" +
       "void main(){ivec2 p=ivec2(gl_FragCoord.xy),m=textureSize(t,0)-1,X=ivec2(1,0),Y=ivec2(0,1);vec4 s=texelFetch(t,p,0);float a=s.a;if(a<.12){o=vec4(0.);return;}" +
       "float z=s.r/a,hue=clamp(s.g/a,0.,1.),br=clamp(s.b/a,0.,1.);" +
@@ -224,7 +152,34 @@
       "vec3 n=normalize(vec3(dx-ax*1.6,-dy-ay*1.6,1.));" +   // the depth grows downward on screen, the texture rows upward
       "float l=hasMc>.5?texture(mc,n.xy*.49+.5).r:(.25+.75*pow(max(dot(n,normalize(vec3(-.4,.55,1.))),0.),3.));" +
       "vec3 tint=mix(c0,c1,hue);vec3 col=l*mix(vec3(1.),tint*1.55,.62)+pow(l,6.)*.35;col*=.4+.6*br;" +
-      "float al=smoothstep(.12,.5,a);o=vec4(col*al,al);}");
+      "float al=smoothstep(.12,.5,a)*fade;o=vec4(col*al,al);}");
+
+    // ── the point cloud: every shape's positions sit in GPU buffers; the vertex shader blends the current shape into the
+    //    next with each point's own delay, adds a curl-noise drift mid-change, and sizes and dims each point by depth ──
+    var cloud = prog(
+      V + "in vec3 aA;in vec3 aB;in float cA;in float cB;" +
+      "uniform vec2 res;uniform vec2 cen;uniform float S;uniform float q;uniform float t;uniform float clock;uniform vec2 spin;uniform vec2 kind;uniform vec2 gk;" +
+      "uniform float gain;uniform float fade;uniform float scatter;uniform float calm;uniform vec3 c0;uniform vec3 c1;out vec4 vC;" +
+      "float h(float n){return fract(sin(n*.0137+1.7)*43758.5453);}" +
+      "vec3 rot(vec3 p,float a){float c=cos(a),s=sin(a);return vec3(p.x*c+p.z*s,p.y,-p.x*s+p.z*c);}" +
+      "vec3 wave(vec3 p,float k){if(k>2.5){float r=floor((.72-p.y)/.205+.5),b=step(5.5,r);p.y+=mix(.025,.06,b)*sin(p.x*mix(13.,26.,b)+clock*.004+r*1.7);}return p;}" +
+      // two layers of a field with no divergence (the curl of sines), so the drift swirls instead of spreading
+      "vec3 curl(vec3 p,float T){return -vec3(cos(1.7*p.z+T),cos(1.7*p.x+T*1.3+2.),cos(1.7*p.y+T*.7+4.))+.5*vec3(cos(3.3*p.y+T*1.1+1.),cos(3.3*p.z+T*.9+3.),cos(3.3*p.x+T*1.2+5.));}" +
+      // signals: pulses run along the axon (neuron) and sweep through the layers (network)
+      "float pulse(float k,vec3 p,float cy){if(k>.5&&k<1.5){float x=(p.x+.55)/1.5,s=0.;for(int i=0;i<3;i++){float d=x-fract(clock*.0004+float(i)/3.);s+=exp(-d*d*200.);}return s*cy;}" +
+      "if(k>1.5&&k<2.5){float d=(p.x+.85)/1.7-fract(clock*.00025);return exp(-d*d*90.)*(.6+.4*cy);}return 0.;}" +
+      "void main(){float id=float(gl_VertexID),d=h(id);" +
+      "vec3 A=rot(wave(aA,kind.x),spin.x),B=rot(wave(aB,kind.y),spin.y);" +
+      "float u=clamp(t*1.5-(d*.7+clamp(aA.x*.5+.5,0.,1.)*.3)*.5,0.,1.);u=u<.5?4.*u*u*u:1.-pow(-2.*u+2.,3.)/2.;" +
+      "float mid=max(sin(3.14159*u)*(1.-calm),scatter);vec3 P=mix(A,B,u);" +
+      "P+=curl(P*1.2,clock*.0006)*.07*mid+(vec3(h(id+1.),h(id+2.),h(id+3.))-.5)*.3*mid*mid;" +
+      "float ps=1./(1.+P.z*.35);vec2 sp=cen+vec2(P.x,-P.y)*S*ps;gl_Position=vec4(sp.x/res.x*2.-1.,1.-sp.y/res.y*2.,0.,1.);" +
+      "gl_PointSize=mix(1.,2.,clamp(.55-P.z*.6,0.,1.))*q;" +
+      "float va=cA*255.,vb=cB*255.,ha=step(127.5,va),hb=step(127.5,vb),hue=mix(ha,hb,u),br=mix(mod(va,128.),mod(vb,128.),u)/127.;" +
+      "float glow=(pulse(kind.x,aA,ha)*(1.-u)+pulse(kind.y,aB,hb)*u)*(1.-mid)*(1.-calm);" +
+      "float a=gain*mix(gk.x,gk.y,u)*br*clamp(.8-P.z*.5,.3,1.1)*(1.+glow*2.5)*fade;vC=vec4(mix(c0,c1,clamp(hue+glow,0.,1.))*a,a);}",
+      F + "in vec4 vC;out vec4 o;void main(){vec2 c=gl_PointCoord*2.-1.;float r=dot(c,c);if(r>1.)discard;o=vC*exp(-r*2.5);}");
+
     function tex() { var t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); [g.TEXTURE_MIN_FILTER, g.TEXTURE_MAG_FILTER].forEach(function (k) { g.texParameteri(g.TEXTURE_2D, k, g.NEAREST); }); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); return t; }
     var T = [tex(), tex()], FB = [g.createFramebuffer(), g.createFramebuffer()], depth = g.createRenderbuffer(), fw = 0, fh = 0;
     function size(W, H) {
@@ -242,27 +197,37 @@
     var mc = g.createTexture(), hasMc = 0, img = new Image();
     g.bindTexture(g.TEXTURE_2D, mc); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array([128, 128, 128, 255]));
     img.onload = function () {
-      g.activeTexture(g.TEXTURE1); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, true);
+      if (!GL || g.isContextLost()) return;
+      g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, mc); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, true);
       g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, img); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, false);
       g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.activeTexture(g.TEXTURE0);
       hasMc = 1; wake();
     };
-    img.src = "./assets/story-matcap.webp";
-    function U(p, names) { var o = {}; names.split(" ").forEach(function (nm) { o[nm] = g.getUniformLocation(p, nm); }); return o; }
-    var uS = U(splat, "res q span"), uB = U(blur, "dir rad sz"), uH = U(shade, "q hasMc c0 c1");
+    var uS = U(splat, "res q span"), uB = U(blur, "dir rad sz"), uH = U(shade, "q hasMc fade c0 c1");
+    var uC = U(cloud, "res cen S q t clock spin kind gk gain fade scatter calm c0 c1");
     g.useProgram(shade); g.uniform1i(g.getUniformLocation(shade, "mc"), 1);   // the chrome ball on unit 1; the depth stays on unit 0
     g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, mc); g.activeTexture(g.TEXTURE0);
+    var vaoM = g.createVertexArray(), vaoC = g.createVertexArray();
     var buf = g.createBuffer(), aP = g.getAttribLocation(splat, "aP"), aD = g.getAttribLocation(splat, "aD");
-    g.bindBuffer(g.ARRAY_BUFFER, buf); g.enableVertexAttribArray(aP); g.enableVertexAttribArray(aD);
+    g.bindVertexArray(vaoM); g.bindBuffer(g.ARRAY_BUFFER, buf); g.enableVertexAttribArray(aP); g.enableVertexAttribArray(aD);
     g.vertexAttribPointer(aP, 2, g.FLOAT, false, 24, 0); g.vertexAttribPointer(aD, 4, g.FLOAT, false, 24, 8);
+    var L = ["aA", "aB", "cA", "cB"].map(function (nm) { return g.getAttribLocation(cloud, nm); });
+    g.bindVertexArray(vaoC); L.forEach(function (l) { g.enableVertexAttribArray(l); }); g.bindVertexArray(null);
+    var CB = [];   // per shape: positions, colour bytes
     g.depthFunc(g.LESS);
-    size(4, 4);   // fails here, before anything is shown, where float targets cannot be drawn to
+    size(4, 4); img.src = "./assets/story-matcap.webp";   // fails here, before anything is shown, where float targets cannot be drawn to
     return {
-      // data: per point x, y (css px), depth (css px), radius (css px), colour (0..1), brightness
-      draw: function (data, count, w, h, q, span, u, melt, smooth, c0, c1) {
+      // canvas sized and cleared for this frame
+      begin: function (w, h, q) {
         var W = Math.max(1, Math.round(w * q)), H = Math.max(1, Math.round(h * q));
         if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-        size(W, H); g.viewport(0, 0, W, H);
+        g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, W, H); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT);
+        return [W, H];
+      },
+      // metal. data: per point x, y (css px), depth (css px), radius (css px), colour (0..1), brightness
+      metal: function (data, count, w, h, q, span, u, melt, smooth, c0, c1, fade) {
+        var W = cv.width, H = cv.height;
+        g.activeTexture(g.TEXTURE0); size(W, H); g.viewport(0, 0, W, H); g.bindVertexArray(vaoM); g.bindBuffer(g.ARRAY_BUFFER, buf);
         g.bindFramebuffer(g.FRAMEBUFFER, FB[0]); g.enable(g.DEPTH_TEST); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
         g.useProgram(splat); g.uniform2f(uS.res, w, h); g.uniform1f(uS.q, q); g.uniform1f(uS.span, span);
         g.bufferData(g.ARRAY_BUFFER, data.subarray(0, count * 6), g.DYNAMIC_DRAW);
@@ -271,8 +236,32 @@
         g.bindFramebuffer(g.FRAMEBUFFER, FB[1]); g.bindTexture(g.TEXTURE_2D, T[0]); g.uniform2f(uB.dir, 1, 0); g.drawArrays(g.TRIANGLES, 0, 3);
         g.bindFramebuffer(g.FRAMEBUFFER, FB[0]); g.bindTexture(g.TEXTURE_2D, T[1]); g.uniform2f(uB.dir, 0, 1); g.drawArrays(g.TRIANGLES, 0, 3);
         g.bindFramebuffer(g.FRAMEBUFFER, null); g.useProgram(shade); g.bindTexture(g.TEXTURE_2D, T[0]);
-        g.uniform1f(uH.q, q); g.uniform1f(uH.hasMc, hasMc); g.uniform3fv(uH.c0, c0); g.uniform3fv(uH.c1, c1);
-        g.drawArrays(g.TRIANGLES, 0, 3);
+        g.uniform1f(uH.q, q); g.uniform1f(uH.hasMc, hasMc); g.uniform1f(uH.fade, fade); g.uniform3fv(uH.c0, c0); g.uniform3fv(uH.c1, c1);
+        g.drawArrays(g.TRIANGLES, 0, 3); g.bindVertexArray(null);
+      },
+      // the cloud's shapes, once loaded: Float32 positions and colour bytes per shape
+      upload: function (c) {
+        c.shapes.forEach(function (s, k) {
+          if (!CB[k]) CB[k] = [g.createBuffer(), g.createBuffer()];
+          g.bindBuffer(g.ARRAY_BUFFER, CB[k][0]); g.bufferData(g.ARRAY_BUFFER, s.pos, g.STATIC_DRAW);
+          g.bindBuffer(g.ARRAY_BUFFER, CB[k][1]); g.bufferData(g.ARRAY_BUFFER, s.col, g.STATIC_DRAW);
+        });
+        if (g.getError() === g.OUT_OF_MEMORY) throw new Error("no room for the cloud");
+      },
+      // p: from, t, count, w, h, q, S, cx, cy, spinA, spinB, gain, fade, scatter, calm, c0, c1
+      cloud: function (p) {
+        g.bindFramebuffer(g.FRAMEBUFFER, null); g.useProgram(cloud); g.bindVertexArray(vaoC);
+        [[0, p.from, 0], [1, p.from + 1, 0], [2, p.from, 1], [3, p.from + 1, 1]].forEach(function (e) {
+          g.bindBuffer(g.ARRAY_BUFFER, CB[e[1]][e[2]]);
+          if (e[2]) g.vertexAttribPointer(L[e[0]], 1, g.UNSIGNED_BYTE, true, 0, 0); else g.vertexAttribPointer(L[e[0]], 3, g.FLOAT, false, 0, 0);
+        });
+        g.uniform2f(uC.res, p.w, p.h); g.uniform2f(uC.cen, p.cx, p.cy); g.uniform1f(uC.S, p.S); g.uniform1f(uC.q, p.q);
+        g.uniform1f(uC.t, p.t); g.uniform1f(uC.clock, p.clock); g.uniform2f(uC.spin, p.spinA, p.spinB); g.uniform2f(uC.kind, p.from, p.from + 1); g.uniform2f(uC.gk, KG[p.from], KG[p.from + 1]);
+        g.uniform1f(uC.gain, p.gain); g.uniform1f(uC.fade, p.fade); g.uniform1f(uC.scatter, p.scatter); g.uniform1f(uC.calm, p.calm);
+        g.uniform3fv(uC.c0, p.c0); g.uniform3fv(uC.c1, p.c1);
+        g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE);   // overlapping points add up to a soft glow
+        g.drawArrays(g.POINTS, 0, p.count);
+        g.disable(g.BLEND); g.bindVertexArray(null);
       }
     };
   }
@@ -280,23 +269,39 @@
   // plain dots on a 2D canvas: where WebGL2 is missing, its context is lost, or drawing fails.
   // A canvas that has had a WebGL context cannot draw in 2D, so a fresh one takes its place.
   function to2D() {
-    GL = null; var fresh = cv.cloneNode(false); cv.parentNode.replaceChild(fresh, cv); cv = fresh;
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    if (GL) { var og = cv.getContext("webgl2"), lose = og && og.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext(); }
+    GL = null; CLOUD = null; var fresh = cv.cloneNode(false); cv.parentNode.replaceChild(fresh, cv); cv = fresh;
     ctx = cv.getContext("2d"); if (!ctx && stage) stage.hidden = true;   // no canvas at all: the cards still read on their own
-    raf = 0; wake();
+    if (ctx) wake();
   }
   try { GL = initGL(); } catch (e) { GL = null; }
-  if (GL) cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); to2D(); });
+  if (GL) cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (GL) to2D(); }, { once: true });
+
+  // ── the cloud's size: phones draw 40,000 points, desktops up to 150,000; if frames run long, fewer ──
+  var CLOUD = null, calmUntil = 0, TIERS = phone ? [40000, 20000] : [150000, 100000, 60000, 40000, 20000], tier = 0, times = [];
+  function govern(dt, now, drawn) {
+    if (now < calmUntil || dt > 1000) { times = []; return; }   // dt > 1000: the page was paused, not slow   // loading and unpacking are not a fair test
+    times.push(dt); if (times.length < 45) return;
+    var avg = times.reduce(function (a, b) { return a + b; }, 0) / times.length; times = [];
+    cv.dataset.ms = avg.toFixed(1);   // the measured frame time, for checks
+    if (avg > 24) while (tier < TIERS.length - 1 && TIERS[tier] >= drawn) tier++;
+  }
 
   var VERTS = new Float32Array((n + EXTRA) * 6);   // per point: x, y, depth, radius (css px), colour, brightness
   var buckets = [0, 1].map(function () { return [0, 1, 2, 3, 4, 5].map(function () { return []; }); });
   var COLORS = null;
-  function colors() { if (!COLORS) COLORS = [rgbOf("--violet-rgb"), rgbOf("--cyan-rgb")]; return COLORS; }
+  function colors() {
+    if (!COLORS) { var v = rgbOf("--violet-rgb"), c = rgbOf("--cyan-rgb"); COLORS = [v, c, [0.45 * v[0] + 0.55, 0.45 * v[1] + 0.55, 0.45 * v[2] + 0.55]]; }
+    return COLORS;
+  }
 
+  var oldSet = null, oldShown = 0, swapAt = -1e9, SWAP = 1500;
   function frame(now) {
     raf = 0;
-    var calm = still.matches;
+    var calm = still.matches, dt = now - last, chain = chained; chained = false;
     var gliding = Math.abs(target - shown) > 0.0005, active = !calm && (gliding || now - stirred < SETTLE);
-    if (active) clock += Math.min(100, Math.max(0, now - last));
+    if (active) clock += Math.min(100, Math.max(0, dt));
     last = now;
     shown = calm ? target : shown + (target - shown) * 0.09;
     if (Math.abs(target - shown) < 0.0005) shown = target;
@@ -304,51 +309,76 @@
     if (!w || !h) return;
     if (ctx && (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr))) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
 
-    var swapT = calm ? 1 : Math.min(1, (now - swapAt) / SWAP), swapping = swapT < 1 && oldSet;
+    var swapT = calm ? 1 : Math.max(0, Math.min(1, (now - swapAt) / SWAP)), swapping = swapT < 1 && oldSet;
     if (swapping) active = true;
+    // the cloud draws cognition; the metal draws anatomy, and carries the shape while the path changes
+    var useCloud = !!(GL && CLOUD), cloudA = 0, metalA = 1, scatter = 0;
+    if (useCloud) {
+      if (!swapping) { cloudA = story === "cog" ? 1 : 0; metalA = 1 - cloudA; }
+      else if (story === "cog") { metalA = swapT < 0.5 ? 1 : 1 - (swapT - 0.5) * 2; cloudA = 1 - metalA; scatter = metalA; }   // the metal melts into the brain, then the cloud takes over
+      else { cloudA = Math.max(0, 1 - swapT * 2); scatter = 1 - cloudA; metalA = Math.min(1, swapT * 2); }                   // the cloud scatters as the metal gathers
+    }
     // how molten the metal is: most halfway between two shapes, solid at each one
     var fr = shown - Math.floor(shown), melt = calm ? 0 : Math.sin(Math.PI * fr);
     if (swapping) melt = Math.max(melt, Math.sin(Math.PI * swapT));
     var f0 = Math.min(SHAPES.length - 2, Math.floor(shown)), smooth = SHAPES[f0].smooth + (SHAPES[f0 + 1].smooth - SHAPES[f0].smooth) * ease(Math.max(0, Math.min(1, shown - f0)));
     var S = Math.min(w * 0.44, h * 0.6), base = S * (phone ? 0.021 : 0.016) * (1 + 0.9 * melt), cx = w / 2, cy = h / 2, count = 0, b, k;
-    if (ctx) for (b = 0; b < 2; b++) for (k = 0; k < 6; k++) buckets[b][k].length = 0;
-    for (var j = 0; j < n; j++) {
-      pointAt(SHAPES, shown, j, calm, P1);
-      if (swapping) {   // melting from the other story: the same stagger and swirl as a scroll step
-        pointAt(oldSet, oldShown, j, calm, P0);
-        var v = ease(Math.max(0, Math.min(1, swapT * 1.5 - DELAY[j] * 0.5))), sw = Math.sin(Math.PI * v) * 0.3;
-        for (var e = 0; e < 4; e++) P1[e] = P0[e] + (P1[e] - P0[e]) * v;
-        P1[5] = P0[5] + (P1[5] - P0[5]) * v;
-        P1[0] += sw * Math.sin(clock * 0.0013 + PH[j * 3]); P1[1] += sw * Math.cos(clock * 0.0011 + PH[j * 3 + 1]);
-        if (v <= 0.5) P1[4] = P0[4];
+    var beads = [];
+    if (metalA > 0 || ctx) {   // per-point work only for the metal and the 2D dots
+      if (ctx) for (b = 0; b < 2; b++) for (k = 0; k < 6; k++) buckets[b][k].length = 0;
+      for (var j = 0; j < n; j++) {
+        pointAt(SHAPES, shown, j, calm, P1);
+        if (swapping) {   // melting from the other story: the same stagger and swirl as a scroll step
+          pointAt(oldSet, oldShown, j, calm, P0);
+          var v = ease(Math.max(0, Math.min(1, swapT * 1.5 - DELAY[j] * 0.5))), sw = Math.sin(Math.PI * v) * 0.3;
+          for (var e = 0; e < 4; e++) P1[e] = P0[e] + (P1[e] - P0[e]) * v;
+          P1[5] = P0[5] + (P1[5] - P0[5]) * v;
+          P1[0] += sw * Math.sin(clock * 0.0013 + PH[j * 3]); P1[1] += sw * Math.cos(clock * 0.0011 + PH[j * 3 + 1]);
+          if (v <= 0.5) P1[4] = P0[4];
+        }
+        var x = P1[0], y = P1[1], z = P1[2], br = P1[3];
+        var ps = 1 / (1 + z * 0.35), X = cx + x * S * ps, Y = cy - y * S * ps;
+        if (ctx) { buckets[P1[4]][Math.max(0, Math.min(5, Math.floor(br * Math.max(0.35, Math.min(1, 0.75 - z * 0.3)) * 6)))].push(X, Y); continue; }
+        var o = count * 6; VERTS[o] = X; VERTS[o + 1] = Y; VERTS[o + 2] = z * S; VERTS[o + 3] = base * P1[5] * ps; VERTS[o + 4] = P1[4]; VERTS[o + 5] = br; count++;
       }
-      var x = P1[0], y = P1[1], z = P1[2], br = P1[3];
-      var ps = 1 / (1 + z * 0.35), X = cx + x * S * ps, Y = cy - y * S * ps;
-      if (ctx) { buckets[P1[4]][Math.max(0, Math.min(5, Math.floor(br * Math.max(0.35, Math.min(1, 0.75 - z * 0.3)) * 6)))].push(X, Y); continue; }
-      var o = count * 6; VERTS[o] = X; VERTS[o + 1] = Y; VERTS[o + 2] = z * S; VERTS[o + 3] = base * P1[5] * ps; VERTS[o + 4] = P1[4]; VERTS[o + 5] = br; count++;
-    }
-    // at rest on the neuron or the pathway: three beads run along it, from start to end
-    var rest = !swapping && !calm && active && shown === Math.round(shown) ? SHAPES[shown] : null, beads = [];
-    if (rest && rest.route && rest.route.length > 1) {
-      var rt = rest.route, a = spinAt(rest, clock), c = Math.cos(a) * rest.scale, s = Math.sin(a) * rest.scale;
-      for (k = 0; k < EXTRA; k++) {
-        var f = ((clock * (story === "anat" ? 0.0004 : 0.0005) + k / EXTRA) % 1) * (rt.length - 1), i0 = Math.floor(f), ft = f - i0, q0 = rt[i0], q1 = rt[i0 + 1];
-        var bx = q0[0] + (q1[0] - q0[0]) * ft, by = (q0[1] + (q1[1] - q0[1]) * ft) * rest.scale, bz = q0[2] + (q1[2] - q0[2]) * ft;
-        var wz = -bx * s + bz * c, bp = 1 / (1 + wz * 0.35);   // the same turn, size and perspective as the cloud
-        beads.push(cx + (bx * c + bz * s) * S * bp, cy - by * S * bp, wz * S - 20);
+      // at rest on the pathway: three beads run along it, from start to end
+      var rest = !swapping && !calm && active && shown === Math.round(shown) ? SHAPES[shown] : null;
+      if (rest && rest.route && rest.route.length > 1) {
+        var rt = rest.route, a = spinAt(rest.spin, clock), c = Math.cos(a) * rest.scale, s = Math.sin(a) * rest.scale;
+        for (k = 0; k < EXTRA; k++) {
+          var f = ((clock * 0.0004 + k / EXTRA) % 1) * (rt.length - 1), i0 = Math.floor(f), ft = f - i0, q0 = rt[i0], q1 = rt[i0 + 1];
+          var bx = q0[0] + (q1[0] - q0[0]) * ft, by = (q0[1] + (q1[1] - q0[1]) * ft) * rest.scale, bz = q0[2] + (q1[2] - q0[2]) * ft;
+          var wz = -bx * s + bz * c, bp = 1 / (1 + wz * 0.35);   // the same turn, size and perspective as the cloud
+          beads.push(cx + (bx * c + bz * s) * S * bp, cy - by * S * bp, wz * S - 20);
+        }
       }
     }
     if (GL) {
-      var col = colors();
-      for (k = 0; k < beads.length; k += 3) { var ob = count * 6; VERTS[ob] = beads[k]; VERTS[ob + 1] = beads[k + 1]; VERTS[ob + 2] = beads[k + 2]; VERTS[ob + 3] = 7; VERTS[ob + 4] = 1; VERTS[ob + 5] = 1; count++; }
-      try { GL.draw(VERTS, count, w, h, phone ? Math.min(dpr, 1.5) : dpr, S * 4, S / 260, melt, smooth, col[0], col[1]); } catch (err) { to2D(); return; }
+      var col = colors(), q = phone ? Math.min(dpr, 1.5) : dpr, cq = Math.min(window.devicePixelRatio || 1, 2);
+      try {
+        GL.begin(w, h, metalA > 0 ? q : cq);
+        if (metalA > 0) {
+          for (k = 0; k < beads.length; k += 3) { var ob = count * 6; VERTS[ob] = beads[k]; VERTS[ob + 1] = beads[k + 1]; VERTS[ob + 2] = beads[k + 2]; VERTS[ob + 3] = 7; VERTS[ob + 4] = 1; VERTS[ob + 5] = 1; count++; }
+          GL.metal(VERTS, count, w, h, q, S * 4, S / 260, melt, smooth, col[0], col[1], metalA);
+        }
+        if (cloudA > 0) {
+          var csh = story === "cog" ? shown : oldShown, cf = Math.min(2, Math.floor(csh)), N = Math.min(TIERS[tier], CLOUD.count);
+          GL.cloud({ from: cf, t: Math.max(0, Math.min(1, csh - cf)), count: N, w: w, h: h, q: metalA > 0 ? q : cq, S: S, cx: cx, cy: cy,
+            spinA: spinAt(SPIN[cf], clock), spinB: spinAt(SPIN[cf + 1], clock), clock: clock,
+            gain: Math.max(0.1, Math.min(0.6, 1.1 * S * S / (N * 1.6))), fade: cloudA, scatter: scatter, calm: calm ? 1 : 0, c0: col[2], c1: col[1] });
+          cv.dataset.n = N;
+          if (swapping) calmUntil = Math.max(calmUntil, now + 300);
+          else if (chain && active) govern(dt, now, N);
+        }
+      } catch (err) { to2D(); return; }
     } else {
+      if (!ctx) return;
       var g = ctx; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
       var sz = 1.6, rgb = [css("--violet-rgb"), css("--cyan-rgb")];
       for (b = 0; b < 2; b++) for (k = 0; k < 6; k++) {
         var pts = buckets[b][k]; if (!pts.length) continue;
         g.fillStyle = "rgba(" + rgb[b] + "," + (0.32 + k * 0.136) + ")"; g.beginPath();
-        for (var q = 0; q < pts.length; q += 2) g.rect(pts[q], pts[q + 1], sz, sz);
+        for (var qq = 0; qq < pts.length; qq += 2) g.rect(pts[qq], pts[qq + 1], sz, sz);
         g.fill();
       }
       g.fillStyle = css("--text");
@@ -356,9 +386,9 @@
     }
     if (!swapping) oldSet = null;
     // keep drawing while in view and moving; a still view is drawn once per scroll
-    if (active && visible && !document.hidden) raf = requestAnimationFrame(frame);
+    if (active && visible && !document.hidden) { chained = true; raf = requestAnimationFrame(frame); }
   }
-  function wake() { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function wake() { if (!raf && visible) { last = performance.now(); chained = false; raf = requestAnimationFrame(frame); } }
 
   // the pinned stage sits just under the top bar
   function placeStage() {
@@ -379,14 +409,13 @@
   });
 
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) readScroll(); }, { rootMargin: "100px 0px" }).observe(sec);
+    new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; if (visible) readScroll(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } }, { rootMargin: "100px 0px" }).observe(sec);
   } else visible = true;
   window.addEventListener("scroll", readScroll, { passive: true });
   window.addEventListener("resize", function () { placeStage(); readScroll(); });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) wake(); });
   if (still.addEventListener) still.addEventListener("change", readScroll);
-  // changing path swaps the story: the metal melts from the old story's shape into the new one's
-  var oldSet = null, oldShown = 0, swapAt = -1e9, SWAP = 1500;
+  // changing path swaps the story: one story melts into the other
   window.addEventListener("gyrafold:path", function () {
     requestAnimationFrame(function () {
       COLORS = null;   // the look's colours change with the path
@@ -394,13 +423,60 @@
       steps.forEach(function (s) { s.classList.remove("on"); s.style.marginBottom = ""; });
       oldSet = SHAPES; oldShown = shown; swapAt = performance.now();
       story = k; SHAPES = SETS[k]; steps = stepsOf(k);
+      if (k === "cog") more();
       placeStage(); readScroll(); shown = target;
     });
   });
 
-  // load the brain mesh (the same file the hero uses) and the anatomy points once the section is near
+  // ── loading ──
+  function bin(url) { return fetch(url).then(function (r) { return r.ok ? r.arrayBuffer() : Promise.reject(); }); }
+  // a cloud file: gzip, then "GSCL", version, shapes, points; per shape min and step; positions as delta-coded uint16 byte planes; colour bytes
+  function readCloud(gz) {
+    return new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer().then(function (buf) {
+      var dv = new DataView(buf);
+      if (buf.byteLength < 16 || dv.getUint32(0, true) !== 0x4C435347 || dv.getUint32(4, true) !== 1) return Promise.reject();
+      var ns = dv.getUint32(8, true), np = dv.getUint32(12, true);
+      if (ns !== 4 || !np || np > 200000 || buf.byteLength !== 16 + ns * (24 + 7 * np)) return Promise.reject();
+      var o = 16 + ns * 24, by = new Uint8Array(buf), out = [];
+      for (var s = 0; s < ns; s++) {
+        var pos = new Float32Array(np * 3);
+        for (var ax = 0; ax < 3; ax++) {
+          var mn = dv.getFloat32(16 + s * 24 + ax * 4, true), st = dv.getFloat32(16 + s * 24 + 12 + ax * 4, true), qv = 0;
+          for (var i = 0; i < np; i++) { qv = (qv + by[o + i] + (by[o + np + i] << 8)) & 65535; pos[i * 3 + ax] = mn + qv * st; }
+          o += np * 2;
+        }
+        out.push({ pos: pos });
+      }
+      for (s = 0; s < ns; s++) { out[s].col = by.slice(o, o + np); o += np; }
+      return { count: np, shapes: out };
+    });
+  }
+  var extraAsked = false;
+  function more() {   // desktops on the cognition path fetch the rest of the cloud
+    if (extraAsked || phone || !CLOUD || !GL) return;
+    extraAsked = true;
+    bin("./assets/story-cog-b.bin").then(readCloud).then(function (x) {
+      if (!GL) return;
+      var m = CLOUD.count + x.count;
+      CLOUD.shapes.forEach(function (s, k) {
+        var p = new Float32Array(m * 3), c = new Uint8Array(m);
+        p.set(s.pos); p.set(x.shapes[k].pos, CLOUD.count * 3); c.set(s.col); c.set(x.shapes[k].col, CLOUD.count);
+        s.pos = p; s.col = c;
+      });
+      try { GL.upload(CLOUD); } catch (e) { to2D(); return; }
+      CLOUD.count = m; CLOUD.shapes = null; calmUntil = performance.now() + 1500; wake();
+    }).catch(function () {});
+  }
   function load() {
-    fetch("./assets/brain-hero.bin").then(function (r) { return r.ok ? r.arrayBuffer() : Promise.reject(); }).then(function (buf) {
+    if (typeof DecompressionStream !== "undefined") bin("./assets/story-cog-a.bin").then(readCloud).then(function (c) {
+      c.core = c.count;
+      var cog = [0, 1, 2, 3].map(function (k) { return fromCloud(c, k); });
+      SETS.cog.forEach(function (s, k) { SETS.cog[k] = cog[k]; });
+      if (GL) { try { GL.upload(c); CLOUD = c; if (phone) c.shapes = null; } catch (e) { to2D(); } calmUntil = performance.now() + 1500; }
+      if (story === "cog") more();
+      wake();
+    }).catch(function () {});
+    bin("./assets/brain-hero.bin").then(function (buf) {
       var dv = new DataView(buf);
       if (dv.getUint32(0, true) !== 0x42484647) return;
       var nv = dv.getUint32(4, true), ni = dv.getUint32(8, true);
@@ -413,11 +489,10 @@
         total += Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) / 2; cum[tt] = total;
       }
       var nb = brainFrom({ P: P, I: I, cum: cum, total: total });
-      SETS.cog[0] = nb;
-      SETS.anat.forEach(function (s, k) { if (s === brain) SETS.anat[k] = nb; });   // stand-ins the real data has not replaced yet
-      brain = nb; wake();
+      SETS.anat.forEach(function (s, k) { if (s === egg) SETS.anat[k] = nb; });   // the brain stands in until the anatomy data arrives
+      wake();
     }).catch(function () {});
-    fetch("./assets/story-points.bin").then(function (r) { return r.ok ? r.arrayBuffer() : Promise.reject(); }).then(function (buf) {
+    bin("./assets/story-points.bin").then(function (buf) {
       var dv = new DataView(buf);
       if (dv.getUint32(0, true) !== 0x50545347 || dv.getUint32(4, true) !== 1) return;   // "GSTP", version 1
       var ns = dv.getUint32(8, true), o = 12, head = [];
@@ -435,7 +510,7 @@
       wake();
     }).catch(function () {});
   }
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { load(); ob.disconnect(); } }, { rootMargin: "800px 0px" }).observe(sec);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es, ob) { if (es.some(function (e) { return e.isIntersecting; })) { load(); ob.disconnect(); } }, { rootMargin: "800px 0px" }).observe(sec);
   else load();
 
   if (!GL) to2D();
