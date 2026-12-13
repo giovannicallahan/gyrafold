@@ -32,7 +32,7 @@ const SHELL = [
   "./path.js",
   "./theme.css",
   "./motion.css",
-  "./motion.js", "./story.js",
+  "./motion.js", "./story.js?v=2",
   "./notes.js",
   "./manifest.webmanifest",
   "./assets/favicon.svg",
