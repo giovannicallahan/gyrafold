@@ -185,6 +185,7 @@
       });
     });
   }
+  function hasData(k) { return k === "anat" ? SETS.anat[0] !== egg : !!(DATA.core || SETS.cog[0] !== egg); }
   function loadFor(k) { return k === "anat" ? loadBrain() : loadCog(); }
 
   // ── only the canvas with more of itself on screen animates; the other keeps its last frame ──
@@ -363,7 +364,7 @@
     var VERTS = new Float32Array((n + EXTRA) * 6);   // per point: x, y, depth, radius (css px), colour, brightness
     var buckets = [0, 1].map(function () { return [0, 1, 2, 3, 4, 5].map(function () { return []; }); });
     var COLORS = null, P0 = [0, 0, 0, 0, 0, 1], P1 = [0, 0, 0, 0, 0, 1];
-    var oldSet = null, oldShown = 0, swapAt = -1e9, SWAP = 1500;
+    var oldSet = null, oldShown = 0, swapAt = -1e9, SWAP = 1500, swapRev = false;
     var msN = 0, msSum = 0, oldReal = false, oldStory = story, stillKey = null;
 
     // plain dots on a 2D canvas: where WebGL2 is missing, its context is lost, or drawing fails.
@@ -415,7 +416,9 @@
       var active = !calm && own && (hero || gliding || now - stirred < SETTLE);
       if (active) clock += Math.min(100, Math.max(0, dt));
       last = now;
-      shown = calm ? target : shown + (target - shown) * 0.09;
+      // glide toward the scroll position at the same speed whatever the frame rate; catch up faster after a fast scroll
+      var gap = Math.abs(target - shown), gk = 1 - Math.pow(gap > 0.35 ? 0.8 : 0.91, Math.min(100, Math.max(0, dt)) / 16.7);
+      shown = calm ? target : shown + (target - shown) * gk;
       if (Math.abs(target - shown) < 0.0005) shown = target;
       var dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
       if (!w || !h) return;
@@ -465,7 +468,7 @@
           pointAt(SHAPES, shown, j, calm, clock, turn, P1);
           if (swapping) {   // melting from the other story: the same stagger and swirl as a scroll step
             pointAt(oldSet, oldShown, j, calm, clock, turn, P0);
-            var v = ease(Math.max(0, Math.min(1, swapT * 1.5 - DELAY[j] * 0.5))), sw = Math.sin(Math.PI * v) * 0.3;
+            var v = swapRev ? 1 - ease(Math.max(0, Math.min(1, (1 - swapT) * 1.5 - DELAY[j] * 0.5))) : ease(Math.max(0, Math.min(1, swapT * 1.5 - DELAY[j] * 0.5))), sw = Math.sin(Math.PI * v) * 0.3;
             for (var e = 0; e < 4; e++) P1[e] = P0[e] + (P1[e] - P0[e]) * v;
             P1[5] = P0[5] + (P1[5] - P0[5]) * v;
             P1[0] += sw * Math.sin(clock * 0.0013 + PH[j * 3]); P1[1] += sw * Math.cos(clock * 0.0011 + PH[j * 3 + 1]);
@@ -564,7 +567,16 @@
     self.swap = function (k, after) {
       if (k === story) { COLORS = null; self.wake(); return; }
       COLORS = null;
-      oldReal = real(); oldStory = story; oldSet = SHAPES; oldShown = shown; swapAt = performance.now();
+      var now = performance.now(), p = (now - swapAt) / SWAP;
+      if (oldSet && p < 1 && k === oldStory) {   // turned back mid-melt: run the same melt backwards from where it is, no jump
+        var q = swapRev ? 1 - p : p, cur = story;
+        oldReal = real(); story = k; SHAPES = SETS[k]; oldStory = cur; oldSet = SETS[cur]; oldShown = shown;
+        swapRev = !swapRev; swapAt = now - (swapRev ? 1 - q : q) * SWAP;
+        if (after) after();
+        self.wake(); return;
+      }
+      swapRev = false;
+      oldReal = real(); oldStory = story; oldSet = SHAPES; oldShown = shown; swapAt = now;
       story = k; SHAPES = SETS[k];
       if (after) after();
       self.wake();
@@ -660,15 +672,18 @@
       if (travelCv && travelT() < 1) t = 0;   // the brain changes shape only once it has arrived on the stage
       if (still.matches) t = Math.round(t);   // reduced motion: one still picture per step
       steps.forEach(function (s, k) { s.classList.toggle("on", Math.round(t) === k); });
-      // phones: a card fades out as it rises into the model's space, so the next shape forms in view
+      // phones: a card slides under the model's space (a soft edge, no fade of the whole card), so the shape stays in view
+      // and the card's link stays tappable until it reaches the model
       if (travelCv && stage && window.innerWidth < 760) {
         var sb = stage.getBoundingClientRect().bottom;
         steps.forEach(function (s) {
-          var cd = s.firstElementChild || s, o = Math.max(0, Math.min(1, (cd.getBoundingClientRect().top - sb + 28) / 40));
-          o = Math.round(o * 20) / 20;
-          if (cd.style.opacity !== String(o)) { cd.style.opacity = o; cd.style.pointerEvents = o < 0.3 ? "none" : ""; }
+          var cd = s.firstElementChild || s, d = Math.round(sb - cd.getBoundingClientRect().top), ln = cd.querySelector("a");
+          var m = d > -28 ? "linear-gradient(transparent " + d + "px,#000 " + (d + 28) + "px)" : "";
+          if (cd.style.webkitMaskImage !== m) { cd.style.webkitMaskImage = m; cd.style.maskImage = m; }
+          var off = ln ? ln.getBoundingClientRect().top < sb + 20 : d > 0;
+          if ((cd.style.pointerEvents === "none") !== off) cd.style.pointerEvents = off ? "none" : "";
         });
-      } else steps.forEach(function (s) { var cd = s.firstElementChild || s; if (cd.style.opacity) { cd.style.opacity = ""; cd.style.pointerEvents = ""; } });
+      } else steps.forEach(function (s) { var cd = s.firstElementChild || s; if (cd.style.pointerEvents || cd.style.maskImage || cd.style.webkitMaskImage) { cd.style.webkitMaskImage = cd.style.maskImage = ""; cd.style.pointerEvents = ""; } });
       sv.setTarget(t);
     }
     // the pinned stage sits just under the top bar
@@ -719,7 +734,17 @@
             steps = stepsOf(k); more(); placeStage(); readScroll(); sv.snap();
           });
         };
-        if (travelCv) loadFor(k).then(go); else go();   // the model keeps its look until the new one has loaded   // the model waits (up to 1.5 s) for the new look's data
+        var cards = function () { steps.forEach(function (s) { s.classList.remove("on"); s.style.marginBottom = ""; }); steps = stepsOf(k); placeStage(); readScroll(); };
+        var tries = 0, attempt = function () {
+          (k === "anat" ? Promise.all([loadBrain(), loadAnat()]) : loadCog()).then(function () {
+            if (which() !== k) return;
+            if (hasData(k)) go();
+            else if (!tries) cards();   // the data failed: the new cards show at once and the model keeps its current look
+            var full = k === "anat" ? SETS.anat[0] !== egg && SETS.anat[1] !== SETS.anat[0] : hasData(k);
+            if (!full && ++tries < 4) setTimeout(attempt, 3000 * tries);   // then try the missing data again
+          });
+        };
+        if (travelCv) attempt(); else go();   // the model keeps its look until the new one has loaded
       });
     });
     placeStage(); readScroll(); sv.snap();
