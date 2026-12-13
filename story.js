@@ -649,7 +649,10 @@
     function readLine() { return window.innerWidth < 760 ? window.innerHeight * 0.72 : window.innerHeight * 0.5; }
     function readScroll() {
       if (!steps.length || !steps[0].offsetParent) return;   // the steps are hidden while the path changes
-      var line = readLine(), c = steps.map(function (s) { var b = (s.firstElementChild || s).getBoundingClientRect(); return b.top + b.height / 2; });   // the card, not the tall step
+      var phone = window.innerWidth < 760, card0 = steps[0].firstElementChild || steps[0];
+      // phones: cards are sticky, so go by each step's top against the line where its card parks
+      var line = phone ? parseFloat(getComputedStyle(card0).top) || readLine() : readLine();
+      var c = steps.map(function (s) { var b = (phone ? s : (s.firstElementChild || s)).getBoundingClientRect(); return phone ? b.top : b.top + b.height / 2; });
       var t = 0;
       if (line <= c[0]) t = 0;
       else if (line >= c[c.length - 1]) t = c.length - 1;
@@ -661,7 +664,7 @@
       if (travelCv && stage && window.innerWidth < 760) {
         var sb = stage.getBoundingClientRect().bottom;
         steps.forEach(function (s) {
-          var cd = s.firstElementChild || s, o = Math.max(0, Math.min(1, (cd.getBoundingClientRect().top - sb + 60) / 100));
+          var cd = s.firstElementChild || s, o = Math.max(0, Math.min(1, (cd.getBoundingClientRect().top - sb + 28) / 40));
           o = Math.round(o * 20) / 20;
           if (cd.style.opacity !== String(o)) { cd.style.opacity = o; cd.style.pointerEvents = o < 0.3 ? "none" : ""; }
         });
@@ -675,7 +678,7 @@
       var lastStep = steps[steps.length - 1], card = lastStep && lastStep.firstElementChild;
       if (!card) return;
       if (window.innerWidth < 760) {
-        var pull = card.offsetHeight + parseFloat(getComputedStyle(lastStep).paddingBottom || 0) + 16;
+        var pull = lastStep.offsetHeight + 12;   // the stage lets go just as the last card parks under it, and both scroll on together
         lastStep.style.marginBottom = -pull + "px"; sec.style.paddingBottom = (24 + pull) + "px";
       } else { lastStep.style.marginBottom = ""; sec.style.paddingBottom = ""; }
     }
