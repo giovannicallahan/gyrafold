@@ -13,6 +13,11 @@
   var root = document.documentElement;
   var sec = document.getElementById("story"), storyCv = document.getElementById("story-cloud");
   var heroCv = document.getElementById("hero-gpu"), heroWrap = heroCv && heroCv.parentNode;
+  // one model for the top of the page: a fixed canvas behind the content draws the hero brain and the story as one
+  // object, which travels from the hero to the story stage as the page scrolls
+  var travelCv = document.getElementById("travel-cloud");
+  if (travelCv && !(heroCv && sec && storyCv && typeof DecompressionStream !== "undefined")) travelCv = null;
+  if (travelCv) root.classList.add("travel");
   if (!(sec && storyCv) && !heroCv) return;
 
   function path() { return root.getAttribute("data-path"); }
@@ -86,11 +91,12 @@
   function ease(p) { return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2; }
   var A = [0, 0, 0], B = [0, 0, 0];
   // one point of a story at a scroll position: x, y, z, brightness, colour (0 or 1), drop size
+  var SPREAD = 0;   // extra break-up while the model travels from the hero to the stage (0 to 1)
   function pointAt(set, sh, j, calm, clock, ang, out) {
     var from = Math.min(set.length - 2, Math.floor(sh)), t = Math.max(0, Math.min(1, sh - from)), sa = set[from], sb = set[from + 1];
     world(sa, j, clock, ang, A); world(sb, j, clock, ang, B);
     // each point leaves and arrives on its own clock, so the shape streams rather than slides
-    var u = ease(Math.max(0, Math.min(1, t * 1.5 - DELAY[j] * 0.5))), lq = calm ? 0 : Math.sin(Math.PI * u) * 0.26;
+    var u = ease(Math.max(0, Math.min(1, t * 1.3 - DELAY[j] * 0.3))), lq = calm ? 0 : Math.max(Math.sin(Math.PI * t) * 0.26, SPREAD * 0.55);
     out[0] = A[0] + (B[0] - A[0]) * u + lq * Math.sin(clock * 0.0013 + PH[j * 3]);
     out[1] = A[1] + (B[1] - A[1]) * u + lq * Math.cos(clock * 0.0011 + PH[j * 3 + 1]);
     out[2] = A[2] + (B[2] - A[2]) * u + lq * Math.sin(clock * 0.0009 + PH[j * 3 + 2]);
@@ -249,8 +255,8 @@
       "if(k>1.5&&k<2.5){float d=(p.x+.85)/1.7-fract(clock*.00025);return exp(-d*d*90.)*(.6+.4*cy);}return 0.;}" +
       "void main(){float id=float(gl_VertexID),d=h(id);" +
       "vec3 A=rot(wave(aA,kind.x),spin.x),B=rot(wave(aB,kind.y),spin.y);" +
-      "float u=clamp(t*1.5-(d*.7+clamp(aA.x*.5+.5,0.,1.)*.3)*.5,0.,1.);u=u<.5?4.*u*u*u:1.-pow(-2.*u+2.,3.)/2.;" +
-      "float mid=max(sin(3.14159*u)*(1.-calm),scatter);vec3 P=mix(A,B,u);" +
+      "float u=clamp(t*1.3-(d*.7+clamp(aA.x*.5+.5,0.,1.)*.3)*.3,0.,1.);u=u<.5?4.*u*u*u:1.-pow(-2.*u+2.,3.)/2.;" +
+      "float mid=max(sin(3.14159*t)*(1.-calm),scatter);vec3 P=mix(A,B,u);" +
       "P+=curl(P*1.2,clock*.0006)*.07*mid+(vec3(h(id+1.),h(id+2.),h(id+3.))-.5)*.3*mid*mid;" +
       "float ps=1./(1.+P.z*.35);vec2 sp=cen+vec2(P.x,-P.y)*S*ps;gl_Position=vec4(sp.x/res.x*2.-1.,1.-sp.y/res.y*2.,0.,1.);" +
       "gl_PointSize=mix(1.,2.,clamp(.55-P.z*.6,0.,1.))*q;" +
@@ -299,7 +305,7 @@
       kill: function () { dead = true; var lose = !g.isContextLost() && g.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext(); },
       // canvas sized and cleared for this frame
       begin: function (w, h, q) {
-        var W = Math.max(1, Math.round(w * q)), H = Math.max(1, Math.round(h * q));
+        var W = Math.max(1, Math.min(4096, Math.round(w * q))), H = Math.max(1, Math.min(4096, Math.round(h * q)));   // never larger than a texture can be
         if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
         g.bindFramebuffer(g.FRAMEBUFFER, null); g.viewport(0, 0, W, H); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT);
       },
@@ -348,7 +354,7 @@
   // ── one view: a canvas that draws the brain (hero) or the scroll story ──
   // cfg.hero: true for the hero; cfg.onReady(on): the hero has real data drawn (or lost it); cfg.onNoCanvas(): nothing can be drawn
   function View(cv, cfg) {
-    var hero = !!cfg.hero, self = {};
+    var hero = !!cfg.hero, travel = !!cfg.place, self = {};
     var story = which(), SHAPES = SETS[story];
     var target = 0, shown = 0, inView = false, raf = 0, clock = 0, last = 0, stirred = 0, chained = false, ang = 0, ready = false;
     var SETTLE = 4000;   // the story's ambient motion stops this long after the last scroll, so nothing moves for long while someone reads
@@ -401,7 +407,7 @@
       var own = owner() === self;
       if (!own) {   // a view that is not animating jumps straight to where it should be, and draws only when that changes
         shown = target;
-        var key = [target, story, gen, cv.clientWidth, cv.clientHeight, CLOUD ? CLOUD.count : 0, path(), still.matches].join("|");
+        var key = [target, story, gen, cv.clientWidth, cv.clientHeight, CLOUD ? CLOUD.count : 0, path(), still.matches, travel ? Math.round(window.scrollY) + "," + window.innerWidth + "," + window.innerHeight : ""].join("|");
         if (key === stillKey) return;
         stillKey = key;
       } else stillKey = null;
@@ -415,13 +421,13 @@
       if (!w || !h) return;
       var swapT = calm || !own ? 1 : Math.max(0, Math.min(1, (now - swapAt) / SWAP)), swapping = swapT < 1 && oldSet;   // a view that is not animating shows the finished look
       if (swapping && own) active = !calm;
-      if (hero) {
+      if (hero || travel) {
         // the hero only shows real data; until then the flat picture stays
         // the picture gives way only once a frame from real data has been drawn (set after drawing, below)
         if (!(real() || (swapping && oldReal))) { if (ready) { ready = false; if (cfg.onReady) cfg.onReady(false); } return; }
         // a slow turn; before a path is picked, a gentle sway from the left, so the lobe labels stay close to their lobes
         var goal = path() ? null : Math.sin(clock * 0.0004) * 0.35;
-        if (active) {
+        if (travel) {} else if (active) {
           if (goal === null) ang += Math.min(100, Math.max(0, dt)) * 0.00022;
           else { var d = goal - ang; d -= Math.round(d / 6.283) * 6.283; ang += d * 0.05; }
         } else if (calm) ang = 0;
@@ -446,6 +452,13 @@
       var smooth = smoothOf(SHAPES, shown), fit = fitOf(story, shown);
       if (swapping) { var sv2 = ease(swapT); smooth = smoothOf(oldSet, oldShown) + (smooth - smoothOf(oldSet, oldShown)) * sv2; fit = fitOf(oldStory, oldShown) + (fit - fitOf(oldStory, oldShown)) * sv2; }
       var S = (hero ? Math.min(w * 0.37, h * 0.5) : Math.min(w * 0.44, h * 0.6)) * fit, base = S * (phone ? 0.021 : 0.016) * (1 + 0.9 * melt), cx = w / 2, cy = h / 2, count = 0, b, k;
+      if (travel) {   // where the model sits on the way from the hero to the stage, and how large; the canvas moves with it
+        var pl = cfg.place(); S = pl.S * (1 + (fit - 1) * pl.t);
+        cv.style.transform = "translate3d(" + Math.round(pl.cx - w / 2) + "px," + Math.round(pl.cy - h / 2) + "px,0)";
+        if (cv.style.clipPath !== pl.clip) cv.style.clipPath = pl.clip;
+        var tm = calm ? 0 : Math.sin(Math.PI * pl.t); scatter = Math.max(scatter, tm); SPREAD = tm; if (metalA > 0) metalA *= 1 - 0.45 * tm;
+        base = S * (phone ? 0.021 : 0.016) * (1 + 0.9 * melt);
+      }
       var turn = hero ? ang : null, beads = [];
       if (metalA > 0 || ctx) {   // per-point work only for the metal and the 2D dots
         if (ctx) for (b = 0; b < 2; b++) for (k = 0; k < 6; k++) buckets[b][k].length = 0;
@@ -488,7 +501,7 @@
             var csh = story === "cog" ? shown : oldShown, cf = Math.min(2, Math.floor(csh)), N = Math.min(TIERS[tier], CLOUD.count);
             GL.cloud({ from: cf, t: Math.max(0, Math.min(1, csh - cf)), count: N, w: w, h: h, q: metalA > 0 ? q : cq, S: S, cx: cx, cy: cy,
               spinA: hero ? ang : spinAt(SPIN[cf], clock), spinB: hero ? ang : spinAt(SPIN[cf + 1], clock), clock: clock,
-              gain: Math.max(0.1, Math.min(0.6, 1.1 * S * S / (N * 1.6))), fade: cloudA, scatter: scatter, calm: calm ? 1 : 0, c0: col[2], c1: col[1] });
+              gain: Math.max(0.1, Math.min(0.6, 1.1 * S * S / (N * 1.6))) * (1 + 1.6 * SPREAD), fade: cloudA, scatter: scatter, calm: calm ? 1 : 0, c0: col[2], c1: col[1] });
             cv.dataset.n = N;
             if (swapping) calmUntil = Math.max(calmUntil, now + 300);
             else if (chain && active) govern(dt, now, N);
@@ -508,17 +521,22 @@
         for (k = 0; k < beads.length; k += 3) { g.beginPath(); g.arc(beads[k], beads[k + 1], 2.6, 0, 6.283); g.fill(); }
       }
       if (chain && active && dt < 1000) { msN++; msSum += dt; if (msN >= 45) { cv.dataset.fm = (msSum / msN).toFixed(1); msN = 0; msSum = 0; } }   // measured frame time, any renderer, for checks
-      if (hero && !ready) { ready = true; if (cfg.onReady) cfg.onReady(true); }
-      if (hero && !cv.dataset.first) cv.dataset.first = Math.round(now);   // time to the first real frame, for checks
+      if ((hero || travel) && !ready) { ready = true; if (cfg.onReady) cfg.onReady(true); }
+      if ((hero || travel) && !cv.dataset.first) cv.dataset.first = Math.round(now);   // time to the first real frame, for checks
       if (!swapping) oldSet = null;
       // keep drawing while this view is the one in view and moving; otherwise one frame per change
       if (active && inView && !document.hidden) { chained = true; raf = requestAnimationFrame(frame); }
     }
     self.wake = function () { if (!raf && inView) { last = performance.now(); chained = false; raf = requestAnimationFrame(frame); } };
     self.seen = function () { return inView && !!(GL || ctx); };
+    self.canvas = function () { return cv; };   // the 2D fallback swaps in a fresh canvas
     self.hasGL = function () { return !!GL; };
     self.canvas = function () { return cv; };
-    self.setInView = function (on) { inView = on; if (on) self.wake(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } };
+    self.setInView = function (on) {
+      inView = on; if (on) { stillKey = null; self.wake(); return; }
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      if (travel) { if (GL) GL.begin(1, 1, 1); else if (ctx) ctx.clearRect(0, 0, cv.width, cv.height); }   // a fixed canvas leaves nothing behind
+    };
     self.setTarget = function (t) { target = t; stirred = performance.now(); self.wake(); };
     self.snap = function () { shown = target; };
     self.story = function () { return story; };
@@ -559,7 +577,7 @@
   }
 
   // ── the hero ──
-  if (heroCv) {
+  if (heroCv && !travelCv) {
     var hv = View(heroCv, {
       hero: true,
       onReady: function (on) { heroWrap.classList.toggle("gpu-on", on); },
@@ -588,13 +606,47 @@
   if (sec && storyCv) {
     var stage = sec.querySelector(".story-stage");
     function stepsOf(k) { return Array.prototype.slice.call(sec.querySelectorAll('.story-steps[data-story="' + k + '"] .story-step')); }
-    var steps = stepsOf(which()), extraAsked = false, sv;
+    var steps = stepsOf(which()), extraAsked = false, sv, heroOn = false, nearStory = !travelCv;
     function more() {
-      if (extraAsked || phone || !sv.hasGL() || sv.story() !== "cog" || !DATA.core) return;
+      if (!sv || !nearStory || extraAsked || phone || !sv.hasGL() || sv.story() !== "cog" || !DATA.core) return;
       extraAsked = true;
       bin("./assets/story-cog-b.bin").then(readCloud).then(function (x) { sv.more(x); }).catch(function () {});
     }
-    sv = View(storyCv, {
+    // the travelling model: from the hero's slot (at the top of the page) to the stage, arriving as the stage pins.
+    // The canvas is only as large as the model needs (the larger slot, plus room for the melt) and moves with it.
+    var box = storyCv.parentNode.parentNode;   // .story: in the page flow, so its top is where the stage starts before it pins
+    function measure() {
+      var a = heroCv.getBoundingClientRect(), b = storyCv.getBoundingClientRect();
+      var W = Math.ceil(Math.min(Math.max(a.width, b.width) * 1.6, window.innerWidth * 1.1)), H = Math.ceil(Math.min(Math.max(a.height, b.height) * 1.6, window.innerHeight * 1.1));
+      var c = sv ? sv.canvas() : travelCv;
+      if (c.style.width !== W + "px") c.style.width = W + "px";
+      if (c.style.height !== H + "px") c.style.height = H + "px";
+    }
+    function travelT() {
+      var pinAt = box.getBoundingClientRect().top + window.scrollY - (stage ? parseFloat(getComputedStyle(stage).top) || 60 : 60);
+      return Math.max(0, Math.min(1, window.scrollY / Math.max(1, pinAt)));
+    }
+    function place() {
+      var a = heroCv.getBoundingClientRect(), b = storyCv.getBoundingClientRect();
+      // reduced motion: no travel; the model rests on the stage and the hero keeps its picture
+      var t = travelT(), e = still.matches ? 1 : t * t * (3 - 2 * t);
+      // phones: once docked, the model sits above the page on the stage's solid backing, so the cards slide under it
+      var dock = e >= 1 && window.innerWidth < 760;
+      if (dock !== root.classList.contains("docked")) root.classList.toggle("docked", dock);
+      var aS = Math.min(a.width * 0.37, a.height * 0.5), bS = Math.min(b.width * 0.44, b.height * 0.6);
+      var cx = a.left + a.width / 2 + (b.left + b.width / 2 - a.left - a.width / 2) * e, cy = a.top + a.height / 2 + (b.top + b.height / 2 - a.top - a.height / 2) * e, clip = "";
+      if (dock && stage) {   // in canvas coordinates: the canvas is centred on (cx, cy)
+        var c = sv.canvas(), st = stage.getBoundingClientRect(), L = cx - c.clientWidth / 2, T = cy - c.clientHeight / 2;
+        clip = "inset(" + Math.max(0, Math.round(st.top - T)) + "px " + Math.max(0, Math.round(L + c.clientWidth - st.right)) + "px " + Math.max(0, Math.round(T + c.clientHeight - st.bottom)) + "px " + Math.max(0, Math.round(st.left - L)) + "px)";
+      }
+      return { cx: cx, cy: cy, S: aS + (bS - aS) * e, t: e, clip: clip };
+    }
+    sv = View(travelCv || storyCv, travelCv ? {
+      place: place,
+      onData: more,
+      onReady: function (on) { heroOn = on; heroWrap.classList.toggle("gpu-on", on && !still.matches); },
+      onNoCanvas: function () { heroWrap.classList.remove("gpu-on"); root.classList.remove("travel"); if (stage) stage.hidden = true; }
+    } : {
       lazy: true,
       onData: more,
       onNoCanvas: function () { if (stage) stage.hidden = true; }   // no canvas at all: the cards still read on their own
@@ -602,11 +654,13 @@
     // scroll -> progress (0 .. 3): which two steps the reading line sits between, and how far
     function readLine() { return window.innerWidth < 760 ? window.innerHeight * 0.72 : window.innerHeight * 0.5; }
     function readScroll() {
+      if (!steps.length || !steps[0].offsetParent) return;   // the steps are hidden while the path changes
       var line = readLine(), c = steps.map(function (s) { var b = (s.firstElementChild || s).getBoundingClientRect(); return b.top + b.height / 2; });   // the card, not the tall step
       var t = 0;
       if (line <= c[0]) t = 0;
       else if (line >= c[c.length - 1]) t = c.length - 1;
-      else for (var k = 0; k < c.length - 1; k++) if (line < c[k + 1]) { t = k + (line - c[k]) / (c[k + 1] - c[k]); break; }
+      else for (var k = 0; k < c.length - 1; k++) if (line < c[k + 1]) { t = k + Math.max(0, ((line - c[k]) / (c[k + 1] - c[k]) - 0.2) / 0.8); break; }   // holds the shape just past its card, lands as the next card arrives
+      if (travelCv && travelT() < 1) t = 0;   // the brain changes shape only once it has arrived on the stage
       if (still.matches) t = Math.round(t);   // reduced motion: one still picture per step
       steps.forEach(function (s, k) { s.classList.toggle("on", Math.round(t) === k); });
       sv.setTarget(t);
@@ -627,26 +681,43 @@
       var under = stage.getBoundingClientRect().bottom + 12 - e.target.getBoundingClientRect().top;
       if (under > 0) window.scrollBy({ top: -under, behavior: "instant" });
     });
-    if ("IntersectionObserver" in window) {
+    if (travelCv && "IntersectionObserver" in window) {   // the travelling model is in view while the hero or the story is
+      var seenNow = new Set(), io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) seenNow.add(e.target); else seenNow.delete(e.target); });
+        sv.setInView(seenNow.size > 0); if (seenNow.size) readScroll();
+      });
+      io.observe(heroWrap); io.observe(sec);
+      loadFor(which()); measure();
+      new IntersectionObserver(function (es, ob) { if (es.some(function (e) { return e.isIntersecting; })) { nearStory = true; loadCog(); loadBrain(); loadAnat(); more(); ob.disconnect(); } }, { rootMargin: "800px 0px" }).observe(sec);
+      if (still.addEventListener) still.addEventListener("change", function () { heroWrap.classList.toggle("gpu-on", heroOn && !still.matches); sv.wake(); });
+      if ("ResizeObserver" in window) new ResizeObserver(function () { measure(); sv.wake(); }).observe(document.body);   // fonts, images, a late stats strip
+      window.addEventListener("pageshow", function () { measure(); readScroll(); sv.wake(); });
+      window.addEventListener("scroll", function () { sv.wake(); }, { passive: true });
+      var pk = document.getElementById("path-picker");
+      if (pk) ["pointerover", "focusin", "touchstart"].forEach(function (ev) { pk.addEventListener(ev, function () { loadBrain(); loadCog(); }, { passive: true }); });
+    } else if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (es) { var on = es[es.length - 1].isIntersecting; sv.setInView(on); if (on) readScroll(); }, { rootMargin: "100px 0px" }).observe(sec);
       new IntersectionObserver(function (es, ob) { if (es.some(function (e) { return e.isIntersecting; })) { sv.prepare(); loadCog(); loadBrain(); loadAnat(); ob.disconnect(); } }, { rootMargin: "800px 0px" }).observe(sec);
     } else { sv.prepare(); sv.setInView(true); loadCog(); loadBrain(); loadAnat(); }
     window.addEventListener("scroll", readScroll, { passive: true });
-    window.addEventListener("resize", function () { placeStage(); readScroll(); });
+    window.addEventListener("resize", function () { placeStage(); if (travelCv) measure(); readScroll(); sv.wake(); });
     document.addEventListener("visibilitychange", function () { if (!document.hidden) sv.wake(); });
     if (still.addEventListener) still.addEventListener("change", readScroll);
     // a new path: the story melts into the other story at the same step
     window.addEventListener("gyrafold:path", function () {
       requestAnimationFrame(function () {
-        var k = which();
-        sv.swap(k, function () {
-          steps.forEach(function (s) { s.classList.remove("on"); s.style.marginBottom = ""; });
-          steps = stepsOf(k); more(); placeStage(); readScroll(); sv.snap();
-        });
+        var k = which(), done = false, go = function () {
+          if (done || which() !== k) return; done = true;
+          sv.swap(k, function () {
+            steps.forEach(function (s) { s.classList.remove("on"); s.style.marginBottom = ""; });
+            steps = stepsOf(k); more(); placeStage(); readScroll(); sv.snap();
+          });
+        };
+        if (travelCv) loadFor(k).then(go); else go();   // the model keeps its look until the new one has loaded   // the model waits (up to 1.5 s) for the new look's data
       });
     });
     placeStage(); readScroll(); sv.snap();
-    window.addEventListener("load", placeStage);
+    window.addEventListener("load", function () { placeStage(); if (travelCv) { measure(); sv.wake(); } });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeStage);
   }
 
