@@ -264,7 +264,9 @@ html[data-path="anatomy"] .solid-on .links{display:none}
 .story-stage{position:sticky;top:calc(var(--story-top,60px) + 4vh);height:min(72vh,560px);margin:0}
 .story-stage canvas{display:block;width:100%;height:100%}
 .story-note{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:.75rem;color:var(--muted)}
-.story-steps{list-style:none;margin:0;padding:0;display:flow-root}   /* flow-root: the last step's negative margin (phones) shortens the list instead of collapsing through */
+.story-steps{list-style:none;margin:0;padding:0;display:flow-root}
+/* one story per path: anatomy gets the body story, everyone else the computation story */
+html[data-path="anatomy"] #story [data-story="cog"],html:not([data-path="anatomy"]) #story [data-story="anat"]{display:none}   /* flow-root: the last step's negative margin (phones) shortens the list instead of collapsing through */
 .story-step{min-height:78vh;display:flex;align-items:center}
 .story-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:border-color .35s ease}
 .story-step.on .story-card{border-color:rgba(var(--cyan-rgb),.55)}   /* the current step is marked by its border; text never dims, so contrast stays AA */
@@ -761,15 +763,21 @@ body{padding-bottom:96px}
 
 <!-- ══ SCROLL STORY ══ -->
 <section id="story" aria-labelledby="story-heading">
-  <h2 class="section-heading" id="story-heading">From a brain to a signal</h2>
+  <h2 class="section-heading" id="story-heading"><span data-story="cog">From a brain to a signal</span><span data-story="anat">From the brain to the body</span></h2>
   <p class="story-lede">Scroll, and the points change shape with each step.</p>
   <div class="story">
     <figure class="story-stage"><canvas id="story-cloud" aria-hidden="true"></canvas><figcaption class="story-note">Illustration, not to scale</figcaption></figure>
-    <ol class="story-steps">
+    <ol class="story-steps" data-story="cog">
       <li class="story-step on"><div class="story-card"><span class="story-num">Step 1</span><h3>The whole brain</h3><p>Turn the full 3D atlas, click any structure to learn what it does, and follow guided tours of how regions work together.</p><a href="./atlas-viewer.html">Open the atlas</a></div></li>
       <li class="story-step"><div class="story-card"><span class="story-num">Step 2</span><h3>A single neuron</h3><p>Zoom in to one nerve cell. Click its parts, watch a signal travel down the axon and cross a synapse, then test yourself.</p><a href="./neuron.html">Look inside a neuron</a></div></li>
       <li class="story-step"><div class="story-card"><span class="story-num">Step 3</span><h3>A deep neural network</h3><p>Stack neurons into layers and send a signal through, one layer at a time, from input to output.</p><a href="./artificial.html#network">See a network at work</a></div></li>
       <li class="story-step"><div class="story-card"><span class="story-num">Step 4</span><h3>The signal</h3><p>What can a model read from an EEG? A simulation with made-up data.</p><a href="./signal-demo.html">Open the signal demo</a></div></li>
+    </ol>
+    <ol class="story-steps" data-story="anat">
+      <li class="story-step"><div class="story-card"><span class="story-num">Step 1</span><h3>The whole brain</h3><p>Turn the full 3D atlas, click any structure to learn what it does, and follow guided tours of how regions work together.</p><a href="./atlas-viewer.html">Open the atlas</a></div></li>
+      <li class="story-step"><div class="story-card"><span class="story-num">Step 2</span><h3>The whole nervous system</h3><p>Follow the brain down the spinal cord and out along the nerves. Switch between the central and peripheral divisions, or watch a pathway light up step by step.</p><a href="./nervous.html">Explore the nerves</a></div></li>
+      <li class="story-step"><div class="story-card"><span class="story-num">Step 3</span><h3>One pathway: moving the hand</h3><p>A command to move the right hand starts in the left motor cortex. It runs down through the brainstem, crosses to the right side where the medulla meets the spinal cord, and descends to motor neurons that send it out through the brachial plexus to the median nerve.</p><a href="./nervous.html?p=move-hand">Watch this pathway</a></div></li>
+      <li class="story-step"><div class="story-card"><span class="story-num">Step 4</span><h3>Real scans</h3><p>Move through real MRI slices of one healthy volunteer's brain and tap any spot to see which structure it is.</p><a href="./scans.html">Look at the scans</a></div></li>
     </ol>
   </div>
 </section>
