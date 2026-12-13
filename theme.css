@@ -47,7 +47,7 @@ html[data-path="anatomy"] :is(button,.btn,nav a,summary,th,kbd,select,
 html[data-path="anatomy"] :is(h1,h2,h3){letter-spacing:-.005em}
 
 /* The decorative backgrounds lose their colour, not their place. */
-html[data-path="anatomy"] :is(#neural-bg,.hero-image-wrap img,.hero-image-wrap canvas){filter:grayscale(1)}
+html[data-path="anatomy"] :is(#neural-bg,.hero-image-wrap img){filter:grayscale(1)}
 
 /* White text on the old violet is unreadable on amber: use the dark ink there. */
 html[data-path="anatomy"] .dot[aria-current="step"]{color:#0a0a0b}
