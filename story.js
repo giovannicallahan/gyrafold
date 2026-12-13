@@ -25,7 +25,7 @@
   for (i = 0; i < n * 3; i++) PH[i] = R() * 6.283;
 
   function shape(fill, opts) {
-    var s = { pos: new Float32Array(n * 3), bright: new Float32Array(n), hue: new Uint8Array(n), spin: "none", wave: false, blob: 1, scale: 1, smooth: 1 };   // smooth: how much the resting metal flows together   // blob: how big each point's drop of metal is
+    var s = { pos: new Float32Array(n * 3), bright: new Float32Array(n), hue: new Uint8Array(n), spin: "none", wave: false, blob: 1, scale: 1, smooth: 1 };   // blob: drop size; smooth: how much the resting metal flows together   // blob: how big each point's drop of metal is
     for (var k in opts) s[k] = opts[k];
     for (var j = 0; j < n; j++) { s.bright[j] = 0.85; fill(j, s.pos, s.bright, s.hue); }
     return s;
@@ -201,7 +201,7 @@
     var V = "#version 300 es\n", F = V + "precision highp float;precision highp sampler2D;\n";
     function sh(type, src) { var s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s); if (!g.getShaderParameter(s, g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(s)); return s; }
     function prog(vs, fs) { var p = g.createProgram(); g.attachShader(p, sh(g.VERTEX_SHADER, vs)); g.attachShader(p, sh(g.FRAGMENT_SHADER, fs)); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(p)); return p; }
-    var QUAD = V + "in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+    var FULL = V + "void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0.,1.);}";   // one triangle over the screen
     // 1. spheres: depth (css px, smaller is nearer), colour, brightness, coverage
     var splat = prog(
       V + "in vec2 aP;in vec4 aD;uniform vec2 res;uniform float q;out vec4 v;" +
@@ -210,13 +210,13 @@
       "void main(){vec2 c=gl_PointCoord*2.-1.;float d=dot(c,c);if(d>1.)discard;float z=v.x-sqrt(1.-d)*v.y;" +
       "gl_FragDepth=clamp(.5+z/span,0.,1.);o=vec4(z,v.z,v.w,1.);}");
     // 2. smoothing, one direction at a time; it keeps apart what lies far apart in depth
-    var blur = prog(QUAD,
+    var blur = prog(FULL,
       F + "uniform sampler2D t;uniform vec2 dir;uniform float rad;uniform float sz;out vec4 o;" +
       "void main(){ivec2 p=ivec2(gl_FragCoord.xy),m=textureSize(t,0)-1;vec4 c=texelFetch(t,p,0);float zc=c.r/max(c.a,1e-4);" +
       "vec4 acc=vec4(0.);float ws=0.;for(int i=-10;i<=10;i++){float f=float(i)/10.;vec4 s=texelFetch(t,clamp(p+ivec2(round(dir*f*rad)),ivec2(0),m),0);" +
       "float w=exp(-f*f*2.5);if(c.a>.01&&s.a>.01){float dz=s.r/s.a-zc;w*=exp(-dz*dz/(2.*sz*sz));}acc+=w*s;ws+=w;}o=acc/ws;}");
     // 3. light the surface: its slope from the smoothed depth, its colour from the chrome ball
-    var shade = prog(QUAD,
+    var shade = prog(FULL,
       F + "uniform sampler2D t;uniform sampler2D mc;uniform float q;uniform float hasMc;uniform vec3 c0;uniform vec3 c1;out vec4 o;" +
       "float Z(ivec2 p,float z0){vec4 s=texelFetch(t,p,0);return s.a>.05?s.r/s.a:z0;}" +
       "void main(){ivec2 p=ivec2(gl_FragCoord.xy),m=textureSize(t,0)-1;vec4 s=texelFetch(t,p,0);float a=s.a;if(a<.03){o=vec4(0.);return;}" +
@@ -227,67 +227,69 @@
       "float l=hasMc>.5?texture(mc,n.xy*.49+.5).r:(.25+.75*pow(max(dot(n,normalize(vec3(-.4,.55,1.))),0.),3.));" +
       "vec3 tint=mix(c0,c1,hue);vec3 col=l*mix(vec3(1.),tint*1.55,.62)+pow(l,6.)*.35;col*=.4+.6*br;" +
       "float al=smoothstep(.12,.5,a);o=vec4(col*al,al);}");
-    var buf = g.createBuffer(), quad = g.createBuffer();
-    g.bindBuffer(g.ARRAY_BUFFER, quad); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), g.STATIC_DRAW);
     function tex() { var t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); [g.TEXTURE_MIN_FILTER, g.TEXTURE_MAG_FILTER].forEach(function (k) { g.texParameteri(g.TEXTURE_2D, k, g.NEAREST); }); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE); return t; }
     var T = [tex(), tex()], FB = [g.createFramebuffer(), g.createFramebuffer()], depth = g.createRenderbuffer(), fw = 0, fh = 0;
     function size(W, H) {
-      if (W === fw && H === fh) return; fw = W; fh = H;
-      for (var k = 0; k < 2; k++) {
+      if (W === fw && H === fh) return;
+      g.bindRenderbuffer(g.RENDERBUFFER, depth); g.renderbufferStorage(g.RENDERBUFFER, g.DEPTH_COMPONENT16, W, H);
+      for (var k = 1; k >= 0; k--) {
         g.bindTexture(g.TEXTURE_2D, T[k]); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA16F, W, H, 0, g.RGBA, g.HALF_FLOAT, null);
         g.bindFramebuffer(g.FRAMEBUFFER, FB[k]); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, T[k], 0);
+        if (!k) g.framebufferRenderbuffer(g.FRAMEBUFFER, g.DEPTH_ATTACHMENT, g.RENDERBUFFER, depth);
+        if (g.checkFramebufferStatus(g.FRAMEBUFFER) !== g.FRAMEBUFFER_COMPLETE) throw new Error("no float target");
       }
-      g.bindRenderbuffer(g.RENDERBUFFER, depth); g.renderbufferStorage(g.RENDERBUFFER, g.DEPTH_COMPONENT16, W, H);
-      g.bindFramebuffer(g.FRAMEBUFFER, FB[0]); g.framebufferRenderbuffer(g.FRAMEBUFFER, g.DEPTH_ATTACHMENT, g.RENDERBUFFER, depth);
-      if (g.checkFramebufferStatus(g.FRAMEBUFFER) !== g.FRAMEBUFFER_COMPLETE) throw new Error("no float target");
+      fw = W; fh = H;
     }
     // the chrome ball, from Blender; until it has loaded, a plain highlight stands in
     var mc = g.createTexture(), hasMc = 0, img = new Image();
     g.bindTexture(g.TEXTURE_2D, mc); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, 1, 1, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array([128, 128, 128, 255]));
     img.onload = function () {
-      g.bindTexture(g.TEXTURE_2D, mc); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, true);
+      g.activeTexture(g.TEXTURE1); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, true);
       g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, img); g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, false);
-      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
+      g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, g.LINEAR); g.activeTexture(g.TEXTURE0);
       hasMc = 1; wake();
     };
     img.src = "./assets/story-matcap.webp";
-    function U(p, nm) { return g.getUniformLocation(p, nm); }
-    var aP = g.getAttribLocation(splat, "aP"), aD = g.getAttribLocation(splat, "aD");
-    function quadPass(p) { var a = g.getAttribLocation(p, "a"); g.bindBuffer(g.ARRAY_BUFFER, quad); g.enableVertexAttribArray(a); g.vertexAttribPointer(a, 2, g.FLOAT, false, 0, 0); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); g.disableVertexAttribArray(a); }
+    function U(p, names) { var o = {}; names.split(" ").forEach(function (nm) { o[nm] = g.getUniformLocation(p, nm); }); return o; }
+    var uS = U(splat, "res q span"), uB = U(blur, "dir rad sz"), uH = U(shade, "q hasMc c0 c1");
+    g.useProgram(shade); g.uniform1i(g.getUniformLocation(shade, "mc"), 1);   // the chrome ball on unit 1; the depth stays on unit 0
+    g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, mc); g.activeTexture(g.TEXTURE0);
+    var buf = g.createBuffer(), aP = g.getAttribLocation(splat, "aP"), aD = g.getAttribLocation(splat, "aD");
+    g.bindBuffer(g.ARRAY_BUFFER, buf); g.enableVertexAttribArray(aP); g.enableVertexAttribArray(aD);
+    g.vertexAttribPointer(aP, 2, g.FLOAT, false, 24, 0); g.vertexAttribPointer(aD, 4, g.FLOAT, false, 24, 8);
+    g.depthFunc(g.LESS);
     size(4, 4);   // fails here, before anything is shown, where float targets cannot be drawn to
     return {
       // data: per point x, y (css px), depth (css px), radius (css px), colour (0..1), brightness
-      draw: function (data, count, w, h, q, span, melt, smooth, c0, c1) {
+      draw: function (data, count, w, h, q, span, u, melt, smooth, c0, c1) {
         var W = Math.max(1, Math.round(w * q)), H = Math.max(1, Math.round(h * q));
         if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-        size(W, H); g.viewport(0, 0, W, H); g.disable(g.BLEND);
-        g.bindFramebuffer(g.FRAMEBUFFER, FB[0]); g.clearColor(0, 0, 0, 0); g.clearDepth(1);
-        g.enable(g.DEPTH_TEST); g.depthFunc(g.LESS); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
-        g.useProgram(splat); g.uniform2f(U(splat, "res"), w, h); g.uniform1f(U(splat, "q"), q); g.uniform1f(U(splat, "span"), span);
-        g.bindBuffer(g.ARRAY_BUFFER, buf); g.bufferData(g.ARRAY_BUFFER, data.subarray(0, count * 6), g.DYNAMIC_DRAW);
-        g.enableVertexAttribArray(aP); g.vertexAttribPointer(aP, 2, g.FLOAT, false, 24, 0);
-        g.enableVertexAttribArray(aD); g.vertexAttribPointer(aD, 4, g.FLOAT, false, 24, 8);
-        g.drawArrays(g.POINTS, 0, count); g.disableVertexAttribArray(aP); g.disableVertexAttribArray(aD); g.disable(g.DEPTH_TEST);
-        g.useProgram(blur); g.uniform1i(U(blur, "t"), 0); g.activeTexture(g.TEXTURE0);
-        g.uniform1f(U(blur, "rad"), (1.5 + 4 * smooth + 10 * melt) * q); g.uniform1f(U(blur, "sz"), 3 + 4 * smooth + 24 * melt);
-        g.bindFramebuffer(g.FRAMEBUFFER, FB[1]); g.bindTexture(g.TEXTURE_2D, T[0]); g.uniform2f(U(blur, "dir"), 1, 0); quadPass(blur);
-        g.bindFramebuffer(g.FRAMEBUFFER, FB[0]); g.bindTexture(g.TEXTURE_2D, T[1]); g.uniform2f(U(blur, "dir"), 0, 1); quadPass(blur);
-        g.bindFramebuffer(g.FRAMEBUFFER, null); g.clear(g.COLOR_BUFFER_BIT);
-        g.useProgram(shade); g.bindTexture(g.TEXTURE_2D, T[0]); g.uniform1i(U(shade, "t"), 0);
-        g.activeTexture(g.TEXTURE1); g.bindTexture(g.TEXTURE_2D, mc); g.uniform1i(U(shade, "mc"), 1); g.activeTexture(g.TEXTURE0);
-        g.uniform1f(U(shade, "q"), q); g.uniform1f(U(shade, "hasMc"), hasMc); g.uniform3fv(U(shade, "c0"), c0); g.uniform3fv(U(shade, "c1"), c1);
-        quadPass(shade);
+        size(W, H); g.viewport(0, 0, W, H);
+        g.bindFramebuffer(g.FRAMEBUFFER, FB[0]); g.enable(g.DEPTH_TEST); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
+        g.useProgram(splat); g.uniform2f(uS.res, w, h); g.uniform1f(uS.q, q); g.uniform1f(uS.span, span);
+        g.bufferData(g.ARRAY_BUFFER, data.subarray(0, count * 6), g.DYNAMIC_DRAW);
+        g.drawArrays(g.POINTS, 0, count); g.disable(g.DEPTH_TEST);
+        g.useProgram(blur); g.uniform1f(uB.rad, (1.5 + 4 * smooth + 10 * melt) * u * q); g.uniform1f(uB.sz, (3 + 4 * smooth + 24 * melt) * u);
+        g.bindFramebuffer(g.FRAMEBUFFER, FB[1]); g.bindTexture(g.TEXTURE_2D, T[0]); g.uniform2f(uB.dir, 1, 0); g.drawArrays(g.TRIANGLES, 0, 3);
+        g.bindFramebuffer(g.FRAMEBUFFER, FB[0]); g.bindTexture(g.TEXTURE_2D, T[1]); g.uniform2f(uB.dir, 0, 1); g.drawArrays(g.TRIANGLES, 0, 3);
+        g.bindFramebuffer(g.FRAMEBUFFER, null); g.useProgram(shade); g.bindTexture(g.TEXTURE_2D, T[0]);
+        g.uniform1f(uH.q, q); g.uniform1f(uH.hasMc, hasMc); g.uniform3fv(uH.c0, c0); g.uniform3fv(uH.c1, c1);
+        g.drawArrays(g.TRIANGLES, 0, 3);
       }
     };
   }
-  var GL = null;
+  var GL = null, ctx = null;
+  // plain dots on a 2D canvas: where WebGL2 is missing, its context is lost, or drawing fails.
+  // A canvas that has had a WebGL context cannot draw in 2D, so a fresh one takes its place.
+  function to2D() {
+    GL = null; var fresh = cv.cloneNode(false); cv.parentNode.replaceChild(fresh, cv); cv = fresh;
+    ctx = cv.getContext("2d"); if (!ctx && stage) stage.hidden = true;   // no canvas at all: the cards still read on their own
+    raf = 0; wake();
+  }
   try { GL = initGL(); } catch (e) { GL = null; }
-  if (!GL) { var fresh = cv.cloneNode(false); cv.parentNode.replaceChild(fresh, cv); cv = fresh; }   // a canvas that tried WebGL cannot draw in 2D
-  var ctx = GL ? null : (cv.getContext ? cv.getContext("2d") : null);
-  if (!GL && !ctx) { if (stage) stage.hidden = true; return; }   // no canvas: the cards still read on their own
-  cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); if (stage) stage.hidden = true; });
+  if (GL) cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); to2D(); });
 
-  var VERTS = new Float32Array((n + EXTRA) * 6);
+  var VERTS = new Float32Array((n + EXTRA) * 6);   // per point: x, y, depth, radius (css px), colour, brightness
   var buckets = [0, 1].map(function () { return [0, 1, 2, 3, 4, 5].map(function () { return []; }); });
   var COLORS = null;
   function colors() { if (!COLORS) COLORS = [rgbOf("--violet-rgb"), rgbOf("--cyan-rgb")]; return COLORS; }
@@ -309,9 +311,8 @@
     // how molten the metal is: most halfway between two shapes, solid at each one
     var fr = shown - Math.floor(shown), melt = calm ? 0 : Math.sin(Math.PI * fr);
     if (swapping) melt = Math.max(melt, Math.sin(Math.PI * swapT));
-    var base = (phone ? 3.4 : 4.2) * (1 + 0.9 * melt);
     var f0 = Math.min(SHAPES.length - 2, Math.floor(shown)), smooth = SHAPES[f0].smooth + (SHAPES[f0 + 1].smooth - SHAPES[f0].smooth) * ease(Math.max(0, Math.min(1, shown - f0)));
-    var S = Math.min(w * 0.44, h * 0.6), cx = w / 2, cy = h / 2, count = 0, b, k;
+    var S = Math.min(w * 0.44, h * 0.6), base = S * (phone ? 0.021 : 0.016) * (1 + 0.9 * melt), cx = w / 2, cy = h / 2, count = 0, b, k;
     if (ctx) for (b = 0; b < 2; b++) for (k = 0; k < 6; k++) buckets[b][k].length = 0;
     for (var j = 0; j < n; j++) {
       pointAt(SHAPES, shown, j, calm, P1);
@@ -324,28 +325,28 @@
         if (v <= 0.5) P1[4] = P0[4];
       }
       var x = P1[0], y = P1[1], z = P1[2], br = P1[3];
-      var ps = 1 / (1 + z * 0.35), depth = Math.max(0.35, Math.min(1, 0.75 - z * 0.3));
-      var X = cx + x * S * ps, Y = cy - y * S * ps;
-      if (ctx) { buckets[P1[4]][Math.max(0, Math.min(5, Math.floor(br * depth * 6)))].push(X, Y); continue; }
+      var ps = 1 / (1 + z * 0.35), X = cx + x * S * ps, Y = cy - y * S * ps;
+      if (ctx) { buckets[P1[4]][Math.max(0, Math.min(5, Math.floor(br * Math.max(0.35, Math.min(1, 0.75 - z * 0.3)) * 6)))].push(X, Y); continue; }
       var o = count * 6; VERTS[o] = X; VERTS[o + 1] = Y; VERTS[o + 2] = z * S; VERTS[o + 3] = base * P1[5] * ps; VERTS[o + 4] = P1[4]; VERTS[o + 5] = br; count++;
     }
     // at rest on the neuron or the pathway: three beads run along it, from start to end
     var rest = !swapping && !calm && active && shown === Math.round(shown) ? SHAPES[shown] : null, beads = [];
     if (rest && rest.route && rest.route.length > 1) {
-      var rt = rest.route, a = spinAt(rest, clock), c = Math.cos(a), s = Math.sin(a);
-      for (k = 0; k < 3; k++) {
-        var f = ((clock * (story === "anat" ? 0.0004 : 0.0005) + k / 3) % 1) * (rt.length - 1), i0 = Math.floor(f), ft = f - i0, q0 = rt[i0], q1 = rt[i0 + 1];
-        var bx = q0[0] + (q1[0] - q0[0]) * ft, by = q0[1] + (q1[1] - q0[1]) * ft, bz = q0[2] + (q1[2] - q0[2]) * ft;
-        beads.push(cx + (bx * c + bz * s) * S, cy - by * S, (-bx * s + bz * c) * S - 20);
+      var rt = rest.route, a = spinAt(rest, clock), c = Math.cos(a) * rest.scale, s = Math.sin(a) * rest.scale;
+      for (k = 0; k < EXTRA; k++) {
+        var f = ((clock * (story === "anat" ? 0.0004 : 0.0005) + k / EXTRA) % 1) * (rt.length - 1), i0 = Math.floor(f), ft = f - i0, q0 = rt[i0], q1 = rt[i0 + 1];
+        var bx = q0[0] + (q1[0] - q0[0]) * ft, by = (q0[1] + (q1[1] - q0[1]) * ft) * rest.scale, bz = q0[2] + (q1[2] - q0[2]) * ft;
+        var wz = -bx * s + bz * c, bp = 1 / (1 + wz * 0.35);   // the same turn, size and perspective as the cloud
+        beads.push(cx + (bx * c + bz * s) * S * bp, cy - by * S * bp, wz * S - 20);
       }
     }
-    var col = colors();
     if (GL) {
+      var col = colors();
       for (k = 0; k < beads.length; k += 3) { var ob = count * 6; VERTS[ob] = beads[k]; VERTS[ob + 1] = beads[k + 1]; VERTS[ob + 2] = beads[k + 2]; VERTS[ob + 3] = 7; VERTS[ob + 4] = 1; VERTS[ob + 5] = 1; count++; }
-      GL.draw(VERTS, count, w, h, phone ? Math.min(dpr, 1.5) : dpr, S * 4, melt, smooth, col[0], col[1]);
+      try { GL.draw(VERTS, count, w, h, phone ? Math.min(dpr, 1.5) : dpr, S * 4, S / 260, melt, smooth, col[0], col[1]); } catch (err) { to2D(); return; }
     } else {
       var g = ctx; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
-      var sz = n > 2000 ? 1.6 : 2, rgb = [css("--violet-rgb"), css("--cyan-rgb")];
+      var sz = 1.6, rgb = [css("--violet-rgb"), css("--cyan-rgb")];
       for (b = 0; b < 2; b++) for (k = 0; k < 6; k++) {
         var pts = buckets[b][k]; if (!pts.length) continue;
         g.fillStyle = "rgba(" + rgb[b] + "," + (0.32 + k * 0.136) + ")"; g.beginPath();
@@ -441,6 +442,7 @@
   if ("IntersectionObserver" in window) new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { load(); ob.disconnect(); } }, { rootMargin: "800px 0px" }).observe(sec);
   else load();
 
+  if (!GL) to2D();
   placeStage(); readScroll(); shown = target;
   window.addEventListener("load", placeStage);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeStage);
