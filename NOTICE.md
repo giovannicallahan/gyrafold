@@ -126,3 +126,11 @@ The content is educational and is not medical advice.
 statement cites its source. The source is *Dive into Deep Learning* by Aston Zhang, Zachary C.
 Lipton, Mu Li and Alexander J. Smola (https://d2l.ai), licensed CC BY-SA 4.0. No source text is
 reproduced beyond short terms and formulas.
+
+## Home page scroll story
+
+`viewer/public/assets/story-points.bin` holds points sampled from the Z-Anatomy nervous system
+models (CC BY-SA 4.0, credited above) and from one slice of the brain atlas label map, made by
+`scripts/export_story_points.py`. `viewer/public/assets/story-matcap.webp` is a chrome ball
+rendered by `scripts/make_story_matcap.py` in Blender, lit by Blender's bundled "city" studio
+light by Greg Zaal (Poly Haven), which is CC0.
