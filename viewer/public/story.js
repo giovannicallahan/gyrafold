@@ -4,7 +4,9 @@
   "use strict";
   var sec = document.getElementById("story");
   var cv = document.getElementById("story-cloud");
-  if (!sec || !cv || !cv.getContext) return;
+  var ctx = cv.getContext ? cv.getContext("2d") : null;
+  if (!sec) return;
+  if (!ctx) { var stg = sec.querySelector(".story-stage"); if (stg) stg.hidden = true; return; }   // no canvas: the cards still read on their own
   var steps = Array.prototype.slice.call(sec.querySelectorAll(".story-step"));
   var still = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   var n = window.innerWidth < 700 ? 1700 : 3200;
@@ -106,7 +108,8 @@
   }
 
   // ── scroll -> progress (0 .. 3): which two steps the reading line sits between, and how far ──
-  var target = 0, shown = 0, visible = false, raf = 0, clock = 0, last = 0;
+  var target = 0, shown = 0, visible = false, raf = 0, clock = 0, last = 0, stirred = 0;
+  var SETTLE = 4000;   // ambient motion stops this long after the last scroll, so nothing moves for long while someone reads
   function readLine() { return window.innerWidth < 760 ? window.innerHeight * 0.72 : window.innerHeight * 0.5; }
   function readScroll() {
     var line = readLine(), c = steps.map(function (s) { var b = (s.firstElementChild || s).getBoundingClientRect(); return b.top + b.height / 2; });   // the card, not the tall step
@@ -115,6 +118,7 @@
     else for (var k = 0; k < c.length - 1; k++) if (line < c[k + 1]) { target = k + (line - c[k]) / (c[k + 1] - c[k]); break; }
     if (still.matches) target = Math.round(target);   // reduced motion: one still picture per step
     steps.forEach(function (s, k) { s.classList.toggle("on", Math.round(target) === k); });
+    stirred = performance.now();
     wake();
   }
 
@@ -126,14 +130,15 @@
   function frame(now) {
     raf = 0;
     var calm = still.matches;
-    if (!calm) clock += Math.min(100, Math.max(0, now - last));
+    var gliding = Math.abs(target - shown) > 0.0005, active = !calm && (gliding || now - stirred < SETTLE);
+    if (active) clock += Math.min(100, Math.max(0, now - last));
     last = now;
     shown = calm ? target : shown + (target - shown) * 0.09;
     if (Math.abs(target - shown) < 0.0005) shown = target;
     var dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
     if (!w || !h) return;
     if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
-    var g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+    var g = ctx; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
 
     var from = Math.min(SHAPES.length - 2, Math.floor(shown)), t = Math.max(0, Math.min(1, shown - from));
     var sa = SHAPES[from], sb = SHAPES[from + 1];
@@ -159,7 +164,7 @@
       g.fill();
     }
     // the neuron at rest: a few bright dots run down the axon
-    if (shown === 1 && !calm) {
+    if (shown === 1 && !calm && active) {
       var ax = neuron.axon, a = spinAt(neuron, clock), c = Math.cos(a);
       g.fillStyle = css("--text");
       for (k = 0; k < 3; k++) {
@@ -169,12 +174,18 @@
       }
     }
     // keep drawing while in view and moving; a still view is drawn once per scroll
-    if (!calm && visible && !document.hidden) raf = requestAnimationFrame(frame);
+    if (active && visible && !document.hidden) raf = requestAnimationFrame(frame);
   }
   function wake() { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(frame); } }
 
   // the pinned stage sits just under the top bar
   function placeStage() { var tb = document.getElementById("topbar"); sec.style.setProperty("--story-top", (tb ? tb.offsetHeight : 60) + "px"); }
+
+  sec.addEventListener("focusin", function (e) {
+    var stg = sec.querySelector(".story-stage"); if (!stg || window.innerWidth >= 760) return;
+    var under = stg.getBoundingClientRect().bottom + 12 - e.target.getBoundingClientRect().top;
+    if (under > 0) window.scrollBy({ top: -under, behavior: "instant" });
+  });
 
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) { readScroll(); wake(); } }, { rootMargin: "100px 0px" }).observe(sec);
