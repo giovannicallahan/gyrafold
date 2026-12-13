@@ -173,7 +173,7 @@
         var x = Math.cos(u) * 0.6 * rr * wob, y = Math.sin(u) * 0.76 * rr * wob;
         if (!hole(x, y)) break;
       }
-      put(pos, j, x, y, 0); bright[j] = edge ? 0.95 : 0.48; hue[j] = edge ? 1 : 0;
+      put(pos, j, x, y, 0); bright[j] = edge ? 1 : 0.36; hue[j] = edge ? 1 : 0;   // a bright rim over a dimmer middle, so the slice's edge and its empty ventricles read
     }, { spin: "none" });
   })();
 
