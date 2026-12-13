@@ -134,3 +134,7 @@ models (CC BY-SA 4.0, credited above) and from one slice of the brain atlas labe
 `scripts/export_story_points.py`. `viewer/public/assets/story-matcap.webp` is a chrome ball
 rendered by `scripts/make_story_matcap.py` in Blender, lit by Blender's bundled "city" studio
 light by Greg Zaal (Poly Haven), which is CC0.
+`viewer/public/assets/story-cog-a.bin` and `story-cog-b.bin` hold the cognition story's point cloud,
+made by `scripts/export_story_cloud.py`: the brain points are sampled from `assets/brain-hero.bin`
+(itself made from the printable brain solids listed above); the neuron, network and signal lines
+are drawn by the script.
