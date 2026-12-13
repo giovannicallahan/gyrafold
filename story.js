@@ -657,6 +657,15 @@
       if (travelCv && travelT() < 1) t = 0;   // the brain changes shape only once it has arrived on the stage
       if (still.matches) t = Math.round(t);   // reduced motion: one still picture per step
       steps.forEach(function (s, k) { s.classList.toggle("on", Math.round(t) === k); });
+      // phones: a card fades out as it rises into the model's space, so the next shape forms in view
+      if (travelCv && stage && window.innerWidth < 760) {
+        var sb = stage.getBoundingClientRect().bottom;
+        steps.forEach(function (s) {
+          var cd = s.firstElementChild || s, o = Math.max(0, Math.min(1, (cd.getBoundingClientRect().top - sb + 60) / 100));
+          o = Math.round(o * 20) / 20;
+          if (cd.style.opacity !== String(o)) { cd.style.opacity = o; cd.style.pointerEvents = o < 0.3 ? "none" : ""; }
+        });
+      } else steps.forEach(function (s) { var cd = s.firstElementChild || s; if (cd.style.opacity) { cd.style.opacity = ""; cd.style.pointerEvents = ""; } });
       sv.setTarget(t);
     }
     // the pinned stage sits just under the top bar
