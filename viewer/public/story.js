@@ -13,6 +13,11 @@
   var root = document.documentElement;
   var sec = document.getElementById("story"), storyCv = document.getElementById("story-cloud");
   var heroCv = document.getElementById("hero-gpu"), heroWrap = heroCv && heroCv.parentNode;
+  // one model for the top of the page: a fixed canvas behind the content draws the hero brain and the story as one
+  // object, which travels from the hero to the story stage as the page scrolls
+  var travelCv = document.getElementById("travel-cloud");
+  if (travelCv && !(heroCv && sec && storyCv)) travelCv = null;
+  if (travelCv) root.classList.add("travel");
   if (!(sec && storyCv) && !heroCv) return;
 
   function path() { return root.getAttribute("data-path"); }
@@ -348,7 +353,7 @@
   // ── one view: a canvas that draws the brain (hero) or the scroll story ──
   // cfg.hero: true for the hero; cfg.onReady(on): the hero has real data drawn (or lost it); cfg.onNoCanvas(): nothing can be drawn
   function View(cv, cfg) {
-    var hero = !!cfg.hero, self = {};
+    var hero = !!cfg.hero, travel = !!cfg.place, self = {};
     var story = which(), SHAPES = SETS[story];
     var target = 0, shown = 0, inView = false, raf = 0, clock = 0, last = 0, stirred = 0, chained = false, ang = 0, ready = false;
     var SETTLE = 4000;   // the story's ambient motion stops this long after the last scroll, so nothing moves for long while someone reads
@@ -415,13 +420,13 @@
       if (!w || !h) return;
       var swapT = calm || !own ? 1 : Math.max(0, Math.min(1, (now - swapAt) / SWAP)), swapping = swapT < 1 && oldSet;   // a view that is not animating shows the finished look
       if (swapping && own) active = !calm;
-      if (hero) {
+      if (hero || travel) {
         // the hero only shows real data; until then the flat picture stays
         // the picture gives way only once a frame from real data has been drawn (set after drawing, below)
         if (!(real() || (swapping && oldReal))) { if (ready) { ready = false; if (cfg.onReady) cfg.onReady(false); } return; }
         // a slow turn; before a path is picked, a gentle sway from the left, so the lobe labels stay close to their lobes
         var goal = path() ? null : Math.sin(clock * 0.0004) * 0.35;
-        if (active) {
+        if (travel) {} else if (active) {
           if (goal === null) ang += Math.min(100, Math.max(0, dt)) * 0.00022;
           else { var d = goal - ang; d -= Math.round(d / 6.283) * 6.283; ang += d * 0.05; }
         } else if (calm) ang = 0;
@@ -446,6 +451,10 @@
       var smooth = smoothOf(SHAPES, shown), fit = fitOf(story, shown);
       if (swapping) { var sv2 = ease(swapT); smooth = smoothOf(oldSet, oldShown) + (smooth - smoothOf(oldSet, oldShown)) * sv2; fit = fitOf(oldStory, oldShown) + (fit - fitOf(oldStory, oldShown)) * sv2; }
       var S = (hero ? Math.min(w * 0.37, h * 0.5) : Math.min(w * 0.44, h * 0.6)) * fit, base = S * (phone ? 0.021 : 0.016) * (1 + 0.9 * melt), cx = w / 2, cy = h / 2, count = 0, b, k;
+      if (travel) {   // where the model sits on the way from the hero to the stage, and how large
+        var pl = cfg.place(); cx = pl.cx; cy = pl.cy; S = pl.S * (1 + (fit - 1) * pl.t);
+        base = S * (phone ? 0.021 : 0.016) * (1 + 0.9 * melt);
+      }
       var turn = hero ? ang : null, beads = [];
       if (metalA > 0 || ctx) {   // per-point work only for the metal and the 2D dots
         if (ctx) for (b = 0; b < 2; b++) for (k = 0; k < 6; k++) buckets[b][k].length = 0;
@@ -508,8 +517,8 @@
         for (k = 0; k < beads.length; k += 3) { g.beginPath(); g.arc(beads[k], beads[k + 1], 2.6, 0, 6.283); g.fill(); }
       }
       if (chain && active && dt < 1000) { msN++; msSum += dt; if (msN >= 45) { cv.dataset.fm = (msSum / msN).toFixed(1); msN = 0; msSum = 0; } }   // measured frame time, any renderer, for checks
-      if (hero && !ready) { ready = true; if (cfg.onReady) cfg.onReady(true); }
-      if (hero && !cv.dataset.first) cv.dataset.first = Math.round(now);   // time to the first real frame, for checks
+      if ((hero || travel) && !ready) { ready = true; if (cfg.onReady) cfg.onReady(true); }
+      if ((hero || travel) && !cv.dataset.first) cv.dataset.first = Math.round(now);   // time to the first real frame, for checks
       if (!swapping) oldSet = null;
       // keep drawing while this view is the one in view and moving; otherwise one frame per change
       if (active && inView && !document.hidden) { chained = true; raf = requestAnimationFrame(frame); }
@@ -518,7 +527,11 @@
     self.seen = function () { return inView && !!(GL || ctx); };
     self.hasGL = function () { return !!GL; };
     self.canvas = function () { return cv; };
-    self.setInView = function (on) { inView = on; if (on) self.wake(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } };
+    self.setInView = function (on) {
+      inView = on; if (on) { stillKey = null; self.wake(); return; }
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      if (travel) { if (GL) GL.begin(1, 1, 1); else if (ctx) ctx.clearRect(0, 0, cv.width, cv.height); }   // a fixed canvas leaves nothing behind
+    };
     self.setTarget = function (t) { target = t; stirred = performance.now(); self.wake(); };
     self.snap = function () { shown = target; };
     self.story = function () { return story; };
@@ -559,7 +572,7 @@
   }
 
   // ── the hero ──
-  if (heroCv) {
+  if (heroCv && !travelCv) {
     var hv = View(heroCv, {
       hero: true,
       onReady: function (on) { heroWrap.classList.toggle("gpu-on", on); },
@@ -590,11 +603,29 @@
     function stepsOf(k) { return Array.prototype.slice.call(sec.querySelectorAll('.story-steps[data-story="' + k + '"] .story-step')); }
     var steps = stepsOf(which()), extraAsked = false, sv;
     function more() {
-      if (extraAsked || phone || !sv.hasGL() || sv.story() !== "cog" || !DATA.core) return;
+      if (!sv || extraAsked || phone || !sv.hasGL() || sv.story() !== "cog" || !DATA.core) return;
       extraAsked = true;
       bin("./assets/story-cog-b.bin").then(readCloud).then(function (x) { sv.more(x); }).catch(function () {});
     }
-    sv = View(storyCv, {
+    // the travelling model: from the hero's slot (at the top of the page) to the pinned stage (once it pins)
+    var heroAt = 0, pinAt = 1;
+    function measure() {
+      var tb = document.getElementById("topbar"), top = tb ? tb.offsetHeight : 60;
+      pinAt = Math.max(1, storyCv.getBoundingClientRect().top + window.scrollY - (stage ? parseFloat(getComputedStyle(stage).top) || top : top) - (stage ? storyCv.getBoundingClientRect().top - stage.getBoundingClientRect().top : 0));
+    }
+    function place() {
+      var a = heroCv.getBoundingClientRect(), b = storyCv.getBoundingClientRect();
+      var t = Math.max(0, Math.min(1, window.scrollY / pinAt)), e = still.matches ? (t < 0.5 ? 0 : 1) : t * t * (3 - 2 * t);
+      var aS = Math.min(a.width * 0.37, a.height * 0.5), bS = Math.min(b.width * 0.44, b.height * 0.6);
+      return { cx: a.left + a.width / 2 + (b.left + b.width / 2 - a.left - a.width / 2) * e, cy: a.top + a.height / 2 + (b.top + b.height / 2 - a.top - a.height / 2) * e,
+               S: aS + (bS - aS) * e, t: e };
+    }
+    sv = View(travelCv || storyCv, travelCv ? {
+      place: place,
+      onData: more,
+      onReady: function (on) { heroWrap.classList.toggle("gpu-on", on); },
+      onNoCanvas: function () { heroWrap.classList.remove("gpu-on"); }
+    } : {
       lazy: true,
       onData: more,
       onNoCanvas: function () { if (stage) stage.hidden = true; }   // no canvas at all: the cards still read on their own
@@ -627,26 +658,40 @@
       var under = stage.getBoundingClientRect().bottom + 12 - e.target.getBoundingClientRect().top;
       if (under > 0) window.scrollBy({ top: -under, behavior: "instant" });
     });
-    if ("IntersectionObserver" in window) {
+    if (travelCv && "IntersectionObserver" in window) {   // the travelling model is in view while the hero or the story is
+      var seenNow = new Set(), io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) seenNow.add(e.target); else seenNow.delete(e.target); });
+        sv.setInView(seenNow.size > 0); if (seenNow.size) readScroll();
+      });
+      io.observe(heroWrap); io.observe(sec);
+      loadFor(which()); measure();
+      new IntersectionObserver(function (es, ob) { if (es.some(function (e) { return e.isIntersecting; })) { loadCog(); loadBrain(); loadAnat(); ob.disconnect(); } }, { rootMargin: "800px 0px" }).observe(sec);
+      window.addEventListener("scroll", function () { sv.wake(); }, { passive: true });
+      var pk = document.getElementById("path-picker");
+      if (pk) ["pointerover", "focusin", "touchstart"].forEach(function (ev) { pk.addEventListener(ev, function () { loadBrain(); loadCog(); }, { passive: true }); });
+    } else if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (es) { var on = es[es.length - 1].isIntersecting; sv.setInView(on); if (on) readScroll(); }, { rootMargin: "100px 0px" }).observe(sec);
       new IntersectionObserver(function (es, ob) { if (es.some(function (e) { return e.isIntersecting; })) { sv.prepare(); loadCog(); loadBrain(); loadAnat(); ob.disconnect(); } }, { rootMargin: "800px 0px" }).observe(sec);
     } else { sv.prepare(); sv.setInView(true); loadCog(); loadBrain(); loadAnat(); }
     window.addEventListener("scroll", readScroll, { passive: true });
-    window.addEventListener("resize", function () { placeStage(); readScroll(); });
+    window.addEventListener("resize", function () { placeStage(); if (travelCv) measure(); readScroll(); sv.wake(); });
     document.addEventListener("visibilitychange", function () { if (!document.hidden) sv.wake(); });
     if (still.addEventListener) still.addEventListener("change", readScroll);
     // a new path: the story melts into the other story at the same step
     window.addEventListener("gyrafold:path", function () {
       requestAnimationFrame(function () {
-        var k = which();
-        sv.swap(k, function () {
-          steps.forEach(function (s) { s.classList.remove("on"); s.style.marginBottom = ""; });
-          steps = stepsOf(k); more(); placeStage(); readScroll(); sv.snap();
-        });
+        var k = which(), done = false, go = function () {
+          if (done || which() !== k) return; done = true;
+          sv.swap(k, function () {
+            steps.forEach(function (s) { s.classList.remove("on"); s.style.marginBottom = ""; });
+            steps = stepsOf(k); more(); placeStage(); readScroll(); sv.snap();
+          });
+        };
+        if (travelCv) { loadFor(k).then(go); setTimeout(go, 1500); } else go();   // the model waits (up to 1.5 s) for the new look's data
       });
     });
     placeStage(); readScroll(); sv.snap();
-    window.addEventListener("load", placeStage);
+    window.addEventListener("load", function () { placeStage(); if (travelCv) { measure(); sv.wake(); } });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeStage);
   }
 
