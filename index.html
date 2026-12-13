@@ -256,6 +256,31 @@ html[data-path="anatomy"] .solid-on .links{display:none}
 .morphing :is(.hero-brain-img,.hero-net,.hero-solid,.chip,.links){opacity:0!important;transition:none}
 .morphing.morph-reveal :is(.hero-brain-img,.hero-net,.hero-solid,.chip,.links){opacity:1!important;transition:opacity .6s ease}
 
+/* ── Scroll story: one cloud of points pinned beside four steps ── */
+#story{position:relative;z-index:1;padding:72px clamp(20px,5vw,80px) 24px;max-width:1120px;margin:0 auto}
+#story .section-heading{margin-bottom:12px}
+.story-lede{text-align:center;color:var(--muted);font-size:.95rem;margin:0 auto 24px;max-width:36em}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+.story-stage{position:sticky;top:calc(var(--story-top,60px) + 4vh);height:min(72vh,560px);margin:0}
+.story-stage canvas{display:block;width:100%;height:100%}
+.story-note{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:.75rem;color:var(--faint)}
+.story-steps{list-style:none;margin:0;padding:0}
+.story-step{min-height:78vh;display:flex;align-items:center}
+.story-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:24px;opacity:.55;transition:opacity .35s ease}
+.story-step.on .story-card{opacity:1}
+.story-num{display:block;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:6px}
+.story-card h3{font-family:var(--font-head);font-size:1.25rem;font-weight:700;color:var(--text);margin-bottom:8px}
+.story-card p{font-size:.93rem;color:var(--muted);line-height:1.6;margin-bottom:14px}
+.story-card a{display:inline-flex;align-items:center;min-height:44px;color:var(--link,var(--cyan));font-weight:600}
+@media (max-width:759px){
+  .story{display:block}
+  .story-stage{top:var(--story-top,60px);height:42vh;z-index:2;background:linear-gradient(var(--bg-0) 88%,rgba(var(--bg0-rgb),0))}
+  .story-step{min-height:72vh;align-items:flex-end;padding-bottom:6vh}
+  .story-step:first-child{min-height:48vh}
+  .story-card a{scroll-margin-top:calc(var(--story-top,60px) + 42vh + 16px)}   /* keyboard focus never lands under the pinned cloud */
+}
+@media (prefers-reduced-motion:reduce){.story-card{transition:none}}
+
 /* ── Stats strip ── */
 #stats-strip{
   position:relative;z-index:1;
@@ -601,6 +626,7 @@ body{padding-bottom:96px}
 <link rel="stylesheet" href="./theme.css">
 <link rel="stylesheet" href="./motion.css">
 <script src="./motion.js"></script>
+<script src="./story.js" defer></script>
 </head>
 <body>
 
@@ -730,6 +756,21 @@ body{padding-bottom:96px}
   <div class="stat-item">
     <span class="stat-number" id="stat-tours" aria-label="Number of guided tours">—</span>
     <span class="stat-label">guided tours</span>
+  </div>
+</section>
+
+<!-- ══ SCROLL STORY ══ -->
+<section id="story" aria-labelledby="story-heading">
+  <h2 class="section-heading" id="story-heading">From a brain to a signal</h2>
+  <p class="story-lede">Scroll, and the points change shape with each step.</p>
+  <div class="story">
+    <figure class="story-stage"><canvas id="story-cloud" aria-hidden="true"></canvas><figcaption class="story-note">Illustration, not to scale</figcaption></figure>
+    <ol class="story-steps">
+      <li class="story-step on"><div class="story-card"><span class="story-num">Step 1</span><h3>The whole brain</h3><p>Turn the full 3D atlas, click any structure to learn what it does, and follow guided tours of how regions work together.</p><a href="./atlas-viewer.html">Open the atlas</a></div></li>
+      <li class="story-step"><div class="story-card"><span class="story-num">Step 2</span><h3>A single neuron</h3><p>Zoom in to one nerve cell. Click its parts, watch a signal travel down the axon and cross a synapse, then test yourself.</p><a href="./neuron.html">Look inside a neuron</a></div></li>
+      <li class="story-step"><div class="story-card"><span class="story-num">Step 3</span><h3>A deep neural network</h3><p>Stack neurons into layers and send a signal through, one layer at a time, from input to output.</p><a href="./artificial.html#network">See a network at work</a></div></li>
+      <li class="story-step"><div class="story-card"><span class="story-num">Step 4</span><h3>The signal</h3><p>What can a model read from an EEG? A simulation with made-up data.</p><a href="./signal-demo.html">Open the signal demo</a></div></li>
+    </ol>
   </div>
 </section>
 
