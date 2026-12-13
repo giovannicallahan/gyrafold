@@ -179,7 +179,16 @@
   function wake() { if (!raf && visible) { last = performance.now(); raf = requestAnimationFrame(frame); } }
 
   // the pinned stage sits just under the top bar
-  function placeStage() { var tb = document.getElementById("topbar"); sec.style.setProperty("--story-top", (tb ? tb.offsetHeight : 60) + "px"); }
+  function placeStage() {
+    var tb = document.getElementById("topbar"); sec.style.setProperty("--story-top", (tb ? tb.offsetHeight : 60) + "px");
+    // phones: the pinned cloud lets go as the last card arrives, so that card is never left half under it
+    var last = steps[steps.length - 1], card = last && last.firstElementChild;
+    if (!card) return;
+    if (window.innerWidth < 760) {
+      var pull = card.offsetHeight + parseFloat(getComputedStyle(last).paddingBottom || 0) + 16;
+      last.style.marginBottom = -pull + "px"; sec.style.paddingBottom = (24 + pull) + "px";
+    } else { last.style.marginBottom = ""; sec.style.paddingBottom = ""; }
+  }
 
   sec.addEventListener("focusin", function (e) {
     var stg = sec.querySelector(".story-stage"); if (!stg || window.innerWidth >= 760) return;
@@ -220,4 +229,6 @@
   else loadBrain();
 
   placeStage(); readScroll(); shown = target;
+  window.addEventListener("load", placeStage);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeStage);
 })();
