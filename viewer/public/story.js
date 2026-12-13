@@ -49,8 +49,7 @@
         bright[j] = g[2]; hue[j] = g[3]; return;
       }
       var f = r(), dx = (g[1][0] - g[0][0]) / p[3], dy = (g[1][1] - g[0][1]) / p[3], dz = (g[1][2] - g[0][2]) / p[3];
-      var ax = Math.abs(dx) < 0.9 ? [1, 0, 0] : [0, 1, 0];                    // two directions across the tube
-      var e1 = [dy * ax[2] - dz * ax[1], dz * ax[0] - dx * ax[2], dx * ax[1] - dy * ax[0]], l1 = Math.hypot(e1[0], e1[1], e1[2]) || 1;
+      var e1 = Math.abs(dx) < 0.9 ? [0, dz, -dy] : [-dz, 0, dx], l1 = Math.hypot(e1[0], e1[1], e1[2]) || 1;   // two directions across the tube
       e1 = [e1[0] / l1, e1[1] / l1, e1[2] / l1];
       var e2 = [dy * e1[2] - dz * e1[1], dz * e1[0] - dx * e1[2], dx * e1[1] - dy * e1[0]];
       var th = r() * 6.283, rad = g[2] + (g[3] - g[2]) * f, cs = Math.cos(th) * rad, sn = Math.sin(th) * rad;
@@ -63,7 +62,6 @@
   function brainFrom(tri) {
     var r = rng(11);
     return shape(function (j, pos, bright, hue) {
-      hue[j] = 0;
       if (!tri) { var u = r() * 6.283, v = Math.acos(2 * r() - 1); put(pos, j, 0.95 * Math.sin(v) * Math.cos(u), 0.62 * Math.cos(v), 0.7 * Math.sin(v) * Math.sin(u)); return; }
       var P = tri.P, I = tri.I, cum = tri.cum, a = r() * tri.total, lo = 0, hi = cum.length - 1;
       while (lo < hi) { var m = (lo + hi) >> 1; if (cum[m] < a) lo = m + 1; else hi = m; }
@@ -218,11 +216,11 @@
     // 3. light the surface: its slope from the smoothed depth, its colour from the chrome ball
     var shade = prog(FULL,
       F + "uniform sampler2D t;uniform sampler2D mc;uniform float q;uniform float hasMc;uniform vec3 c0;uniform vec3 c1;out vec4 o;" +
-      "float Z(ivec2 p,float z0){vec4 s=texelFetch(t,p,0);return s.a>.05?s.r/s.a:z0;}" +
-      "void main(){ivec2 p=ivec2(gl_FragCoord.xy),m=textureSize(t,0)-1;vec4 s=texelFetch(t,p,0);float a=s.a;if(a<.03){o=vec4(0.);return;}" +
-      "float z=s.r/a,hue=clamp(s.g/a,0.,1.),br=clamp(s.b/a,0.,1.);ivec2 X=ivec2(1,0),Y=ivec2(0,1);" +
-      "float dx=(Z(min(p+X,m),z)-Z(max(p-X,ivec2(0)),z))*q*.5,dy=(Z(min(p+Y,m),z)-Z(max(p-Y,ivec2(0)),z))*q*.5;" +
-      "float ax=texelFetch(t,min(p+X,m),0).a-texelFetch(t,max(p-X,ivec2(0)),0).a,ay=texelFetch(t,min(p+Y,m),0).a-texelFetch(t,max(p-Y,ivec2(0)),0).a;" +
+      "float Z(vec4 s,float z0){return s.a>.05?s.r/s.a:z0;}" +
+      "void main(){ivec2 p=ivec2(gl_FragCoord.xy),m=textureSize(t,0)-1,X=ivec2(1,0),Y=ivec2(0,1);vec4 s=texelFetch(t,p,0);float a=s.a;if(a<.12){o=vec4(0.);return;}" +
+      "float z=s.r/a,hue=clamp(s.g/a,0.,1.),br=clamp(s.b/a,0.,1.);" +
+      "vec4 nr=texelFetch(t,min(p+X,m),0),nl=texelFetch(t,max(p-X,ivec2(0)),0),nu=texelFetch(t,min(p+Y,m),0),nd=texelFetch(t,max(p-Y,ivec2(0)),0);" +
+      "float dx=(Z(nr,z)-Z(nl,z))*q*.5,dy=(Z(nu,z)-Z(nd,z))*q*.5,ax=nr.a-nl.a,ay=nu.a-nd.a;" +
       "vec3 n=normalize(vec3(dx-ax*1.6,-dy-ay*1.6,1.));" +   // the depth grows downward on screen, the texture rows upward
       "float l=hasMc>.5?texture(mc,n.xy*.49+.5).r:(.25+.75*pow(max(dot(n,normalize(vec3(-.4,.55,1.))),0.),3.));" +
       "vec3 tint=mix(c0,c1,hue);vec3 col=l*mix(vec3(1.),tint*1.55,.62)+pow(l,6.)*.35;col*=.4+.6*br;" +
@@ -381,7 +379,7 @@
   });
 
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) { readScroll(); wake(); } }, { rootMargin: "100px 0px" }).observe(sec);
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) readScroll(); }, { rootMargin: "100px 0px" }).observe(sec);
   } else visible = true;
   window.addEventListener("scroll", readScroll, { passive: true });
   window.addEventListener("resize", function () { placeStage(); readScroll(); });
@@ -401,9 +399,7 @@
   });
 
   // load the brain mesh (the same file the hero uses) and the anatomy points once the section is near
-  var loaded = false;
   function load() {
-    if (loaded) return; loaded = true;
     fetch("./assets/brain-hero.bin").then(function (r) { return r.ok ? r.arrayBuffer() : Promise.reject(); }).then(function (buf) {
       var dv = new DataView(buf);
       if (dv.getUint32(0, true) !== 0x42484647) return;
