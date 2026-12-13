@@ -624,7 +624,9 @@
     }
     function travelT() {
       var pinAt = box.getBoundingClientRect().top + window.scrollY - (stage ? parseFloat(getComputedStyle(stage).top) || 60 : 60);
-      return Math.max(0, Math.min(1, window.scrollY / Math.max(1, pinAt)));
+      // the travel starts once the hero's slot is centred on screen (at once on desktop; further down on phones, where the slot starts below the fold)
+      var hr = heroCv.getBoundingClientRect(), from = Math.max(0, Math.min(pinAt - 1, hr.top + window.scrollY + hr.height / 2 - window.innerHeight / 2));
+      return Math.max(0, Math.min(1, (window.scrollY - from) / Math.max(1, pinAt - from)));
     }
     function place() {
       var a = heroCv.getBoundingClientRect(), b = storyCv.getBoundingClientRect();
