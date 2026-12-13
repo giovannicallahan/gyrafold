@@ -407,7 +407,7 @@
       var own = owner() === self;
       if (!own) {   // a view that is not animating jumps straight to where it should be, and draws only when that changes
         shown = target;
-        var key = [target, story, gen, cv.clientWidth, cv.clientHeight, CLOUD ? CLOUD.count : 0, path(), still.matches].join("|");
+        var key = [target, story, gen, cv.clientWidth, cv.clientHeight, CLOUD ? CLOUD.count : 0, path(), still.matches, travel ? Math.round(window.scrollY) + "," + window.innerWidth + "," + window.innerHeight : ""].join("|");
         if (key === stillKey) return;
         stillKey = key;
       } else stillKey = null;
@@ -455,6 +455,7 @@
       if (travel) {   // where the model sits on the way from the hero to the stage, and how large; the canvas moves with it
         var pl = cfg.place(); S = pl.S * (1 + (fit - 1) * pl.t);
         cv.style.transform = "translate3d(" + Math.round(pl.cx - w / 2) + "px," + Math.round(pl.cy - h / 2) + "px,0)";
+        if (cv.style.clipPath !== pl.clip) cv.style.clipPath = pl.clip;
         var tm = calm ? 0 : Math.sin(Math.PI * pl.t); scatter = Math.max(scatter, tm); SPREAD = tm; if (metalA > 0) metalA *= 1 - 0.45 * tm;
         base = S * (phone ? 0.021 : 0.016) * (1 + 0.9 * melt);
       }
@@ -500,7 +501,7 @@
             var csh = story === "cog" ? shown : oldShown, cf = Math.min(2, Math.floor(csh)), N = Math.min(TIERS[tier], CLOUD.count);
             GL.cloud({ from: cf, t: Math.max(0, Math.min(1, csh - cf)), count: N, w: w, h: h, q: metalA > 0 ? q : cq, S: S, cx: cx, cy: cy,
               spinA: hero ? ang : spinAt(SPIN[cf], clock), spinB: hero ? ang : spinAt(SPIN[cf + 1], clock), clock: clock,
-              gain: Math.max(0.1, Math.min(0.6, 1.1 * S * S / (N * 1.6))), fade: cloudA, scatter: scatter, calm: calm ? 1 : 0, c0: col[2], c1: col[1] });
+              gain: Math.max(0.1, Math.min(0.6, 1.1 * S * S / (N * 1.6))) * (1 + 1.6 * SPREAD), fade: cloudA, scatter: scatter, calm: calm ? 1 : 0, c0: col[2], c1: col[1] });
             cv.dataset.n = N;
             if (swapping) calmUntil = Math.max(calmUntil, now + 300);
             else if (chain && active) govern(dt, now, N);
@@ -616,7 +617,7 @@
     var box = storyCv.parentNode.parentNode;   // .story: in the page flow, so its top is where the stage starts before it pins
     function measure() {
       var a = heroCv.getBoundingClientRect(), b = storyCv.getBoundingClientRect();
-      var W = Math.ceil(Math.max(a.width, b.width) * 1.6), H = Math.ceil(Math.max(a.height, b.height) * 1.6);
+      var W = Math.ceil(Math.min(Math.max(a.width, b.width) * 1.6, window.innerWidth * 1.1)), H = Math.ceil(Math.min(Math.max(a.height, b.height) * 1.6, window.innerHeight * 1.1));
       var c = sv ? sv.canvas() : travelCv;
       if (c.style.width !== W + "px") c.style.width = W + "px";
       if (c.style.height !== H + "px") c.style.height = H + "px";
@@ -633,8 +634,12 @@
       var dock = e >= 1 && window.innerWidth < 760;
       if (dock !== root.classList.contains("docked")) root.classList.toggle("docked", dock);
       var aS = Math.min(a.width * 0.37, a.height * 0.5), bS = Math.min(b.width * 0.44, b.height * 0.6);
-      return { cx: a.left + a.width / 2 + (b.left + b.width / 2 - a.left - a.width / 2) * e, cy: a.top + a.height / 2 + (b.top + b.height / 2 - a.top - a.height / 2) * e,
-               S: aS + (bS - aS) * e, t: e };
+      var cx = a.left + a.width / 2 + (b.left + b.width / 2 - a.left - a.width / 2) * e, cy = a.top + a.height / 2 + (b.top + b.height / 2 - a.top - a.height / 2) * e, clip = "";
+      if (dock && stage) {   // in canvas coordinates: the canvas is centred on (cx, cy)
+        var c = sv.canvas(), st = stage.getBoundingClientRect(), L = cx - c.clientWidth / 2, T = cy - c.clientHeight / 2;
+        clip = "inset(" + Math.max(0, Math.round(st.top - T)) + "px " + Math.max(0, Math.round(L + c.clientWidth - st.right)) + "px " + Math.max(0, Math.round(T + c.clientHeight - st.bottom)) + "px " + Math.max(0, Math.round(st.left - L)) + "px)";
+      }
+      return { cx: cx, cy: cy, S: aS + (bS - aS) * e, t: e, clip: clip };
     }
     sv = View(travelCv || storyCv, travelCv ? {
       place: place,
