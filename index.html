@@ -250,7 +250,7 @@ html[data-path] .gpu-on :is(.chip,.links){display:none}
 /* One model for the top of the page (story.js adds .travel): a fixed canvas behind the content draws the brain in the
    hero and carries it to the story stage. The hero and stage canvases keep their space but are not drawn. */
 #travel-cloud{display:none}
-.travel #travel-cloud{display:block;position:fixed;left:0;top:0;z-index:0;pointer-events:none;will-change:transform}
+.travel #travel-cloud{display:block;position:fixed;left:0;top:0;width:480px;height:560px;z-index:0;pointer-events:none;will-change:transform}   /* sized by story.js; this only keeps it bounded until then */
 .travel :is(#hero-gpu,#story-cloud){visibility:hidden}
 .travel .gpu-on :is(.chip,.links){display:none}
 .travel:not(.docked) .story-stage{background:none}

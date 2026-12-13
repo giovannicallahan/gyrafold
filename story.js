@@ -528,6 +528,7 @@
     }
     self.wake = function () { if (!raf && inView) { last = performance.now(); chained = false; raf = requestAnimationFrame(frame); } };
     self.seen = function () { return inView && !!(GL || ctx); };
+    self.canvas = function () { return cv; };   // the 2D fallback swaps in a fresh canvas
     self.hasGL = function () { return !!GL; };
     self.canvas = function () { return cv; };
     self.setInView = function (on) {
@@ -616,8 +617,9 @@
     function measure() {
       var a = heroCv.getBoundingClientRect(), b = storyCv.getBoundingClientRect();
       var W = Math.ceil(Math.max(a.width, b.width) * 1.6), H = Math.ceil(Math.max(a.height, b.height) * 1.6);
-      if (travelCv.style.width !== W + "px") travelCv.style.width = W + "px";
-      if (travelCv.style.height !== H + "px") travelCv.style.height = H + "px";
+      var c = sv ? sv.canvas() : travelCv;
+      if (c.style.width !== W + "px") c.style.width = W + "px";
+      if (c.style.height !== H + "px") c.style.height = H + "px";
     }
     function travelT() {
       var pinAt = box.getBoundingClientRect().top + window.scrollY - (stage ? parseFloat(getComputedStyle(stage).top) || 60 : 60);
