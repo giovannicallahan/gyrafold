@@ -10,7 +10,7 @@
  *
  * Same-origin GET requests only. Nothing here talks to any other host.
  */
-const VERSION = "2026-12-13.8";
+const VERSION = "2026-12-13.9";
 const SHELL_CACHE = "gyrafold-shell-" + VERSION;
 const RUNTIME_CACHE = "gyrafold-runtime-" + VERSION;
 const MODELS_CACHE = "gyrafold-models-v1"; // also named in atlas-viewer.html
@@ -32,7 +32,7 @@ const SHELL = [
   "./path.js",
   "./theme.css",
   "./motion.css",
-  "./motion.js", "./story.js?v=16", "./assets/story-points.bin", "./assets/story-matcap.webp", "./assets/story-cog-a.bin",
+  "./motion.js", "./story.js?v=17", "./assets/story-points.bin", "./assets/story-matcap.webp", "./assets/story-cog-a.bin",
   "./notes.js",
   "./manifest.webmanifest",
   "./assets/favicon.svg",
