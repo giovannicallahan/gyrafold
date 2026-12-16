@@ -56,3 +56,6 @@ html[data-path="anatomy"] .dot[aria-current="step"]{color:#0a0a0b}
    Someone who opens the Artificial page directly still sees where they are */
 html[data-path="anatomy"] :is(nav.modes,nav[aria-label="Site navigation"]) > a[href^="./artificial.html"]:not([aria-current="page"]),
 html[data-path="anatomy"] nav.sides:not(:has(a[href^="./artificial.html"][aria-current="page"])){display:none}
+
+/* likewise, the Cognition side has no Nervous system page: hide that tab there */
+html[data-path="cognition"] :is(nav.modes,nav[aria-label="Site navigation"]) > a[href^="./nervous.html"]:not([aria-current="page"]){display:none}
