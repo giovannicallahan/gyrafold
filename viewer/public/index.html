@@ -383,6 +383,10 @@ html[data-path="anatomy"] #story [data-story="cog"],html:not([data-path="anatomy
 .side:last-child{margin-bottom:0}
 .side-head{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:18px}
 .side-tag{font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:4px 12px;border-radius:999px;border:1px solid}
+  /* a side does not advertise a page whose menu tab it hides (theme.css); with no side chosen everything shows */
+  html[data-path="anatomy"] :is(#cta-artificial,#cta-final-art,.side-art,.hero-pill,[data-only="cognition"]),
+  html[data-path="cognition"] :is(.mode-card[href^="./neuron.html"],.mode-card[href^="./nervous.html"],[data-only="anatomy"],[data-not="cognition"]),
+  html:not([data-path="cognition"]) [data-only="cognition-step"]{display:none}
 .side-bio .side-tag{color:var(--c-c9bcff);border-color:rgba(var(--violet-rgb),.45);background:rgba(var(--violet-rgb),.10)}
 .side-art .side-tag{color:#8ee9f5;border-color:rgba(var(--cyan-rgb),.45);background:rgba(var(--cyan-rgb),.08)}
 .side-head h3{font-family:var(--font-head);font-size:clamp(1.25rem,2.6vw,1.6rem);font-weight:600;letter-spacing:-.01em}
@@ -644,7 +648,7 @@ body{padding-bottom:96px}
 
 <!-- ══ TOP BAR ══ -->
 <header id="topbar" role="banner">
-  <a href="./index.html" class="brand" aria-label="Gyrafold home">
+  <a href="./index.html" class="brand" aria-label="Gyrafold home" aria-current="page">
     <!-- Neuron SVG brand mark -->
     <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">
       <defs>
@@ -702,7 +706,7 @@ body{padding-bottom:96px}
             <span class="path-on">Selected. Tap again to clear.</span>
           </button>
         </div>
-        <span class="level-label" id="path-hint">Pick one and this page changes to match. Everything stays reachable either way.</span>
+        <span class="level-label" id="path-hint">Pick one and this page changes to match. You can switch sides at any time.</span>
       </div>
 
       <p class="hero-subtitle fx" style="--d:.75s" id="hero-subtitle">
@@ -782,7 +786,7 @@ body{padding-bottom:96px}
     <figure class="story-stage"><canvas id="story-cloud" aria-hidden="true"></canvas><figcaption class="story-note">Illustration, not to scale</figcaption></figure>
     <ol class="story-steps" data-story="cog">
       <li class="story-step on"><div class="story-card"><span class="story-num">Step 1</span><h3>The whole brain</h3><p>Turn the full 3D atlas, click any structure to learn what it does, and follow guided tours of how regions work together.</p><a href="./atlas-viewer.html">Open the atlas</a></div></li>
-      <li class="story-step"><div class="story-card"><span class="story-num">Step 2</span><h3>A single neuron</h3><p>Zoom in to one nerve cell. Click its parts, watch a signal travel down the axon and cross a synapse, then test yourself.</p><a href="./neuron.html">Look inside a neuron</a></div></li>
+      <li class="story-step"><div class="story-card"><span class="story-num">Step 2</span><div data-not="cognition"><h3>A single neuron</h3><p>Zoom in to one nerve cell. Click its parts, watch a signal travel down the axon and cross a synapse, then test yourself.</p><a href="./neuron.html">Look inside a neuron</a></div><div data-only="cognition-step"><h3>One artificial neuron</h3><p>Move the inputs, weights and bias, switch the activation function, and watch the output change as you go.</p><a href="./artificial.html#one">Try an artificial neuron</a></div></div></li>
       <li class="story-step"><div class="story-card"><span class="story-num">Step 3</span><h3>A deep neural network</h3><p>Stack neurons into layers and send a signal through, one layer at a time, from input to output.</p><a href="./artificial.html#network">See a network at work</a></div></li>
       <li class="story-step"><div class="story-card"><span class="story-num">Step 4</span><h3>The signal</h3><p>What can a model read from an EEG? A simulation with made-up data.</p><a href="./signal-demo.html">Open the signal demo</a></div></li>
     </ol>
@@ -1018,7 +1022,7 @@ body{padding-bottom:96px}
     <h2>Ready to look inside?</h2>
     <div class="hero-cta" style="justify-content:center;margin-top:0">
       <a href="./atlas-viewer.html" class="btn btn-primary" id="cta-final">The human brain</a>
-      <a href="./artificial.html" class="btn btn-secondary">The artificial brain</a>
+      <a href="./artificial.html" class="btn btn-secondary" id="cta-final-art">The artificial brain</a>
     </div>
   </div>
 </section>
@@ -1507,7 +1511,7 @@ body{padding-bottom:96px}
     }
     function setChips(list) {
       chips.replaceChildren(...list.map(c => {
-        const b = el("button", "g-chip", c.label); b.type = "button";
+        const b = el("button", "g-chip", c.label); b.type = "button"; if (c.only) b.dataset.only = c.only;
         b.addEventListener("click", () => { say(c.label, "me"); c.run ? c.run() : answer(c.q || c.label); });
         return b;
       }));
@@ -1516,8 +1520,8 @@ body{padding-bottom:96px}
       { label: "What can I do here?", run: () => { say("There are two sides. On the biological side, turn the whole brain and click any structure, zoom in to a single neuron and watch it fire, or compare the brain-imaging methods. On the artificial side, try an artificial neuron and train a small neural network. Every lesson shows its source."); setChips(START.slice(1)); } },
       { label: "Take the tour", run: () => say(["A five-minute tour of the brain's main regions.", { href: "./atlas-viewer.html?start=tour", label: "Start the tour" }]) },
       { label: "Quiz me", run: () => say(["A quick quiz that brings back what you miss.", { href: "./atlas-viewer.html?start=quiz", label: "Start a quiz" }]) },
-      { label: "Show me a neuron", run: () => say(["Click the parts of a nerve cell and watch a signal travel.", { href: "./neuron.html?from=atlas", label: "Open neuron mode" }]) },
-      { label: "Artificial neurons", run: () => say(["Change the inputs and weights of an artificial neuron, then watch a small network learn.", { href: "./artificial.html", label: "Open the artificial side" }]) },
+      { label: "Show me a neuron", only: "anatomy", run: () => say(["Click the parts of a nerve cell and watch a signal travel.", { href: "./neuron.html?from=atlas", label: "Open neuron mode" }]) },
+      { label: "Artificial neurons", only: "cognition", run: () => say(["Change the inputs and weights of an artificial neuron, then watch a small network learn.", { href: "./artificial.html", label: "Open the artificial side" }]) },
       { label: "MRI or EEG?", run: () => say(["What each imaging method measures, and what it can't tell you.", { href: "./imaging.html", label: "Open the imaging guide" }]) }
     ];
 
@@ -1692,7 +1696,7 @@ body{padding-bottom:96px}
         sub: "Spin, slice and click through 300+ structures in 3D. Follow nerves and blood vessels through the body, and read what happens when an area is damaged. Every lesson is cited.",
         third: "Nervous system and blood supply", thirdHref: "./nervous.html",
         modes: "Start with the anatomy",
-        hint: "This page now leads with anatomy. Everything else is still here.",
+        hint: "This page now shows the anatomy side. Tap it again to see both sides.",
         order: ["./atlas-viewer.html", "./nervous.html", "./brainstem.html", "./scans.html", "./neuron.html?from=atlas", "./imaging.html", "./print.html"],
         artFirst: false
       },
@@ -1701,7 +1705,7 @@ body{padding-bottom:96px}
         sub: "Watch a neural network compute and learn, read what each brain region does in cognition, and open matching models in the CompNeuro Study Tool. Every lesson is cited.",
         third: "Brain imaging methods", thirdHref: "./imaging.html",
         modes: "Start with computation",
-        hint: "This page now leads with cognition and computation. Everything else is still here.",
+        hint: "This page now shows the cognition side. Tap it again to see both sides.",
         order: ["./atlas-viewer.html", "./imaging.html", "./neuron.html?from=atlas", "./scans.html", "./nervous.html", "./brainstem.html", "./print.html"],
         artFirst: true,
         chips: ["Inputs", "Connections", "Signals", "Output"]   // plain labels for the network brain
