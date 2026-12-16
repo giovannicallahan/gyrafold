@@ -126,6 +126,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
 
     <h2>If you open your own scan</h2>
     <p>The <a href="./open-scan.html">Open your scan</a> page reads the scan file you choose and labels it on your own computer. The scan, its file name and the results are never uploaded. They are kept only in that tab&rsquo;s memory, are not saved by Gyrafold, and are gone when you close the tab. The page downloads the labeling software and its models from gyrafold.com, like any other file of the app; Gyrafold does not keep them for offline use, though your browser may hold a temporary copy of them.</p>
+    <p>While a scan is being labeled, the tab keeps one entry in the browser&rsquo;s session storage, <code>neuroapp.openscan.running</code>, with only the name of the model that is running. It lets the page explain what happened if the browser closes the tab for lack of memory. It says nothing about your scan and is removed when the labeling ends or, if the tab was closed by the browser, the next time the page opens in that tab.</p>
 
     <h2>How to erase it</h2>
     <p>To erase quiz progress only, open the whole-brain atlas, go to the <strong>Progress</strong> tab and choose <strong>Reset progress</strong>.</p>

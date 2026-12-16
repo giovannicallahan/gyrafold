@@ -145,6 +145,8 @@ tbody th{font-weight:500}
 .pick[aria-pressed="true"]{border-color:rgba(var(--violet-rgb),.7);background:rgba(var(--violet-rgb),.16)}
 .pick .sw{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid rgba(255,255,255,.35)}
 .none{color:var(--muted);padding:0 12px}
+.tag{display:block;width:fit-content;margin-top:2px;padding:0 7px;border:1px solid var(--muted);border-radius:999px;color:var(--muted);font-size:.76rem;font-weight:400}
+.trust{color:var(--muted)}
 #about{margin-top:30px}
 #about p,#about li{margin:8px 0;max-width:72ch}
 #about ul{padding-left:22px}
@@ -208,9 +210,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
   </section>
 
   <section id="blocked" class="card step-card" aria-labelledby="h-blocked" hidden>
-    <h2 id="h-blocked">This page cannot run here</h2>
+    <h2 id="h-blocked" tabindex="-1" aria-describedby="blocked-msg">This page cannot run here</h2>
     <p id="blocked-msg" role="status"></p>
-    <p><a class="btn" href="./scans.html">See the Real scans page instead</a></p>
+    <p class="row"><button type="button" class="btn primary" id="recheck" hidden>Check again</button> <a class="btn" href="./scans.html">See the Real scans page instead</a></p>
   </section>
 
   <section id="s-choose" class="card step-card" aria-labelledby="h-choose">
@@ -220,6 +222,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
     <p>
       <input type="file" id="file" accept=".nii,.gz" disabled>
       <label class="btn primary" for="file" id="file-label">Checking this computer…</label>
+      <button type="button" class="btn" id="cancel-open" hidden>Cancel</button>
     </p>
     <details>
       <summary>My scan is in a different format</summary>
@@ -233,6 +236,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
     <p class="fname" id="ready-file"></p>
     <p>The page cannot reliably tell a T1 from other kinds of MRI. Another kind can still give labels, and they would be wrong. In a T1, the brain’s white matter looks lighter than its gray surface.</p>
     <label class="check"><input type="checkbox" id="is-t1" autocomplete="off"> This is a T1 scan of a whole head</label>
+    <p class="note-small" id="mem-ready"></p>
     <div class="row">
       <button type="button" class="btn primary" id="start" disabled>Label the regions</button>
       <button type="button" class="btn" id="other-1">Choose another file</button>
@@ -244,12 +248,12 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
     <p>Model in use: <strong id="run-model"></strong></p>
     <progress id="bar" max="1" aria-label="Progress"></progress>
     <p id="run-stage" role="status"></p>
-    <p class="note-small">All the work happens on this computer. It may feel slow until this is done.</p>
+    <p class="note-small">All the work happens on this computer. It may feel slow until this is done. If it gets stuck, the page stops it and tells you.</p>
     <div class="row"><button type="button" class="btn" id="cancel">Cancel</button></div>
   </section>
 
   <section id="s-failed" class="card step-card" aria-labelledby="h-failed" hidden>
-    <h2 id="h-failed" tabindex="-1">The regions could not be labeled</h2>
+    <h2 id="h-failed" tabindex="-1" aria-describedby="failed-msg">The regions could not be labeled</h2>
     <p class="msg" id="failed-msg"></p>
     <div class="row">
       <button type="button" class="btn primary" id="retry">Try again</button>
@@ -306,11 +310,11 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
         <p id="announce" class="sr-only" aria-live="polite"></p>
 
         <div id="notes">
-          <p id="not-t1" hidden><strong>This does not look like a T1 scan.</strong> In a T1, white matter is lighter than the brain’s gray surface. Here it is not, so the labels and volumes are probably wrong.</p>
+          <p id="not-t1" hidden><strong>This may not be a T1 scan.</strong> In a T1, white matter is lighter than the brain’s gray surface. The page did not find that here, so the labels and volumes are probably wrong.</p>
           <p id="cut" hidden><strong>Part of the brain may be cut off.</strong> The colors reach the edge of the area the model can see, so some volumes may be too small.</p>
           <p id="odd" hidden><strong>This result looks unusual.</strong> The labeled brain is much smaller or larger than most adult brains. The scan may not be a T1, or may not show the whole head.</p>
-          <p><strong>These are experimental models.</strong> MindMap and MindSnap have not been peer reviewed yet: their papers are still to come. Both make mistakes.</p>
-          <p>Where surgery has removed brain tissue, they can color the empty space as if tissue were still there. In brainchop’s own tests on 50 scans with such a gap, the rate of false tissue labels was 40.0% for MindMap (the fast version used here) and 32.2% for MindSnap. The same can happen where a stroke has destroyed tissue.</p>
+          <p><strong>These labels are estimates, not measurements by an expert.</strong> MindMap and MindSnap are experimental models. They have not been peer reviewed yet, and both make mistakes.</p>
+          <p><strong>Missing tissue can be labeled as if it were there.</strong> Where surgery has removed part of the brain, the models can color a good part of the empty space as brain. The same can happen where a stroke has destroyed tissue. Do not use this page to judge such areas.</p>
         </div>
 
         <div id="more">
@@ -320,6 +324,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
           </div>
           <div id="offer">
             <p id="offer-text">MindSnap splits the brain into 103 regions, with left and right named apart.</p>
+            <p class="note-small" id="mem-snap"></p>
             <button type="button" class="btn primary small" id="run-snap">Label 103 regions</button>
           </div>
         </div>
@@ -328,9 +333,10 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
     </div>
 
     <section id="regions" aria-labelledby="h-regions">
-      <h2 id="h-regions">Region volumes</h2>
+      <h2 id="h-regions">Approximate region volumes</h2>
       <p>Choose a volume to see only that region on the scan.</p>
-      <p class="note-small">1 mL is one cubic centimeter. Each volume is a count of labeled voxels (the tiny blocks a scan is made of), so a wrong label makes a wrong volume. Model in use: <span id="tbl-model"></span>.</p>
+      <p>The volumes are rounded, because these models are not exact enough for finer numbers to mean anything.</p>
+      <p class="note-small">1 mL is one cubic centimeter. <strong>Less reliable</strong> marks regions where the models agreed least with labels drawn or corrected by hand on public scans. <strong>Not checked</strong> marks regions we had no hand-made labels for. Model in use: <span id="tbl-model"></span>.</p>
       <div class="tbl" tabindex="0" role="region" aria-labelledby="h-regions"><table>
         <thead id="tbl-head"></thead>
         <tbody id="tbl-body"></tbody>
@@ -343,6 +349,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
     <div class="card">
       <p><strong>Left and right.</strong> Slices are shown the way doctors view them, as if you face the person: the <strong>left side of the picture is the person’s right side</strong>. R marks the person’s right and L the person’s left. Horizontal and front cuts have both marks at the edges. Side cuts say in the corner which side of the head they show. The marks come from position data inside the file. If that data is wrong, the marks are wrong too.</p>
       <p><strong>Your scan.</strong> It is opened by this page and kept only in this tab’s memory. It is not uploaded and not saved. Close the tab and it is gone. See the <a href="./privacy.html">privacy page</a>.</p>
+      <p><strong>How we chose “less reliable”.</strong> We ran both models on public scans of healthy adults and compared them with labels drawn or corrected by hand: Mindboggle-101, by Klein and Tourville (2012), <a href="https://doi.org/10.3389/fnins.2012.00171" target="_blank" rel="noopener noreferrer">doi.org/10.3389/fnins.2012.00171</a>, shared under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Regions without the mark can still be wrong on your scan.</p>
       <p><strong>What does the labeling.</strong> The labels are made by <a href="https://github.com/neuroneural/brainchop-core" target="_blank" rel="noopener noreferrer">brainchop</a> (version 1.1.7, MIT License, copyright 2024-2026 spikedoanz, Sergey Plis), using its models MindMap and MindSnap. Gyrafold draws the slices and the table. The brainchop authors are not responsible for this page. Papers about brainchop:</p>
       <ul>
         <li>Plis, S. M., Masoud, M., Hu, F., Hanayik, T., Ghosh, S. S., Drake, C., Newman-Norlund, R., &amp; Rorden, C. (2024). Brainchop: Providing an edge ecosystem for deployment of neuroimaging artificial intelligence models. Aperture Neuro, 4. <a href="https://doi.org/10.52294/001c.123059" target="_blank" rel="noopener noreferrer">doi.org/10.52294/001c.123059</a></li>
@@ -369,7 +376,9 @@ const MODELS = {
 };
 const MB = 1024 * 1024;
 const MAX_FILE = 300 * MB, MAX_RAW = 400 * MB, MAX_VOXELS = 64e6, MAX_SIDE = 1024, MIN_SIDE = 16;
-const TIME_LIMIT_MS = 8 * 60 * 1000;
+// A run ends by itself when it goes quiet for too long or takes too long in all. The older graphics path
+// (WebGL2) says nothing at all while the model works, so there only the limit on the whole run applies.
+const QUIET_MS = { load: 60e3, work: 90e3 }, RUN_MS = 5 * 60e3, OPEN_MS = 2 * 60e3;
 
 const $ = id => document.getElementById(id);
 const canvas = $('scan'), ctx = canvas.getContext('2d');
@@ -396,62 +405,70 @@ function show(step, focus = true) {
 }
 
 // ── reading the file ──
-async function readAll(stream, cap) {
+async function readAll(stream, cap, signal) {
   const parts = []; let n = 0;
-  const r = stream.getReader();
+  const r = stream.getReader(), stop = () => { r.cancel().catch(() => {}); };
+  signal.addEventListener('abort', stop);
   for (;;) {
     const { done, value } = await r.read();
+    signal.throwIfAborted();
     if (done) break;
     n += value.byteLength;
-    if (n > cap) { r.cancel().catch(() => {}); refuse('This scan is too large for this page when unpacked.'); }
+    if (n > cap) { stop(); refuse('This scan is too large for this page: it unpacks to more than ' + cap / MB + ' MB. ' + SMALLER); }
     parts.push(value);
   }
   const out = new Uint8Array(n); let o = 0;
   for (let i = 0; i < parts.length; i++) { out.set(parts[i], o); o += parts[i].byteLength; parts[i] = null; }
   return out.buffer;
 }
-async function readScanFile(file) {
-  if (!/\.nii(\.gz)?$/i.test(file.name)) refuse('This is not a .nii or .nii.gz file. If your scan is a folder or a .dcm file, it is DICOM and must be converted to NIfTI first.');
-  if (file.size > MAX_FILE) refuse('This file is too large for this page. The limit is ' + MAX_FILE / MB + ' MB.');
+const SMALLER = 'Choose a single T1 scan, or make a smaller copy with voxels of about 1 mm in an imaging program.';
+const DICOM = 'This is a DICOM file, the kind hospitals use. This page cannot read DICOM. Convert the whole scan folder to NIfTI first, with a program such as the free dcm2niix, then choose the .nii or .nii.gz file it makes.';
+async function readScanFile(file, signal) {
+  const mark = new Uint8Array(await file.slice(128, 132).arrayBuffer());
+  if (/\.(dcm|dicom|ima)$|^dicomdir$/i.test(file.name) || String.fromCharCode(...mark) === 'DICM') refuse(DICOM);
+  if (/\.(hdr|img)(\.gz)?$/i.test(file.name)) refuse('This scan is split into two files (.hdr and .img), and this page needs one. Save it as a single .nii file in an imaging program, then choose that.');
+  if (!/\.nii(\.gz)?$/i.test(file.name)) refuse('This is not a .nii or .nii.gz file, so this page cannot read it. Choose a file whose name ends that way. If your scan came from a hospital, it is probably DICOM and must be converted to NIfTI first, with a program such as the free dcm2niix.');
+  if (file.size > MAX_FILE) refuse('This file is too large for this page. The limit is ' + MAX_FILE / MB + ' MB. ' + SMALLER);
   const first = new Uint8Array(await file.slice(0, 2).arrayBuffer());
   const packed = first[0] === 0x1f && first[1] === 0x8b;
-  if (!packed) return readAll(file.stream(), MAX_RAW);
-  try { return await readAll(file.stream().pipeThrough(new DecompressionStream('gzip')), MAX_RAW); }
-  catch (e) { if (e instanceof TypeError) refuse('This file could not be unpacked. It may be damaged. Try copying or downloading it again.'); throw e; }
+  if (!packed) return readAll(file.stream(), MAX_RAW, signal);
+  try { return await readAll(file.stream().pipeThrough(new DecompressionStream('gzip')), MAX_RAW, signal); }
+  catch (e) { signal.throwIfAborted(); if (e instanceof TypeError) refuse('This file could not be unpacked. It may be damaged. Try copying or downloading it again.'); throw e; }
 }
 
 const TYPES = { 2: Uint8Array, 4: Int16Array, 8: Int32Array, 16: Float32Array, 64: Float64Array, 256: Int8Array, 512: Uint16Array, 768: Uint32Array };
 // Read a NIfTI-1 header. affine is 3 rows of 4: voxel index to millimeters, where +x is the person's
 // right, +y the front and +z the top (the NIfTI standard).
 function parseNifti(buf) {
-  if (buf.byteLength < 352) refuse('This file is too short to be a NIfTI scan.');
+  if (buf.byteLength < 352) refuse('This file is too short to be a NIfTI scan. Try copying or downloading it again.');
   const dv = new DataView(buf);
   const le = dv.getInt32(0, true) === 348;
   if (!le && dv.getInt32(0, false) !== 348) {
-    if (dv.getInt32(0, true) === 540 || dv.getInt32(0, false) === 540) refuse('This is a NIfTI-2 file. This page reads NIfTI-1 only.');
-    refuse('This is not a NIfTI scan, even though its name ends like one.');
+    if (dv.getInt32(0, true) === 540 || dv.getInt32(0, false) === 540) refuse('This is a NIfTI-2 file, and this page reads only the more common NIfTI-1. Save a copy as NIfTI-1 in an imaging program, then choose that copy.');
+    refuse('This is not a NIfTI scan, even though its name ends like one. Renaming a file does not convert it. Choose a scan that was saved as NIfTI-1.');
   }
   const magic = String.fromCharCode(dv.getUint8(344), dv.getUint8(345), dv.getUint8(346), dv.getUint8(347));
-  if (magic !== 'n+1\0') refuse('This is not a complete one-file NIfTI-1 scan. Scans split into .hdr and .img files do not work here.');
+  if (magic !== 'n+1\0') refuse('This is not a complete one-file NIfTI-1 scan. Save it as a single .nii file in an imaging program, then choose that.');
   const i16 = o => dv.getInt16(o, le), f32 = o => dv.getFloat32(o, le);
   const dim = Array.from({ length: 8 }, (_, i) => i16(40 + 2 * i));
   const pix = Array.from({ length: 8 }, (_, i) => f32(76 + 4 * i));
   const h = { le, dim, n: dim.slice(1, 4), type: i16(70), size: pix.slice(1, 4).map(Math.abs), offset: f32(108),
     slope: f32(112), inter: f32(116), units: dv.getUint8(123) & 7, qcode: i16(252), scode: i16(254) };
-  if (dim[0] < 3 || dim[0] > 7) refuse('This file does not hold a 3D scan.');
-  for (let i = 4; i <= dim[0]; i++) if (dim[i] > 1) refuse('This file holds a series of scans, not one 3D scan. Functional and diffusion MRI files are like this. Choose a T1 scan.');
-  if (h.n.some(v => v < MIN_SIDE)) refuse('This file holds only a few slices. The page needs a 3D scan of the whole head.');
-  if (h.n.some(v => v > MAX_SIDE) || h.n[0] * h.n[1] * h.n[2] > MAX_VOXELS) refuse('This scan has too many voxels for this page.');
+  if (dim[0] < 3 || dim[0] > 7) refuse('This file does not hold a 3D scan. Choose a T1 scan of the whole head.');
+  for (let i = 4; i <= dim[0]; i++) if (dim[i] > 1) refuse('This file holds several scans in one (a 4D file), not one 3D scan. Functional and diffusion MRI files are like this. Choose the T1 scan from the same visit, or save one 3D scan out of this file.');
+  if (h.n.some(v => v < MIN_SIDE)) refuse('This file holds only a few slices. Choose a 3D T1 scan that covers the whole head.');
+  if (h.n.some(v => v > MAX_SIDE) || h.n[0] * h.n[1] * h.n[2] > MAX_VOXELS) refuse('This scan is too large for this page: it has too many voxels. ' + SMALLER);
   const T = TYPES[h.type];
-  if (!T) refuse('This file stores its picture in a way this page cannot read (NIfTI data type ' + h.type + ').');
-  if (i16(72) !== 8 * T.BYTES_PER_ELEMENT || !Number.isInteger(h.offset) || h.offset < 0) refuse('This file’s header does not make sense, so the page cannot be sure how to read the picture.');
+  if (!T) refuse('This file stores its picture in a way this page cannot read (NIfTI data type ' + h.type + '). Save a copy with ordinary 16-bit or 32-bit numbers in an imaging program, then choose that copy.');
+  if (i16(72) !== 8 * T.BYTES_PER_ELEMENT || !Number.isInteger(h.offset) || h.offset < 0) refuse('This file’s header does not make sense, so the page cannot be sure how to read the picture. Use the original file from the scanner or the dataset if you have it.');
   h.offset = Math.max(352, h.offset);
   h.count = h.n[0] * h.n[1] * h.n[2];
   if (h.offset + h.count * T.BYTES_PER_ELEMENT > buf.byteLength) refuse('This file is incomplete: part of the scan is missing. Try copying or downloading it again.');
 
   let b = f32(256), c = f32(260), d = f32(264), a = 1 - (b * b + c * c + d * d);
   if (a < 1e-7) { const k = 1 / Math.hypot(b, c, d); b *= k; c *= k; d *= k; a = 0; } else a = Math.sqrt(a);   // the NIfTI library's own rule
-  h.qsign = Number.isFinite(pix[0]);
+  // the library reads a negative voxel size in this record in its own way, so such a record counts as damaged
+  h.qgood = Number.isFinite(pix[0]) && [b, c, d, f32(268), f32(272), f32(276)].every(Number.isFinite) && (h.scode > 0 || pix.slice(1, 4).every(v => v > 0));
   const [dx, dy] = h.size, dz = h.size[2] * (pix[0] < 0 ? -1 : 1);
   h.q = [
     [(a * a + b * b - c * c - d * d) * dx, 2 * (b * c - a * d) * dy, 2 * (b * d + a * c) * dz, f32(268)],
@@ -464,12 +481,13 @@ function parseNifti(buf) {
 
 // Left and right must be certain, or the scan is refused.
 const NO_SIDES = 'This page cannot tell left from right in this scan, so it will not show it. ';
+const ORIGINAL = ' Use the original file from the scanner or the dataset if you have it.';
 function checkPosition(h) {
-  if (h.units !== 0 && h.units !== 2) refuse('This scan’s sizes are not in millimeters, so its volumes would be wrong.');
-  if (h.size.some(v => !(v >= 0.2 && v <= 10))) refuse('This scan’s voxel size is missing or does not make sense, so its volumes would be wrong.');
-  if (!h.affine) refuse(NO_SIDES + 'The file has no position data.');
-  if (!h.affine.flat().every(Number.isFinite)) refuse(NO_SIDES + 'The file’s position data is damaged.');
-  if (h.qcode > 0 && !h.qsign) refuse(NO_SIDES + 'The file’s position data is damaged.');
+  if (h.units !== 0 && h.units !== 2) refuse('This scan’s sizes are not in millimeters, so its volumes would be wrong. Save a copy with sizes in millimeters, then choose that copy.');
+  if (h.size.some(v => !(v >= 0.2 && v <= 10))) refuse('This scan’s voxel size is missing or does not make sense, so its volumes would be wrong.' + ORIGINAL);
+  if (!h.affine) refuse(NO_SIDES + 'The file has no position data.' + ORIGINAL);
+  if (!h.affine.flat().every(Number.isFinite)) refuse(NO_SIDES + 'The file’s position data is damaged.' + ORIGINAL);
+  if (h.qcode > 0 && !h.qgood) refuse(NO_SIDES + 'The file’s position data is damaged.' + ORIGINAL);
   if (h.scode > 0 && h.qcode > 0) {
     // NIfTI can store the position twice. Compare where the two put the corners of the scan.
     let worst = 0;
@@ -479,24 +497,24 @@ function checkPosition(h) {
       const A = at(h.s), B = at(h.q);
       worst = Math.max(worst, Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]));
     }
-    if (!(worst <= Math.max(1, Math.min(...h.size)))) refuse('This file stores the scan’s position twice, and the two do not agree. Labels could land in the wrong place, so the page will not use it.');
+    if (!(worst <= Math.max(1, Math.min(...h.size)))) refuse('This file stores the scan’s position twice, and the two do not agree. Labels could land in the wrong place, so the page will not use it. This can happen when a program has moved or aligned the scan.' + ORIGINAL);
   }
   // Which file axis runs left-right, front-back and top-bottom, and which way it counts.
   const axes = [0, 1, 2].map(w => {
     const col = [0, 1, 2].map(j => {
       const len = Math.hypot(h.affine[0][j], h.affine[1][j], h.affine[2][j]);
-      if (!(Math.abs(len - h.size[j]) <= 0.02 * h.size[j])) refuse('This scan’s voxel size and position data do not agree, so its volumes would be wrong.');
+      if (!(Math.abs(len - h.size[j]) <= 0.02 * h.size[j])) refuse('This scan’s voxel size and position data do not agree, so its volumes would be wrong.' + ORIGINAL);
       return h.affine[w][j] / len;
     });
     const j = col.reduce((b, v, i) => Math.abs(v) > Math.abs(col[b]) ? i : b, 0);
     // at most about 20 degrees of turn between left and right, and about 37 degrees of nod or tilt
-    if (Math.abs(col[j]) < (w === 0 ? 0.94 : 0.8)) refuse(NO_SIDES + 'It is turned or tilted too far.');
+    if (Math.abs(col[j]) < (w === 0 ? 0.94 : 0.8)) refuse('The head is turned or tilted too far in this scan for the page to mark left and right safely, so it will not show it. Choose another scan, or make a straightened copy in an imaging program (look for “resample” or “deoblique”).');
     return { j, up: col[j] > 0 };
   });
-  if (new Set(axes.map(x => x.j)).size !== 3) refuse(NO_SIDES + 'Its position data does not make sense.');
+  if (new Set(axes.map(x => x.j)).size !== 3) refuse(NO_SIDES + 'Its position data does not make sense.' + ORIGINAL);
   for (const [a, b] of [[0, 1], [0, 2], [1, 2]]) {
     const dot = h.affine.reduce((t, row) => t + row[a] * row[b], 0);
-    if (Math.abs(dot) > 0.02 * h.size[a] * h.size[b]) refuse('This scan’s position data is skewed, so its shapes and volumes would be wrong.');
+    if (Math.abs(dot) > 0.02 * h.size[a] * h.size[b]) refuse('This scan’s position data is skewed: it describes a slanted box, not a straight one, so shapes and volumes would be wrong. This can happen when a program has aligned the scan to another brain.' + ORIGINAL);
   }
   // the true size of a voxel in cubic millimeters, from the position data itself
   const [A, B, C] = h.affine;
@@ -531,15 +549,15 @@ function grayscale(v, h) {
   s.sort((a, b) => a - b);
   const lo = s[Math.floor(s.length * 0.01)], top = s[s.length - 1];
   let hi = s[Math.floor(s.length * 0.995)];
-  if (!s.length || !(top > s[0])) refuse('This scan is blank.');
+  if (!s.length || !(top > s[0])) refuse('This scan is blank: every voxel has the same value. Try copying or downloading it again.');
   if (!(hi > lo)) hi = top;
   const k = 255 / (hi - lo);
   return x => { const g = (x * sign - lo) * k; return g > 0 ? (g < 255 ? g : 255) : 0; };
 }
 
 let scan = null;     // { name, raw, h, axes, gray, N, mm }
-async function openFile(file) {
-  const raw = await readScanFile(file);
+async function openFile(file, signal) {
+  const raw = await readScanFile(file, signal);
   const h = parseNifti(raw), axes = checkPosition(h);
   const v = voxels(raw, h);
   const gray = reorder(v, h, axes, grayscale(v, h));
@@ -551,14 +569,43 @@ const CORTEX = { bankssts: 'Banks of the superior temporal sulcus', caudalanteri
 const DEEP = { 'Cerebral-White-Matter': 'Cerebral white matter', 'Cerebral-Cortex': 'Cerebral cortex', 'Lateral-Ventricle': 'Lateral ventricle', 'Inferior-Lateral-Ventricle': 'Inferior lateral ventricle', 'Inf-Lat-Vent': 'Inferior lateral ventricle', 'Cerebellum-White-Matter': 'Cerebellar white matter', 'Cerebellum-Cortex': 'Cerebellar cortex', 'Thalamus': 'Thalamus', 'Thalamus-Proper*': 'Thalamus', 'Caudate': 'Caudate', 'Putamen': 'Putamen', 'Pallidum': 'Pallidum', '3rd-Ventricle': 'Third ventricle', '4th-Ventricle': 'Fourth ventricle', 'Brain-Stem': 'Brainstem', 'Hippocampus': 'Hippocampus', 'Amygdala': 'Amygdala', 'Accumbens-area': 'Nucleus accumbens', 'VentralDC': 'Ventral diencephalon', 'CSF': 'Cerebrospinal fluid', 'CC_Posterior': 'Corpus callosum, back', 'CC_Mid_Posterior': 'Corpus callosum, middle back', 'CC_Central': 'Corpus callosum, center', 'CC_Mid_Anterior': 'Corpus callosum, middle front', 'CC_Anterior': 'Corpus callosum, front' };
 // brainchop's own colors, except these six, which are too dark to see on a gray scan
 const LIGHTER = { CSF: [0, 150, 136], CC_Posterior: [64, 96, 255], CC_Mid_Posterior: [92, 132, 255], CC_Central: [120, 166, 255], CC_Mid_Anterior: [150, 196, 255], CC_Anterior: [184, 222, 255] };
-function describeLabels(map) {
+// From our own check against hand-made labels on public scans. A region is here when the average overlap
+// was below 0.70 on either side, in any set of scans. Scans: Mindboggle-101
+// (Klein and Tourville 2012, CC BY 4.0), 20 OASIS-TRT and 21 MMRR brains; the MMRR ones have cortex labels only.
+const WEAK = {
+  'mindmap-fast': new Set(['Amygdala', 'Inferior-Lateral-Ventricle']),
+  'mindsnap': new Set(['Amygdala', 'Inf-Lat-Vent', 'CSF', 'caudalanteriorcingulate', 'rostralanteriorcingulate', 'rostralmiddlefrontal', 'parsorbitalis', 'parstriangularis', 'lateralorbitofrontal', 'medialorbitofrontal', 'entorhinal', 'cuneus', 'pericalcarine'])
+};
+// regions no hand-made labels were available for
+const UNCHECKED = {
+  'mindmap-fast': new Set(['Cerebral-White-Matter']),
+  'mindsnap': new Set(['bankssts', 'frontalpole', 'temporalpole', 'Cerebral-White-Matter', 'CC_Posterior', 'CC_Mid_Posterior', 'CC_Central', 'CC_Mid_Anterior', 'CC_Anterior'])
+};
+function describeLabels(map, model) {
   return map.labels.map((code, i) => {
     if (!i) return null;                                         // 0 is "no region"
     const m = /^(?:ctx-(lh|rh)-|(Left|Right)-)?(.+)$/.exec(code);
     const side = m[1] === 'lh' || m[2] === 'Left' ? 'Left' : m[1] || m[2] ? 'Right' : '';
     const name = (m[1] ? CORTEX[m[3]] : DEEP[m[3]]) || m[3];
-    return { i, code, side, name, full: side ? side + ': ' + name : name, rgb: LIGHTER[code] || [map.R[i], map.G[i], map.B[i]] };
+    return { i, code, side, name, full: side ? side + ': ' + name : name, trust: WEAK[model].has(m[3]) ? 'less reliable' : UNCHECKED[model].has(m[3]) ? 'not checked' : '', rgb: LIGHTER[code] || [map.R[i], map.G[i], map.B[i]] };
   });
+}
+
+// ── memory: will it fit? ──
+// What a run adds at its peak, in GB, on each graphics path: measured with 1 mm scans in Chrome on a Mac, rounded up.
+const NEED = { webgpu: { 'mindmap-fast': 1.5, 'mindsnap': 2 }, webgl2: { 'mindmap-fast': 2, 'mindsnap': 3 } };
+// 'low' when the run would need more than 40% of the memory the computer reports, on the guess that the system and
+// other programs hold the rest. Chrome and Edge report it; Safari and Firefox do not, so there the page can only
+// say what is needed. Browsers never report more than 8, even on larger computers, so 8 means "8 or more".
+function memoryFor(name) {
+  const need = (NEED[ways[name][0]] || NEED.webgpu)[name] + Math.max(0, scan.raw.byteLength - 40 * MB) * 3 / 1e9, has = navigator.deviceMemory;
+  const gb = Math.ceil(need * 2) / 2;
+  return { gb, has, low: crashed === name || (has > 0 && has < 8 && need > has * 0.4) };
+}
+function memoryText(name) {
+  const { gb, has, low } = memoryFor(name);
+  if (low) return (crashed === name ? 'Last time, this tab closed or reloaded while this model was running, most likely for lack of memory.' : 'This computer reports about ' + has + ' GB of memory. This model needs about ' + gb + ' GB of it free, so it is likely to fail here.') + ' Close other tabs and programs before you try.';
+  return 'This needs about ' + gb + ' GB of free memory.' + (has > 0 ? '' : ' This browser does not tell the page how much there is.') + ' Closing other tabs helps.';
 }
 
 // ── running a model ──
@@ -568,8 +615,11 @@ const OFFLINE = 'The model could not be loaded. This page needs an internet conn
 function why(code, message) {
   const t = String(message || '');
   if (code === 'load' || /fetch|network|load failed|HTTP \d|dynamically imported/i.test(t)) return OFFLINE;
-  if (code === 'time' || /timed? ?out|did not finish|within \d+ ?ms/i.test(t)) return 'This took too long, so it was stopped. Close other tabs and programs, then try again. This computer may not be fast enough for it.';
-  if (code === 'device-too-small' || /memory|alloc|too large|quota/i.test(t)) return 'This computer did not have enough free memory. Close other tabs and programs, then try again.';
+  if (code === 'slow-load') return 'The model did not finish loading, so the page stopped. Check your internet connection, then try again. The model has to be downloaded, even though your scan stays here.';
+  if (code === 'stuck') return 'The labeling stopped making progress, so the page ended it and gave the memory back. Check your internet connection, close other tabs and programs, then try again.';
+  if (code === 'time' || /timed? ?out|did not finish|within \d+ ?ms/i.test(t)) return 'This took too long, so the page ended it and gave the memory back. Close other tabs and programs, then try again. This computer may not be fast enough for it.';
+  if (code === 'device-too-small') return 'This computer’s graphics hardware may be too limited for this model. Close other tabs and programs, then try again, or use another computer.';
+  if (/memory|alloc|too large|quota/i.test(t)) return 'This computer did not have enough free memory. Close other tabs and programs, then try again.';
   if (code === 'crash' || /(device|context).{0,12}lost/i.test(t)) return 'The labeling stopped unexpectedly. Too little free memory is one possible reason. Close other tabs and programs, then try again.';
   if (/^no-|^init/.test(code)) return 'This browser could not start the graphics hardware this page needs. Try again, restart the browser, or use an up-to-date Chrome or Safari.';
   if (code === 'result') return 'The labels did not line up with your scan, so they are not shown.';
@@ -584,8 +634,18 @@ function startWorker(onMessage, onBreak) {
 }
 function stopJob() {
   if (!job) return;
-  clearTimeout(job.timer); job.worker.terminate(); job = null;
+  clearTimeout(job.timer); clearTimeout(job.quiet); job.worker.terminate(); job = null;
+  markRunning(null);
 }
+// If the browser closes this tab for lack of memory, no message can be shown at that moment. So the tab keeps
+// one word, the model that is running, and the page can explain what happened when the tab comes back.
+const RUNNING = 'neuroapp.openscan.running';
+function markRunning(name) { try { if (name) sessionStorage.setItem(RUNNING, name); else sessionStorage.removeItem(RUNNING); } catch (e) {} }
+let crashed = null;
+try { crashed = sessionStorage.getItem(RUNNING); } catch (e) {}
+markRunning(null);
+window.addEventListener('pagehide', () => markRunning(null));
+window.addEventListener('pageshow', e => { if (e.persisted && job) markRunning(lastTried); });
 function runModel(name) {
   stopJob();
   lastTried = name;
@@ -597,19 +657,30 @@ function runModel(name) {
   const fail = (code, message) => {
     if (job !== mine) return;
     stopJob();
-    const text = why(code, message);
+    let text = why(code, message);
+    if (name === 'mindsnap' && results['mindmap-fast'] && !text.startsWith(OFFLINE)) text += ' The lighter model’s result is still here.';
     // if the newer graphics path failed and the older one is there, Try again uses the older one
-    if (text !== OFFLINE && ways[name].length > 1) ways[name] = ways[name].slice(1);
+    if (!text.startsWith(OFFLINE) && ways[name].length > 1) ways[name] = ways[name].slice(1);
+    if (memoryFor(name).low) text += ' ' + memoryText(name);      // the older path needs more memory
     $('failed-msg').textContent = text;
     $('back-result').hidden = !Object.keys(results).length;
     show('failed');
   };
-  let heard = false;
+  let heard = false, loaded = false;
+  // the quiet limit starts again with every message from the worker
+  const listen = stage => {
+    clearTimeout(mine.quiet);
+    if (stage !== 'load' && ways[name][0] === 'webgl2') return;
+    mine.quiet = setTimeout(() => fail(stage === 'load' ? 'slow-load' : 'stuck', ''), stage === 'load' ? QUIET_MS.load : QUIET_MS.work);
+  };
   try {
     mine.worker = startWorker(m => {
       if (job !== mine) return;
       heard = true;
       if (m.type === 'progress') {
+        // the library says "load" once more in the middle of a run, when it sets up the graphics hardware
+        if (m.stage !== 'load') loaded = true;
+        listen(loaded ? 'work' : 'load');
         const text = STAGE[m.stage];
         if (text && $('run-stage').textContent !== text) $('run-stage').textContent = text;
         // the older graphics path reports nothing while the model runs, so the bar only shows activity
@@ -617,42 +688,47 @@ function runModel(name) {
       } else if (m.type === 'failed') fail(m.code, m.message);
       else if (m.type === 'done') {
         let r;
-        try { r = readLabels(m); } catch (e) { fail('result', ''); return; }
+        try { r = readLabels(m, name); } catch (e) { fail('result', ''); return; }
         stopJob();
         results[name] = r;
         showResult(name);
       }
     }, message => fail(heard ? 'crash' : 'load', message));
+    mine.worker.onmessageerror = () => fail('memory', 'memory');
     job = mine;
-    mine.timer = setTimeout(() => fail('time', ''), TIME_LIMIT_MS);
+    markRunning(name);
+    mine.timer = setTimeout(() => fail('time', ''), RUN_MS);
+    listen('load');
     const copy = scan.raw.slice(0);
     // brainchop reads a scan with one position record and writes labels with the other. They agree here to
     // within a millimeter or a voxel; switching the spare one off in this copy removes even that shift.
     if (scan.h.scode > 0) new DataView(copy).setInt16(252, 0);
-    mine.worker.postMessage({ type: 'run', scan: copy, model: name, backend: ways[name][0], timeoutMs: TIME_LIMIT_MS }, [copy]);
+    mine.worker.postMessage({ type: 'run', scan: copy, model: name, backend: ways[name][0], timeoutMs: RUN_MS }, [copy]);
   } catch (e) {
     if (!mine.worker) { $('failed-msg').textContent = why('load', ''); $('back-result').hidden = !Object.keys(results).length; show('failed'); }
     else { job = mine; fail('memory', 'memory'); }
   }
 }
-function readLabels(m) {
+function readLabels(m, name) {
   const h = parseNifti(m.image);
   // the labels must sit on exactly the same grid as the scan
   if (h.type !== 2 || h.n.some((n, i) => n !== scan.h.n[i])) throw new Error('grid');
   if (!h.affine || h.affine.some((r, a) => r.some((v, b) => Math.abs(v - scan.h.affine[a][b]) > 1e-3))) throw new Error('position');
   const lab = reorder(voxels(m.image, h), h, scan.axes);
-  const regions = describeLabels(m.colormap), counts = new Uint32Array(256);
+  const regions = describeLabels(m.colormap, name), counts = new Uint32Array(256);
   // also how bright each label is on average: in a T1 the white matter is lighter than the cortex
   const bright = new Float64Array(256);
   for (let i = 0; i < lab.length; i++) { counts[lab[i]]++; bright[lab[i]] += scan.gray[i]; }
   const mean = test => { let b = 0, n = 0; for (const r of regions) if (r && test(r.code)) { b += bright[r.i]; n += counts[r.i]; } return b / n; };
-  const likeT1 = mean(c => /Cerebral-White-Matter$/.test(c)) > mean(c => /^ctx-|Cerebral-Cortex$/.test(c));
+  const likeT1 = mean(c => /Cerebral-White-Matter$/.test(c)) > mean(c => /^ctx-|Cerebral-Cortex$/.test(c));   // false too if either is missing
   for (let i = regions.length; i < 256; i++) if (counts[i]) throw new Error('label');
   const ml = scan.h.mm3 / 1000;
-  const [X, Y, Z] = scan.N, lim = scan.N.map((n, k) => { const c = (n - 1) / 2, d = 126 / scan.mm[k]; return [Math.max(0, Math.ceil(c - d)), Math.min(n - 1, Math.floor(c + d))]; });
+  // the model sees a cube of 256 mm around the middle of the scan, lined up with the scanner's directions, not the voxels
+  const [X, Y, Z] = scan.N, step = scan.axes.map(a => scan.h.affine.map(row => a.up ? -row[a.j] : row[a.j]));
+  const far = (w, x, y, z) => Math.abs((x - X / 2) * step[0][w] + (y - Y / 2) * step[1][w] + (z - Z / 2) * step[2][w]) >= 126;
   let edge = 0;
   for (let z = 0, i = 0; z < Z; z++) for (let y = 0; y < Y; y++) for (let x = 0; x < X; x++, i++)
-    if (lab[i] && (x <= lim[0][0] || x >= lim[0][1] || y <= lim[1][0] || y >= lim[1][1] || z <= lim[2][0] || z >= lim[2][1])) edge++;
+    if (lab[i] && (x === 0 || x === X - 1 || y === 0 || y === Y - 1 || z === 0 || z === Z - 1 || far(0, x, y, z) || far(1, x, y, z) || far(2, x, y, z))) edge++;
   return { lab, regions, counts, ml, likeT1, cut: edge * ml > 0.1, total: (lab.length - counts[0]) * ml };
 }
 
@@ -724,7 +800,7 @@ function setSlice(s, speak) {
   if (pointer) showHover();
   if (speak) say($('pos').textContent + (plane === 's' ? ', ' + sideText() : '') + (pointer ? '. ' + $('hover').textContent : ''));
 }
-const under = L => 'Under the pointer: ' + (L ? regions[L].full : 'no region');
+const under = L => 'Under the pointer: ' + (L ? regions[L].full + trustText(regions[L]) : 'no region');
 function showHover() { const [a, b] = uvAxes(plane); $('hover').textContent = under(labelUV(cur[a], cur[b])); }
 let sayRaf = 0;
 function say(t) {
@@ -732,7 +808,14 @@ function say(t) {
   cancelAnimationFrame(sayRaf);
   sayRaf = requestAnimationFrame(() => { $('announce').textContent = t; });
 }
-const mlText = L => { const v = counts[L] * results[model].ml; return (v < 0.1 ? v.toFixed(2) : v.toFixed(1)) + ' mL'; };
+// Rounded to steps about as large as the usual difference from hand-made labels, or larger.
+const mlText = L => {
+  const v = counts[L] * results[model].ml;
+  if (v < 1) return 'under 1 mL';
+  const step = v < 10 ? 1 : v < 100 ? 5 : 50;
+  return 'about ' + Math.max(step, Math.round(v / step) * step) + ' mL';
+};
+const trustText = r => r.trust ? ' (' + r.trust + ')' : '';
 function swatch(c) { return el('span', { class: 'sw', style: 'background:rgb(' + c.join(',') + ')', 'aria-hidden': 'true' }); }
 
 // ── one region on its own ──
@@ -744,10 +827,11 @@ function select(L) {
   if (!sel) box.replaceChildren(el('p', { text: 'Click any spot on the scan to see which region it is.' }));
   else {
     const r = regions[sel];
-    box.replaceChildren(
+    box.replaceChildren(...[
       el('div', { class: 'name' }, swatch(r.rgb), r.full),
-      el('p', { text: mlText(sel) + '. Label in the model: ' + r.code }),
-      el('div', { class: 'acts' }, el('button', { type: 'button', class: 'btn small', text: 'Show all regions', onclick: () => { select(null); canvas.focus(); } })));
+      r.trust ? el('p', { class: 'trust', text: r.trust === 'less reliable' ? 'Less reliable: in our check against hand-made labels, this was one of the weakest regions.' : 'Not checked: we had no hand-made labels for this region.' }) : null,
+      el('p', { text: 'Volume: ' + mlText(sel) + '. Label in the model: ' + r.code }),
+      el('div', { class: 'acts' }, el('button', { type: 'button', class: 'btn small', text: 'Show all regions', onclick: () => { select(null); canvas.focus(); } }))].filter(Boolean));
   }
   render();
 }
@@ -773,18 +857,18 @@ function goTo(L) {
 function volumeCell(r) {
   if (!r) return el('td');
   if (!counts[r.i]) return el('td', null, el('span', { class: 'none', text: 'Not found' }));
-  return el('td', null, el('button', { type: 'button', class: 'pick', 'data-label': String(r.i), 'aria-pressed': 'false', 'aria-label': r.full + ', ' + mlText(r.i) + ', show only this region' }, swatch(r.rgb), mlText(r.i)));
+  return el('td', null, el('button', { type: 'button', class: 'pick', 'data-label': String(r.i), 'aria-pressed': 'false', 'aria-label': r.full + trustText(r) + ', ' + mlText(r.i) + ', show only this region' }, swatch(r.rgb), mlText(r.i)));
 }
 function buildTable() {
   const rows = new Map(), sided = regions.some(r => r && r.side);
   for (const r of regions) if (r) { const k = r.name; if (!rows.has(k)) rows.set(k, {}); rows.get(k)[r.side || 'One'] = r; }
   // right before left, the same order as the picture
   $('tbl-head').replaceChildren(el('tr', null, el('th', { scope: 'col', text: 'Region' }), sided
-    ? [el('th', { scope: 'col', text: 'Right (R)' }), el('th', { scope: 'col', text: 'Left (L)' })] : el('th', { scope: 'col', text: 'Volume' })));
+    ? [el('th', { scope: 'col', text: 'Right (R), approximate' }), el('th', { scope: 'col', text: 'Left (L), approximate' })] : el('th', { scope: 'col', text: 'Approximate volume' })));
   $('tbl-body').replaceChildren(...[...rows].map(([name, r]) => {
     const one = volumeCell(r.One);
     if (sided && r.One) one.colSpan = 2;
-    return el('tr', null, el('th', { scope: 'row', text: name }), r.One ? one : [volumeCell(r.Right), volumeCell(r.Left)]);
+    return el('tr', null, el('th', { scope: 'row' }, name, (r.One || r.Right || r.Left).trust ? el('span', { class: 'tag', text: (r.One || r.Right || r.Left).trust }) : null), r.One ? one : [volumeCell(r.Right), volumeCell(r.Left)]);
   }));
   $('tbl-model').textContent = MODELS[model].title;
 }
@@ -802,13 +886,16 @@ function showResult(name) {
   $('offer').hidden = !!results.mindsnap;
   $('run-snap').hidden = !ways.mindsnap.length;
   if (!ways.mindsnap.length) $('offer-text').textContent = 'A second model, MindSnap, labels 103 regions, but this computer’s graphics hardware cannot run it.';
+  const tight = ways.mindsnap.length && memoryFor('mindsnap').low;
+  $('mem-snap').textContent = ways.mindsnap.length ? memoryText('mindsnap') + (tight ? ' The 17 regions you have now come from the lighter model.' : '') : '';
+  $('run-snap').textContent = tight ? 'Try it anyway' : 'Label 103 regions';
   buildTable();
   select(null);
   show('look', $('s-look').hidden);           // switching results keeps the keyboard where it is
   updatePlane();
   if (pointer) showHover();
   if (first) window.scrollTo({ top: $('viewer').getBoundingClientRect().top + scrollY - 76 });
-  say('Done. ' + MODELS[name].title);
+  say(['Done. ' + MODELS[name].title, ...['not-t1', 'cut', 'odd'].filter(id => $(id) && !$(id).hidden).map(id => $(id).textContent.trim())].join('. '));
 }
 // Start in the middle of the labeled brain. The middle of its width also tells the right side from the left:
 // that is an estimate, so cuts near it are called "Middle", and more of them when the scan is turned.
@@ -836,37 +923,51 @@ function closeScan() {
   $('slider').removeAttribute('aria-valuetext');
   canvas.width = canvas.height = 16;
 }
+function showReady() {
+  const { low } = memoryFor('mindmap-fast');
+  $('mem-ready').textContent = memoryText('mindmap-fast') + (low ? ' The page already starts with its lightest model.' : '');
+  $('start').textContent = low ? 'Try it anyway' : 'Label the regions';
+  show('ready');
+}
 const another = () => { closeScan(); show('choose'); };
 
 // ── controls ──
-let opening = 0;
+let opening = null;                        // an AbortController while a file is being read
 $('file').addEventListener('change', async () => {
   const file = $('file').files[0];
   if (!file) return;
-  const mine = ++opening;
+  if (opening) opening.abort();
+  const mine = opening = new AbortController();
   $('choose-msg').hidden = true;
-  $('file-label').textContent = 'Opening…'; $('file').disabled = true;
+  $('file-label').textContent = 'Opening…'; $('file').disabled = true; $('cancel-open').hidden = false;
+  let slow = false;
+  const timer = setTimeout(() => { slow = true; mine.abort(); }, OPEN_MS);
+  const aborted = new Promise((ok, no) => mine.signal.addEventListener('abort', () => no(mine.signal.reason)));
   try {
-    const s = await openFile(file);
-    if (mine !== opening) return;
+    const s = await Promise.race([openFile(file, mine.signal), aborted]);
     scan = s; results = {};
     const n = scan.h.n, mm = scan.h.size.map(v => +v.toFixed(2));
     $('ready-file').textContent = scan.name + ': ' + n.join(' × ') + ' voxels, each ' + mm.join(' × ') + ' mm' +
       (scan.h.units ? '' : '. The file does not say its units, so the page assumes millimeters. If that is wrong, the volumes are wrong.');
-    show('ready');
+    showReady();
   } catch (e) {
-    $('choose-msg').textContent = e instanceof Refuse ? e.message : e instanceof RangeError
+    const text = slow ? 'Opening this file took too long, so the page stopped. If the file is in an online folder, download it to this computer first, then try again.'
+      : mine.signal.aborted ? '' : e instanceof Refuse ? e.message : e instanceof RangeError
       ? 'This computer did not have enough free memory to open the scan. Close other tabs and programs, then try again.' : 'This file could not be opened. Try choosing it again.';
-    $('choose-msg').hidden = false;
+    $('choose-msg').textContent = text; $('choose-msg').hidden = !text;
   } finally {
-    $('file').value = ''; $('file').disabled = false; $('file-label').textContent = 'Choose a file';
+    clearTimeout(timer);
+    if (opening === mine) opening = null;
+    $('file').value = ''; $('file').disabled = false; $('file-label').textContent = 'Choose a file'; $('cancel-open').hidden = true;
+    if (!$('s-choose').hidden) $('file').focus();
   }
 });
+$('cancel-open').addEventListener('click', () => { if (opening) opening.abort(); });
 $('is-t1').addEventListener('change', e => { $('start').disabled = !e.target.checked; });
 $('start').addEventListener('click', () => runModel('mindmap-fast'));
 $('run-snap').addEventListener('click', () => runModel('mindsnap'));
 $('retry').addEventListener('click', () => runModel(lastTried));
-$('cancel').addEventListener('click', () => { stopJob(); if (model) showResult(model); else show('ready'); });
+$('cancel').addEventListener('click', () => { stopJob(); if (model) showResult(model); else showReady(); });
 $('back-result').addEventListener('click', () => showResult(model));
 for (const id of ['other-1', 'other-2', 'other-3']) $(id).addEventListener('click', another);
 $('models').addEventListener('click', e => { const b = e.target.closest('button[data-model]'); if (b && b.dataset.model !== model) showResult(b.dataset.model); });
@@ -915,7 +1016,8 @@ document.querySelector('.pad').addEventListener('click', e => {
 });
 
 // ── can this computer run it? ──
-function block(text) { $('blocked-msg').textContent = text; $('blocked').hidden = false; $('s-choose').hidden = true; }
+let rechecking = false;                    // focus moves only after the visitor pressed Check again
+function block(text, again) { $('blocked-msg').textContent = text; $('recheck').hidden = !again; $('blocked').hidden = false; $('s-choose').hidden = true; if (rechecking) $('h-blocked').focus(); }
 function isPhoneOrTablet() {
   const ua = navigator.userAgent;
   return !!(navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -926,17 +1028,24 @@ function checkComputer() {
   if (!window.Worker || !window.DecompressionStream || !Array.prototype.findLastIndex) return block(old);
   let w;
   const done = fn => { clearTimeout(timer); if (w) w.terminate(); fn(); };
-  const timer = setTimeout(() => done(() => block('This computer’s graphics hardware did not answer. Restart the browser, then try again.')), 40000);
+  const timer = setTimeout(() => done(() => block('This computer’s graphics hardware did not answer. Try again, or restart the browser.', true)), 40000);
   try {
     w = startWorker(m => done(() => {
-      ways = m.ways || {};
+      if (!m.ways) return block('The page could not check this computer. Try again, or restart the browser.', true);
+      ways = m.ways;
+      if (!ways['mindmap-fast'].length && m.small) return block('This computer’s graphics hardware is too limited for the models, even the lightest one. Closing other tabs and programs, then trying again, sometimes helps. If not, use another computer.', true);
       if (!ways['mindmap-fast'].length) return block('It needs a graphics card that this browser can use, through WebGPU or WebGL2. Try an up-to-date Chrome or Safari, and check that hardware acceleration is turned on in its settings.');
       $('file').disabled = false; $('file-label').textContent = 'Choose a file';
-    }), () => done(() => block('The page could not load the software that labels scans. Check your internet connection and reload the page. If that does not help, try an up-to-date Chrome or Safari.')));
+    }), () => done(() => block('The page could not load the software that labels scans. Check your internet connection and reload the page. If that does not help, try an up-to-date Chrome or Safari.', true)));
     w.postMessage({ type: 'check', models: Object.keys(MODELS) });
   } catch (e) { done(() => block(old)); }
 }
+$('recheck').addEventListener('click', () => { rechecking = true; $('blocked').hidden = true; show('choose'); checkComputer(); });
 $('overlay').checked = true; $('is-t1').checked = false;
+if (crashed) {
+  $('choose-msg').textContent = 'This tab closed or reloaded while it was labeling a scan. The computer may have run out of memory. Nothing was saved. Close other tabs and programs before you try again.';
+  $('choose-msg').hidden = false;
+}
 checkComputer();
 </script>
 <script src="./path.js"></script>
