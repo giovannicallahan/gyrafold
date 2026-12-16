@@ -110,6 +110,19 @@
     sw.setAttribute("aria-label", LABEL[path] + ". Switch to the " + OTHER[path] + " path");
   }
 
+  // On Anatomy the Nervous system tab comes right after Whole brain; otherwise it sits just before Signal demo.
+  function placeNervous(path) {
+    if (!nav) return;
+    var link = function (file) { return nav.querySelector('a[href="./' + file + '.html"]:not(.btn)'); };
+    var tab = link("nervous"), brain = link("atlas-viewer"), demo = link("signal-demo");
+    if (!tab || !brain || !demo) return;
+    var before = path === "anatomy" ? brain.nextElementSibling : demo;
+    if (before === tab || tab.nextElementSibling === before) return;
+    var hadFocus = document.activeElement === tab;
+    nav.insertBefore(tab, before);
+    if (hadFocus) tab.focus({ preventScroll: true });
+  }
+
   function apply(next) {
     current = valid(next);
     var root = document.documentElement;
@@ -118,6 +131,7 @@
     if (!started) return;   // the DOM pieces are set up in start()
 
     updateSwitch(current);
+    placeNervous(current);
   }
 
   function start() {
