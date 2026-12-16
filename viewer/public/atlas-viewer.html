@@ -1600,9 +1600,23 @@ function onResize() {
 window.addEventListener('resize', onResize);
 onResize();
 
+// Slow device: when the last 40 frames averaged under about 35 a second, draw at a lower sharpness
+// (two steps at most, never below 1). A fast device never gets here.
+let slowLast = 0, slowSum = 0, slowN = 0;
+function easeIfSlow(now) {
+  const dt = now - slowLast; slowLast = now;
+  if (!modelsReady || dt > 400) { slowSum = slowN = 0; return; }   // loading, or back from another tab
+  slowSum += dt;
+  if (++slowN < 40) return;
+  const slow = slowSum / slowN > 28, pr = renderer.getPixelRatio();
+  slowSum = slowN = 0;
+  if (slow && pr > 1) { renderer.setPixelRatio(Math.max(1, pr > 1.5 ? 1.5 : 1)); onResize(); }
+}
+
 // ── render loop ──────────────────────────────────────────────────────────────
-(function animate() {
+(function animate(now) {
   requestAnimationFrame(animate);
+  if (now) easeIfSlow(now);   // not on the first call, made while the page is still being set up
   controls.update();
   if (capRoot) syncCaps();
   renderer.render(scene, camera);
@@ -1909,6 +1923,9 @@ function addModel(mod, root) {
     opacity:     1,
     clippingPlanes: [],
     clipIntersection: false,
+    // Faded parts are see-through and two-sided. three.js draws those twice and rebuilds the material each time,
+    // on every frame: with one part selected that is hundreds of rebuilds a frame, which a tablet cannot keep up with.
+    forceSinglePass: true,
   });
   if (color.startsWith('rgba')) {
     const parts = color.match(/[\d.]+/g);
@@ -1917,6 +1934,12 @@ function addModel(mod, root) {
       if (!isNaN(a) && a < 1) { mat.transparent = true; mat.opacity = a; }
     }
   }
+  // Switching between solid and see-through needs one rebuild, at the moment it changes (many places below switch it)
+  let seeThrough = mat.transparent;
+  Object.defineProperty(mat, 'transparent', {
+    get: () => seeThrough,
+    set: v => { if (v !== seeThrough) { seeThrough = v; mat.needsUpdate = true; } },
+  });
 
   const meshes = [];
   root.traverse(child => {

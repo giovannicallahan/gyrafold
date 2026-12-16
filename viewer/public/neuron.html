@@ -56,6 +56,8 @@ a{color:var(--cyan)}
 #lbl-layer{position:absolute;inset:0;pointer-events:none}
 .p-label{position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:500;white-space:nowrap;padding:3px 8px;border-radius:999px;
   background:rgba(var(--bg1-rgb),.86);border:1px solid var(--border);color:var(--text)}
+.p-label{pointer-events:auto;cursor:pointer}
+.p-label::after{content:'';position:absolute;inset:-9px -4px}   /* a finger-sized target around small text */
 .p-label.sel{border-color:var(--cyan)}
 #tooltip{position:absolute;pointer-events:none;font-size:12px;padding:4px 9px;border-radius:8px;background:rgba(var(--bg1-rgb),.94);border:1px solid var(--border);display:none;z-index:5}
 #hud{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:6;max-width:calc(100% - 24px)}
@@ -239,6 +241,8 @@ ul.points li::before{content:"";position:absolute;left:3px;top:8px;width:6px;hei
   border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-size:13px;max-width:560px}
 #scale-note.open{display:flex}
 
+/* tablets: the tabs stay on one line; if they do not fit, the row slides */
+@media (min-width:761px) and (max-width:1040px){.modes{min-width:0;overflow-x:auto;scrollbar-width:none;gap:0}.modes::-webkit-scrollbar{display:none}.modes a{flex:none;white-space:nowrap;padding:8px 9px}}
 /* ── phones ── */
 @media (max-width:760px){
   :root{--head-h:50px}
@@ -962,6 +966,7 @@ function defaultView() {
   size.z = Math.min(size.z, 3);
   // phones: a little more room, because the near corners of the box project wider in a small stage
   const d = fitDistance(size) * (MOBILE_QUERY.matches ? 1.1 : 1);
+  controls.maxDistance = Math.max(60, d * 1.15);   // a narrow stage (a tablet held upright) has to stand further back
   return { target: DEFAULT_TARGET.clone(), pos: DEFAULT_TARGET.clone().add(DEFAULT_DIR.clone().multiplyScalar(d)) };
 }
 let camAnim = null;
@@ -1051,28 +1056,39 @@ const ray = new THREE.Raycaster();
 const ndc = new THREE.Vector2();
 const pickables = [];
 neuron.traverse(o => { if (o.isMesh && o.userData.part) pickables.push(o); });
-function pickAt(clientX, clientY) {
+// slop: how far (px) a finger may miss. Thin parts such as dendrites and spines are only a few pixels wide.
+function pickAt(clientX, clientY, slop = 0) {
+  const id = pickPoint(clientX, clientY);
+  if (id || !slop) return id;
+  for (const r of [slop / 2, slop]) for (let a = 0; a < 8; a++) {
+    const near = pickPoint(clientX + r * Math.cos(a * Math.PI / 4), clientY + r * Math.sin(a * Math.PI / 4));
+    if (near) return near;
+  }
+  return null;
+}
+function pickPoint(clientX, clientY) {
   const r = canvas.getBoundingClientRect();
   ndc.set(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ndc, camera);
   const hits = ray.intersectObjects(pickables, false);
+  let faded = null;   // a faded part never blocks a solid one behind it, but it can still be picked
   for (const h of hits) {
     const id = h.object.userData.part;
     if (id === 'soma' && lookInside) continue;
-    if (selected && selected !== id && partMats[id] && partMats[id][0].opacity < 0.2 && id !== 'node_of_ranvier') continue;
+    if (selected && selected !== id && partMats[id] && partMats[id][0].opacity < 0.2 && id !== 'node_of_ranvier') { faded = faded || id; continue; }
     return id;
   }
-  return null;
+  return faded;
 }
 let downPos = null;
 canvas.addEventListener('pointerdown', e => { downPos = { x: e.clientX, y: e.clientY, type: e.pointerType }; stopIdle(); });
 canvas.addEventListener('pointerup', e => {
   if (!downPos) return;
-  const slop = downPos.type === 'mouse' ? 6 : 10;
+  const touch = downPos.type !== 'mouse', slop = touch ? 10 : 6;
   const moved = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
   downPos = null;
   if (moved > slop) return;
-  const id = pickAt(e.clientX, e.clientY);
+  const id = pickAt(e.clientX, e.clientY, touch ? 14 : 0);
   if (id && MOBILE_QUERY.matches && sheetSize() === 'model') setSheet('split');   // phones: bring the explanation back into view
   if (quizState.findTarget) { quizFindPick(id); return; }
   if (id) { switchTab('explore'); selectPart(id); }
@@ -1111,6 +1127,12 @@ const lblEls = {}, lblLines = {};
 PARTS.forEach(p => {
   const d = el('div', 'p-label', p.name);
   d.style.display = 'none';
+  // a label opens its part, like the part itself; not in the quiz, where it would give the answer
+  d.addEventListener('click', () => {
+    if (quizState.findTarget) return;
+    if (MOBILE_QUERY.matches && sheetSize() === 'model') setSheet('split');
+    switchTab('explore'); selectPart(p.id);
+  });
   $('lbl-layer').appendChild(d);
   lblEls[p.id] = d;
   const ln = sv('line', { stroke: 'rgba(232,236,246,.55)', 'stroke-width': '1' });
@@ -2422,6 +2444,8 @@ function refit() {
   if (lastFrame.kind === 'part') framePart(lastFrame.id, lastFrame.extra, lastFrame.margin);
   else resetView(true);
 }
+// turning a tablet or phone changes the shape of the stage: frame the same thing again
+window.matchMedia('(orientation: portrait)').addEventListener('change', () => { clearTimeout(refitTimer); refitTimer = setTimeout(refit, 300); });
 function setSheetTitle(text) { $('sheet-title').textContent = text || 'Neuron'; }
 // phones scroll the whole panel; desktop scrolls each tab panel
 function paneToTop(id) {
