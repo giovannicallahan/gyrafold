@@ -311,9 +311,11 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
 
         <div id="notes">
           <p id="not-t1" hidden><strong>This may not be a T1 scan.</strong> In a T1, white matter is lighter than the brain’s gray surface. The page did not find that here, so the labels and volumes are probably wrong.</p>
+          <p id="tilted" hidden><strong>This scan is tilted.</strong> In our check, the labels fit hand-made ones less well on tilted scans, so take extra care with these.</p>
           <p id="cut" hidden><strong>Part of the brain may be cut off.</strong> The colors reach the edge of the area the model can see, so some volumes may be too small.</p>
           <p id="odd" hidden><strong>This result looks unusual.</strong> The labeled brain is much smaller or larger than most adult brains. The scan may not be a T1, or may not show the whole head.</p>
           <p><strong>These labels are estimates, not measurements by an expert.</strong> MindMap and MindSnap are experimental models. They have not been peer reviewed yet, and both make mistakes.</p>
+          <p><strong>Checked on healthy adults only.</strong> We do not know how well the labels fit children, older adults, or injured or diseased brains.</p>
           <p><strong>Missing tissue can be labeled as if it were there.</strong> Where surgery has removed part of the brain, the models can color a good part of the empty space as brain. The same can happen where a stroke has destroyed tissue. Do not use this page to judge such areas.</p>
         </div>
 
@@ -334,9 +336,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
 
     <section id="regions" aria-labelledby="h-regions">
       <h2 id="h-regions">Approximate region volumes</h2>
-      <p>Choose a volume to see only that region on the scan.</p>
+      <p>Choose any entry to see only that region on the scan.</p>
       <p>The volumes are rounded, because these models are not exact enough for finer numbers to mean anything.</p>
-      <p class="note-small">1 mL is one cubic centimeter. <strong>Less reliable</strong> marks regions where the models agreed least with labels drawn or corrected by hand on public scans. <strong>Not checked</strong> marks regions we had no hand-made labels for. Model in use: <span id="tbl-model"></span>.</p>
+      <p class="note-small">1 mL is one cubic centimeter. <strong>Less reliable</strong> marks regions where the models agreed least with labels drawn or corrected by hand on public scans. <strong>Not checked</strong> marks regions we had no hand-made labels for. <strong>Not given</strong> means that this model’s volumes for the region were, on average, too far from the hand-made ones to be worth showing. Model in use: <span id="tbl-model"></span>.</p>
       <div class="tbl" tabindex="0" role="region" aria-labelledby="h-regions"><table>
         <thead id="tbl-head"></thead>
         <tbody id="tbl-body"></tbody>
@@ -349,7 +351,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
     <div class="card">
       <p><strong>Left and right.</strong> Slices are shown the way doctors view them, as if you face the person: the <strong>left side of the picture is the person’s right side</strong>. R marks the person’s right and L the person’s left. Horizontal and front cuts have both marks at the edges. Side cuts say in the corner which side of the head they show. The marks come from position data inside the file. If that data is wrong, the marks are wrong too.</p>
       <p><strong>Your scan.</strong> It is opened by this page and kept only in this tab’s memory. It is not uploaded and not saved. Close the tab and it is gone. See the <a href="./privacy.html">privacy page</a>.</p>
-      <p><strong>How we chose “less reliable”.</strong> We ran both models on public scans of healthy adults and compared them with labels drawn or corrected by hand: Mindboggle-101, by Klein and Tourville (2012), <a href="https://doi.org/10.3389/fnins.2012.00171" target="_blank" rel="noopener noreferrer">doi.org/10.3389/fnins.2012.00171</a>, shared under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Regions without the mark can still be wrong on your scan.</p>
+      <p><strong>How we checked the labels.</strong> We ran both models on public scans of healthy adults, nearly all young or middle-aged, and compared them with labels drawn or corrected by hand: Mindboggle-101, by Klein and Tourville (2012), <a href="https://doi.org/10.3389/fnins.2012.00171" target="_blank" rel="noopener noreferrer">doi.org/10.3389/fnins.2012.00171</a>, shared under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. From that came the marks “less reliable” and “not given”. Regions without a mark can still be wrong on your scan. Nothing here was checked on children, older adults, or injured or diseased brains.</p>
       <p><strong>What does the labeling.</strong> The labels are made by <a href="https://github.com/neuroneural/brainchop-core" target="_blank" rel="noopener noreferrer">brainchop</a> (version 1.1.7, MIT License, copyright 2024-2026 spikedoanz, Sergey Plis), using its models MindMap and MindSnap. Gyrafold draws the slices and the table. The brainchop authors are not responsible for this page. Papers about brainchop:</p>
       <ul>
         <li>Plis, S. M., Masoud, M., Hu, F., Hanayik, T., Ghosh, S. S., Drake, C., Newman-Norlund, R., &amp; Rorden, C. (2024). Brainchop: Providing an edge ecosystem for deployment of neuroimaging artificial intelligence models. Aperture Neuro, 4. <a href="https://doi.org/10.52294/001c.123059" target="_blank" rel="noopener noreferrer">doi.org/10.52294/001c.123059</a></li>
@@ -480,6 +482,8 @@ function parseNifti(buf) {
 }
 
 // Left and right must be certain, or the scan is refused.
+const MAX_TILT = 20.1, WARN_TILT = 10;      // degrees; the extra tenth allows for rounding in the file
+const TILTED = 'This scan is turned or tilted too far. Past this point the labels get clearly worse, and left and right are harder to mark safely, so the page will not use it. Choose another scan, or make a straightened copy in an imaging program (look for “resample” or “deoblique”).';
 const NO_SIDES = 'This page cannot tell left from right in this scan, so it will not show it. ';
 const ORIGINAL = ' Use the original file from the scanner or the dataset if you have it.';
 function checkPosition(h) {
@@ -500,22 +504,25 @@ function checkPosition(h) {
     if (!(worst <= Math.max(1, Math.min(...h.size)))) refuse('This file stores the scan’s position twice, and the two do not agree. Labels could land in the wrong place, so the page will not use it. This can happen when a program has moved or aligned the scan.' + ORIGINAL);
   }
   // Which file axis runs left-right, front-back and top-bottom, and which way it counts.
-  const axes = [0, 1, 2].map(w => {
+  const cos = [], axes = [0, 1, 2].map(w => {
     const col = [0, 1, 2].map(j => {
       const len = Math.hypot(h.affine[0][j], h.affine[1][j], h.affine[2][j]);
       if (!(Math.abs(len - h.size[j]) <= 0.02 * h.size[j])) refuse('This scan’s voxel size and position data do not agree, so its volumes would be wrong.' + ORIGINAL);
       return h.affine[w][j] / len;
     });
     const j = col.reduce((b, v, i) => Math.abs(v) > Math.abs(col[b]) ? i : b, 0);
-    // at most about 20 degrees of turn between left and right, and about 37 degrees of nod or tilt
-    if (Math.abs(col[j]) < (w === 0 ? 0.94 : 0.8)) refuse('The head is turned or tilted too far in this scan for the page to mark left and right safely, so it will not show it. Choose another scan, or make a straightened copy in an imaging program (look for “resample” or “deoblique”).');
+    cos.push(Math.abs(col[j]));
     return { j, up: col[j] > 0 };
   });
-  if (new Set(axes.map(x => x.j)).size !== 3) refuse(NO_SIDES + 'Its position data does not make sense.' + ORIGINAL);
+  if (new Set(axes.map(x => x.j)).size !== 3) refuse(TILTED);
   for (const [a, b] of [[0, 1], [0, 2], [1, 2]]) {
     const dot = h.affine.reduce((t, row) => t + row[a] * row[b], 0);
     if (Math.abs(dot) > 0.02 * h.size[a] * h.size[b]) refuse('This scan’s position data is skewed: it describes a slanted box, not a straight one, so shapes and volumes would be wrong. This can happen when a program has aligned the scan to another brain.' + ORIGINAL);
   }
+  // The angle of the one turn that would straighten the scan. In our check on hand-labeled scans the labels changed
+  // more with every degree and got clearly worse past 20, so that is the limit; past 10 the results carry a warning.
+  h.tilt = Math.acos(Math.max(-1, Math.min(1, (cos[0] + cos[1] + cos[2] - 1) / 2))) * 180 / Math.PI;
+  if (h.tilt > MAX_TILT) refuse(TILTED);
   // the true size of a voxel in cubic millimeters, from the position data itself
   const [A, B, C] = h.affine;
   h.mm3 = Math.abs(A[0] * (B[1] * C[2] - B[2] * C[1]) - A[1] * (B[0] * C[2] - B[2] * C[0]) + A[2] * (B[0] * C[1] - B[1] * C[0]));
@@ -574,7 +581,13 @@ const LIGHTER = { CSF: [0, 150, 136], CC_Posterior: [64, 96, 255], CC_Mid_Poster
 // (Klein and Tourville 2012, CC BY 4.0), 20 OASIS-TRT and 21 MMRR brains; the MMRR ones have cortex labels only.
 const WEAK = {
   'mindmap-fast': new Set(['Amygdala', 'Inferior-Lateral-Ventricle']),
-  'mindsnap': new Set(['Amygdala', 'Inf-Lat-Vent', 'CSF', 'caudalanteriorcingulate', 'rostralanteriorcingulate', 'rostralmiddlefrontal', 'parsorbitalis', 'parstriangularis', 'lateralorbitofrontal', 'medialorbitofrontal', 'entorhinal', 'cuneus', 'pericalcarine'])
+  'mindsnap': new Set(['Amygdala', 'Inf-Lat-Vent', 'CSF', 'caudalanteriorcingulate', 'rostralanteriorcingulate', 'rostralmiddlefrontal', 'parsorbitalis', 'parstriangularis', 'lateralorbitofrontal', 'medialorbitofrontal', 'entorhinal', 'cuneus', 'pericalcarine', 'superiorfrontal'])
+};
+// regions whose average volume was more than 25% away from the hand-made labels, on either side, in either set or on
+// either graphics path: no volume is shown for them. This rule was added after the scores had been seen.
+const NO_VOLUME = {
+  'mindmap-fast': new Set(['Amygdala', '3rd-Ventricle']),
+  'mindsnap': new Set(['Amygdala', '3rd-Ventricle', 'Inf-Lat-Vent', 'CSF', 'caudalanteriorcingulate', 'rostralanteriorcingulate', 'rostralmiddlefrontal', 'medialorbitofrontal', 'fusiform', 'superiortemporal', 'superiorparietal', 'pericalcarine'])
 };
 // regions no hand-made labels were available for
 const UNCHECKED = {
@@ -587,25 +600,31 @@ function describeLabels(map, model) {
     const m = /^(?:ctx-(lh|rh)-|(Left|Right)-)?(.+)$/.exec(code);
     const side = m[1] === 'lh' || m[2] === 'Left' ? 'Left' : m[1] || m[2] ? 'Right' : '';
     const name = (m[1] ? CORTEX[m[3]] : DEEP[m[3]]) || m[3];
-    return { i, code, side, name, full: side ? side + ': ' + name : name, trust: WEAK[model].has(m[3]) ? 'less reliable' : UNCHECKED[model].has(m[3]) ? 'not checked' : '', rgb: LIGHTER[code] || [map.R[i], map.G[i], map.B[i]] };
+    return { i, code, side, name, full: side ? side + ': ' + name : name, trust: WEAK[model].has(m[3]) ? 'less reliable' : UNCHECKED[model].has(m[3]) ? 'not checked' : '', noVolume: NO_VOLUME[model].has(m[3]), rgb: LIGHTER[code] || [map.R[i], map.G[i], map.B[i]] };
   });
 }
 
 // ── memory: will it fit? ──
-// What a run adds at its peak, in GB, on each graphics path: measured with 1 mm scans in Chrome on a Mac, rounded up.
-const NEED = { webgpu: { 'mindmap-fast': 1.5, 'mindsnap': 2 }, webgl2: { 'mindmap-fast': 2, 'mindsnap': 3 } };
-// 'low' when the run would need more than 40% of the memory the computer reports, on the guess that the system and
-// other programs hold the rest. Chrome and Edge report it; Safari and Firefox do not, so there the page can only
-// say what is needed. Browsers never report more than 8, even on larger computers, so 8 means "8 or more".
+// The most memory each browser used while a model ran, in GB, on each graphics path: the highest figure measured with
+// 1 mm scans on a Mac. Chrome and Firefox: the whole browser. Safari: what the run added, as it was in use already.
+// Browsers built on Chrome's engine, such as Edge, were not measured and get Chrome's figures.
+const PEAK = {
+  chrome: { webgpu: { 'mindmap-fast': 1.8, 'mindsnap': 2.1 }, webgl2: { 'mindmap-fast': 2.4, 'mindsnap': 3.0 } },
+  safari: { webgpu: { 'mindmap-fast': 1.6, 'mindsnap': 1.9 }, webgl2: { 'mindmap-fast': 1.8, 'mindsnap': 2.5 } },
+  firefox: { webgpu: { 'mindmap-fast': 2.5, 'mindsnap': 2.8 }, webgl2: { 'mindmap-fast': 3.1, 'mindsnap': 3.6 } }
+};
+const BROWSER = /Firefox\//.test(navigator.userAgent) ? 'firefox' : /Chrom(e|ium)\//.test(navigator.userAgent) ? 'chrome' : 'safari';
+// 'low' when that is more than half of the memory the computer reports, on the guess that the system and other
+// programs hold the rest. Chrome and Edge report it; Safari and Firefox do not, so there the page can only say what
+// is needed. Browsers never report more than 8, even on larger computers, so 8 means "8 or more".
 function memoryFor(name) {
-  const need = (NEED[ways[name][0]] || NEED.webgpu)[name] + Math.max(0, scan.raw.byteLength - 40 * MB) * 3 / 1e9, has = navigator.deviceMemory;
-  const gb = Math.ceil(need * 2) / 2;
-  return { gb, has, low: crashed === name || (has > 0 && has < 8 && need > has * 0.4) };
+  const peak = PEAK[BROWSER][ways[name][0] || 'webgl2'][name] + Math.max(0, scan.raw.byteLength - 40 * MB) * 3 / 1e9, has = navigator.deviceMemory;
+  return { gb: Math.round(peak * 10) / 10, has, low: crashed === name || (has > 0 && has < 8 && peak > has * 0.5) };
 }
 function memoryText(name) {
   const { gb, has, low } = memoryFor(name);
-  if (low) return (crashed === name ? 'Last time, this tab closed or reloaded while this model was running, most likely for lack of memory.' : 'This computer reports about ' + has + ' GB of memory. This model needs about ' + gb + ' GB of it free, so it is likely to fail here.') + ' Close other tabs and programs before you try.';
-  return 'This needs about ' + gb + ' GB of free memory.' + (has > 0 ? '' : ' This browser does not tell the page how much there is.') + ' Closing other tabs helps.';
+  if (low) return (crashed === name ? 'Last time, this tab closed or reloaded while this model was running, most likely for lack of memory.' : 'This computer reports about ' + has + ' GB of memory. This model can use about ' + gb + ' GB, so it is likely to fail here.') + ' Close other tabs and programs before you try.';
+  return 'This can use about ' + gb + ' GB of memory in this browser.' + (has > 0 ? '' : ' The browser does not tell the page how much this computer has.') + ' Closing other tabs helps.';
 }
 
 // ── running a model ──
@@ -810,6 +829,7 @@ function say(t) {
 }
 // Rounded to steps about as large as the usual difference from hand-made labels, or larger.
 const mlText = L => {
+  if (regions[L].noVolume) return 'not given';
   const v = counts[L] * results[model].ml;
   if (v < 1) return 'under 1 mL';
   const step = v < 10 ? 1 : v < 100 ? 5 : 50;
@@ -830,7 +850,7 @@ function select(L) {
     box.replaceChildren(...[
       el('div', { class: 'name' }, swatch(r.rgb), r.full),
       r.trust ? el('p', { class: 'trust', text: r.trust === 'less reliable' ? 'Less reliable: in our check against hand-made labels, this was one of the weakest regions.' : 'Not checked: we had no hand-made labels for this region.' }) : null,
-      el('p', { text: 'Volume: ' + mlText(sel) + '. Label in the model: ' + r.code }),
+      el('p', { text: 'Volume: ' + mlText(sel) + '. ' + (r.noVolume ? 'In our check, this model’s volumes for this region were too far from the hand-made ones. ' : '') + 'Label in the model: ' + r.code }),
       el('div', { class: 'acts' }, el('button', { type: 'button', class: 'btn small', text: 'Show all regions', onclick: () => { select(null); canvas.focus(); } }))].filter(Boolean));
   }
   render();
@@ -857,7 +877,7 @@ function goTo(L) {
 function volumeCell(r) {
   if (!r) return el('td');
   if (!counts[r.i]) return el('td', null, el('span', { class: 'none', text: 'Not found' }));
-  return el('td', null, el('button', { type: 'button', class: 'pick', 'data-label': String(r.i), 'aria-pressed': 'false', 'aria-label': r.full + trustText(r) + ', ' + mlText(r.i) + ', show only this region' }, swatch(r.rgb), mlText(r.i)));
+  return el('td', null, el('button', { type: 'button', class: 'pick', 'data-label': String(r.i), 'aria-pressed': 'false', 'aria-label': r.full + trustText(r) + ', volume ' + mlText(r.i) + ', show only this region' }, swatch(r.rgb), mlText(r.i)));
 }
 function buildTable() {
   const rows = new Map(), sided = regions.some(r => r && r.side);
@@ -878,6 +898,7 @@ function showResult(name) {
   ({ lab, regions, counts } = results[name]);
   if (first) findStart();
   $('not-t1').hidden = results[name].likeT1;
+  $('tilted').hidden = !(scan.h.tilt > WARN_TILT);
   $('cut').hidden = !results[name].cut;
   $('odd').hidden = !(results[name].total < 600 || results[name].total > 2200);
   const both = results['mindmap-fast'] && results.mindsnap;
@@ -895,7 +916,7 @@ function showResult(name) {
   updatePlane();
   if (pointer) showHover();
   if (first) window.scrollTo({ top: $('viewer').getBoundingClientRect().top + scrollY - 76 });
-  say(['Done. ' + MODELS[name].title, ...['not-t1', 'cut', 'odd'].filter(id => $(id) && !$(id).hidden).map(id => $(id).textContent.trim())].join('. '));
+  say(['Done. ' + MODELS[name].title, ...['not-t1', 'tilted', 'cut', 'odd'].filter(id => $(id) && !$(id).hidden).map(id => $(id).textContent.trim())].join('. '));
 }
 // Start in the middle of the labeled brain. The middle of its width also tells the right side from the left:
 // that is an estimate, so cuts near it are called "Middle", and more of them when the scan is turned.
