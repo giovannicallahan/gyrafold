@@ -8,10 +8,12 @@ import { segment, checkSupport, checkWebgl2Support, MODELS } from "./vendor/brai
 
 // Which ways of running a model this computer offers, best first. Software-only
 // graphics are left out: they are far too slow to be useful here.
+let small = false;                 // a check failed on a size limit or a failed allocation of the graphics hardware
+const note = r => { if (!r.supported && (r.reasons || []).some(t => /allocate|MiB/.test(t))) small = true; };
 async function waysToRun(model) {
   const ways = [];
-  try { const r = await checkSupport(model); if (r.supported && !r.software) ways.push("webgpu"); } catch (e) {}
-  try { const r = checkWebgl2Support(model); if (r.supported && r.software !== true) ways.push("webgl2"); } catch (e) {}
+  try { const r = await checkSupport(model); note(r); if (r.supported && !r.software) ways.push("webgpu"); } catch (e) {}
+  try { const r = checkWebgl2Support(model); note(r); if (r.supported && r.software !== true) ways.push("webgl2"); } catch (e) {}
   return ways;
 }
 
@@ -21,7 +23,7 @@ self.onmessage = async event => {
     if (m.type === "check") {
       const ways = {};
       for (const model of m.models) ways[model] = await waysToRun(model);
-      self.postMessage({ type: "checked", ways });
+      self.postMessage({ type: "checked", ways, small });
     } else if (m.type === "run") {
       const { image, backend, elapsedMs } = await segment(m.scan, {
         model: m.model, backend: m.backend, worker: false, gzipOutput: false, timeoutMs: m.timeoutMs,
