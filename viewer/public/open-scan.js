@@ -118,10 +118,12 @@ function parseNifti(buf) {
 }
 
 // Check the header's internal consistency. It cannot verify anatomical laterality.
-// Provisional teaching beta policy. This measures grid obliquity, not anatomical head pose.
+// Giovanni's decision of 2026-12-16: warn above 10 degrees, refuse above 20.1 (the extra tenth allows for rounding in
+// the file). It is a judgment from eight scans, not a proven safe angle. This measures the tilt of the image grid
+// written in the file, not how the head was lying.
 // Use hundredths of a degree so stored float32 values at the boundary are treated alike.
-const MAX_TILT = 10, WARN_TILT = 5;
-const TILTED = 'This beta only supports near-axis-aligned image grids (under 10 degrees). Try another teaching scan. Changing the header alone can misplace labels.';
+const MAX_TILT = 20.1, WARN_TILT = 10;
+const TILTED = 'This scan is turned or tilted too far for this page, by more than about 20 degrees. The more a scan is tilted, the more regions become unreliable. Choose another scan, or make a straightened copy in an imaging program (look for “resample” or “deoblique”). Changing only the header can misplace labels.';
 const NO_SIDES = 'This page cannot tell left from right in this scan, so it will not show it. ';
 const ORIGINAL = ' Use the original file from the scanner or the dataset if you have it.';
 function checkPosition(h) {
@@ -162,7 +164,7 @@ function checkPosition(h) {
   }
   const degrees = Math.acos(Math.max(-1, Math.min(1, (cos[0] + cos[1] + cos[2] - 1) / 2))) * 180 / Math.PI;
   h.tilt = Math.round(degrees * 100) / 100;
-  if (h.tilt >= MAX_TILT) refuse(TILTED);
+  if (h.tilt > MAX_TILT) refuse(TILTED);
   // the true size of a voxel in cubic millimeters, from the position data itself
   const [A, B, C] = h.affine;
   h.mm3 = Math.abs(A[0] * (B[1] * C[2] - B[2] * C[1]) - A[1] * (B[0] * C[2] - B[2] * C[0]) + A[2] * (B[0] * C[1] - B[1] * C[0]));
@@ -249,14 +251,14 @@ const PEAK = {
   safari: { webgpu: [1.6, 1.9], webgl2: [1.8, 2.5] },
   firefox: { webgpu: [2.5, 2.8], webgl2: [3.1, 3.6] }
 };
-function memoryFor(name) {
-  const path = ways[name][0], index = name === 'mindsnap' ? 1 : 0;
+function memoryFor(name, path = ways[name][0]) {
+  const index = name === 'mindsnap' ? 1 : 0;
   const has = navigator.deviceMemory;
   // Treat a small reported capacity as a caution. It cannot measure available memory.
   return { path, index, low: crashed === name || (has > 0 && has <= 4) };
 }
-function memoryText(name) {
-  const { path, index, low } = memoryFor(name);
+function memoryText(name, way) {
+  const { path, index, low } = memoryFor(name, way);
   const peak = browser => PEAK[browser][path][index];
   const warning = crashed === name ? 'An earlier run was interrupted. ' : low ? 'This device may have limited memory. ' : '';
   return warning + (path === 'webgl2' ? 'WebGL2' : 'WebGPU') + ' on one Mac with 1 mm scans used up to ' +
@@ -320,10 +322,11 @@ window.addEventListener('pageshow', e => {
 function passesQuality(r) {
   return r.likeT1 && !r.cut && r.total >= 600 && r.total <= 2200;
 }
-function fallbackAllowed(code, message) {
-  if (/memory|\boom\b|alloc|quota|timed? ?out|disallowed|policy|security|wasm|webassembly|fetch|network|HTTP |weights/i.test(message || '')) return false;
-  return ['no-webgpu', 'no-adapter', 'no-f16'].includes(code) ||
-    (code === 'initialization-failed' && /requestDevice/.test(message || ''));
+// After a failure on WebGPU the visitor may choose the older path, WebGL2, with a button of its own. The page never
+// switches by itself, and Try again stays on the same path. There is no offer when the files could not be loaded (the
+// other path needs them too) or when the labels failed the image check, which is about the scan.
+function olderWay(name, code, text) {
+  return code !== 'quality' && code !== 'slow-load' && !text.startsWith(OFFLINE) && ways[name][0] === 'webgpu' && ways[name].includes('webgl2');
 }
 function runModel(name) {
   stopJob();
@@ -338,13 +341,11 @@ function runModel(name) {
     stopJob();
     let text = why(code, message);
     if (name === 'mindsnap' && results['mindmap-fast'] && !text.startsWith(OFFLINE)) text += ' The lighter model’s result is still here.';
-    // Never treat failed validation or memory pressure as a reason to switch to a heavier path.
     const retryable = !['quality', 'result', 'bad-input'].includes(code);
     $('retry').hidden = !retryable;
-    if (fallbackAllowed(code, message) && ways[name].length > 1 && !memoryFor(name).low) {
-      ways[name] = ways[name].slice(1);
-      text += ' A retry will switch to WebGL2, which may use more memory. ' + memoryText(name);
-    }
+    const offer = olderWay(name, code, text);
+    $('retry-old').hidden = !offer;
+    if (offer) text += ' You can also try WebGL2, an older way to use the graphics hardware. It is slower and can use more memory. ' + memoryText(name, 'webgl2');
     $('failed-msg').textContent = text;
     $('back-result').hidden = !Object.keys(results).length;
     show('failed');
@@ -389,7 +390,7 @@ function runModel(name) {
     if (scan.h.scode > 0) new DataView(copy).setInt16(252, 0);
     mine.worker.postMessage({ type: 'run', scan: copy, model: name, backend: ways[name][0], timeoutMs: RUN_MS }, [copy]);
   } catch (e) {
-    if (!mine.worker) { $('retry').hidden = false; $('failed-msg').textContent = why('load', e.name); $('back-result').hidden = !Object.keys(results).length; show('failed'); }
+    if (!mine.worker) { $('retry').hidden = false; $('retry-old').hidden = true; $('failed-msg').textContent = why('load', e.name); $('back-result').hidden = !Object.keys(results).length; show('failed'); }
     else { job = mine; fail('memory', 'memory'); }
   }
 }
@@ -562,7 +563,7 @@ function showResult(name) {
   model = name;
   ({ lab, regions, counts } = results[name]);
   if (first) findStart();
-  $('tilted').hidden = scan.h.tilt < WARN_TILT;
+  $('tilted').hidden = !(scan.h.tilt > WARN_TILT);
   const both = results['mindmap-fast'] && results.mindsnap;
   $('models').hidden = !both;
   for (const b of $('models').children) b.setAttribute('aria-pressed', String(b.dataset.model === name));
@@ -660,6 +661,7 @@ $('is-t1').addEventListener('change', e => { $('start').disabled = !e.target.che
 $('start').addEventListener('click', () => runModel('mindmap-fast'));
 $('run-snap').addEventListener('click', () => runModel('mindsnap'));
 $('retry').addEventListener('click', () => runModel(lastTried));
+$('retry-old').addEventListener('click', () => { ways[lastTried] = ['webgl2']; runModel(lastTried); });
 $('cancel').addEventListener('click', () => { stopJob(); if (model) showResult(model); else showReady(); });
 $('back-result').addEventListener('click', () => showResult(model));
 for (const id of ['other-1', 'other-2', 'other-3']) $(id).addEventListener('click', another);

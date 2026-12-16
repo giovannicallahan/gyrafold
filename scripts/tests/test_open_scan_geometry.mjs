@@ -137,11 +137,11 @@ test('edge warning is symmetric around the native n/2 center, with and without a
 });
 
 test('rounded grid-angle policy handles both rotation signs near each boundary', () => {
-  for (const angle of [0, 4.99, 5, 9.99, 10, 15, 19, 20.05]) for (const sign of [1,-1]) {
+  for (const angle of [0, 9.99, 10, 10.01, 19, 20, 20.1, 20.2, 30]) for (const sign of [1,-1]) {
     const file = nifti(), r = angle * sign * Math.PI / 180;
     file.f(280, Math.cos(r)); file.f(284, -Math.sin(r));
     file.f(296, Math.sin(r)); file.f(300, Math.cos(r));
-    if (angle >= 10) assert.throws(() => input(file), /10 degrees/);
+    if (angle > 20.1) assert.throws(() => input(file), /20 degrees/);
     else assert.equal(input(file).h.tilt, angle);
   }
 });

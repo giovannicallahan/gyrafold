@@ -10,7 +10,7 @@ import { MODELS } from '../../viewer/public/vendor/brainchop-1.1.7/index.js';
 const read = name => readFileSync(new URL('../../viewer/public/' + name, import.meta.url), 'utf8');
 const html = read('open-scan.html'), source = read('open-scan.js');
 const ids = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g), m => m[1]));
-function setup() {
+function setup(ways = {'mindmap-fast':['webgpu','webgl2'], mindsnap:['webgpu','webgl2']}) {
   const workers = [], store = new Map(), timers = new Map();
   class Stub {
     children = []; dataset = {}; listeners = {}; attrs = {}; textContent = '';
@@ -44,8 +44,7 @@ function setup() {
     document:{ getElementById:get, querySelector:()=>new Stub(), createElement:()=>new Stub(),
       createTextNode:t=>Object.assign(new Stub(),{textContent:t}) }
   };
-  const api = runInNewContext(source + '\n({passesQuality,fallbackAllowed,describeLabels, state:()=>({scan,results,job,lab})})',env);
-  const ways = {'mindmap-fast':['webgpu','webgl2'], mindsnap:['webgpu','webgl2']};
+  const api = runInNewContext(source + '\n({passesQuality,describeLabels, state:()=>({scan,results,job,lab})})',env);
   workers[0].send({type:'checked',ways});
   async function open() {
     get('file').files = [new File([gzipSync(fixture())], 'PRIVATE_NAME.nii.gz')];
@@ -134,10 +133,34 @@ test('cancel and pagehide ignore late results and clear timers and session marke
   get('start').listeners.click(); window.listeners.pagehide(); assert.ok(workers.at(-1).stopped);
   assert.equal(api.state().scan,null); assert.equal(timers.size,0); assert.equal(store.size,0);
 });
-test('no heavier fallback for bad input, network or allocation failures',()=>{
-  const {api}=setup();
-  for(const code of ['bad-input','result','quality','memory','time','stuck']) assert.equal(api.fallbackAllowed(code,''),false);
-  for(const msg of ['requestDevice failed: memory allocation','HTTP 404','requestDevice timed out','requestDevice blocked by policy'])
-    assert.equal(api.fallbackAllowed('initialization-failed',msg),false);
-  assert.ok(api.fallbackAllowed('no-adapter','requestAdapter returned null'));
+// [code, message, is WebGL2 offered, is Try again offered]
+const FAILURES = [
+  ['no-webgpu','',true,true], ['no-adapter','requestAdapter returned null',true,true], ['no-f16','',true,true],
+  ['initialization-failed','requestDevice failed',true,true], ['device-too-small','maxStorageBufferBindingSize',true,true],
+  ['device-lost','GPU device was lost',true,true], ['inference-failed','shader error',true,true], ['memory','out of memory',true,true],
+  ['inference-failed','timed out after 300000 ms',true,true], ['bad-input','no foreground',true,false],
+  ['load','failed to fetch',false,true], ['inference-failed','HTTP 404',false,true]
+];
+test('after each WebGPU failure WebGL2 is a choice, and nothing switches by itself',async()=>{
+  for (const [code,message,offer,retry] of FAILURES) {
+    const {open,get,workers}=setup(); await open();
+    assert.equal(workers.at(-1).msg.backend,'webgpu');
+    const before=workers.length;
+    workers.at(-1).send({type:'failed',code,message});
+    assert.equal(get('s-failed').hidden,false,code); assert.equal(workers.length,before,'no run starts by itself: '+code);
+    assert.equal(get('retry-old').hidden,!offer,code+' '+message); assert.equal(get('retry').hidden,!retry,code);
+    assert.equal(/WebGL2/.test(get('failed-msg').textContent),offer,code);
+    get('retry').listeners.click(); assert.equal(workers.at(-1).msg.backend,'webgpu','Try again keeps the path: '+code);
+    if (!offer) continue;
+    workers.at(-1).send({type:'failed',code,message});
+    get('retry-old').listeners.click(); assert.equal(workers.at(-1).msg.backend,'webgl2',code);
+    workers.at(-1).send({type:'failed',code,message}); assert.equal(get('retry-old').hidden,true,'no second offer: '+code);
+    get('retry').listeners.click(); workers.at(-1).send(done('mindmap-fast')); assert.equal(get('s-look').hidden,false,code);
+  }
+});
+test('no WebGL2 offer when the labels fail the image check or the computer has no WebGL2',async()=>{
+  const a=setup(); await a.open(); a.workers.at(-1).send(done('mindmap-fast',true));
+  assert.equal(a.get('retry-old').hidden,true); assert.equal(a.get('retry').hidden,true);
+  const b=setup({'mindmap-fast':['webgpu'],mindsnap:['webgpu']}); await b.open();
+  b.workers.at(-1).send({type:'failed',code:'device-lost',message:'lost'}); assert.equal(b.get('retry-old').hidden,true);
 });
