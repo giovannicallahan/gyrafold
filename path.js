@@ -123,6 +123,28 @@
     if (hadFocus) tab.focus({ preventScroll: true });
   }
 
+  // Every menu shows the page you are on. These pages have no tab of their own in the shared menu,
+  // so they get one here, on that page only.
+  var OWN = { "brainstem": "Brainstem", "print": "Print", "privacy": "Privacy", "open-scan": "Open your scan" };
+  function addOwnTab() {
+    if (!nav || nav.querySelector('a[aria-current="page"]')) return;
+    var file = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
+    if (!OWN.hasOwnProperty(file)) return;
+    var a = document.createElement("a");
+    a.href = "./" + file + ".html";
+    a.textContent = OWN[file];
+    a.setAttribute("aria-current", "page");
+    nav.appendChild(a);
+  }
+
+  // Where the menu is a swipe strip (neuron page on phones), start with the current tab in view.
+  function showCurrent() {
+    var tab = nav && nav.scrollWidth > nav.clientWidth && nav.querySelector('a[aria-current="page"]');
+    if (!tab) return;
+    var n = nav.getBoundingClientRect(), t = tab.getBoundingClientRect();
+    nav.scrollLeft += t.left - n.left - (n.width - t.width) / 2;
+  }
+
   function apply(next) {
     current = valid(next);
     var root = document.documentElement;
@@ -132,12 +154,14 @@
 
     updateSwitch(current);
     placeNervous(current);
+    showCurrent();
   }
 
   function start() {
     started = true;
     mount = document.getElementById("path-switch-mount");
     nav = findNav();
+    addOwnTab();
     apply(current);
   }
 
