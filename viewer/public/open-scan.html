@@ -269,6 +269,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
     <h2 class="sr-only" id="h-look" tabindex="-1">Your scan with its regions labeled</h2>
     <div class="care" id="limits">
       <p><strong>Model estimates for learning only.</strong> Every label can be wrong, even when it has no warning. The file sets the direction marks. They cannot verify the person’s actual left and right.</p>
+      <p id="fluid" hidden><strong>Some labels are probably wrong.</strong> Parts of this scan look as dark as fluid, but a model labeled them as brain. Do not trust the labels in dark areas. This is not a medical finding, and the page can miss such areas.</p>
       <p id="tilted" hidden><strong>This scan is tilted.</strong> In our check on a few scans, more regions became unreliable at this angle, so take extra care with every label. The page only sees the tilt written in the file. It cannot tell how the head was lying.</p>
     </div>
     <div id="viewer">

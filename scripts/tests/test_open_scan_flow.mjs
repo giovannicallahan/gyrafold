@@ -46,8 +46,8 @@ function setup(ways = {'mindmap-fast':['webgpu','webgl2'], mindsnap:['webgpu','w
   };
   const api = runInNewContext(source + '\n({passesQuality,describeLabels, state:()=>({scan,results,job,lab})})',env);
   workers[0].send({type:'checked',ways});
-  async function open() {
-    get('file').files = [new File([gzipSync(fixture())], 'PRIVATE_NAME.nii.gz')];
+  async function open(hole) {
+    get('file').files = [new File([gzipSync(fixture(null,false,hole))], 'PRIVATE_NAME.nii.gz')];
     await get('file').listeners.change();
     assert.equal(get('s-ready').hidden,false,get('choose-msg').textContent);
     assert.doesNotMatch(get('ready-file').textContent,/PRIVATE_NAME/);
@@ -56,7 +56,7 @@ function setup(ways = {'mindmap-fast':['webgpu','webgl2'], mindsnap:['webgpu','w
   }
   return { api, get, workers, store, window, timers, open };
 }
-function fixture(model, bad = false) {
+function fixture(model, bad = false, hole = false) {
   const k=96, b=new ArrayBuffer(352+k**3), v=new DataView(b), a=new Uint8Array(b,352);
   v.setInt32(0,348,true); v.setInt16(40,3,true);
   for (const o of [42,44,46]) v.setInt16(o,k,true);
@@ -67,6 +67,8 @@ function fixture(model, bad = false) {
   for (let z=3;z<93;z++) for(let y=3;y<93;y++) for(let x=3;x<93;x++) {
     const bright = x<48;
     a[x+k*(y+k*z)] = !model ? (bright?200:100) : model==='mindsnap' ? (bright!==bad?85:2) : (bright!==bad?1:2);
+    if (hole === 'thin' || hole === 'both') { if (z%6<2 && (x>=60 && x<80 || hole === 'both' && x>=16 && x<36)) a[x+k*(y+k*z)] = 20; }
+    else if (hole && Math.max(Math.abs(x-70),Math.abs(y-48),Math.abs(z-48))<8) a[x+k*(y+k*z)] = 20;
   }
   return b;
 }
@@ -123,6 +125,21 @@ test('failed checks withhold a result and leave a usable first model after the s
   get('back-result').listeners.click(); assert.equal(get('tbl-body').children.length,17);
   for (const [cut,total] of [[true,1000],[false,599],[false,2201],[false,NaN]])
     assert.equal(api.passesQuality({likeT1:true,cut,total}),false);
+});
+test('a large fluid-dark area labeled as brain is shown with a warning, and the warning leaves with the scan',async()=>{
+  const {open,get,workers} = setup(); await open();
+  workers.at(-1).send(done('mindmap-fast')); assert.equal(get('fluid').hidden,true);
+  get('other-3').listeners.click(); await open(true);
+  workers.at(-1).send(done('mindmap-fast'));
+  assert.equal(get('s-look').hidden,false); assert.equal(get('fluid').hidden,false);
+  get('other-3').listeners.click(); assert.equal(get('fluid').hidden,true);
+});
+test('thin dark damage on one side also brings the warning, the same on both sides does not',async()=>{
+  for (const [hole,warned] of [['thin',true],['both',false]]) {
+    const {open,get,workers} = setup(); await open(hole);
+    workers.at(-1).send(done('mindmap-fast'));
+    assert.equal(get('s-look').hidden,false); assert.equal(get('fluid').hidden,!warned);
+  }
 });
 test('cancel and pagehide ignore late results and clear timers and session markers',async()=>{
   const {open,get,workers,api,timers,store,window} = setup(); await open();

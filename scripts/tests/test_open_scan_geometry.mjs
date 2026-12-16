@@ -18,8 +18,8 @@ const page = runInNewContext([
   block('const SMALLER =', 'async function readScanFile'),
   block('const TYPES =', 'function grayscale'),
   'let scan; const describeLabels = map => map;',
-  block('function readLabels(', 'const PLANES ='),
-  '({ parseNifti, checkPosition, reorder, readLabels, setScan: s => { scan = s; } })'
+  block('const FLUID =', 'const PLANES ='),
+  '({ parseNifti, checkPosition, reorder, readLabels, largestPocket, setScan: s => { scan = s; } })'
 ].join('\n'));
 
 function nifti(n = [16, 17, 18], little = true) {
@@ -134,6 +134,24 @@ test('edge warning is symmetric around the native n/2 center, with and without a
     }
     assert.equal(labels(file).cut, Math.abs(offset) === 126);
   }
+});
+
+test('a solid dark pocket labeled as tissue is measured; thin layers and ventricles are not', () => {
+  const N = [40, 40, 40], at = (x, y, z) => x + 40 * (y + 40 * z), tissue = [0, 1, 0];
+  const run = (fill, reach = 2) => {
+    const lab = new Uint8Array(64000).fill(1), gray = new Uint8Array(64000).fill(200);
+    fill((x, y, z, l = 1) => { gray[at(x, y, z)] = 40; lab[at(x, y, z)] = l; });
+    return page.largestPocket(lab, gray, tissue, 84, N, reach);
+  };
+  const box = (put, a, b, l) => { for (let z = a; z < b; z++) for (let y = a; y < b; y++) for (let x = a; x < b; x++) put(x, y, z, l); };
+  const solid = run(put => box(put, 10, 22));
+  assert.equal(solid, 1376);                                                 // a 12-voxel cube without its edges; scipy gives the same
+  assert.equal(run(put => box(put, 10, 22, 2)), 0);                          // labeled as a ventricle
+  assert.equal(run(put => box(put, 10, 22, 0)), 0);                          // not labeled
+  assert.equal(run(() => {}), 0);                                            // nothing dark
+  assert.equal(run(put => { for (let z = 0; z < 40; z++) for (let y = 0; y < 40; y++) for (let x = 10; x < 14; x++) put(x, y, z); }), 0);
+  assert.equal(run(put => { box(put, 4, 14); box(put, 20, 32); }), solid);    // the larger of two
+  assert.ok(run(put => box(put, 0, 12)) > 1000);                             // touching the border of the scan
 });
 
 test('rounded grid-angle policy handles both rotation signs near each boundary', () => {

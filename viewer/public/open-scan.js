@@ -394,6 +394,38 @@ function runModel(name) {
     else { job = mine; fail('memory', 'memory'); }
   }
 }
+// The models can give brain labels to a space filled with fluid, for example after a stroke. So look for the largest solid
+// pocket that is as dark as fluid but carries a tissue label. Thin dark layers, such as the folds of the cortex, drop out
+// because a pocket must be more than about 4 mm thick. Ragged damage leaves no solid pocket, so also compare the two sides:
+// healthy brains have about as many dark voxels labeled as brain on the right as on the left.
+// The limits are judgments from 41 healthy scans and 40 of people after a stroke. Some damage will still be missed.
+const FLUID = 0.42, POCKET_ML = 1, ONE_SIDED = 0.4;           // FLUID is a share of the typical brightness of white matter
+const looksFluid = r => r.pocket > POCKET_ML || r.oneSided > ONE_SIDED;
+function largestPocket(lab, gray, tissue, limit, [X, Y, Z], reach) {
+  const XY = X * Y, near = [1, -1, X, -X, XY, -XY], mark = new Uint8Array(lab.length);
+  let list = [];
+  for (let i = 0; i < lab.length; i++) if (tissue[lab[i]] && gray[i] < limit) { mark[i] = 1; list.push(i); }
+  const inside = i => { const x = i % X, y = Math.floor(i / X) % Y, z = Math.floor(i / XY); return x > 0 && x < X - 1 && y > 0 && y < Y - 1 && z > 0 && z < Z - 1; };
+  for (let k = 0; k < reach; k++) {                              // peel off the outer layer ...
+    const kept = [], gone = [];
+    for (const i of list) (inside(i) && near.every(d => mark[i + d]) ? kept : gone).push(i);
+    for (const i of gone) mark[i] = 0;
+    list = kept;
+  }
+  for (let k = 0, rim = list; k < reach; k++) {                  // ... then grow what is left back to its size
+    const next = [];
+    for (const i of rim) for (const d of near) if (!mark[i + d]) { mark[i + d] = 1; next.push(i + d); }
+    list = list.concat(next); rim = next;
+  }
+  let most = 0;
+  for (const first of list) {
+    if (mark[first] !== 1) continue;
+    const todo = [first]; let n = 0; mark[first] = 2;
+    while (todo.length) { const i = todo.pop(); n++; for (const d of near) if (mark[i + d] === 1) { mark[i + d] = 2; todo.push(i + d); } }
+    if (n > most) most = n;
+  }
+  return most;
+}
 function readLabels(m, name) {
   const h = parseNifti(m.image);
   // the labels must sit on exactly the same grid as the scan
@@ -417,7 +449,18 @@ function readLabels(m, name) {
   let edge = 0;
   for (let z = 0, i = 0; z < Z; z++) for (let y = 0; y < Y; y++) for (let x = 0; x < X; x++, i++)
     if (lab[i] && (x === 0 || x === X - 1 || y === 0 || y === Y - 1 || z === 0 || z === Z - 1 || far(0, x, y, z) || far(1, x, y, z) || far(2, x, y, z))) edge++;
-  return { lab, regions, counts, likeT1, cut: edge * ml > 0.1, total: (lab.length - counts[0]) * ml };
+  const white = new Uint8Array(256), tissue = new Uint8Array(256), levels = new Uint32Array(256);
+  for (const r of regions) if (r) { white[r.i] = /Cerebral-White-Matter$/.test(r.code) ? 1 : 0; tissue[r.i] = /Ventricle|Inf-Lat-Vent|CSF/.test(r.code) ? 0 : 1; }
+  let whites = 0, typical = 0;
+  for (let i = 0; i < lab.length; i++) if (white[lab[i]]) { levels[scan.gray[i]]++; whites++; }
+  for (let n = levels[0]; n < whites / 2;) n += levels[++typical];
+  const pocket = largestPocket(lab, scan.gray, tissue, typical * FLUID, scan.N, Math.max(1, Math.round(2 / Math.cbrt(scan.h.mm3)))) * ml;
+  const dark = new Uint32Array(X); let first = X, last = 0;
+  for (let i = 0; i < lab.length; i++) if (lab[i]) { const x = i % X; if (x < first) first = x; if (x > last) last = x; if (tissue[lab[i]] && scan.gray[i] < typical * FLUID) dark[x]++; }
+  let right = 0, left = 0;
+  dark.forEach((n, x) => { if (x < (first + last) / 2) right += n * ml; else left += n * ml; });
+  const oneSided = Math.abs(right - left) / (right + left + 1);   // 0 is balanced; the 1 mL keeps tiny amounts from counting
+  return { lab, regions, counts, likeT1, cut: edge * ml > 0.1, total: (lab.length - counts[0]) * ml, pocket, oneSided };
 }
 
 // ── drawing (same plan as scans.html): x from the person's right, y from the front, z from the top ──
@@ -564,6 +607,7 @@ function showResult(name) {
   ({ lab, regions, counts } = results[name]);
   if (first) findStart();
   $('tilted').hidden = !(scan.h.tilt > WARN_TILT);
+  $('fluid').hidden = !Object.values(results).some(looksFluid);   // either model: the dark area is in the scan
   const both = results['mindmap-fast'] && results.mindsnap;
   $('models').hidden = !both;
   for (const b of $('models').children) b.setAttribute('aria-pressed', String(b.dataset.model === name));
@@ -612,7 +656,7 @@ function closeScan() {
   $('stage').style.removeProperty('--ar');
   canvas.style.aspectRatio = '';
   $('slider').value = '0'; $('slider').max = '1';
-  $('tilted').hidden = true;
+  $('tilted').hidden = $('fluid').hidden = true;
   $('failed-msg').textContent = ''; $('choose-msg').textContent = '';
   cur = [0, 0, 0]; startPt = cur.slice(); middleX = 0; middleBand = 10;
   canvas.width = canvas.height = 16;
