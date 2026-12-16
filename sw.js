@@ -10,7 +10,7 @@
  *
  * Same-origin GET requests only. Nothing here talks to any other host.
  */
-const VERSION = "2026-12-15.3";
+const VERSION = "2026-12-15.review1";
 const SHELL_CACHE = "gyrafold-shell-" + VERSION;
 const RUNTIME_CACHE = "gyrafold-runtime-" + VERSION;
 const MODELS_CACHE = "gyrafold-models-v1"; // also named in atlas-viewer.html
@@ -24,7 +24,7 @@ const SHELL = [
   "./imaging.html",
   "./signal-demo.html",
   "./scans.html",
-  "./open-scan.html", "./open-scan-worker.js",   // brainchop itself (vendor/brainchop-*) is never saved, see fetch below
+  "./open-scan.html", "./open-scan.js", "./open-scan-worker.js",   // brainchop itself (vendor/brainchop-*) is never saved, see fetch below
   "./nervous.html",
   "./privacy.html",
   "./brainstem.html",
@@ -144,7 +144,7 @@ self.addEventListener("fetch", event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (req.headers.has("range")) return; // let the network handle partial requests
-  if (url.pathname.includes("/vendor/brainchop-")) return; // scan-labeling models: always from the network, never saved here
+  if (url.pathname.includes("/vendor/brainchop-")) return; // scan-labeling models: skip Cache Storage, normal HTTP caching still applies
 
   if (req.mode === "navigate") {
     event.respondWith(networkFirst(event));

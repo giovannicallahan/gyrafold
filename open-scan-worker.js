@@ -1,13 +1,13 @@
 /* Runs brainchop for open-scan.html, off the page's main thread.
  * The page starts one of these per job and ends it with terminate(), so Cancel
- * stops at once and all the memory is given back.
+ * ends the worker. Memory reclamation depends on the browser.
  * The scan arrives by postMessage and the labels go back the same way. The only
  * requests made from here are for brainchop's own files, from this site.
  */
 import { segment, checkSupport, checkWebgl2Support, MODELS } from "./vendor/brainchop-1.1.7/index.js";
 
-// Which ways of running a model this computer offers, best first. Software-only
-// graphics are left out: they are far too slow to be useful here.
+// Which ways of running a model this computer offers, best first. Skip known software
+// renderers. Some browsers do not expose enough information to identify them.
 let small = false;                 // a check failed on a size limit or a failed allocation of the graphics hardware
 const note = r => { if (!r.supported && (r.reasons || []).some(t => /allocate|MiB/.test(t))) small = true; };
 async function waysToRun(model) {
