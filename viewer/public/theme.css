@@ -59,3 +59,11 @@ html[data-path="anatomy"] nav.sides:not(:has(a[href^="./artificial.html"][aria-c
 
 /* likewise, the Cognition side has no Nervous system page: hide that tab there */
 html[data-path="cognition"] :is(nav.modes,nav[aria-label="Site navigation"]) > a[href^="./nervous.html"]:not([aria-current="page"]){display:none}
+
+/* in its place there: the signal demo (what a model can read from an EEG). Only the Cognition side shows this tab */
+html:not([data-path="cognition"]) :is(nav.modes,nav[aria-label="Site navigation"]) > a[href^="./signal-demo.html"]:not([aria-current="page"]){display:none}
+
+/* keep the top menu compact: at medium widths the Whole brain tab already does what the home page's atlas button does,
+   and on phones slightly smaller gaps save a whole row */
+@media (min-width:761px) and (max-width:1180px){html nav.nav-links > a.btn[href="./atlas-viewer.html"]{display:none}}
+@media (max-width:480px){html nav.modes{gap:2px}html nav.modes > a{padding:0 6px}html nav.modes > .gf-path-switch{padding:0 9px}}

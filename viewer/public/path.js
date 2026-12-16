@@ -1,9 +1,8 @@
 /* Gyrafold path: "anatomy" or "cognition", saved on this device.
    No choice (missing or any other value) leaves every page exactly as it was.
    Exposes window.GyrafoldPath = { get(), set(path) }.
-   On load and on every change it sets <html data-path>, reorders the top nav
-   links (never removing one, never moving Site home from first place) and,
-   when a path is chosen, adds one small switch button: inside
+   On load and on every change it sets <html data-path> and, when a
+   path is chosen, adds one small switch button: inside
    #path-switch-mount when the page has one (the atlas), else at the end of the nav.
    The path applied on this page is kept in `current`; storage is read only on
    load and on the storage event, so a failed write never leaves the switch stuck. */
@@ -13,10 +12,6 @@
   var KEY = "neuroapp.path.v1";
   var EVENT = "gyrafold:path";
   var PATHS = { anatomy: true, cognition: true };
-  var LEAD = {
-    anatomy: ["atlas", "nervous"],
-    cognition: ["artificial", "neuron", "imaging"]
-  };
   var LABEL = { anatomy: "Path: Anatomy", cognition: "Path: Cognition" };
   var OTHER = { anatomy: "cognition", cognition: "anatomy" };
 
@@ -49,7 +44,6 @@
   var started = false;
   var nav = null;
   var mount = null;      // #path-switch-mount, when the page has one
-  var original = null;   // the nav's own items in their first order
   var sw = null;         // the switch button, when a path is chosen
 
   function findNav() {
@@ -57,38 +51,8 @@
       document.querySelector('nav[aria-label="Site navigation"]');
   }
 
-  function kind(el) {
-    var href = (el.getAttribute && el.getAttribute("href")) || "";
-    var file = href.split(/[?#]/)[0].replace(/^\.\//, "");
-    var text = (el.textContent || "").trim();
-    if (file === "index.html" || text === "Site home") return "home";
-    if (file === "atlas-viewer.html") return "atlas";
-    if (file === "nervous.html") return "nervous";
-    if (file === "artificial.html") return "artificial";
-    if (file === "neuron.html") return "neuron";
-    if (file === "imaging.html") return "imaging";
-    return "other";
-  }
-
-  // call-to-action buttons (.btn) never move: they keep their own slot
+  // call-to-action buttons (.btn) stay last, after the switch
   function isBtn(el) { return !!(el.classList && el.classList.contains("btn")); }
-
-  function desiredOrder(path) {
-    if (!path) return original.slice();
-    var lead = LEAD[path];
-    var home = [], picked = [], rest = [];
-    original.forEach(function (el) {
-      if (isBtn(el)) return;
-      var k = kind(el);
-      if (k === "home") home.push(el);
-      else if (lead.indexOf(k) !== -1) picked.push(el);
-      else rest.push(el);
-    });
-    picked.sort(function (a, b) { return lead.indexOf(kind(a)) - lead.indexOf(kind(b)); });
-    var movable = home.concat(picked, rest);
-    var j = 0;
-    return original.map(function (el) { return isBtn(el) ? el : movable[j++]; });
-  }
 
   // where the switch goes in the nav: before the trailing run of .btn items
   function switchAnchor() {
@@ -99,30 +63,6 @@
       anchor = el;
     }
     return anchor;
-  }
-
-  function links() {
-    var have = [];
-    for (var i = 0; i < nav.children.length; i++) {
-      if (nav.children[i] !== sw && original.indexOf(nav.children[i]) !== -1) have.push(nav.children[i]);
-    }
-    return have;
-  }
-
-  function reorder(path) {
-    var want = desiredOrder(path);
-    var focused = document.activeElement;
-    var moved = false;
-    for (var i = 0; i < want.length; i++) {
-      var have = links();
-      if (have[i] === want[i]) continue;
-      // move only the node that is out of place, to just before the one now at its slot
-      nav.insertBefore(want[i], have[i] || (sw && sw.parentNode === nav ? sw : null));
-      if (want[i] === focused) moved = true;
-    }
-    if (moved && document.activeElement !== focused && focused && focused.focus) {
-      try { focused.focus({ preventScroll: true }); } catch (e) { focused.focus(); }
-    }
   }
 
   function addStyle() {
@@ -178,17 +118,12 @@
     if (!started) return;   // the DOM pieces are set up in start()
 
     updateSwitch(current);
-    if (nav) reorder(current);
   }
 
   function start() {
     started = true;
     mount = document.getElementById("path-switch-mount");
     nav = findNav();
-    if (nav) {
-      original = [];
-      for (var i = 0; i < nav.children.length; i++) original.push(nav.children[i]);
-    }
     apply(current);
   }
 
