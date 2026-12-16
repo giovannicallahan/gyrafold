@@ -259,6 +259,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
     <p class="msg" id="failed-msg"></p>
     <div class="row">
       <button type="button" class="btn primary" id="retry">Try again</button>
+      <button type="button" class="btn" id="retry-old" hidden>Try with WebGL2</button>
       <button type="button" class="btn" id="back-result" hidden>Back to the first result</button>
       <button type="button" class="btn" id="other-2">Clear scan</button>
     </div>
@@ -268,7 +269,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
     <h2 class="sr-only" id="h-look" tabindex="-1">Your scan with its regions labeled</h2>
     <div class="care" id="limits">
       <p><strong>Model estimates for learning only.</strong> Every label can be wrong, even when it has no warning. The file sets the direction marks. They cannot verify the person’s actual left and right.</p>
-      <p id="tilted" hidden><strong>Angled image grid.</strong> The image grid is angled by about 5° or more. Labels may shift throughout the scan. The angle cannot tell us how the head was positioned.</p>
+      <p id="tilted" hidden><strong>This scan is tilted.</strong> In our check on a few scans, more regions became unreliable at this angle, so take extra care with every label. The page only sees the tilt written in the file. It cannot tell how the head was lying.</p>
     </div>
     <div id="viewer">
       <div id="stage-col">
@@ -316,7 +317,8 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:18
         <p id="announce" class="sr-only" aria-live="polite"></p>
 
         <div id="notes">
-          <p>These models were compared with reference labels from healthy adults. Performance on children, older adults and people with injuries or disease is uncertain. A missing label says nothing about whether tissue is present.</p>
+          <p><strong>Checked on healthy adults only.</strong> We do not know how well the labels fit children, older adults, or injured or diseased brains.</p>
+          <p>A missing label says nothing about whether tissue is present.</p>
         </div>
 
         <div id="more">
