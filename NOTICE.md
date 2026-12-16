@@ -107,6 +107,25 @@ Original download: `Z-Anatomy.zip` in the repository above (not included in this
 integrity `sha512-Bgl2wPJypDOZ1stAxwfWAcJ0WQf7QzlptsxkjYiURPz+n5k4RBDLsq+6f9Y75TYxn6aHLcWz+JNmwTOXWrQTBQ==`),
 MIT License, copyright 2010-2023 three.js authors. See `viewer/public/vendor/three/LICENSE`.
 
+## brainchop
+
+`viewer/public/vendor/brainchop-1.1.7/` contains unmodified files from brainchop (npm `@brainchop/core@1.1.7`,
+integrity `sha512-C86Np1LLjBSXfMGwqH5zmdit5Op59G7TAh4UvlnKyAzYw58Hq6LGBkTKmDW3zOzl9TTxFD7bOj3flmSwVggp4g==`,
+source https://github.com/neuroneural/brainchop-core, tag `v1.1.7`), MIT License, copyright 2024-2026 spikedoanz,
+Sergey Plis. Only the files the site uses are included: the library, the `mindmap-fast` and `mindsnap` models, and their
+WebGL2 builds. `SHA256SUMS` in that folder lists a checksum for each file and was added for this project. See `LICENSE`
+and `THIRD_PARTY_NOTICES.md` in the same folder; the second carries the notices for the code brainchop builds on
+(niimath, BSD 2-Clause; NIfTI I/O, public domain).
+
+It is used by `open-scan.html`, which runs it on the visitor's own computer. brainchop's README asks research that uses
+it to cite the relevant papers:
+
+1. **MindGrab (`mindgrab` skull stripping; this model is not included here):** Fani, A., Doan, M., Le, I., Fedorov, A., Hoffmann, M., Rorden, C., & Plis, S. (2026). *MindGrab: A spectrally-motivated architecture for accessible deep learning in neuroimaging.* **NeuroImage**, 338, 122074. [DOI: 10.1016/j.neuroimage.2026.122074](https://doi.org/10.1016/j.neuroimage.2026.122074)
+2. **BrainChop Edge Ecosystem:** Plis, S. M., Masoud, M., Hu, F., Hanayik, T., Ghosh, S. S., Drake, C., Newman-Norlund, R., & Rorden, C. (2024). *Brainchop: Providing an edge ecosystem for deployment of neuroimaging artificial intelligence models.* **Aperture Neuro**, 4. [DOI: 10.52294/001c.123059](https://doi.org/10.52294/001c.123059)
+3. **Original BrainChop Software Paper:** Masoud, M., Hu, F., & Plis, S. (2023). *Brainchop: In-browser MRI volumetric segmentation and rendering.* **Journal of Open Source Software**, 8(83), 5098. [DOI: 10.21105/joss.05098](https://doi.org/10.21105/joss.05098)
+
+The README says citations for MindMap and MindSnap, the two models used here, will be added upon publication.
+
 ## Fonts
 
 `viewer/public/vendor/fonts/` contains the Atkinson Hyperlegible Next and Bricolage Grotesque variable fonts (latin subset,
