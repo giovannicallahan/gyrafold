@@ -1,0 +1,37 @@
+name: Checks
+on:
+  push:
+    branches-ignore: [gh-pages]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Lesson content is valid
+        working-directory: scripts/tests
+        run: |
+          for f in ann brainstem cognition imaging learning lesions nervous neuron; do
+            python3 validate_content.py ../../viewer/public/content/$f.json
+          done
+          python3 test_artificial_content.py
+      - name: Page scripts parse
+        run: |
+          node scripts/tests/check_inline_scripts.mjs
+          node --check viewer/public/sw.js
+      - name: Open your scan logic
+        run: |
+          node scripts/tests/test_open_scan_geometry.mjs
+          node scripts/tests/test_open_scan_flow.mjs
